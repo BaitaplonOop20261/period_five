@@ -888,12 +888,12 @@
           "y": 350
         },
         "gate": {
-          "x": 318,
-          "y": 120
+          "x": 309,
+          "y": 78
         },
         "outside": {
-          "x": 318,
-          "y": 36
+          "x": 309,
+          "y": 8
         }
       },
       "collisions": [
@@ -952,18 +952,18 @@
           "width": 70,
           "height": 32,
           "range": 44,
-          "asset": "prop.papers",
           "name": "Giấy tờ sơ tán",
-          "inspection": "inspection.papers"
+          "inspection": "inspection.papers",
+          "inBackground": true
         },
         {
           "id": "gate",
           "type": "DOOR",
           "label": "WORLD-SIGN-GATE",
-          "x": 295,
-          "y": 60,
-          "width": 70,
-          "height": 24,
+          "x": 256,
+          "y": 8,
+          "width": 124,
+          "height": 42.5,
           "range": 44,
           "name": "Cổng ra",
           "inspection": "inspection.gate_closed",
@@ -973,6 +973,13 @@
           "asset": "prop.gate_closed",
           "variants": {
             "open": "prop.gate_open"
+          },
+          "depthSortY": 20,
+          "interactionArea": {
+            "x": 270,
+            "y": 42,
+            "width": 96,
+            "height": 16
           }
         }
       ],
@@ -1022,25 +1029,55 @@
           "x": 0,
           "y": 0,
           "width": 640,
-          "height": 8
+          "height": 20
         },
         {
           "x": 0,
-          "y": 472,
+          "y": 366,
           "width": 640,
-          "height": 8
+          "height": 114
         },
         {
           "x": 0,
           "y": 0,
-          "width": 8,
+          "width": 16,
           "height": 480
         },
         {
-          "x": 632,
+          "x": 604,
           "y": 0,
-          "width": 8,
+          "width": 36,
           "height": 480
+        },
+        {
+          "x": 38,
+          "y": 338,
+          "width": 82,
+          "height": 35
+        },
+        {
+          "x": 74,
+          "y": 188,
+          "width": 58,
+          "height": 72
+        },
+        {
+          "x": 180,
+          "y": 188,
+          "width": 58,
+          "height": 72
+        },
+        {
+          "x": 74,
+          "y": 90,
+          "width": 58,
+          "height": 72
+        },
+        {
+          "x": 180,
+          "y": 90,
+          "width": 58,
+          "height": 72
         },
         {
           "x": 430,
@@ -1061,7 +1098,8 @@
           "range": 44,
           "target": "HALLWAY",
           "spawn": "hung",
-          "name": "Cửa hành lang"
+          "name": "Cửa hành lang",
+          "inBackground": true
         },
         {
           "id": "evidence",
@@ -1080,12 +1118,13 @@
           "asset": "prop.evidence",
           "variants": {
             "final": "prop.evidence_signed"
-          }
+          },
+          "depthSortY": 320
         }
       ],
       "npcSlots": {
         "trang": {
-          "x": 170,
+          "x": 280,
           "y": 200
         },
         "duc": {

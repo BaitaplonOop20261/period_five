@@ -262,7 +262,8 @@
       "id": "map.story.classroom",
       "path": "maps/classroom.png",
       "type": "texture",
-      "required": false
+      "required": true,
+      "filter": "Nearest"
     },
     {
       "id": "map.tmx.classroom",

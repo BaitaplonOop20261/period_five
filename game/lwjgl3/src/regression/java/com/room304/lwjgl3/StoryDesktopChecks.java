@@ -61,7 +61,7 @@ public final class StoryDesktopChecks {
     private static void walk(String id) {
         Player player=screen.player();SceneCatalog.Scene scene=screen.world().scene();Rectangle target;
         if(screen.session().visibleNpcs().contains(id)){SceneCatalog.Point p=world.npcPosition(screen.session().state(),id);target=new Rectangle(p.x,p.y,world.player().footWidth,world.player().footHeight);}else target=scene.object(id).interactionBounds();
-        float sx=player.getX(),sy=player.getY();List<Wall> walls=screen.world().walls(screen.session());boolean approachFromLeft=Set.of("cabinet.upper","player","crate").contains(id),approachFromRight=Set.of("window","desk").contains(id)&&scene.id.equals("ROOM_304"),approachFromAbove=id.equals("door.hall")&&target.y<32;
+        float sx=player.getX(),sy=player.getY();List<Wall> walls=screen.world().walls(screen.session());boolean approachFromLeft=Set.of("cabinet.upper","player","crate").contains(id),approachFromRight=Set.of("window","desk").contains(id)&&scene.id.equals("ROOM_304"),approachFromAbove=(id.equals("door.hall")&&target.y<32)||(id.equals("gate")&&scene.id.equals("GUARD_ROOM"));
         record Cell(int x,int y){}ArrayDeque<Cell> queue=new ArrayDeque<>();Map<Cell,Cell> previous=new HashMap<>();Cell start=new Cell(0,0),goal=null;queue.add(start);previous.put(start,null);
         while(!queue.isEmpty()) {
             Cell c=queue.remove();float x=sx+c.x*10,y=sy+c.y*10;Rectangle feet=new Rectangle(x,y,world.player().footWidth,world.player().footHeight);
@@ -76,7 +76,7 @@ public final class StoryDesktopChecks {
         for(Cell cell:path){float x=sx+cell.x*10,y=sy+cell.y*10;for(int i=0;i<12;i++){float dx=x-player.getX(),dy=y-player.getY();if(Math.abs(dx)<1&&Math.abs(dy)<1)break;int key=Math.abs(dx)>1?(dx>0?Input.Keys.D:Input.Keys.A):(dy>0?Input.Keys.W:Input.Keys.S);frame(key);}check(Math.abs(player.getX()-x)<1&&Math.abs(player.getY()-y)<1,"Walking blocked "+id);}
         frame(approachFromLeft?Input.Keys.D:approachFromRight?Input.Keys.A:approachFromAbove?Input.Keys.S:Input.Keys.W);frame();check(id.equals(screen.world().target()),"Wrong E target "+id+" / "+screen.world().target());
     }
-    private static void interact(String id){check(screen.session().exploring(),"Interaction outside exploration "+id);walk(id);press(interactions%2==0?Input.Keys.ENTER:Input.Keys.E);interactions++;drain();}
+    private static void interact(String id){check(screen.session().exploring(),"Interaction outside exploration "+id);walk(id);if(id.equals("gate"))snapshot("gate-aligned");press(interactions%2==0?Input.Keys.ENTER:Input.Keys.E);interactions++;drain();}
     private static void begin(boolean skip,SaveStore.Loaded saved){if(screen!=null)screen.dispose();screen=new GameScreen(assets,content,world,save,new AudioSettings(),skip,saved,()->{},()->{},e->{});screen.resize(960,540);screen.show();drain();}
     private static void decision(){interact("desk");interact("door.hall");interact("stairs");interact("duc");choice("C2-02-CHOICE03");interact("guard.wall");interact("cabinet");}
     private static void investigate(){decision();choice("C3-04-CHOICE02");choice("C3-04-CHOICE03");}
@@ -366,6 +366,14 @@ public final class StoryDesktopChecks {
                 screen.player().setPosition(16,16);frame();check(follow.position.x==240&&follow.position.y==180,"Camera stops at lower-left map edge in "+roomId);
                 var scene=screen.world().scene();screen.player().setPosition(scene.width-32,scene.height-58);frame();
                 check(follow.position.x==scene.width-240&&follow.position.y==scene.height-180,"Camera stops at upper-right map edge in "+roomId);
+                if(roomId==RoomId.GUARD_ROOM) {
+                    var spawn=scene.spawn("gate");
+                    screen.player().setPosition(spawn.x,spawn.y);frame();walk("gate");
+                    snapshot("gate-aligned");
+                    press(Input.Keys.E);
+                    check(screen.session().dialogue().isActive(),"Aligned gate remains usable from inside the room");
+                    drain();
+                }
             }
             begin(false,null);frame();
             screen.player().setPosition(112,368);frame();snapshot("desk-behind");
