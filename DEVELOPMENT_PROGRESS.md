@@ -48,7 +48,7 @@ DONE chỉ trong phạm vi và bằng chứng ghi tại hàng. PARTIAL còn ph�
 | Full text/data C0→C6/A/B/C | DONE | 99 khối, 422 đơn vị dialogue; source parity 538 strings, 385 source beats, 364 text units; không tự sáng tác truyện. |
 | Story progression/choice/quest objectives | DONE | StorySession + Director chạy trong GameScreen; đủ gate, hai thử loop, xác minh rút lui, mở lại có hủy, cassette-owned khác heard, confess/sign/warning/final. Core chạy 24 biến thể và mọi khối. |
 | Ending A/B | DONE | A đầy đủ; B EARLY/HEARD/FULL, từ tủ và final; không chốt trước trial/evidence; source vật giữ/khóa/ra ngoài/trả chìa. A/B desktop qua. |
-| Ending C | DONE | enableC=false mặc định; bật fixture để chơi; cancel được chọn đầu, hủy không tập hợp lại; xác nhận mới C, Linh ở lại, không thêm báo tử. Core/desktop và snapshot C qua. |
+| Ending C | Chơi được | Mở khóa sau khi hoàn thành cả A và B. Nút quay lại được chọn sẵn tại hộp xác nhận. Xác nhận đáp thay mới chạy kết thúc C. Còn thiếu sprite Linh ngồi, dàn cảnh cửa và bàn cuối, âm thanh, hình nền màn kết. |
 | Runtime screen/menu/pause/end/replay | DONE | Menu thực mở New Game; Enter còn giữ không advance C0. Ending UI và Replay skip callback qua keyboard; fresh replay bắt đầu C1-01. Pause/help giữa final choice giữ pending choice. |
 | Player movement/input/collision | DONE | WASD/arrows, E/Enter/N/Esc theo mode, normalized/substeps, khóa modal/fade; legacy thin-wall/collision và mới đi tới 58 điểm E bằng runtime physics. Canvas/footprint tách asset. |
 | Bốn room/door/spawn/interaction | DONE | 304/HALLWAY/GUARD_ROOM/CLASSROOM; geometry JSON cấu hình, 0,35 s fade, gate đúng story. TMX fixture real loader/renderer xác minh scale, Y, ID và missing-layer rejection. Đây là logic, chưa map final. |

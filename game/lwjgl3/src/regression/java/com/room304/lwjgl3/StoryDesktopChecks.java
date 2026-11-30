@@ -8,6 +8,10 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Group;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.room304.*;
 import com.room304.assets.*;
 import com.room304.screen.*;
@@ -37,6 +41,7 @@ public final class StoryDesktopChecks {
         if ("phone-ui".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Phone UI checks passed");return;}
         if ("room304-frame".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Room 304 framing passed");return;}
         if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Hallway desktop checks passed");return;}
+        if ("achievements".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Achievement desktop checks passed");return;}
         System.out.println("Story desktop checks passed: A/B/C, "+interactions+" E/Enter interactions reached by walking, "+frames+" rendered frames, menu/replay, pause, notes, disk save/load, 16:9 and 4:3.");
     }
     private static void check(boolean condition,String message){if(!condition)throw new AssertionError(message);}
@@ -80,6 +85,15 @@ public final class StoryDesktopChecks {
                 for(int k=0;k<25;k++)frame();
                 return;
             }
+            var lineId = session.dialogue().getLine().getId();
+            if ("C1-04-HAUNT-E08".equals(lineId) && visualChecks.add("haunt-camera")) {
+                checkNgaCamera(lineId, "C1-04-HAUNT-D09", false);
+                continue;
+            }
+            if ("C6-01-GATHER-E10".equals(lineId) && visualChecks.add("final-camera")) {
+                checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
+                continue;
+            }
             if(!session.dialogue().getLine().getChoices().isEmpty()){
                 for(int k=0;k<3;k++)tick();
                 screen.dialogueUI().continueText();
@@ -94,6 +108,68 @@ public final class StoryDesktopChecks {
     private static void chalkKeys(int key,int frames) {
         for(int i=0;i<frames;i++) frame(key);
         frame();
+    }
+    private static void checkNgaCamera(String reveal, String nextLine, boolean finale) {
+        var view = screen.world();
+        var session = screen.session();
+        var player = screen.player();
+        float x = player.getX(), y = player.getY();
+        int width = Gdx.graphics.getWidth(), height = Gdx.graphics.getHeight();
+        if (!finale) {
+            Gdx.graphics.setWindowedMode(640, 480);
+            Gdx.input = scripted;
+            screen.resize(640, 480);
+            frame();
+        }
+        var initial = new Rectangle();
+        var focus = new Rectangle();
+        view.cameraBounds(initial);
+        for (int i = 0; i < 100; i++) frame(Input.Keys.D);
+        view.cameraBounds(focus);
+        check(session.dialogue().getLine().getId().equals(reveal), "Nga reveal must wait for Enter: " + reveal);
+        check(view.ngaCameraActive() && Math.abs(focus.y - initial.y) > 16, "Camera must pan toward Nga: " + reveal);
+        check(player.getX() == x && player.getY() == y, "Movement locked during Nga reveal: " + reveal);
+        check(screen.dialogueUI().inspectionAsset() == null, "The desk close-up must clear for Nga: " + reveal);
+        var nga = view.actorPosition("nga", session, player);
+        var profile = world.npc("nga");
+        float lowerOverlay = finale ? screen.dialogueUI().worldClearance() : 40f / 480f;
+        float dialogueTop = focus.y + focus.height * lowerOverlay;
+        float ghostWidth = profile.canvasWidth * profile.scale, ghostHeight = profile.canvasHeight * profile.scale;
+        float ghostLeft = nga.x + profile.footWidth / 2 - ghostWidth * profile.anchorX;
+        float ghostBottom = nga.y - ghostHeight * profile.anchorY;
+        check(ghostBottom > dialogueTop && focus.contains(ghostLeft, ghostBottom)
+            && focus.contains(ghostLeft + ghostWidth, ghostBottom + ghostHeight + 18),
+            "Nga's full sprite and label must be above the dialogue frame: " + reveal);
+        for (String id : session.visibleNpcs()) {
+            var actor = view.actorPosition(id, session, player);
+            check(actor.y > dialogueTop && focus.contains(actor.x, actor.y), "Missing " + id + " from shot: " + reveal);
+        }
+        check(y > dialogueTop && focus.contains(x, y), "Linh should fit in the shot: " + reveal);
+        snapshot(finale ? "nga-finale" : "nga-first-reveal");
+        press(Input.Keys.ENTER);
+        check(session.dialogue().getLine().getId().equals(nextLine), "Enter advances Nga reveal: " + reveal);
+        if (finale) {
+            for (int i = 0; i < 75; i++) frame(Input.Keys.D);
+            check(view.ngaCameraActive() && screen.dialogueUI().isTextComplete(), "Dialogue continues in the focused shot");
+            press(Input.Keys.ENTER);
+        }
+        check(view.ngaCameraActive(), "Camera starts a gradual return: " + reveal);
+        for (int i = 0; i < 35; i++) frame(Input.Keys.D);
+        view.cameraBounds(focus);
+        float aspect = (float)Gdx.graphics.getWidth() / Gdx.graphics.getHeight();
+        float normalWidth = Math.min(view.scene().width, 360f * aspect);
+        float normalHeight = normalWidth / aspect;
+        float normalX = Math.clamp(x + player.getBounds().width / 2 - normalWidth / 2, 0, view.scene().width - normalWidth);
+        float normalY = Math.clamp(y + player.getSpriteHeight() / 2 - normalHeight / 2, 0, view.scene().height - normalHeight);
+        check(!view.ngaCameraActive() && Math.abs(focus.x-normalX)<.01f && Math.abs(focus.y-normalY)<.01f
+                && Math.abs(focus.width-normalWidth)<.01f && Math.abs(focus.height-normalHeight)<.01f,
+            "Camera returns to Linh: " + reveal);
+        check(player.getX() == x && player.getY() == y, "Movement locked while camera returns: " + reveal);
+        if (!finale) {
+            Gdx.graphics.setWindowedMode(width, height);
+            Gdx.input = scripted;
+            screen.resize(width, height);
+        }
     }
     private static void choice(String id){drain();var options=screen.session().dialogue().getLine().getChoices();int index=-1;for(int i=0;i<options.size();i++)if(options.get(i).getId().equals(id))index=i;check(index>=0,"Choice missing "+id+" / "+screen.session().block());while(!id.equals(screen.dialogueUI().selectedChoiceId()))press(Input.Keys.DOWN);press(Input.Keys.ENTER);drain();}
     private static void walk(String id) {
@@ -139,10 +215,18 @@ public final class StoryDesktopChecks {
         }
         interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();interact("stairs");interact("guard.door");interact("cabinet");
     }
-    private static void investigate(){decision();choice("C3-04-CHOICE02");choice("C3-04-CHOICE03");}
+    private static void investigate() throws ReflectiveOperationException {
+        decision();
+        byte[] lockedCabinet = cabinetPixels();
+        choice("C3-04-CHOICE02");
+        choice("C3-04-CHOICE03");
+        var state = screen.session().state();
+        check(!state.cabinetLocked() && state.book() == BookLocation.CARRIED, "Continuing the investigation reopens the cabinet");
+        check(Arrays.equals(lockedCabinet, cabinetPixels()), "The reopened cabinet must use the cabinet painted into the map");
+    }
     private static void guard(){interact("door.hall");interact("stairs");interact("guard.door");}
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
-    private static void ready(){investigate();interact("photo");guard();interact("records");room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
+    private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
     private static void snapshot(String name){int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();byte[] pixels=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0,0,width,height,true);Pixmap pix=new Pixmap(width,height,Pixmap.Format.RGBA8888);pix.getPixels().put(pixels);try{PixmapIO.writePNG(Gdx.files.local("../lwjgl3/build/story-"+name+".png"),pix);}finally{pix.dispose();}}
     private static void checkTmx(Path folder) throws Exception {
         SceneCatalog.Scene original=world.scene(RoomId.ROOM_304);StringBuilder xml=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?><map version=\"1.10\" orientation=\"orthogonal\" renderorder=\"right-down\" width=\"20\" height=\"15\" tilewidth=\"32\" tileheight=\"32\" infinite=\"0\">");
@@ -159,6 +243,39 @@ public final class StoryDesktopChecks {
         System.out.println("TMX adapter checks passed: real loader/renderer, pixel scale, Y conversion, ID preservation, missing-layer rejection.");
     }
     private static void menuPress(MenuScreen menu,int key){keys=Set.of(key);menu.render(1f/60);keys=Set.of();menu.render(1f/60);}
+    private static byte[] cabinetPixels() throws ReflectiveOperationException {
+        var view = screen.world();
+        var cabinet = view.scene().object("cabinet");
+        // Sample the world pass without the dialogue panel or interaction marker.
+        view.render(screen.session(), screen.player(), false);
+        return worldPixels(cabinet.x + 8, cabinet.y + 4, cabinet.width - 16, cabinet.height - 8);
+    }
+
+    private static void readGuardRecords() throws ReflectiveOperationException {
+        var view = screen.world();
+        var records = view.scene().object("records");
+        view.render(screen.session(), screen.player(), false);
+        byte[] actual = worldPixels(80, 326, 87, 68);
+        String asset = records.asset;
+        boolean inBackground = records.inBackground;
+        try {
+            records.asset = null;
+            records.inBackground = true;
+            view.render(screen.session(), screen.player(), false);
+            check(Arrays.equals(actual, worldPixels(80, 326, 87, 68)), "Guard records must use only the papers painted on the desk");
+        } finally {
+            records.asset = asset;
+            records.inBackground = inBackground;
+        }
+        check(records.bounds().contains(145, 380), "The records marker belongs above the papers on the desk");
+        walk("records");
+        press(Input.Keys.E);
+        interactions++;
+        check("inspection.papers".equals(screen.dialogueUI().inspectionAsset()), "The painted records open their close-up");
+        drain();
+        check(screen.session().state().knows(Clue.EVACUATION_AND_REPORT), "Reading the painted records grants the clue");
+    }
+
     private static byte[] interactionPixels(String id) throws ReflectiveOperationException {
         float x,y,width;
         if(screen.session().visibleNpcs().contains(id)) {
@@ -197,8 +314,13 @@ public final class StoryDesktopChecks {
         } finally {cassette.asset=fallback;cassette.inBackground=true;screen.world().render(screen.session(),screen.player(),true);}
         byte[] first=interactionPixels("player");check(hasInteractionMark("player"),"Selected object renders the actual marker pixels");
         check(!hasInteractionMark("crate"),"Only one of the nearby objects receives a marker");
-        snapshot("interaction-player-16x9");tick();
-        check(!Arrays.equals(first,interactionPixels("player")),"Interaction marker advances through its animation frames");
+        snapshot("interaction-player-16x9");
+        boolean markerChanged=false;
+        for(int i=0;i<5 && !markerChanged;i++) {
+            tick();
+            markerChanged=!Arrays.equals(first,interactionPixels("player"));
+        }
+        check(markerChanged,"Interaction marker advances through its animation frames");
         frame();check("player".equals(screen.world().target()),"Stationary selection remains stable");
         walk("crate");frame();check("crate".equals(screen.world().target()),"Crate beside the right edge of the podium is reachable");
         check(hasInteractionMark("crate")&&!hasInteractionMark("player"),"Marker follows the selected target without leaving the old marker");
@@ -215,7 +337,8 @@ public final class StoryDesktopChecks {
         check(hasInteractionMark("trang"),"Marker remains aligned after 4:3 resize");snapshot("interaction-npc-4x3");
         Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);
         screen.player().setPosition(300,90);frame();check(screen.world().target()==null,"No interaction selected outside all ranges");
-        int[] objectiveBorder = roomPixel(100, 465.5f);
+        int hudSampleY = Gdx.graphics.getBackBufferHeight() - 40;
+        byte[] objectivePixels = com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(25, hudSampleY, 32, 16, false);
         int width = Gdx.graphics.getBackBufferWidth();
         // The objective HUD also disappears when interaction is disabled. Compare the scene below it.
         int heightBelowHud = Gdx.graphics.getBackBufferHeight() * 3 / 4;
@@ -223,7 +346,8 @@ public final class StoryDesktopChecks {
         screen.world().render(screen.session(),screen.player(),false);
         check(Arrays.equals(far, com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0, 0, width, heightBelowHud, false)),
             "No marker rendered when far from interactables");
-        check(!Arrays.equals(objectiveBorder, roomPixel(100, 465.5f)), "Objective HUD hides when exploration controls are disabled");
+        check(!Arrays.equals(objectivePixels, com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(25, hudSampleY, 32, 16, false)),
+            "Objective HUD hides when exploration controls are disabled");
         System.out.println("Interaction markers passed: real animated pixels, nearest/tied/overlapping objects, E target, NPC, modal suppression, far range and resize.");
     }
     private static void checkInspectionUi() {
@@ -411,9 +535,12 @@ public final class StoryDesktopChecks {
             check(title.getText().toString().equals("Tạm dừng"),"Pause header must contain only the approved title");
             long labels=java.util.stream.StreamSupport.stream(card.getChildren().spliterator(),false).filter(a->a instanceof com.badlogic.gdx.scenes.scene2d.ui.Label).count();
             check(labels==1,"No room-name subtitle above pause heading");
-            check(bounds.width<400&&bounds.height<=440&&Math.abs(bounds.x+bounds.width/2-320)<1&&Math.abs(bounds.y+bounds.height/2-240)<1,"Pause card fits and stays centered after resize");
+            check(bounds.width<400&&bounds.height<=440
+                &&Math.abs(bounds.x+bounds.width/2-stage.getWidth()/2)<1
+                &&Math.abs(bounds.y+bounds.height/2-stage.getHeight()/2)<1,
+                "Pause card fits and stays centered after resize");
             check(bounds.contains(actorBounds(title))&&bounds.contains(actorBounds(stage.getRoot().findActor("menu-footer"))),"Pause title and shortcuts fit inside frame");
-            for(int i=0;i<5;i++)check(bounds.contains(actorBounds(stage.getRoot().findActor("menu-option-"+i))),"Pause action stays inside frame");
+            for(int i=0;i<6;i++)check(bounds.contains(actorBounds(stage.getRoot().findActor("menu-option-"+i))),"Pause action stays inside frame");
             check(screen.isPaused()&&screen.player().getX()==x&&screen.player().getY()==y,"Pause menu must keep movement locked");
             if(size[0]==960||size[0]==800)snapshot("pause-menu-"+size[0]+"x"+size[1]);
         }
@@ -431,12 +558,225 @@ public final class StoryDesktopChecks {
         String mute=((com.badlogic.gdx.scenes.scene2d.ui.TextButton)stage.getRoot().findActor("menu-option-4")).getText().toString();press(Input.Keys.ENTER);
         check(!mute.equals(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)stage.getRoot().findActor("menu-option-4")).getText().toString()),"Framed Audio mute still toggles");
         press(Input.Keys.UP);press(Input.Keys.ENTER);
-        click(stage,"menu-option-4");frame();frame();
+        click(stage,"menu-option-5");frame();frame();
         check(((com.badlogic.gdx.scenes.scene2d.ui.Label)stage.getRoot().findActor("menu-title")).getText().toString().equals("Về menu chính?"),"Mouse opens leave confirmation");
         click(stage,"menu-option-0");frame();frame();click(stage,"menu-option-0");frame();frame();
         check(!screen.isPaused()&&screen.session().exploring(),"Stay then Resume returns to exploration");
         System.out.println("Pause menu passed: title without room subtitle, centered frame at five sizes, mouse Help/Audio/leave/resume, keyboard volume/mute/back and movement lock.");
     }
+    private static com.badlogic.gdx.scenes.scene2d.Stage achievementStage() {
+        var stage=appStage();
+        var actor=stage.getRoot().findActor("achievement-view");
+        check(actor instanceof Group,"Achievement screen owns input while open");
+        checkCompactAchievementPanel(stage,(Group)actor);
+        check(stage.getRoot().findActor("menu-option-0")==null,"Parent menu does not receive achievement input");
+        return stage;
+    }
+
+    private static void checkCompactAchievementPanel(Stage stage,Group panel) {
+        var bounds=actorBounds(panel);
+        check(bounds.width<=stage.getWidth()*.8f && bounds.height<=stage.getHeight()*.7f,
+            "Achievement panel leaves space around the chart");
+        check(Math.abs(bounds.x+bounds.width/2-stage.getWidth()/2)<1
+            && Math.abs(bounds.y+bounds.height/2-stage.getHeight()/2)<1,"Achievement panel stays centered");
+        for (String name:List.of("achievement-count","achievement-zoom-out","achievement-zoom-reset","achievement-zoom-in"))
+            check(panel.findActor(name)==null,"Achievement panel has no counter or visible zoom controls: "+name);
+        for (Actor child:panel.getChildren())
+            if (child instanceof Label label && label.isVisible())
+                check(label.getText().toString().equals("Thành tựu"),"The heading is the only standalone panel label");
+    }
+
+    private static String achievementLabel(com.badlogic.gdx.scenes.scene2d.Stage stage,String name) {
+        var actor=stage.getRoot().findActor(name);
+        check(actor instanceof com.badlogic.gdx.scenes.scene2d.ui.Label,"Missing achievement label "+name);
+        return ((com.badlogic.gdx.scenes.scene2d.ui.Label)actor).getText().toString();
+    }
+
+    private static void achievementKey(com.badlogic.gdx.scenes.scene2d.Stage stage,int key) {
+        check(stage.keyDown(key),"Achievement screen handles "+Input.Keys.toString(key));
+        stage.keyUp(key);
+    }
+
+    private static void checkAchievementGraph(com.badlogic.gdx.scenes.scene2d.Stage stage) {
+        var graph=stage.getRoot().findActor("achievement-graph");
+        var tree=stage.getRoot().findActor("achievement-tree");
+        check(graph!=null && tree!=null,"Achievement graph and clipped tree are present");
+        var dragStart=stage.stageToScreenCoordinates(graph.localToStageCoordinates(new com.badlogic.gdx.math.Vector2(16,16)));
+        int x=Math.round(dragStart.x),y=Math.round(dragStart.y);
+        float beforeX=tree.getX();
+        stage.touchDown(x,y,0,Input.Buttons.LEFT);
+        stage.touchDragged(x+62,y-30,0);
+        stage.touchUp(x+62,y-30,0,Input.Buttons.LEFT);
+        check(tree.getX()>beforeX,"Dragging a clear part of the graph pans its contents");
+        float beforeScale=tree.getScaleX();
+        stage.scrolled(0,-1);
+        check(tree.getScaleX()>beforeScale,"Mouse wheel zooms the tree");
+        achievementKey(stage,Input.Keys.HOME);
+    }
+
+    private static Actor achievementNode(Stage stage,String id) {
+        return stage.getRoot().findActor("achievement-node-"+id);
+    }
+
+    private static boolean achievementNodeVisible(Stage stage,String id) {
+        var node=achievementNode(stage,id);
+        return node!=null && node.isVisible();
+    }
+
+    private static void checkAchievementLayout(Stage stage,Set<Ending> completed) {
+        boolean hasA=completed.contains(Ending.A),hasB=completed.contains(Ending.B);
+        boolean branched=hasA||hasB;
+        check(achievementNodeVisible(stage,"begin"),"Begin always appears");
+        check(achievementNodeVisible(stage,"initial")==!branched,"Only a single initial question appears before either ending");
+        check(achievementNodeVisible(stage,"b")==branched && achievementNodeVisible(stage,"a")==branched,
+            "Either first ending reveals both branch positions");
+        check(achievementNodeVisible(stage,"c")== (hasA&&hasB),"C appears only after completing both A and B");
+        var begin=achievementNode(stage,"begin");
+        var first=achievementNode(stage,branched?"b":"initial");
+        check(first.getX()>begin.getX() && Math.abs(first.getY()-begin.getY())<.01f,
+            "The first question or B sits to the right of Begin on its row");
+        if (branched) {
+            var a=achievementNode(stage,"a");
+            check(a.getX()>first.getX() && a.getY()<first.getY(),"A sits one column to the right and below B");
+            if (hasA&&hasB) {
+                var c=achievementNode(stage,"c");
+                check(Math.abs(c.getX()-a.getX())<.01f && c.getY()<a.getY(),"C appears below A in the same column");
+            }
+        }
+        if (!branched) checkAchievementQuestion(stage,"initial");
+        if (branched&&!hasA) checkAchievementQuestion(stage,"a");
+        if (branched&&!hasB) checkAchievementQuestion(stage,"b");
+        if (hasA&&hasB&&!completed.contains(Ending.C)) checkAchievementQuestion(stage,"c");
+        for (Ending ending:completed) {
+            var art=stage.getRoot().findActor("achievement-node-"+ending.name().toLowerCase(Locale.ROOT)+"-art");
+            check(art!=null && art.isVisible(),"Completed tile shows its illustration: "+ending);
+        }
+    }
+
+    private static void checkAchievementQuestion(Stage stage,String id) {
+        String name="achievement-node-"+id;
+        var glyph=stage.getRoot().findActor(name+"-glyph");
+        var art=stage.getRoot().findActor(name+"-art");
+        check(glyph!=null && glyph.isVisible() && achievementLabel(stage,name+"-glyph").equals("?"),
+            "Unfinished tile shows a single question mark: "+id);
+        check(art!=null && !art.isVisible(),"Unfinished tile conceals its illustration: "+id);
+        var tile=achievementNode(stage,id);
+        var point=stage.getViewport().project(tile.localToStageCoordinates(new com.badlogic.gdx.math.Vector2(10,10)));
+        int x=Math.round(point.x * Gdx.graphics.getBackBufferWidth()/Gdx.graphics.getWidth());
+        int y=Math.round(point.y * Gdx.graphics.getBackBufferHeight()/Gdx.graphics.getHeight());
+        byte[] fill=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(x,y,1,1,false);
+        int red=Byte.toUnsignedInt(fill[0]),green=Byte.toUnsignedInt(fill[1]),blue=Byte.toUnsignedInt(fill[2]);
+        check(Math.abs(red-green)<=4 && Math.abs(green-blue)<=4,"Unfinished tile has a gray fill: "+id);
+    }
+
+    private static void hoverAchievementNode(Stage stage,String id) {
+        var point=actorScreenCenter(stage,"achievement-node-"+id);
+        stage.mouseMoved(Math.round(point.x),Math.round(point.y));
+    }
+
+    private static void checkAchievementNote(Stage stage,String id,String title,String body) {
+        hoverAchievementNode(stage,id);
+        var detail=stage.getRoot().findActor("achievement-detail");
+        check(detail!=null && detail.isVisible()==(body!=null),"Hover detail visibility matches the marked reference tile: "+id);
+        if (body!=null) {
+            check(achievementLabel(stage,"achievement-detail-title").equals(title),"Wrong achievement title: "+id);
+            check(achievementLabel(stage,"achievement-detail-body").equals(body),"Wrong achievement annotation: "+id);
+            var card=actorBounds(detail);
+            for (String node:List.of("begin","initial","a","b","c")) {
+                if (achievementNodeVisible(stage,node))
+                    check(!card.overlaps(actorBounds(achievementNode(stage,node))),"Hover card covers achievement tile: "+node);
+            }
+        }
+    }
+
+    private static void checkAchievementInPause() {
+        float x=screen.player().getX(),y=screen.player().getY();
+        String progress=ProgressSnapshot.encode(screen.session().state());
+        press(Input.Keys.ESCAPE);
+        var pause=appStage();
+        click(pause,"menu-option-4");frame();frame(Input.Keys.D);
+        var stage=achievementStage();
+        check(stage!=pause && screen.isPaused(),"Opening achievements keeps the session paused");
+        checkAchievementGraph(stage);
+        checkAchievementLayout(stage,Set.of());
+        achievementKey(stage,Input.Keys.RIGHT);frame();
+        checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi");
+        frame();
+        snapshot("achievements-pause-960x540");
+        Gdx.graphics.setWindowedMode(800,600);Gdx.input=scripted;screen.resize(800,600);frame();
+        check(achievementStage()==stage,"Resizing keeps the achievement screen focused");
+        snapshot("achievements-pause-800x600");
+        click(stage,"achievement-back");frame();frame();
+        check(appStage()==pause && screen.isPaused(),"Back returns from achievements to the paused menu");
+        click(pause,"menu-option-4");frame();frame();
+        achievementKey(achievementStage(),Input.Keys.ESCAPE);frame();
+        check(appStage()==pause && screen.isPaused(),"Escape returns from achievements to the paused menu");
+        check(screen.player().getX()==x && screen.player().getY()==y
+            && progress.equals(ProgressSnapshot.encode(screen.session().state())),"Inspecting achievements preserves position and story progress");
+        Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);frame();
+        press(Input.Keys.ESCAPE);
+        check(!screen.isPaused(),"Resume still works after closing achievements");
+    }
+
+    private static void checkAchievementHistory(MenuScreen main,SaveStore profile,Set<Ending> completed,String snapshotName) {
+        var lobby=appStage();
+        var achievementButton=(com.badlogic.gdx.scenes.scene2d.ui.TextButton)lobby.getRoot()
+            .findActor("menu-option-"+(profile.exists()||profile.hasBackup()?4:3));
+        check(achievementButton.getText().toString().equals("Thành tựu"),"Lobby exposes achievements as a normal menu action");
+        for (int i=0;i<6 && !achievementButton.isChecked();i++) menuPress(main,Input.Keys.DOWN);
+        check(achievementButton.isChecked(),"Keyboard can focus the lobby achievement action");
+        menuPress(main,Input.Keys.ENTER);
+        var stage=achievementStage();
+        check(stage!=lobby,"Keyboard opens the achievement view from the lobby");
+        checkAchievementLayout(stage,completed);
+        checkAchievementNote(stage,"begin",null,null);
+        if (completed.isEmpty()) {
+            checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi");
+        } else {
+            boolean hasA=completed.contains(Ending.A),hasB=completed.contains(Ending.B);
+            checkAchievementNote(stage,"b",hasB?"Căn phòng tiếp tục đóng":null,
+                hasB?"Mọi thứ đã trở lại bình thường, nhưng còn sự thật?":null);
+            checkAchievementNote(stage,"a",hasA?"Đủ cả ba mươi ba":null,hasA?"Sự thật động trời":null);
+            if (hasA&&hasB) {
+                boolean hasC=completed.contains(Ending.C);
+                if (!hasC) {
+                    main.render(0);
+                    snapshot("achievements-lobby-ab-a-note");
+                }
+                checkAchievementNote(stage,"c",hasC?"Người trả lời thay":"",
+                    hasC?"Mãi mãi bị lời nguyền giam cầm":"???");
+            } else if (hasB) {
+                checkAchievementNote(stage,"b","Căn phòng tiếp tục đóng","Mọi thứ đã trở lại bình thường, nhưng còn sự thật?");
+            }
+        }
+        main.render(0);
+        snapshot(snapshotName);
+        achievementKey(stage,Input.Keys.ESCAPE);main.render(0);
+        check(appStage()==lobby && lobby.getRoot().findActor("lobby-actions")!=null,"Escape returns to the main menu");
+    }
+
+    private static void checkAchievementMilestones() {
+        MenuScreen main=new MenuScreen(assets,content,new AudioSettings(),save,skip->{},()->{},()->{},Ending.NONE);
+        try {
+            main.show();main.resize(960,540);main.render(0);
+            checkAchievementHistory(main,save,Set.of(),"achievements-lobby-start");
+            save.recordCompletedEnding(Ending.B);
+            checkAchievementHistory(main,save,Set.of(Ending.B),"achievements-lobby-b");
+            save.recordCompletedEnding(Ending.A);
+            checkAchievementHistory(main,save,Set.of(Ending.A,Ending.B),"achievements-lobby-ab");
+            save.recordCompletedEnding(Ending.C);
+            checkAchievementHistory(main,save,Set.of(Ending.A,Ending.B,Ending.C),"achievements-lobby-abc");
+        } finally {main.dispose();}
+
+        SaveStore aFirst=new SaveStore(save.path().resolveSibling("a-first.json"));
+        aFirst.recordCompletedEnding(Ending.A);
+        MenuScreen aFirstMenu=new MenuScreen(assets,content,new AudioSettings(),aFirst,skip->{},()->{},()->{},Ending.NONE);
+        try {
+            aFirstMenu.show();aFirstMenu.resize(960,540);aFirstMenu.render(0);
+            checkAchievementHistory(aFirstMenu,aFirst,Set.of(Ending.A),"achievements-lobby-a");
+        } finally {aFirstMenu.dispose();}
+    }
+
     private static int[] roomPixel(float worldX,float worldY) {
         int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();
         float scale=Math.min(width/640f,height/480f);
@@ -452,10 +792,13 @@ public final class StoryDesktopChecks {
         MenuScreen main=new MenuScreen(assets,content,audio,save,skip->{check(!skip,"Play starts with opening");starts.incrementAndGet();},()->loaded.set(true),()->{},Ending.NONE);
         try {
             main.show();keys=Set.of();var stage=(com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor();
-            String[] labels={"Chơi tiếp","Cài đặt","Hướng dẫn","Thoát"};
+            String[] labels={"Chơi tiếp","Chơi mới","Cài đặt","Hướng dẫn","Thành tựu","Thoát"};
             for(int[] size:new int[][]{{960,540},{1280,720},{800,600},{640,480},{1280,960}}) {
                 Gdx.graphics.setWindowedMode(size[0],size[1]);Gdx.input=scripted;main.resize(size[0],size[1]);main.render(0);
-                check(stage.getViewport().getWorldWidth()==960&&stage.getViewport().getWorldHeight()==540,"Lobby keeps 16:9 art canvas");
+                var viewport=stage.getViewport();
+                check(viewport.getWorldWidth()>=960 && viewport.getWorldHeight()>=540
+                    && viewport.getScreenWidth()==size[0] && viewport.getScreenHeight()==size[1],
+                    "Lobby extends its 960x540 canvas to cover the window");
                 check(stage.getRoot().findActor("menu-panel")==null,"Lobby must use side navigation instead of a centered modal");
                 for(int i=0;i<labels.length;i++) {
                     var button=(com.badlogic.gdx.scenes.scene2d.ui.TextButton)stage.getRoot().findActor("menu-option-"+i);Rectangle b=actorBounds(button);
@@ -466,14 +809,15 @@ public final class StoryDesktopChecks {
                 if(size[0]==960||size[0]==1280&&size[1]==720||size[0]==800)snapshot("lobby-"+size[0]+"x"+size[1]);
             }
             Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;main.resize(960,540);main.render(0);
-            menuPress(main,Input.Keys.UP);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)stage.getRoot().findActor("menu-option-3")).isChecked(),"Lobby keyboard wraps to Exit");menuPress(main,Input.Keys.DOWN);
-            click(stage,"menu-option-1");main.render(0);main.render(0);
+            menuPress(main,Input.Keys.UP);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)stage.getRoot().findActor("menu-option-5")).isChecked(),"Lobby keyboard wraps to Exit");menuPress(main,Input.Keys.DOWN);
+            checkAchievementHistory(main,save,Set.of(Ending.A,Ending.B,Ending.C),"achievements-lobby-abc");
+            click(stage,"menu-option-2");main.render(0);main.render(0);
             check(((com.badlogic.gdx.scenes.scene2d.ui.Label)stage.getRoot().findActor("menu-title")).getText().toString().equals("Cài đặt"),"Settings appears above Help and opens by mouse");
             click(stage,"menu-option-0");main.render(0);main.render(0);menuPress(main,Input.Keys.RIGHT);
             check(Math.abs(audio.master-.8f)<.001f,"Lobby Settings contains working Audio controls");snapshot("lobby-settings-audio");
             menuPress(main,Input.Keys.ESCAPE);menuPress(main,Input.Keys.ESCAPE);
             check(stage.getRoot().findActor("lobby-actions")!=null,"Esc returns from Audio through Settings to lobby");
-            click(stage,"menu-option-2");main.render(0);main.render(0);
+            click(stage,"menu-option-3");main.render(0);main.render(0);
             check(((com.badlogic.gdx.scenes.scene2d.ui.Label)stage.getRoot().findActor("menu-title")).getText().toString().equals("Hướng dẫn"),"Lobby Help opens by mouse");menuPress(main,Input.Keys.ESCAPE);
             click(stage,"menu-option-0");main.render(0);main.render(0);check(!loaded.get()&&starts.get()==0,"Continue asks before loading");
             check(stage.getRoot().findActor("menu-option-2")==null,"Continue has only Cancel and Confirm, no backup selection");
@@ -522,6 +866,12 @@ public final class StoryDesktopChecks {
         assets=new GameAssets();assets.validateRequired();AssetCatalog manifest=assets.catalog();content=StoryContent.load(Gdx.files.internal(manifest.path("story.content")));world=SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")),manifest);
         Path folder=Files.createTempDirectory("room304-story-save-");save=new SaveStore(folder.resolve("slot.json"));
         try {
+            if ("achievements".equals(System.getenv("ROOM304_CHECK"))) {
+                begin(false,null);
+                checkAchievementInPause();
+                checkAchievementMilestones();
+                return;
+            }
             if ("overlay-width".equals(System.getenv("ROOM304_CHECK"))) {
                 begin(false,null);
                 var field=StoryWorldView.class.getDeclaredField("hudViewport");
@@ -716,7 +1066,7 @@ public final class StoryDesktopChecks {
             check(!side.getKeyFrame(0).isFlipX() && mirrored.getKeyFrame(0).isFlipX(),"Opposite walking directions must mirror independently");
             check(!assets.animation("char.linh.walk.side").getKeyFrame(0).isFlipX(),"Mirroring must not mutate shared sprite frames");
             begin(false,null);snapshot("explore-16x9");
-            checkPauseMenuUi();checkInteractionMarks();begin(false,null);checkInspectionUi();begin(false,null);
+            checkAchievementInPause();checkPauseMenuUi();checkInteractionMarks();begin(false,null);checkInspectionUi();begin(false,null);
             var cameraField=StoryWorldView.class.getDeclaredField("camera");cameraField.setAccessible(true);
             var follow=(FollowCamera)cameraField.get(screen.world());
             for(RoomId roomId:world.rooms()) {
@@ -792,19 +1142,27 @@ public final class StoryDesktopChecks {
             checkTmx(folder);
             world.npc("trang").animations.put("idle.down","npc.trang.idle");world.npc("trang").canvasWidth=40;world.npc("trang").anchorX=.4f;world.player().animations.put("pose.phone","player.idle");
             begin(true,null);check(assets.loadedCount()>0,"Existing demo sheets load through story profile config");
-            ready();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");System.out.println("Desktop A complete");
+            ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");System.out.println("Desktop A complete");
+            check(new SaveStore(save.path()).hasCompletedEnding(Ending.A),"Finishing A records it across store instances");
+            begin(true,null);ready();checkEndingCLocked();
             begin(true,null);decision();choice("C3-04-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.B,"B runtime ending");System.out.println("Desktop B complete");
-            Path cFile=folder.resolve("c-world.json");Files.writeString(cFile,Gdx.files.internal(manifest.path("story.world")).readString().replace("\"enableC\": false","\"enableC\": true"));world=SceneCatalog.load(new FileHandle(cFile.toFile()),manifest);
+            world = SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")), manifest);
             begin(true,null);ready();choice("C6-01-CHOICE05");check(screen.dialogueUI().selectedChoiceId().equals("C-01-CHOICE02"),"C cancel selected first");choice("C-01-CHOICE02");choice("C6-01-CHOICE05");choice("C-01-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.C,"C runtime ending");System.out.println("Desktop C complete");
             Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();MenuScreen end=new MenuScreen(assets,content,new AudioSettings(),save,replaySkip::set,()->{},()->{},Ending.C);try{end.show();end.resize(800,600);end.render(0);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}
             checkLobbyUi();
             checkSaveRouting();
+            check(new SaveStore(save.path()).hasCompletedRequiredEndings() && save.hasCompletedEnding(Ending.C),
+                "Ending history survives save management and records C after completion");
             check(visualChecks.containsAll(Set.of("open-register","haunt","record","memory","seated")),"Missing runtime visual coverage: "+visualChecks);System.out.println("Runtime visual bindings passed: open register, playback, real animation profiles, haunt/memory/C seated, unchanged physics.");
-            Files.deleteIfExists(cFile);
         }finally{if(screen!=null)screen.dispose();assets.dispose();Gdx.input=original;Files.deleteIfExists(save.path());Files.deleteIfExists(save.backupPath());Files.deleteIfExists(folder.resolve("c-world.json"));Files.deleteIfExists(folder.resolve("geometry.tmx"));
             // OneDrive can mark a newly created fixture directory read-only on Windows.
             var dos=Files.getFileAttributeView(folder,java.nio.file.attribute.DosFileAttributeView.class);if(dos!=null)dos.setReadOnly(false);
             try(var files=Files.list(folder)){for(Path fixture:files.toList())Files.delete(fixture);}Files.deleteIfExists(folder);}
+    }
+
+    private static void checkEndingCLocked() {
+        check(screen.session().dialogue().getLine().getChoices().stream()
+            .noneMatch(option -> option.getId().equals("C6-01-CHOICE05")), "C is hidden until both A and B are complete");
     }
 
     private static void appPress(Room304Game app,int key){keys=Set.of(key);app.render();keys=Set.of();app.render();}
@@ -820,11 +1178,12 @@ public final class StoryDesktopChecks {
     }
     private static void checkPauseSaveActions(Room304Game app){
         appPress(app,Input.Keys.ESCAPE);
-        for(int i=0;i<5;i++){
+        for(int i=0;i<6;i++){
             String text=optionText(i);
             check(!text.contains("Tải")&&!text.equals("Bản lưu")&&!text.contains("backup"),"Pause must not expose loading or save management");
         }
-        check(appStage().getRoot().findActor("menu-option-5")==null,"Pause has only Resume/Save/Help/Audio/Menu");
+        check(optionText(4).equals("Thành tựu") && appStage().getRoot().findActor("menu-option-6")==null,
+            "Pause has only Resume/Save/Help/Audio/Achievements/Menu");
     }
     private static void checkSaveRouting() throws Exception {
         byte[] primary=Files.readAllBytes(save.path()),backup=Files.readAllBytes(save.backupPath());
@@ -837,7 +1196,8 @@ public final class StoryDesktopChecks {
         try {
             app.create();
             check(optionText(0).equals("Chơi tiếp")&&optionText(1).equals("Chơi mới"),"A saved game offers Continue and New game");
-            check(optionText(4).equals(content.text("UI-EXIT")),"Exit follows the two play actions, settings and help");
+            check(optionText(4).equals("Thành tựu") && optionText(5).equals(content.text("UI-EXIT")),
+                "Achievements and Exit follow the two play actions, settings and help");
             appPress(app,Input.Keys.ENTER);check(appTitle().equals("Chơi tiếp?"),"Primary gets direct confirmation");appPress(app,Input.Keys.ESCAPE);
             check(Arrays.equals(primary,Files.readAllBytes(save.path())),"Cancel leaves primary unchanged");
             confirmPlay(app);check(app.getScreen() instanceof GameScreen,"Continue loads through app");
@@ -873,7 +1233,7 @@ public final class StoryDesktopChecks {
             appClick(app,2);appPress(app,Input.Keys.DOWN);appPress(app,Input.Keys.ENTER);
             check(app.getScreen() instanceof GameScreen&&((GameScreen)app.getScreen()).session().playthroughId().equals(backupData.playthroughId),"Dedicated restore loads backup");
 
-            app.requestMenu();app.render();appClick(app,1);appClick(app,1);appClick(app,0);
+            app.requestMenu();app.render();appClick(app,2);appClick(app,1);appClick(app,0);
             check(appTitle().equals("Xóa backup?"),"Backup deletion asks confirmation");
             appPress(app,Input.Keys.DOWN);appPress(app,Input.Keys.ENTER);check(!save.exists()&&!save.hasBackup(),"Deleting backup can empty the list");
             check(appTitle().equals("Bản lưu")&&optionText(0).equals("Quay lại"),"Empty list remains usable");

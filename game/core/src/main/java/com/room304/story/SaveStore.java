@@ -42,6 +42,32 @@ public final class SaveStore {
     public Path backupPath(){return backup;}
     public boolean exists(){return Files.isRegularFile(file);}
     public boolean hasBackup(){return Files.isRegularFile(backup);}
+    public boolean hasCompletedEnding(Ending ending) {
+        return ending != Ending.NONE && Files.isRegularFile(endingMarker(ending));
+    }
+
+    public boolean hasCompletedRequiredEndings() {
+        return hasCompletedEnding(Ending.A) && hasCompletedEnding(Ending.B);
+    }
+
+    public void recordCompletedEnding(Ending ending) {
+        if (ending == Ending.NONE) throw new IllegalArgumentException("Chưa hoàn thành kết thúc.");
+        Path marker = endingMarker(ending);
+        try {
+            Files.createDirectories(marker.getParent());
+            Files.createFile(marker);
+        } catch (FileAlreadyExistsException e) {
+            if (!Files.isRegularFile(marker)) throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+        } catch (IOException e) {
+            throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+        }
+    }
+
+    // One marker per ending keeps completion independent of the manual slot, even when writes overlap.
+    private Path endingMarker(Ending ending) {
+        return file.resolveSibling(file.getFileName() + ".ending-" + ending.name());
+    }
+
     /** Only called after a user confirms deleting this specific slot. */
     public void delete(boolean useBackup){
         // A deleted migrated slot must not be silently imported again on the next launch.

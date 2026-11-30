@@ -85,7 +85,7 @@ public final class FoundationChecks {
         StoryDirector d = ready(); GameState s = d.state();
         rejects(() -> d.begin(REQUEST_A)); done(d, PREPARE_FINAL);
         assert s.ending() == Ending.NONE && s.book() == BookLocation.FINAL_TABLE;
-        assert !StoryConditions.canPrepareFinal(s) && StoryConditions.canChooseA(s);
+        assert !StoryConditions.canPrepareFinal(s) && StoryConditions.canChooseFinalEnding(s);
         done(d, REQUEST_A); assert s.ending() == Ending.NONE; rejects(() -> d.begin(FINISH_A));
         done(d, RESOLVE_A); s.enteredRoom(RoomId.GUARD_ROOM); done(d, EXIT_A); done(d, FINISH_A);
         assert s.ending() == Ending.A && !s.has(Item.CABINET_KEY) && s.phenomenon() == Phenomenon.RESOLVED;
@@ -104,7 +104,13 @@ public final class FoundationChecks {
     }
     private static void checkEndingB() {
         var early = investigation(); finishB(early); assert early.state().clues().size() == 1;
-        var late = ready(); done(late, PREPARE_FINAL); finishB(late);
+        var investigating = investigation();
+        reopen(investigating);
+        rejects(() -> investigating.begin(REQUEST_B));
+        var late = ready();
+        rejects(() -> late.begin(REQUEST_B));
+        done(late, PREPARE_FINAL);
+        finishB(late);
         assert late.state().clues().size() == 5 : "B must preserve all evidence";
         assert !late.state().reached(Event.RESOLVED);
     }

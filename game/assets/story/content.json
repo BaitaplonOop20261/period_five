@@ -25,6 +25,7 @@
     "UI-PLAY": "Play",
     "UI-SETTINGS": "Cài đặt",
     "UI-HELP": "Hướng dẫn",
+    "UI-ACHIEVEMENTS": "Thành tựu",
     "UI-AUDIO": "Âm thanh",
     "UI-EXIT": "Thoát",
     "UI-BACK": "Quay lại",
@@ -247,8 +248,6 @@
     "CHO-NAM-LEAVE": "Để con kiểm tra thêm.",
     "CHO-DUC-FAMILY": "Xem ảnh của chị ở 304.",
     "CHO-DUC-LEAVE": "Mình đi kiểm tra tiếp.",
-    "CHO-CAB-LEAVE": "Cất sổ và rời trường",
-    "CHO-CAB-STAY": "Tiếp tục tìm",
     "CHO-REG-READ": "Đọc lại trang sổ đã chụp.",
     "CHO-REG-CLOSE": "Đóng bìa sổ.",
     "CHO-REG-BACK": "Để sổ lại trong túi.",
@@ -267,10 +266,7 @@
     "C5-01-CHOICE02": "Hỏi về bản báo lớp đã đủ.",
     "C5-01-CHOICE03": "Cho thầy nghe băng ngày 11/09.",
     "C5-01-CHOICE04": "Đối chiếu đủ tư liệu để viết bản xác nhận.",
-    "C5-01-CHOICE05": "Đọc lại bản bổ sung đã ký.",
     "C5-01-CHOICE06": "Để em kiểm tra thêm.",
-    "C6-01-CHOICE01": "Tiếp tục tìm",
-    "C6-01-CHOICE02": "Cất sổ và rời trường",
     "C6-01-CHOICE03": "Im lặng, chờ Nga tự trả lời.",
     "C6-01-CHOICE04": "Cất sổ, khóa tủ và rời trường.",
     "C6-01-CHOICE05": "Trả lời ‘Có’ thay Nga — chấp nhận nguy cơ bị giữ lại.",
@@ -472,21 +468,14 @@
     "C5-02-PHOTO-D02": "Thầy Hùng: Ảnh không cho biết hôm ấy ai đi học.",
     "C5-02-PHOTO-D03": "Linh: Dạ. Nên tụi em đang tìm thêm, chứ chưa kết luận từ ảnh.",
     "C5-02-HINT-D01": "Trang: Trong đồ kiểm kê có thiết bị phát thanh của lớp. Mình kiểm tra lại phần đó nhé.",
-    "C5-02-REPEAT-D01": "Thầy Hùng: Thầy đã nghe người ta nói Nga về trước. Thầy không hỏi rõ ai đã thấy.",
-    "C5-02-REPEAT-D02": "Linh: Tụi em vẫn cần chứng cứ để đối chiếu.",
-    "C5-02-CONFIRMED-D01": "Thầy Hùng: Thầy đã sửa dòng đó. Nga có mặt; thầy đã ghi em vắng để che việc thầy báo sai.",
-    "C5-02-CONFIRMED-D02": "Linh: Tụi em sẽ giữ nguyên trang gốc. Việc đính chính phải ghi ở bản bổ sung.",
     "C5-03-DENY-D01": "Linh: Bà Năm ghi ba mươi hai học sinh ra sân. Trong báo cáo, thầy ghi lớp đã đủ.",
     "C5-03-DENY-D02": "Thầy Hùng: Lúc đó thầy nghĩ Nga đã về.",
     "C5-03-DENY-D03": "Linh: Thầy có kiểm tra em ấy trước khi báo không?",
     "C5-03-DENY-D04": "Thầy Hùng: Không. Mọi người đang chạy ra, rất hỗn loạn.",
     "C5-03-DENY-D05": "Linh: Vậy “đã đủ” là điều thầy nghĩ, chưa phải điều đã kiểm tra.",
     "C5-03-DENY-D06": "Thầy Hùng: Thầy không còn nhớ rõ mọi việc.",
-    "C5-03-REPEAT-D01": "Linh: Con số bên ngoài vẫn là ba mươi hai. Mình chưa có lời xác nhận đầy đủ về Nga.",
     "C5-03-UNHEARD-D01": "Trang: Mình giữ cả hai bản. Cần biết Nga đang ở đâu khi còi vang.",
     "C5-03-HEARD-D01": "Trang: Mình có đoạn ghi âm rồi. Cho thầy nghe để đối chiếu nhé.",
-    "C5-03-CONFIRMED-D01": "Linh: Bản ghi ở cổng và lời thầy xác nhận đều là ba mươi hai người ra ngoài.",
-    "C5-03-CONFIRMED-D02": "Thầy Hùng: Đúng. Thầy đã không báo còn thiếu Nga. Thầy sẽ ghi rõ điều đó.",
     "C5-04-MAIN-D01": "Linh: Để em gọi Đức sang. Đây là chuyện của chị cậu ấy.",
     "C5-04-MAIN-D03": "Linh: Thầy nghe đoạn này giúp em.",
     "C5-04-MAIN-D04": "Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé. Xong rồi em xuống.",
@@ -559,9 +548,6 @@
     "B-01-EARLY-D01": "Linh: Mình ra trước. Tớ giữ ảnh trang sổ để còn hỏi lại.",
     "B-01-EARLY-D02": "Đức: Cậu đừng bỏ tên chị khỏi ghi chú nhé.",
     "B-01-EARLY-D03": "Linh: Tớ không bỏ. Chỉ là hôm nay mình chưa biết đủ.",
-    "B-01-HEARD-D01": "Linh: Mình ra ngoài trước. Đoạn ghi lại vẫn còn; chuyện này chưa dừng ở đây.",
-    "B-01-HEARD-D02": "Đức: Ít nhất tớ biết chị đã ở trong lớp khi còi vang.",
-    "B-01-HEARD-D03": "Trang: Giữ băng và ghi chú. Những chỗ chưa khớp mình chưa thể coi là đã xong.",
     "B-01-FULL-D01": "Linh: Tớ muốn đưa mọi người ra trước. Bản xác nhận và băng vẫn phải tới nhà trường.",
     "B-01-FULL-D02": "Thầy Hùng: Thầy sẽ làm việc đó. Khoá căn phòng không thay đổi những gì thầy đã làm.",
     "B-01-FULL-D03": "Đức: Còn chị… vẫn chưa trả lời được tên mình.",
@@ -593,7 +579,8 @@
     "DESCENT-SECOND": "Trang: Tầng hai… Mình xuống được rồi!\nCả ba đi sát nhau, tiếp tục xuống tầng trệt.",
     "LOBBY-CALL": "Từ phòng bảo vệ vang lên tiếng kéo chốt cổng.\nBà Năm: Có ai ngoài đó không? Nãy giờ bà cứ nghe tiếng chân trên cầu thang!",
     "LOBBY-DUC": "Đức: Giọng bà Năm! Bà ơi, tụi con xuống được rồi!",
-    "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh."
+    "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+    "RE-CABINET-INVESTIGATE": "Linh: Mình sẽ giữ sổ bên mình để đối chiếu."
   },
   "choices": [
     {
@@ -641,13 +628,13 @@
     {
       "id": "C5-01-CHOICE01",
       "text": "Hỏi về dòng tên Nga bị sửa.",
-      "sourceCondition": "register_read",
+      "sourceCondition": "register_read và chưa asked_register và chưa confessed",
       "target": "C5-02"
     },
     {
       "id": "C5-01-CHOICE02",
       "text": "Hỏi về bản báo lớp đã đủ.",
-      "sourceCondition": "records_read",
+      "sourceCondition": "records_read và chưa asked_count và chưa confessed",
       "target": "C5-03"
     },
     {
@@ -659,32 +646,14 @@
     {
       "id": "C5-01-CHOICE04",
       "text": "Đối chiếu đủ tư liệu để viết bản xác nhận.",
-      "sourceCondition": "confessed và chưa signed",
+      "sourceCondition": "đủ ảnh, sổ, bản ghi và nội dung băng; confessed và chưa signed",
       "target": "C5-05"
-    },
-    {
-      "id": "C5-01-CHOICE05",
-      "text": "Đọc lại bản bổ sung đã ký.",
-      "sourceCondition": "signed",
-      "target": "UI-READ → C5-01-MENU"
     },
     {
       "id": "C5-01-CHOICE06",
       "text": "Để em kiểm tra thêm.",
       "sourceCondition": "Luôn",
       "target": "EXP"
-    },
-    {
-      "id": "C6-01-CHOICE01",
-      "text": "Tiếp tục tìm",
-      "sourceCondition": "Nhóm MISSING",
-      "target": "EXP"
-    },
-    {
-      "id": "C6-01-CHOICE02",
-      "text": "Cất sổ và rời trường",
-      "sourceCondition": "Nhóm MISSING; can_retreat",
-      "target": "B-01"
     },
     {
       "id": "C6-01-CHOICE03",
@@ -2806,7 +2775,7 @@
     },
     {
       "id": "C5-01-OPEN",
-      "next": "C5-01-MENU",
+      "next": "RETURN-HUNG",
       "sourceRows": [
         {
           "id": "C5-01-OPEN-D01",
@@ -2823,13 +2792,11 @@
           "effect": "Không đổi."
         }
       ],
-      "targets": [
-        "C5-01-MENU"
-      ]
+      "targets": []
     },
     {
       "id": "C5-01-AFTER",
-      "next": "C5-01-MENU",
+      "next": "RETURN-HUNG",
       "sourceRows": [
         {
           "id": "C5-01-AFTER-D01",
@@ -2839,34 +2806,16 @@
           "effect": "Không đổi."
         }
       ],
-      "targets": [
-        "C5-01-MENU"
-      ]
+      "targets": []
     },
     {
       "id": "C5-01-SIGNED",
-      "next": "C5-01-MENU",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C5-01-SIGNED-D01",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": [
-        "C5-01-MENU"
-      ]
-    },
-    {
-      "id": "C5-01-MENU",
-      "next": "CHOICE",
-      "sourceRows": [
-        {
-          "id": "C5-01-MENU-TXT01",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
         }
@@ -2956,50 +2905,6 @@
       "targets": []
     },
     {
-      "id": "C5-02-REPEAT",
-      "next": "C5-02-PHOTO nếu ảnh mới đọc và chưa asked_register_photo; ngược lại RETURN-HUNG",
-      "sourceRows": [
-        {
-          "id": "C5-02-REPEAT-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C5-02-REPEAT-D02",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": [
-        "C5-02-PHOTO"
-      ]
-    },
-    {
-      "id": "C5-02-CONFIRMED",
-      "next": "RETURN-HUNG",
-      "sourceRows": [
-        {
-          "id": "C5-02-CONFIRMED-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C5-02-CONFIRMED-D02",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": []
-    },
-    {
       "id": "C5-03-DENY",
       "next": "C5-03-HEARD nếu tape_heard; ngược lại C5-03-UNHEARD; đặt asked_count=true",
       "sourceRows": [
@@ -3052,23 +2957,6 @@
       ]
     },
     {
-      "id": "C5-03-REPEAT",
-      "next": "C5-03-HEARD nếu tape_heard; ngược lại C5-03-UNHEARD",
-      "sourceRows": [
-        {
-          "id": "C5-03-REPEAT-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": [
-        "C5-03-HEARD",
-        "C5-03-UNHEARD"
-      ]
-    },
-    {
       "id": "C5-03-UNHEARD",
       "next": "RETURN-HUNG",
       "sourceRows": [
@@ -3088,27 +2976,6 @@
       "sourceRows": [
         {
           "id": "C5-03-HEARD-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": []
-    },
-    {
-      "id": "C5-03-CONFIRMED",
-      "next": "RETURN-HUNG",
-      "sourceRows": [
-        {
-          "id": "C5-03-CONFIRMED-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C5-03-CONFIRMED-D02",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
@@ -3534,7 +3401,7 @@
     },
     {
       "id": "C6-01-MISS-PHOTO",
-      "next": "CHOICE nhóm MISSING",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C6-01-MISS-PHOTO-D01",
@@ -3548,7 +3415,7 @@
     },
     {
       "id": "C6-01-MISS-RECORDS",
-      "next": "CHOICE nhóm MISSING",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C6-01-MISS-RECORDS-D01",
@@ -3562,7 +3429,7 @@
     },
     {
       "id": "C6-01-MISS-TAPE",
-      "next": "CHOICE nhóm MISSING",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C6-01-MISS-TAPE-D01",
@@ -3576,7 +3443,7 @@
     },
     {
       "id": "C6-01-MISS-CONFESS",
-      "next": "CHOICE nhóm MISSING",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C6-01-MISS-CONFESS-D01",
@@ -3590,7 +3457,7 @@
     },
     {
       "id": "C6-01-MISS-SIGNED",
-      "next": "CHOICE nhóm MISSING",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "C6-01-MISS-SIGNED-D01",
@@ -3860,7 +3727,7 @@
     },
     {
       "id": "B-01-TRANS",
-      "next": "B-01-FULL nếu signed; B-01-HEARD nếu tape_heard và chưa signed; còn lại B-01-EARLY",
+      "next": "B-01-FULL sau khi chuẩn bị điểm danh; ngược lại B-01-EARLY",
       "sourceRows": [
         {
           "id": "B-01-TRANS-E01",
@@ -3872,13 +3739,12 @@
       ],
       "targets": [
         "B-01-FULL",
-        "B-01-HEARD",
         "B-01-EARLY"
       ]
     },
     {
       "id": "B-01-EARLY",
-      "next": "B-01-ALREADY nếu sổ đang khóa; ngược lại B-01-LOCK",
+      "next": "B-01-ALREADY",
       "sourceRows": [
         {
           "id": "B-01-EARLY-D01",
@@ -3903,44 +3769,12 @@
         }
       ],
       "targets": [
-        "B-01-ALREADY",
-        "B-01-LOCK"
-      ]
-    },
-    {
-      "id": "B-01-HEARD",
-      "next": "B-01-ALREADY nếu sổ đang khóa; ngược lại B-01-LOCK",
-      "sourceRows": [
-        {
-          "id": "B-01-HEARD-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "B-01-HEARD-D02",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "B-01-HEARD-D03",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": [
-        "B-01-ALREADY",
-        "B-01-LOCK"
+        "B-01-ALREADY"
       ]
     },
     {
       "id": "B-01-FULL",
-      "next": "B-01-ALREADY nếu sổ đang khóa; ngược lại B-01-LOCK",
+      "next": "B-01-LOCK",
       "sourceRows": [
         {
           "id": "B-01-FULL-D01",
@@ -3965,7 +3799,6 @@
         }
       ],
       "targets": [
-        "B-01-ALREADY",
         "B-01-LOCK"
       ]
     },
@@ -4970,7 +4803,7 @@
           "speaker": "",
           "text": "",
           "duration": 1.5,
-          "automatic": true,
+          "automatic": false,
           "cue": "C1-04-HAUNT-E08"
         },
         {
@@ -6887,20 +6720,6 @@
       ]
     },
     {
-      "id": "C5-01-MENU",
-      "lines": [
-        {
-          "id": "C5-01-MENU-TXT01",
-          "speaker": "",
-          "text": "Chọn điều muốn hỏi thầy Hùng.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END"
-        }
-      ]
-    },
-    {
       "id": "C5-02-DENY",
       "lines": [
         {
@@ -6999,58 +6818,6 @@
       ]
     },
     {
-      "id": "C5-02-REPEAT",
-      "lines": [
-        {
-          "id": "C5-02-REPEAT-D01",
-          "speaker": "Thầy Hùng",
-          "text": "Thầy đã nghe người ta nói Nga về trước. Thầy không hỏi rõ ai đã thấy.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "hung",
-          "expression": "normal"
-        },
-        {
-          "id": "C5-02-REPEAT-D02",
-          "speaker": "Linh",
-          "text": "Tụi em vẫn cần chứng cứ để đối chiếu.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END",
-          "speakerId": "linh",
-          "expression": "normal"
-        }
-      ]
-    },
-    {
-      "id": "C5-02-CONFIRMED",
-      "lines": [
-        {
-          "id": "C5-02-CONFIRMED-D01",
-          "speaker": "Thầy Hùng",
-          "text": "Thầy đã sửa dòng đó. Nga có mặt; thầy đã ghi em vắng để che việc thầy báo sai.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "hung",
-          "expression": "normal"
-        },
-        {
-          "id": "C5-02-CONFIRMED-D02",
-          "speaker": "Linh",
-          "text": "Tụi em sẽ giữ nguyên trang gốc. Việc đính chính phải ghi ở bản bổ sung.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END",
-          "speakerId": "linh",
-          "expression": "normal"
-        }
-      ]
-    },
-    {
       "id": "C5-03-DENY",
       "lines": [
         {
@@ -7117,22 +6884,6 @@
       ]
     },
     {
-      "id": "C5-03-REPEAT",
-      "lines": [
-        {
-          "id": "C5-03-REPEAT-D01",
-          "speaker": "Linh",
-          "text": "Con số bên ngoài vẫn là ba mươi hai. Mình chưa có lời xác nhận đầy đủ về Nga.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END",
-          "speakerId": "linh",
-          "expression": "normal"
-        }
-      ]
-    },
-    {
       "id": "C5-03-UNHEARD",
       "lines": [
         {
@@ -7160,32 +6911,6 @@
           "cue": null,
           "next": "END",
           "speakerId": "trang",
-          "expression": "normal"
-        }
-      ]
-    },
-    {
-      "id": "C5-03-CONFIRMED",
-      "lines": [
-        {
-          "id": "C5-03-CONFIRMED-D01",
-          "speaker": "Linh",
-          "text": "Bản ghi ở cổng và lời thầy xác nhận đều là ba mươi hai người ra ngoài.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C5-03-CONFIRMED-D02",
-          "speaker": "Thầy Hùng",
-          "text": "Đúng. Thầy đã không báo còn thiếu Nga. Thầy sẽ ghi rõ điều đó.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END",
-          "speakerId": "hung",
           "expression": "normal"
         }
       ]
@@ -8188,42 +7913,6 @@
           "cue": null,
           "next": "END",
           "speakerId": "linh",
-          "expression": "normal"
-        }
-      ]
-    },
-    {
-      "id": "B-01-HEARD",
-      "lines": [
-        {
-          "id": "B-01-HEARD-D01",
-          "speaker": "Linh",
-          "text": "Mình ra ngoài trước. Đoạn ghi lại vẫn còn; chuyện này chưa dừng ở đây.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "B-01-HEARD-D02",
-          "speaker": "Đức",
-          "text": "Ít nhất tớ biết chị đã ở trong lớp khi còi vang.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "duc",
-          "expression": "normal"
-        },
-        {
-          "id": "B-01-HEARD-D03",
-          "speaker": "Trang",
-          "text": "Giữ băng và ghi chú. Những chỗ chưa khớp mình chưa thể coi là đã xong.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END",
-          "speakerId": "trang",
           "expression": "normal"
         }
       ]
