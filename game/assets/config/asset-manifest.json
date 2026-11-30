@@ -331,12 +331,6 @@
       "required": false
     },
     {
-      "id": "prop.papers",
-      "path": "sprites/props/papers.png",
-      "type": "texture",
-      "required": true
-    },
-    {
       "id": "story.audio",
       "path": "config/story-audio.json",
       "type": "file",
@@ -738,13 +732,6 @@
       "filter": "Nearest"
     },
     {
-      "id": "prop.cabinet_open",
-      "path": "sprites/props/cabinet_open.png",
-      "type": "texture",
-      "required": true,
-      "filter": "Nearest"
-    },
-    {
       "id": "prop.desk_empty",
       "path": "sprites/props/desk_empty.png",
       "type": "texture",
@@ -847,6 +834,34 @@
       "type": "texture",
       "required": true,
       "filter": "Linear"
+    },
+    {
+      "id": "ui.achievement.begin",
+      "path": "ui/achievements/begin.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.a",
+      "path": "ui/achievements/ending-a.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.b",
+      "path": "ui/achievements/ending-b.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.c",
+      "path": "ui/achievements/ending-c.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
     }
   ]
 }

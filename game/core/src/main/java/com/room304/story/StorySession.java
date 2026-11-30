@@ -4,6 +4,7 @@ import com.room304.dialogue.*;
 import com.room304.world.SceneCatalog;
 import java.util.*;
 import java.util.function.BiConsumer;
+import java.util.function.BooleanSupplier;
 import static com.room304.story.GameState.*;
 import static com.room304.story.StoryDirector.Action.*;
 
@@ -34,13 +35,25 @@ public final class StorySession {
     }
     /** Optional diagnostics observer; never changes progression. */
     public StorySession(StoryContent content,SceneCatalog world,GameState state,BiConsumer<RoomId,String> movePlayer,java.util.function.Consumer<String> onBlock) {
-        this.content=content; this.world=world; this.director=new StoryDirector(state); this.movePlayer=movePlayer;this.onBlock=onBlock;
+        this(content, world, state, movePlayer, onBlock, () -> false);
+    }
+
+    public StorySession(StoryContent content, SceneCatalog world, GameState state, BiConsumer<RoomId,String> movePlayer,
+                        java.util.function.Consumer<String> onBlock, BooleanSupplier hasRequiredEndings) {
+        this.content=content; this.world=world; this.movePlayer=movePlayer;this.onBlock=onBlock;
+        this.director = new StoryDirector(state, () -> world.enableC() && hasRequiredEndings.getAsBoolean());
     }
     public GameState state() { return director.state(); }
     public StoryDirector director() { return director; }
     public DialogueController dialogue() { return dialogue; }
     public String cue() { return cue; }
     public String block() { return block; }
+    public boolean ngaRevealActive() {
+        return dialogue.isActive() && switch (dialogue.getLine().getId()) {
+            case "C1-04-HAUNT-E08", "C6-01-GATHER-E10", "C6-01-GATHER-D11" -> true;
+            case null, default -> false;
+        };
+    }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
     public boolean exploring() { return !dialogue.isActive() && !director.blocksExploration() && !ended; }
@@ -180,23 +193,21 @@ public final class StorySession {
             case "C4-02-LABEL" -> play(present("duc")?"C4-02-DUC2":"C4-02-ALONE");
             case "C4-03-MAIN" -> play(present("duc")?"C4-03-WITH":"C4-03-ALONE");
             case "C4-05-MAIN" -> play(state().knows(Clue.EVACUATION_AND_REPORT)?"C4-05-RECORDS":"C4-05-NORECORDS");
-            case "C5-01-MENU" -> hungMenu();
-            case "C5-02-DENY", "C5-02-REPEAT" -> {
+            case "C5-02-DENY" -> {
                 if (state().knows(Clue.CLASS_PHOTO) && !state().reached(Event.ASKED_REGISTER_PHOTO)) play("C5-02-PHOTO"); else registerHint();
             }
             case "C5-02-PHOTO" -> registerHint();
-            case "C5-03-DENY", "C5-03-REPEAT" -> play(state().knows(Clue.CASSETTE_CONTENT)?"C5-03-HEARD":"C5-03-UNHEARD");
+            case "C5-03-DENY" -> play(state().knows(Clue.CASSETTE_CONTENT)?"C5-03-HEARD":"C5-03-UNHEARD");
             case "C5-04-MAIN" -> play(state().knows(Clue.EVACUATION_AND_REPORT)?"C5-04-REPORT":"C5-04-NOREPORT");
-            case "C6-01-MISS-PHOTO", "C6-01-MISS-RECORDS", "C6-01-MISS-TAPE", "C6-01-MISS-CONFESS", "C6-01-MISS-SIGNED" -> missingMenu(id);
+            case "C6-01-MISS-PHOTO", "C6-01-MISS-RECORDS", "C6-01-MISS-TAPE", "C6-01-MISS-CONFESS", "C6-01-MISS-SIGNED" -> resumeInvestigation(id);
             case "C6-01-FINALMENU" -> finalMenu();
-            case "B-01-TRANS" -> play(state().knows(Clue.SIGNED_ADDENDUM)?"B-01-FULL":state().knows(Clue.CASSETTE_CONTENT)?"B-01-HEARD":"B-01-EARLY");
-            case "B-01-EARLY", "B-01-HEARD", "B-01-FULL" -> play(state().book()==BookLocation.LOCKED_CABINET?"B-01-ALREADY":"B-01-LOCK");
+            case "B-01-TRANS" -> play(state().reached(Event.FINAL_PREPARED) ? "B-01-FULL" : "B-01-EARLY");
             case "C-01-MAIN" -> confirmC();
             default -> {
                 String target = content.next(id).split(";")[0].trim();
                 switch (target) {
                     case "EXP" -> explore();
-                    case "RETURN-HUNG" -> play("C5-01-MENU");
+                    case "RETURN-HUNG" -> hungMenu();
                     case "UI-END" -> { dialogue.close(); block=null; cue=null; ended=true; }
                     case "C5-06" -> play("C5-06-MAIN");
                     case "A-02" -> play("A-02-MAIN");
@@ -207,7 +218,7 @@ public final class StorySession {
         }
     }
     private void registerHint() {
-        if (state().knows(Clue.CASSETTE_CONTENT)) { director.finishedBlock("C5-02-HINT"); play("C5-01-MENU"); }
+        if (state().knows(Clue.CASSETTE_CONTENT)) hungMenu();
         else play("C5-02-HINT");
     }
     private DialogueChoice option(String id) { return new DialogueChoice(id,content.text(id),"END"); }
@@ -235,38 +246,58 @@ public final class StorySession {
         menu("REOPEN","",List.of("C3-04-CHOICE03","C3-04-CHOICE04"),c -> { if(c.equals("C3-04-CHOICE03")) play("C3-04-CONFIRM"); else decision(); });
     }
     private void hungMenu() {
-        List<String> ids=new ArrayList<>(); ids.add("C5-01-CHOICE01");
-        if(state().knows(Clue.EVACUATION_AND_REPORT)) ids.add("C5-01-CHOICE02");
-        if(state().knows(Clue.CASSETTE_CONTENT) && !state().reached(Event.HUNG_CONFESSION_DONE)) ids.add("C5-01-CHOICE03");
-        if(state().reached(Event.HUNG_CONFESSION_DONE) && !state().knows(Clue.SIGNED_ADDENDUM)) ids.add("C5-01-CHOICE04");
-        if(state().knows(Clue.SIGNED_ADDENDUM)) ids.add("C5-01-CHOICE05"); ids.add("C5-01-CHOICE06");
-        menu("HUNG-MENU","",ids,c -> { switch(c) {
-            case "C5-01-CHOICE01" -> play(state().reached(Event.HUNG_CONFESSION_DONE)?"C5-02-CONFIRMED":state().reached(Event.ASKED_REGISTER)?"C5-02-REPEAT":"C5-02-DENY");
-            case "C5-01-CHOICE02" -> play(state().reached(Event.HUNG_CONFESSION_DONE)?"C5-03-CONFIRMED":state().reached(Event.ASKED_COUNT)?"C5-03-REPEAT":"C5-03-DENY");
+        GameState progress = state();
+        List<String> ids = new ArrayList<>();
+        if (progress.reached(Event.HUNG_CONFESSION_DONE)) {
+            if (!progress.knows(Clue.CLASS_PHOTO)) { play("C5-05-MISSINGPHOTO"); return; }
+            if (!progress.knows(Clue.EVACUATION_AND_REPORT)) { play("C5-05-MISSINGRECORDS"); return; }
+            if (director.canBegin(SIGN)) ids.add("C5-01-CHOICE04");
+        } else {
+            if (progress.knows(Clue.ALTERED_REGISTER) && !progress.reached(Event.ASKED_REGISTER)) ids.add("C5-01-CHOICE01");
+            if (progress.knows(Clue.EVACUATION_AND_REPORT) && !progress.reached(Event.ASKED_COUNT)) ids.add("C5-01-CHOICE02");
+            if (director.canBegin(CONFESS)) ids.add("C5-01-CHOICE03");
+        }
+        if (ids.isEmpty()) { explore(); return; }
+        ids.add("C5-01-CHOICE06");
+        menu("HUNG-MENU", content.text("C5-01-MENU-TXT01"), ids, choice -> {
+            switch (choice) {
+            case "C5-01-CHOICE01" -> play("C5-02-DENY");
+            case "C5-01-CHOICE02" -> play("C5-03-DENY");
             case "C5-01-CHOICE03" -> play("C5-04-MAIN");
-            case "C5-01-CHOICE04" -> play(!state().knows(Clue.CLASS_PHOTO)?"C5-05-MISSINGPHOTO":!state().knows(Clue.EVACUATION_AND_REPORT)?"C5-05-MISSINGRECORDS":"C5-05-FULL");
-            case "C5-01-CHOICE05" -> readDocs("DOC-SIGNED",this::hungMenu);
-            default -> explore();
-        }});
+            case "C5-01-CHOICE04" -> play("C5-05-FULL");
+            case "C5-01-CHOICE06" -> explore();
+            default -> throw new IllegalArgumentException("Invalid choice for Hùng: " + choice);
+            }
+        });
     }
     private void beginB() { action(REQUEST_B); move(RoomId.ROOM_304,"cabinet"); play("B-01-TRANS"); }
-    private void missingMenu(String id) {
+    private void resumeInvestigation(String id) {
         objectiveOverride=switch(id) { case "C6-01-MISS-PHOTO" -> "OBJ-14"; case "C6-01-MISS-RECORDS" -> "OBJ-08"; case "C6-01-MISS-CONFESS" -> "OBJ-13"; case "C6-01-MISS-SIGNED" -> "OBJ-15"; default -> tapeObjective(); };
-        menu("MISSING","",List.of("C6-01-CHOICE01","C6-01-CHOICE02"),c -> { if(c.equals("C6-01-CHOICE02")) beginB(); else explore(); });
+        explore();
     }
     private void finalMenu() {
         List<String> ids=new ArrayList<>(List.of("C6-01-CHOICE03","C6-01-CHOICE04"));
-        if(world.enableC()) ids.add("C6-01-CHOICE05");
+        if(director.canBegin(REQUEST_C)) ids.add("C6-01-CHOICE05");
         menu("FINAL","",ids,c -> { switch(c) {
             case "C6-01-CHOICE03" -> { action(REQUEST_A); play("A-01-MAIN"); }
             case "C6-01-CHOICE04" -> beginB();
-            case "C6-01-CHOICE05" -> play("C-01-MAIN");
+            case "C6-01-CHOICE05" -> {
+                if (director.canBegin(REQUEST_C)) play("C-01-MAIN");
+                else finalMenu();
+            }
             default -> throw new IllegalArgumentException("Invalid final choice");
         }});
     }
     private void confirmC() {
         // Cancel is deliberately the first highlighted option.
-        menu("CONFIRM-C","",List.of("C-01-CHOICE02","C-01-CHOICE01"),c -> { if(c.equals("C-01-CHOICE01")) { if(!world.enableC()) throw new IllegalStateException("C disabled"); action(REQUEST_C); play("C-02-MAIN"); } else play("C6-01-FINALMENU"); });
+        menu("CONFIRM-C", "", List.of("C-01-CHOICE02", "C-01-CHOICE01"), c -> {
+            if (c.equals("C-01-CHOICE01") && director.canBegin(REQUEST_C)) {
+                action(REQUEST_C);
+                play("C-02-MAIN");
+            } else {
+                play("C6-01-FINALMENU");
+            }
+        });
     }
     private void say(String id,Runnable after) {
         String t=content.text(id); int split=t.indexOf(':'); String speaker=split<0?"":t.substring(0,split); String text=split<0?t:t.substring(split+1).strip();
@@ -324,7 +355,7 @@ public final class StorySession {
                 else if(!state().has(Item.CABINET_KEY)) say("RE-CABINET-ASK");
                 else if(!state().reached(Event.RETREAT_TRIAL_DONE)) play("C3-02-MAIN");
                 else if(!state().reached(Event.INVESTIGATION_STARTED)) decision();
-                else menu("CABINET","",List.of("CHO-CAB-LEAVE","CHO-CAB-STAY"),c -> { if(c.equals("CHO-CAB-LEAVE")) beginB(); else explore(); });
+                else say("RE-CABINET-INVESTIGATE");
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
@@ -340,14 +371,14 @@ public final class StorySession {
                 passage(id);
                 if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN");
             }
-            case "gate" -> { if(state().phenomenon()==Phenomenon.ACTIVE) { move(RoomId.GROUND_FLOOR,"gate"); say("RE-GATE-LOOP"); } else if(StoryConditions.canRetreat(state())) decision(); else say("RE-TEST-FIRST"); }
+            case "gate" -> { if(state().phenomenon()==Phenomenon.ACTIVE) { move(RoomId.GROUND_FLOOR,"gate"); say("RE-GATE-LOOP"); } else if(StoryConditions.canRequestB(state())) decision(); else say("RE-TEST-FIRST"); }
             case "door.hung" -> {
                 if(!state().knows(Clue.ALTERED_REGISTER)) say("RE-HUNG-EARLY");
                 else if(!state().reached(Event.RETREAT_TRIAL_DONE)) say("RE-HUNG-LOOP");
                 else passage("door.hung");
             }
             case "door.hall" -> passage(id);
-            case "records" -> { if(state().reached(Event.INVESTIGATION_STARTED)) records(); else say("RE-TEST-FIRST"); }
+            case "records" -> { if(state().reached(Event.INVESTIGATION_STARTED)) inspectRecords(); else say("RE-TEST-FIRST"); }
             case "evidence" -> { if(state().knows(Clue.SIGNED_ADDENDUM)) readDocs("DOC-SIGNED",this::explore); else interactNpc("hung"); }
             case "lastdesk" -> say(state().knows(Clue.ALTERED_REGISTER)?"RE-ENDDESK-HAUNT":"RE-ENDDESK-NORMAL");
             case "window" -> say(state().phenomenon()==Phenomenon.ACTIVE?"RE-WINDOW-HAUNT":"RE-WINDOW-NORMAL");
@@ -399,7 +430,12 @@ public final class StorySession {
             case "trang" -> say(trangReminder());
             case "duc" -> { if(!state().reached(Event.LOOP_CONFIRMED)) say("DUC-WAITING"); else if(!state().reached(Event.DUC_MET)) play("C2-02-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
             case "nam" -> say(state().reached(Event.FINAL_WARNING_DONE)?"RE-NAM-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-NAM-HEARD":state().has(Item.BATTERY_PACK)?"RE-NAM-BAT":state().knows(Clue.EVACUATION_AND_REPORT)?"RE-NAM-RECORDS":"RE-NAM-KEY",this::namMenu);
-            case "hung" -> play(state().knows(Clue.SIGNED_ADDENDUM)?"C5-01-SIGNED":state().reached(Event.HUNG_CONFESSION_DONE)?"C5-01-AFTER":state().reached(Event.HUNG_MENU_OPENED)?"C5-01-MENU":"C5-01-OPEN");
+            case "hung" -> {
+                if (state().knows(Clue.SIGNED_ADDENDUM)) play("C5-01-SIGNED");
+                else if (state().reached(Event.HUNG_CONFESSION_DONE)) play("C5-01-AFTER");
+                else if (state().reached(Event.HUNG_MENU_OPENED)) hungMenu();
+                else play("C5-01-OPEN");
+            }
             default -> {if(definition.dialogue!=null)play(definition.dialogue);}
         }
     }
@@ -408,11 +444,28 @@ public final class StorySession {
         menu("DUC","",ids,c -> { if(c.equals("CHO-DUC-FAMILY")) play(state().room()==RoomId.CLASSROOM?"C4-01-TRANS":"C4-01-MAIN"); else explore(); });
     }
     private void namMenu() {
-        List<String> ids=new ArrayList<>(); if(state().reached(Event.INVESTIGATION_STARTED)) ids.add("CHO-NAM-RECORDS");
-        if(state().reached(Event.RECORDER_CHECKED) && !state().has(Item.BATTERY_PACK)) ids.add("CHO-NAM-BAT"); ids.add("CHO-NAM-LEAVE");
-        menu("NAM","",ids,c -> { if(c.equals("CHO-NAM-BAT")) play("C4-04-MAIN"); else if(c.equals("CHO-NAM-RECORDS")) records(); else explore(); });
+        List<String> ids = new ArrayList<>();
+        if (director.canBegin(READ_RECORDS)) ids.add("CHO-NAM-RECORDS");
+        if (director.canBegin(RECEIVE_BATTERIES)) ids.add("CHO-NAM-BAT");
+        if (ids.isEmpty()) { explore(); return; }
+        ids.add("CHO-NAM-LEAVE");
+        menu("NAM", "", ids, choice -> {
+            switch (choice) {
+            case "CHO-NAM-RECORDS" -> play("C3-05-MAIN");
+            case "CHO-NAM-BAT" -> play("C4-04-MAIN");
+            case "CHO-NAM-LEAVE" -> explore();
+            default -> throw new IllegalArgumentException("Invalid choice for Năm: " + choice);
+            }
+        });
     }
-    private void records() { if(!state().knows(Clue.EVACUATION_AND_REPORT)) play("C3-05-MAIN"); else { List<String> text=new ArrayList<>(document("DOC-GATE"));text.addAll(document("DOC-REPORT"));read("RECORDS",text,this::explore); } }
+    private void inspectRecords() {
+        if (!state().knows(Clue.EVACUATION_AND_REPORT)) play("C3-05-MAIN");
+        else {
+            List<String> text = new ArrayList<>(document("DOC-GATE"));
+            text.addAll(document("DOC-REPORT"));
+            read("RECORDS", text, this::explore);
+        }
+    }
     private void prepare() {
         if(StoryConditions.canPrepareFinal(state())) play("C6-01-GATHER");
         else play(!state().knows(Clue.CLASS_PHOTO)?"C6-01-MISS-PHOTO":!state().knows(Clue.EVACUATION_AND_REPORT)?"C6-01-MISS-RECORDS":!state().knows(Clue.CASSETTE_CONTENT)?"C6-01-MISS-TAPE":!state().reached(Event.HUNG_CONFESSION_DONE)?"C6-01-MISS-CONFESS":"C6-01-MISS-SIGNED");
