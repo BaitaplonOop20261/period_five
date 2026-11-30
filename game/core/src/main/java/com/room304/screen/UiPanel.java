@@ -8,7 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.*;
 import com.badlogic.gdx.utils.*;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.ui.PixelFrame;
 import com.room304.ui.UiFont;
@@ -47,9 +48,9 @@ public final class UiPanel implements Disposable {
     private ScrollPane optionsPane;
     private boolean hasBackgroundArt;
     public UiPanel(GameAssets assets) { this(assets,false); }
-    public UiPanel(GameAssets assets,boolean pauseOverlay) { this(assets,pauseOverlay,new FitViewport(640,480)); }
-    public UiPanel(GameAssets assets,FitViewport viewport) { this(assets,false,viewport); }
-    private UiPanel(GameAssets assets,boolean pauseOverlay,FitViewport viewport) {
+    public UiPanel(GameAssets assets,boolean pauseOverlay) { this(assets,pauseOverlay,new ExtendViewport(640,480)); }
+    public UiPanel(GameAssets assets,Viewport viewport) { this(assets,false,viewport); }
+    private UiPanel(GameAssets assets,boolean pauseOverlay,Viewport viewport) {
         stage=new Stage(viewport);
         this.assets=assets;
         this.pauseOverlay=pauseOverlay;

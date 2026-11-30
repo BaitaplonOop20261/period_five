@@ -66,7 +66,7 @@ final class PresentationChecks {
     }
     private static void checkInspections(Path root,AssetCatalog assets,SceneCatalog world)throws Exception {
         for(RoomId room:RoomId.values()) for(var object:world.scene(room).objects)
-            if(object.type.equals("PROP")) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
+            if(object.type.equals("PROP") && !java.util.Set.of("rail.trace","chalk.left","chalk.right").contains(object.id)) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
         int images=0;
         for(var entry:assets.entries()) if(entry.id().startsWith("inspection.")) {
             var image=ImageIO.read(root.resolve(entry.path()).toFile());
@@ -97,11 +97,10 @@ final class PresentationChecks {
         state.book=BookLocation.FINAL_TABLE;state.clues.add(Clue.SIGNED_ADDENDUM);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.desk_final");
         assert StoryWorldView.inspectionAsset(world.scene(RoomId.CLASSROOM).object("evidence"),state).equals("inspection.evidence_signed");
-        var wall=world.scene(RoomId.HALLWAY).object("guard.wall");
-        assert StoryWorldView.inspectionAsset(wall,state).equals("inspection.guard_wall");
+        var door=world.scene(RoomId.GROUND_FLOOR).object("guard.door");
+        assert StoryWorldView.inspectionAsset(door,state).equals("inspection.guard_door");
         state.clues.add(Clue.ALTERED_REGISTER);state.events.add(Event.GUARD_DOOR_REVEALED);
-        assert StoryWorldView.inspectionAsset(wall,state).equals("inspection.guard_door");
-        var gate=world.scene(RoomId.GUARD_ROOM).object("gate");
+        var gate=world.scene(RoomId.GROUND_FLOOR).object("gate");
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_closed");
         state.book=BookLocation.LOCKED_CABINET;state.cabinetLocked=true;
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_open");

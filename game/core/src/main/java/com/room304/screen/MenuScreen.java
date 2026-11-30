@@ -2,7 +2,7 @@ package com.room304.screen;
 
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.story.*;
 import java.util.*;
@@ -25,7 +25,7 @@ public final class MenuScreen extends ScreenAdapter {
     }
     public MenuScreen(GameAssets assets,StoryContent content,AudioSettings audio,SaveStore saves,Consumer<Boolean> start,Consumer<SaveStore.Loaded> load,Runnable menu,GameState.Ending ending) {
         this.saves=saves;this.load=load;
-        this.panel=ending==GameState.Ending.NONE?new UiPanel(assets,new FitViewport(960,540)):new UiPanel(assets);this.content=content;this.audio=audio;this.start=start;this.menu=menu;this.ending=ending;
+        this.panel=ending==GameState.Ending.NONE?new UiPanel(assets,new ExtendViewport(960,540)):new UiPanel(assets);this.content=content;this.audio=audio;this.start=start;this.menu=menu;this.ending=ending;
         try{var config=new com.badlogic.gdx.utils.JsonReader().parse(Gdx.files.internal(assets.catalog().path("story.visuals")));panel.background(config.get("menus").getString(ending==GameState.Ending.NONE?"MENU":ending.name(),null));
         home("");}catch(RuntimeException e){panel.dispose();throw e;}
     }
@@ -41,7 +41,8 @@ public final class MenuScreen extends ScreenAdapter {
         } else {
             List<UiPanel.Option> options=new ArrayList<>();SaveStore.Slot slot=saves.inspect(false);
             boolean hasSave=saves.exists()||saves.hasBackup();
-            options.add(new UiPanel.Option(hasSave?"Chơi tiếp":"Chơi",this::play));
+            if (hasSave) options.add(new UiPanel.Option("Chơi tiếp",this::play));
+            options.add(new UiPanel.Option("Chơi mới",()->start.accept(false)));
             options.add(new UiPanel.Option(content.text("UI-SETTINGS"),this::settings));options.add(new UiPanel.Option(content.text("UI-HELP"),this::help));
             options.add(new UiPanel.Option(content.text("UI-EXIT"),()->Gdx.app.exit()));
             if(!saves.exists())slot=saves.inspect(true);

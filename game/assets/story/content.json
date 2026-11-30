@@ -2,6 +2,24 @@
   "version": 1,
   "source": "AGENTS/kich-ban-va-flow-can-phong-304.md",
   "strings": {
+    "DUC-WAITING": "Đức: Hai cậu cứ đi trước nhé. Tớ hẹn bà Năm ở đây.",
+    "LOOP-FIRST": "Trang: Ủa, tầng dưới cũng có cầu thang giống hệt à? Thử xuống thêm một tầng xem.",
+    "LOOP-SUSPECT": "Trang: Vẫn là chiếu nghỉ này… Bà tớ gọi chuyện này là quỷ đả tường. Cậu còn bút phấn chứ?",
+    "MARK-PROMPT": "Vạch hai nét phấn ở đâu cạnh cầu thang?",
+    "MARK-LEFT": "Tường bên trái",
+    "MARK-RIGHT": "Tường bên phải",
+    "LOOP-TRY": "Linh: Hai nét, nét dưới bị đứt. Mình thử xuống lần nữa nhé.",
+    "OBJ-MARK": "Kiểm tra vạch phấn cạnh cầu thang.",
+    "OBJ-STAIRS": "Thử xuống cầu thang lần nữa.",
+    "LOOP-KNOCK": "Trang: Nhìn cạnh tay vịn kìa. Vệt phấn có một nét mờ kéo dài xuống dưới, nhưng cứ đứt từng đoạn.",
+    "OBJ-KNOCK": "Nối nét phấn cạnh tay vịn cầu thang.",
+    "TRACE-HINT-0": "Nét phấn mờ bám theo tay vịn. Nối đoạn đầu tới chỗ gấp khúc.",
+    "TRACE-HINT-1": "Nét vừa nối đã sáng lên. Tiếp tục theo đoạn tay vịn phía dưới.",
+    "TRACE-HINT-2": "Còn đoạn cuối dẫn tới chiếu nghỉ. Giữ đầu phấn trên nét mờ.",
+    "TRACE-UP": "Lần lên trên",
+    "TRACE-ACROSS": "Lần sang ngang",
+    "TRACE-DOWN": "Lần xuống dưới",
+    "TRACE-RETRY": "Đầu phấn lệch khỏi nét mờ. Thử lại đoạn này.",
     "UI-TITLE": "CĂN PHÒNG 304 — BUỔI ĐIỂM DANH CUỐI CÙNG",
     "UI-START": "Bắt đầu",
     "UI-PLAY": "Play",
@@ -79,7 +97,7 @@
     "OBJ-01": "Chụp lại tư liệu trong phòng 304.",
     "OBJ-02": "Tìm bà Năm ở phòng bảo vệ.",
     "OBJ-03": "Nói chuyện với người đang đứng ở hành lang.",
-    "OBJ-04": "Kiểm tra cánh cửa ở cuối hành lang.",
+    "OBJ-04": "Đến phòng bảo vệ ở sảnh để gặp bà Năm.",
     "OBJ-05": "Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm.",
     "OBJ-06": "Gặp thầy Hùng ở lớp bên cạnh.",
     "OBJ-07": "Quyết định rời trường hoặc tiếp tục tìm hiểu.",
@@ -144,7 +162,7 @@
     "NOTE-REGISTER-01": "Sổ ghi 32 học sinh cần sơ tán. Dòng 33, Nguyễn Thu Nga, bị sửa từ “có mặt” thành “vắng”. Đã chụp nguyên trang. Chưa xác định người sửa.",
     "NOTE-REGISTER-02": "Hùng nhận đã sửa dòng Nga từ “có mặt” thành “vắng” sau tai nạn để che việc báo sai. Trang gốc và ảnh chụp được giữ nguyên.",
     "NOTE-LOOP-TITLE": "Cầu thang và căn phòng",
-    "NOTE-LOOP-01": "Đi qua cầu thang hai lần đều trở về vạch phấn cạnh 304. Cửa 304 vẫn đi qua được. Hiện tượng bắt đầu sau khi mở đúng trang sổ.",
+    "NOTE-LOOP-01": "Lần thứ ba xuống thang, hai nét phấn vẫn ở cùng một chỗ trên chiếu nghỉ. Cửa 304 vẫn đi qua được. Hiện tượng bắt đầu sau khi mở đúng trang sổ.",
     "NOTE-DUC-TITLE": "Đức và chị Nga",
     "NOTE-DUC-01": "Nguyễn Thu Nga là chị của Đức, học lớp 12A3 và mất mười năm trước. Đức tới xin ảnh cũ trước đợt sửa chữa. Gia đình từng nghe lời đồn chị tự quay lại lấy đồ; đó chưa phải sự thật đã được xác nhận.",
     "NOTE-DUC-02": "Băng ghi Nga còn ở trong lớp khi báo động vang. Việc Hùng giao cô ở lại giải thích vị trí của Nga; lời đồn cô tự quay lại không đúng với những gì nhóm đã đối chiếu.",
@@ -214,8 +232,8 @@
     "RE-CAB-UPPER-EARLY": "Linh: Ngăn trên chỉ còn vài bìa hồ sơ trống.",
     "RE-TEST-FIRST": "Linh: Mình thử cất sổ cùng bà Năm trước.",
     "RE-STAIR-LOOP": "Linh: Lối này vẫn đưa mình về 304.",
-    "RE-STAIR-DOOR": "Linh: Lối này vẫn đưa mình về 304. Mình đi qua cửa phòng bảo vệ.",
-    "RE-GATE-LOOP": "Linh: Cổng lại dẫn về hành lang. Mình phải cất sổ đúng ngăn và khóa tủ để ra ngoài.",
+    "RE-STAIR-DOOR": "Linh: Lối xuống đã rõ rồi. Mọi người đi sát nhau nhé.",
+    "RE-GATE-LOOP": "Linh bước qua cổng, nhưng lại đứng trong sảnh. Cầu thang đã thông, còn ngôi trường vẫn giữ cả nhóm lại.",
     "RE-HUNG-EARLY": "Linh: Thầy đang thu xếp sách. Mình chụp trang sổ rồi quay lại.",
     "RE-HUNG-LOOP": "Linh: Mình tìm bà Năm để xem đường ra trước.",
     "RE-ENDDESK-NORMAL": "Linh: Bàn cuối gần cửa sổ. Mặt bàn phủ bụi.",
@@ -270,7 +288,7 @@
     "C0-03-MAIN-D05": "Linh: Tớ mang điện thoại để chụp ảnh, có mang tua vít đâu.",
     "C0-03-MAIN-D06": "Trang: Tớ nhắc trước cho chắc.",
     "C0-03-MAIN-D08": "Trang: Đây rồi. Phòng 304.",
-    "C0-03-MAIN-TXT09": "CĂN PHÒNG 304 — BUỔI ĐIỂM DANH CUỐI CÙNG",
+    "C0-03-MAIN-TXT09": "Tiếng bước chân vang dọc hành lang vắng. Linh và Trang dừng lại trước cửa phòng 304.",
     "C1-01-MAIN-D01": "Trang: Chụp ảnh, ghi tên đồ, rồi về. Tớ đã hứa sẽ có mặt ở nhà trước bữa tối.",
     "C1-01-MAIN-D02": "Linh: Một phòng kho thôi mà. Mười phút là xong.",
     "C1-01-MAIN-D03": "Trang: Cậu nói câu đó trước mỗi lần tụi mình mất một tiếng.",
@@ -314,11 +332,11 @@
     "C2-01-MAIN-D06": "Linh: Tớ đánh dấu ở đây. Thử thêm một lần thôi.",
     "C2-01-MAIN-D08": "Trang: Vạch vẫn ở đây.",
     "C2-01-MAIN-D09": "Linh: Không phải đi nhầm. Mình đang quay lại cùng một chỗ.",
-    "C2-01-MAIN-D10": "Trang: Vậy đừng đi cầu thang nữa. Tìm người khác trước.",
-    "C2-02-MAIN-D01": "Đức: Hai bạn cũng không xuống được à?",
-    "C2-02-MAIN-D02": "Linh: Cậu bị như vậy từ lúc nào?",
-    "C2-02-MAIN-D03": "Đức: Từ khi chuông reo. Trước đó tớ đang chờ bà Năm lấy ảnh cũ.",
-    "C2-02-MAIN-D04": "Trang: Tụi tớ đang chụp tư liệu phòng 304.",
+    "C2-01-MAIN-D10": "Trang: Cậu thấy bạn đứng ở cuối hành lang không? Từ nãy đến giờ bạn ấy vẫn ở đó. Hỏi thử xem.",
+    "C2-02-MAIN-D01": "Đức: Tớ cứ thấy hai cậu đi xuống rồi lại từ tầng trên đi xuống đây. Có chuyện gì vậy?",
+    "C2-02-MAIN-D02": "Linh: Bọn tớ đánh dấu lên tường rồi thử lại. Vẫn là tầng này. Sao giờ này cậu còn ở đây?",
+    "C2-02-MAIN-D03": "Đức: Tớ hẹn bà Năm sau giờ học để xin một tấm ảnh lớp cũ. Bà bảo chờ ở đây trong lúc bà đi tìm.",
+    "C2-02-MAIN-D04": "Trang: Bọn tớ cũng đến lấy tư liệu. Thế lúc nãy cậu có nghe gì trong phòng 304 không?",
     "C2-02-MAIN-D05": "Đức: Ban nãy có ai gọi tên chị tớ trong đó.",
     "C2-02-MAIN-D06": "Linh: Nguyễn Thu Nga?",
     "C2-02-MAIN-D07": "Đức: Ừ. Chị tớ học lớp 12A3. Chị mất mười năm trước.",
@@ -326,20 +344,19 @@
     "C2-02-MAIN-D09": "Đức: Tớ biết mọi người kể chị tự quay vào lấy đồ. Nhà tớ chưa bao giờ biết chị quay lại lấy cái gì.",
     "C2-02-PHOTO-D01": "Đức: Khu này sắp sửa. Tớ muốn xin ảnh trước khi họ dọn hết.",
     "C2-02-PHOTO-D02": "Trang: Tụi tớ sẽ chụp ảnh lớp cho cậu một bản.",
-    "C2-02-NAM-D01": "Đức: Phòng bảo vệ. Nhưng cầu thang cứ đưa tớ về đây.",
+    "C2-02-NAM-D01": "Đức: Bà bảo để ảnh ở phòng bảo vệ. Tớ đứng chờ từ lúc bà đi, chưa thấy bà quay lại.",
     "C2-02-NAM-D02": "Linh: Mình thử tìm lối khác. Cậu đi cùng tụi tớ nhé.",
     "C2-03-WITH-D01": "Trang: Nghe giống đúng chuyện mình vừa gặp.",
     "C2-03-WITH-D02": "Linh: Chưa biết ai viết. Nhưng không ai trả lời thay người khác nhé.",
     "C2-03-DUC-D01": "Đức: Kể cả tên chị tớ. Tớ muốn nghe chị, không muốn ai mắc lại thay chị.",
     "C2-03-ALONE-D01": "Linh: Cảnh báo nói đừng trả lời thay tên người khác. Mình ghi lại.",
-    "C2-04-MAIN-SFX01": "[Ba tiếng gõ — từ cuối hành lang.]",
-    "C2-04-MAIN-D03": "Đức: Ở cửa bên kia. Không phải dưới cầu thang.",
-    "C2-04-MAIN-D04": "Trang: Lúc mình đi qua, chỗ đó là tường mà.",
-    "C2-04-MAIN-D05": "Linh: Có người bên trong. Bà Năm ơi!",
-    "C2-04-MAIN-D06": "Bà Năm (sau cửa): Bà đây. Mấy đứa còn ở trong trường à?",
-    "C2-04-MAIN-D07": "Đức: Bà mở giúp tụi con với!",
-    "C3-01-MAIN-D01": "Bà Năm: Bà thử mở cổng ba lần rồi. Cứ mở ra là lại thấy hành lang tầng ba.",
-    "C3-01-MAIN-D02": "Trang: Tụi con đi cầu thang cũng vậy.",
+    "C2-04-MAIN-SFX01": "[Tiếng bước chân vọng từ tầng dưới. Ánh sáng chiếu nghỉ bớt chập chờn.]",
+    "C2-04-MAIN-D03": "Đức: Có tiếng động ở dưới thật rồi.",
+    "C2-04-MAIN-D04": "Trang: Lối xuống sáng hơn… Vừa nãy tớ chỉ thấy tối.",
+    "C2-04-MAIN-D05": "Linh: Lần này nghe thấy tiếng ở phía dưới rồi… Đi sát nhau nhé.",
+    "C2-04-MAIN-D07": "Đức: Để tớ đi sau cùng. Hai cậu xuống trước đi.",
+    "C3-01-MAIN-D01": "Bà Năm: Nãy giờ bà nghe tiếng chân trên cầu thang mãi mà chẳng thấy đứa nào xuống.",
+    "C3-01-MAIN-D02": "Trang: Tụi con cứ đi xuống là quay về tầng ba. Vừa rồi mới tìm được cách xuống đây.",
     "C3-01-MAIN-D03": "Bà Năm: Cái sổ trên tay con… lấy ở phòng 304 phải không?",
     "C3-01-MAIN-D04": "Linh: Dạ. Con mở trang này thì nghe tiếng điểm danh.",
     "C3-01-MAIN-D05": "Bà Năm: Trước đây bà cũng nghe. Mấy lần dọn kho, ai để sổ ngoài tủ là tối đó có tiếng gọi.",
@@ -347,7 +364,7 @@
     "C3-01-MAIN-D07": "Bà Năm: Có. Bà còn tưởng có người mở máy ghi âm.",
     "C3-01-MAIN-D08": "Linh: Bà làm gì để tiếng đó ngừng?",
     "C3-01-MAIN-D09": "Bà Năm: Cất sổ đúng ngăn dưới, rồi khoá lại. Bà chỉ biết làm vậy thì yên.",
-    "C3-01-MAIN-D10": "Bà Năm: Chưa lần nào cả khu bị giữ như hôm nay.",
+    "C3-01-MAIN-D10": "Bà Năm: Cổng cũng vậy. Bà mở ra ba lần, bước qua rồi lại đứng trong sảnh. Chưa lần nào cả khu bị giữ như hôm nay.",
     "C3-01-MAIN-D11": "Linh: Mình thử được không bà?",
     "C3-01-MAIN-D12": "Bà Năm: Được. Bà có chìa đây. Đi cùng bà, đừng tách nhau ra.",
     "C3-02-MAIN-D01": "Bà Năm: Ngăn này. Để sổ nằm phẳng rồi khoá cửa lại.",
@@ -571,7 +588,12 @@
     "C-02-MAIN-TXT12": "Linh",
     "C-02-MAIN-TXT13": "Đừng trả lời khi nghe họ gọi tên tớ.",
     "C-02-MAIN-TXT15": "NGƯỜI TRẢ LỜI THAY",
-    "C-02-MAIN-TXT16": "Cửa đã mở. Linh vẫn ở lại."
+    "C-02-MAIN-TXT16": "Cửa đã mở. Linh vẫn ở lại.",
+    "OBJ-DESCEND": "Đi xuống cầu thang cùng Trang và Đức.",
+    "DESCENT-SECOND": "Trang: Tầng hai… Mình xuống được rồi!\nCả ba đi sát nhau, tiếp tục xuống tầng trệt.",
+    "LOBBY-CALL": "Từ phòng bảo vệ vang lên tiếng kéo chốt cổng.\nBà Năm: Có ai ngoài đó không? Nãy giờ bà cứ nghe tiếng chân trên cầu thang!",
+    "LOBBY-DUC": "Đức: Giọng bà Năm! Bà ơi, tụi con xuống được rồi!",
+    "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh."
   },
   "choices": [
     {
@@ -1360,7 +1382,7 @@
         },
         {
           "id": "C2-01-MAIN-E11",
-          "visual": "Đức hiện ở cuối hành lang trong vùng sáng, không nhảy ra hù.",
+          "visual": "Trang nhìn về phía Đức. Cậu vẫn chờ ở vị trí cũ từ trước khi hai bạn thử cầu thang.",
           "audio": "Gió nhỏ.",
           "wait": "0,3 giây",
           "effect": "loop_verified=true; OBJ-03"
@@ -1568,17 +1590,10 @@
       "sourceRows": [
         {
           "id": "C2-04-MAIN-E01",
-          "visual": "Mảng tường đổi thành cửa, tay nắm rung ba nhịp; biển hiện rõ.",
-          "audio": "`C2-04-MAIN-SFX01`: [Ba tiếng gõ — từ cuối hành lang.]",
+          "visual": "Nét phấn nối liền tay vịn, lối xuống sáng hơn.",
+          "audio": "`C2-04-MAIN-SFX01`: [Tiếng bước chân vọng từ tầng dưới.]",
           "wait": "Âm 1,5 giây; Enter giữ phụ đề",
           "effect": "door_revealed=true"
-        },
-        {
-          "id": "C2-04-MAIN-T02",
-          "visual": "Mở tài liệu trên nền tối vừa; không che chữ.",
-          "audio": "Tiếng giấy nhỏ; không đọc chồng lời.",
-          "wait": "Enter",
-          "effect": "Không đổi."
         },
         {
           "id": "C2-04-MAIN-D03",
@@ -1596,13 +1611,6 @@
         },
         {
           "id": "C2-04-MAIN-D05",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C2-04-MAIN-D06",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
@@ -4280,19 +4288,7 @@
         {
           "id": "C0-02-MAIN-T02",
           "speaker": "",
-          "text": "Thầy Hùng",
-          "cue": null
-        },
-        {
-          "id": "C0-02-MAIN-T02__1",
-          "speaker": "",
-          "text": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.",
-          "cue": null
-        },
-        {
-          "id": "C0-02-MAIN-T02__2",
-          "speaker": "",
-          "text": "Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+          "text": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
           "cue": "C0-02-MAIN-T02"
         },
         {
@@ -4400,7 +4396,7 @@
         {
           "id": "C0-03-MAIN-TXT09",
           "speaker": "",
-          "text": "CĂN PHÒNG 304 — BUỔI ĐIỂM DANH CUỐI CÙNG",
+          "text": "Tiếng bước chân vang dọc hành lang vắng. Linh và Trang dừng lại trước cửa phòng 304.",
           "duration": 0,
           "automatic": false,
           "cue": null
@@ -5012,70 +5008,6 @@
       "id": "C2-01-MAIN",
       "lines": [
         {
-          "id": "C2-01-MAIN-E01",
-          "speaker": "",
-          "text": "",
-          "duration": 0.4,
-          "automatic": true,
-          "cue": "C2-01-MAIN-E01"
-        },
-        {
-          "id": "C2-01-MAIN-D02",
-          "speaker": "Trang",
-          "text": "Sao lại là cửa này?",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "trang",
-          "expression": "normal"
-        },
-        {
-          "id": "C2-01-MAIN-D03",
-          "speaker": "Linh",
-          "text": "Mình vừa đi xuống một tầng.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C2-01-MAIN-D04",
-          "speaker": "Trang",
-          "text": "Hay có hai phòng cùng số?",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "trang",
-          "expression": "normal"
-        },
-        {
-          "id": "C2-01-MAIN-E05",
-          "speaker": "",
-          "text": "",
-          "duration": 0.6,
-          "automatic": true,
-          "cue": "C2-01-MAIN-E05"
-        },
-        {
-          "id": "C2-01-MAIN-D06",
-          "speaker": "Linh",
-          "text": "Tớ đánh dấu ở đây. Thử thêm một lần thôi.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C2-01-MAIN-E07",
-          "speaker": "",
-          "text": "",
-          "duration": 1,
-          "automatic": true,
-          "cue": "C2-01-MAIN-E07"
-        },
-        {
           "id": "C2-01-MAIN-D08",
           "speaker": "Trang",
           "text": "Vạch vẫn ở đây.",
@@ -5098,7 +5030,7 @@
         {
           "id": "C2-01-MAIN-D10",
           "speaker": "Trang",
-          "text": "Vậy đừng đi cầu thang nữa. Tìm người khác trước.",
+          "text": "Cậu thấy bạn đứng ở cuối hành lang không? Từ nãy đến giờ bạn ấy vẫn ở đó. Hỏi thử xem.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5122,7 +5054,7 @@
         {
           "id": "C2-02-MAIN-D01",
           "speaker": "Đức",
-          "text": "Hai bạn cũng không xuống được à?",
+          "text": "Tớ cứ thấy hai cậu đi xuống rồi lại từ tầng trên đi xuống đây. Có chuyện gì vậy?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5132,7 +5064,7 @@
         {
           "id": "C2-02-MAIN-D02",
           "speaker": "Linh",
-          "text": "Cậu bị như vậy từ lúc nào?",
+          "text": "Bọn tớ đánh dấu lên tường rồi thử lại. Vẫn là tầng này. Sao giờ này cậu còn ở đây?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5142,7 +5074,7 @@
         {
           "id": "C2-02-MAIN-D03",
           "speaker": "Đức",
-          "text": "Từ khi chuông reo. Trước đó tớ đang chờ bà Năm lấy ảnh cũ.",
+          "text": "Tớ hẹn bà Năm sau giờ học để xin một tấm ảnh lớp cũ. Bà bảo chờ ở đây trong lúc bà đi tìm.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5152,7 +5084,7 @@
         {
           "id": "C2-02-MAIN-D04",
           "speaker": "Trang",
-          "text": "Tụi tớ đang chụp tư liệu phòng 304.",
+          "text": "Bọn tớ cũng đến lấy tư liệu. Thế lúc nãy cậu có nghe gì trong phòng 304 không?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5252,7 +5184,7 @@
         {
           "id": "C2-02-NAM-D01",
           "speaker": "Đức",
-          "text": "Phòng bảo vệ. Nhưng cầu thang cứ đưa tớ về đây.",
+          "text": "Bà bảo để ảnh ở phòng bảo vệ. Tớ đứng chờ từ lúc bà đi, chưa thấy bà quay lại.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5368,21 +5300,15 @@
         {
           "id": "C2-04-MAIN-E01",
           "speaker": "",
-          "text": "[Ba tiếng gõ — từ cuối hành lang.]",
+          "text": "[Tiếng bước chân vọng từ tầng dưới. Ánh sáng chiếu nghỉ bớt chập chờn.]",
           "duration": 1.5,
           "automatic": false,
           "cue": "C2-04-MAIN-E01"
         },
         {
-          "id": "C2-04-MAIN-T02",
-          "speaker": "",
-          "text": "Phòng bảo vệ",
-          "cue": "C2-04-MAIN-T02"
-        },
-        {
           "id": "C2-04-MAIN-D03",
           "speaker": "Đức",
-          "text": "Ở cửa bên kia. Không phải dưới cầu thang.",
+          "text": "Có tiếng động ở dưới thật rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5392,7 +5318,7 @@
         {
           "id": "C2-04-MAIN-D04",
           "speaker": "Trang",
-          "text": "Lúc mình đi qua, chỗ đó là tường mà.",
+          "text": "Lối xuống sáng hơn… Vừa nãy tớ chỉ thấy tối.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5402,7 +5328,7 @@
         {
           "id": "C2-04-MAIN-D05",
           "speaker": "Linh",
-          "text": "Có người bên trong. Bà Năm ơi!",
+          "text": "Lần này nghe thấy tiếng ở phía dưới rồi… Đi sát nhau nhé.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5410,19 +5336,9 @@
           "expression": "normal"
         },
         {
-          "id": "C2-04-MAIN-D06",
-          "speaker": "Bà Năm (sau cửa)",
-          "text": "Bà đây. Mấy đứa còn ở trong trường à?",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "nam_door",
-          "expression": "normal"
-        },
-        {
           "id": "C2-04-MAIN-D07",
           "speaker": "Đức",
-          "text": "Bà mở giúp tụi con với!",
+          "text": "Để tớ đi sau cùng. Hai cậu xuống trước đi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5438,7 +5354,7 @@
         {
           "id": "C3-01-MAIN-D01",
           "speaker": "Bà Năm",
-          "text": "Bà thử mở cổng ba lần rồi. Cứ mở ra là lại thấy hành lang tầng ba.",
+          "text": "Nãy giờ bà nghe tiếng chân trên cầu thang mãi mà chẳng thấy đứa nào xuống.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5448,7 +5364,7 @@
         {
           "id": "C3-01-MAIN-D02",
           "speaker": "Trang",
-          "text": "Tụi con đi cầu thang cũng vậy.",
+          "text": "Tụi con cứ đi xuống là quay về tầng ba. Vừa rồi mới tìm được cách xuống đây.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5528,7 +5444,7 @@
         {
           "id": "C3-01-MAIN-D10",
           "speaker": "Bà Năm",
-          "text": "Chưa lần nào cả khu bị giữ như hôm nay.",
+          "text": "Cổng cũng vậy. Bà mở ra ba lần, bước qua rồi lại đứng trong sảnh. Chưa lần nào cả khu bị giữ như hôm nay.",
           "duration": 0,
           "automatic": false,
           "cue": null,

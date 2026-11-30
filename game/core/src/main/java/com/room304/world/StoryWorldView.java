@@ -31,7 +31,7 @@ public final class StoryWorldView implements Disposable {
     private final SpriteBatch batch=new SpriteBatch();
     private final ShapeRenderer shapes=new ShapeRenderer();
     private final FollowCamera camera=new FollowCamera();
-    private final FitViewport hudViewport=new FitViewport(640,480);
+    private final com.badlogic.gdx.utils.viewport.ExtendViewport hudViewport=new com.badlogic.gdx.utils.viewport.ExtendViewport(640,480);
     private final ObjectiveHud objectiveHud;
     private final FitViewport viewport=new FitViewport(640,480,camera);
     private final RoomInteractionSystem selector=new RoomInteractionSystem(List.of());
@@ -138,7 +138,7 @@ public final class StoryWorldView implements Disposable {
     public boolean canStand(float x,float y) {return canStand(scene,x,y);}
     public void update(float delta,StorySession session,Player player) {
         time+=delta;updateVisuals(session);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
-        for(SceneCatalog.ObjectDef o:scene.objects) if(o.requiredEvent==null||session.state().reached(Event.valueOf(o.requiredEvent))) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
+        for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
         for(String id:session.visibleNpcs()) if(!id.equals("nga") && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
             SceneCatalog.Point p=catalog.npcPosition(session.state(),id);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
             targets.add(RoomInteractionSystem.Target.logical(id,RoomInteractionSystem.Kind.NPC,feet,b->inRange(b,feet,42,player.facing())));
@@ -157,25 +157,72 @@ public final class StoryWorldView implements Disposable {
         return result;
     }
     public void render(StorySession session,Player player,boolean interactionsEnabled) {
-        viewport.setWorldSize(scene.followCamera?480:scene.width,scene.followCamera?360:scene.height);viewport.apply();if(scene.followCamera)camera.follow(player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()/2,scene.width,scene.height);else{camera.position.set(scene.width/2,scene.height/2,0);camera.update();}shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
+        boolean hallway = session.state().room() == RoomId.HALLWAY;
+        float viewWidth = scene.followCamera ? 480 : scene.width;
+        float viewHeight = scene.followCamera ? 360 : scene.height;
+        if (session.state().room() == RoomId.ROOM_304) {
+            float aspect = (float) screenWidth / screenHeight;
+            viewWidth = Math.min(scene.width, viewHeight * aspect);
+            viewHeight = viewWidth / aspect;
+        } else if (hallway || session.state().room() == RoomId.GROUND_FLOOR) {
+            viewHeight = scene.height;
+            viewWidth = Math.min(scene.width, viewHeight * screenWidth / screenHeight);
+        }
+        viewport.setWorldSize(viewWidth, viewHeight);
+        viewport.update(screenWidth, screenHeight, false);
+        if (hallway || session.state().room() == RoomId.GROUND_FLOOR) {
+            float playerX = player.getX() + player.getBounds().width / 2f;
+            float center = MathUtils.clamp(camera.position.x, playerX - viewWidth / 4f, playerX + viewWidth / 4f);
+            camera.position.set(MathUtils.clamp(center, viewWidth / 2f, scene.width - viewWidth / 2f), viewHeight / 2f, 0);
+            camera.update();
+        } else if (scene.followCamera) {
+            camera.follow(player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()/2,scene.width,scene.height);
+        } else {
+            camera.position.set(scene.width / 2f, scene.height - viewHeight / 2f, 0);
+            camera.update();
+        }
+        shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
         boolean cold=session.state().phenomenon()==Phenomenon.ACTIVE || (session.block()!=null && session.block().startsWith("C1-04-HAUNT"));
         shapes.begin(ShapeRenderer.ShapeType.Filled);shapes.setColor(cold?new Color(.08f,.12f,.16f,1):new Color(.18f,.17f,.13f,1));shapes.rect(0,0,scene.width,scene.height);
         shapes.setColor(.09f,.09f,.10f,1);for(SceneCatalog.Box b:scene.collisions) shapes.rect(b.x,b.y,b.width,b.height);
         for(SceneCatalog.ObjectDef o:scene.objects) {shapes.setColor(o.type.equals("DOOR")?.28f:.30f,.28f,.22f,1);shapes.rect(o.x,o.y,o.width,o.height);}
-        if(session.state().reached(Event.CHALK_MARK) && session.state().room()==RoomId.HALLWAY){shapes.setColor(Color.WHITE);shapes.rect(306,286,28,3);}
         shapes.end();
         if(renderer!=null){renderer.setView(camera);renderer.render();}
         batch.begin();Texture bg=textures.get(scene.backgrounds.getOrDefault(session.state().phenomenon().name(),scene.background));
         String line = session.dialogue().isActive() ? session.dialogue().getLine().getId() : null;
         if(renderer==null && bg!=null){
             var region=scene.backgroundRegion;
-            if(region==null)batch.draw(bg,0,0,scene.width,scene.height);
+            if(session.state().room()==RoomId.GROUND_FLOOR && region==null) {
+                // Keep actors and camera unchanged; reduce architecture and extend foreground floor.
+                float floorExtension=72;
+                int sourceFloorHeight=Math.round(bg.getHeight()*floorExtension/(scene.height-floorExtension));
+                batch.draw(bg,0,0,scene.width,floorExtension,0,bg.getHeight()-sourceFloorHeight,bg.getWidth(),sourceFloorHeight,false,false);
+                batch.draw(bg,0,floorExtension,scene.width,scene.height-floorExtension);
+            }
+            else if(region==null)batch.draw(bg,0,0,scene.width,scene.height);
             else batch.draw(bg,0,0,scene.width,scene.height,region.x,region.y,region.width,region.height,false,false);
         }
         // Keep placeholders for missing items, without covering furniture painted into the map.
         if(renderer==null && bg!=null){
             batch.end();shapes.begin(ShapeRenderer.ShapeType.Filled);
             for(SceneCatalog.ObjectDef o:scene.objects)if(!o.inBackground && propTexture(o,session.state(),line)==null){shapes.setColor(o.type.equals("DOOR")?.28f:.30f,.28f,.22f,1);shapes.rect(o.x,o.y,o.width,o.height);}
+            shapes.end();batch.begin();
+        }
+        if (hallway && session.state().reached(Event.CHALK_MARK)) {
+            batch.end();
+            shapes.begin(ShapeRenderer.ShapeType.Filled);
+            shapes.setColor(.94f, .91f, .78f, 1);
+            float x = scene.object(session.state().reached(Event.MARK_RIGHT) ? "chalk.right" : "chalk.left").x + 5;
+            shapes.rectLine(x, 316, x+8, 321, 2);
+            shapes.rectLine(x, 311, x+3, 313, 2);
+            shapes.rectLine(x+5, 314, x+8, 316, 2);
+            if (session.state().reached(Event.DUC_MET)) {
+                var rail = scene.object("rail.trace");
+                shapes.setColor(session.state().reached(Event.GUARD_DOOR_REVEALED) ? Color.WHITE : Color.LIGHT_GRAY);
+                shapes.rectLine(rail.x, rail.y+35, rail.x+12, rail.y+22, 1.5f);
+                if (session.state().reached(Event.GUARD_DOOR_REVEALED))
+                    shapes.rectLine(rail.x+12, rail.y+22, rail.x+28, rail.y+4, 1.5f);
+            }
             shapes.end();batch.begin();
         }
         record DepthDraw(float y,Runnable draw) {}
@@ -221,7 +268,6 @@ public final class StoryWorldView implements Disposable {
             SceneCatalog.ObjectDef object=scene.objects.stream().filter(o->o.id.equals(selected)).findFirst().orElse(null);
             Rectangle b=object==null?selector.getActiveTarget().getBounds():object.bounds();
             String label=object==null?catalog.npc(selected).name:(object.name==null?object.id:object.name);
-            if(selected.equals("guard.wall") && (!session.state().reached(Event.GUARD_DOOR_REVEALED)||session.state().phenomenon()!=Phenomenon.ACTIVE))label="Bức tường";
             GlyphLayout measured=new GlyphLayout(font,label);font.setColor(Color.YELLOW);
             font.draw(batch,label,Math.max(8,Math.min(b.x+(b.width-measured.width)/2,scene.width-8-measured.width)),Math.min(scene.height-60,b.y+b.height+18));
         }
@@ -240,9 +286,11 @@ public final class StoryWorldView implements Disposable {
             if (interactionsEnabled) {
                 objectiveHud.draw(batch, font, hudViewport.getWorldHeight(), scene.name, session.objective());
             }
-            font.setColor(Color.WHITE);
-            UiFont.scale(font, .72f);
-            font.draw(batch,"WASD / phím hướng · E tương tác · N ghi chú · Esc tạm dừng",16,24);
+            if (!hallway && session.state().room() != RoomId.GROUND_FLOOR) {
+                font.setColor(Color.WHITE);
+                UiFont.scale(font, .72f);
+                font.draw(batch,"WASD / phím hướng · E tương tác · N ghi chú · Esc tạm dừng",16,24);
+            }
         }
         UiFont.scale(font, 1);
         batch.end();
@@ -255,8 +303,8 @@ public final class StoryWorldView implements Disposable {
         float centerX,bottom;
         if(target.getKind()==RoomInteractionSystem.Kind.NPC) {
             var npc=catalog.npc(target.getId());var position=actorPosition(target.getId(),session,player);
-            centerX=position.x+npc.footWidth/2+npc.canvasWidth*npc.scale*(.5f-npc.anchorX);
-            bottom=position.y+npc.canvasHeight*npc.scale*(1-npc.anchorY)+22;
+            centerX=position.x+npc.footWidth/2+npc.canvasWidth*npc.scale*actorScale()*(.5f-npc.anchorX);
+            bottom=position.y+npc.canvasHeight*npc.scale*actorScale()*(1-npc.anchorY)+22;
         } else {
             var object=scene.object(target.getId());
             centerX=object.x+object.width/2;bottom=object.y+object.height+22;
@@ -295,7 +343,6 @@ public final class StoryWorldView implements Disposable {
                 (state.tapeLocation()==TapeLocation.PLAYER && cassettePlaying(line)?"playing":"powered"):
                 state.tapeLocation()==TapeLocation.PLAYER||state.reached(Event.RECORDER_CHECKED)?"open":"empty";
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
-            case "guard.wall"->state.reached(Event.GUARD_DOOR_REVEALED)&&state.phenomenon()==Phenomenon.ACTIVE?"open":"closed";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
             default->"normal";
         };
@@ -330,12 +377,14 @@ public final class StoryWorldView implements Disposable {
         if(a.to()!=null){SceneCatalog.Point end=anchor(a.to(),fw);float t=Math.min(1,(time-poseTimes.get(id))/a.seconds());p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
         return p;
     }
+    private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
     private void drawActor(String id,StorySession session,Player player){
         boolean bookPose=id.equals("linh")&&!poses.containsKey(id)&&!player.isMoving()&&session.state().book()==BookLocation.CARRIED&&animations.containsKey("linh/pose.book");
-        if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch);drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*(1-catalog.player().anchorY));return;}
+        if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}
         SceneCatalog.Point p=actorPosition(id,session,player);StoryVisuals.Actor a=poses.get(id);
         String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():"idle."+npcFacing(id,session,player)):a.pose();
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
+        width*=actorScale(); height*=actorScale();
         float alpha=a==null?(id.equals("nga")?.5f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
         String facing=state.substring(state.lastIndexOf('.')+1);if(!Set.of("up","down","left","right").contains(facing))facing="down";
         if(anim==null)anim=animations.get(id+"/idle."+facing);if(anim==null)anim=animations.get(id+"/idle.down");
@@ -366,6 +415,7 @@ public final class StoryWorldView implements Disposable {
         font.draw(batch,name,centerX-measured.width/2,topY+14);
         UiFont.scale(font, 1);
     }
-    public void resize(int width,int height){if(width>0&&height>0){viewport.update(width,height,true);hudViewport.update(width,height,true);}}
+    private int screenWidth = 640, screenHeight = 480;
+    public void resize(int width,int height){if(width>0&&height>0){screenWidth=width;screenHeight=height;viewport.update(width,height,true);hudViewport.update(width,height,true);}}
     @Override public void dispose(){if(renderer!=null)renderer.dispose();for(TiledMap cached:mapCache.values())cached.dispose();mapCache.clear();batch.dispose();shapes.dispose();if(objectiveHud!=null)objectiveHud.dispose();}
 }

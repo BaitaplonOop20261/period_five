@@ -797,6 +797,26 @@
       "type": "texture",
       "required": true,
       "filter": "Linear"
+    },
+    {
+      "id": "map.story.ground_floor",
+      "path": "maps/ground_floor.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "map.tmx.ground_floor",
+      "path": "maps/ground_floor.tmx",
+      "type": "file",
+      "required": false
+    },
+    {
+      "id": "ui.phone.shell",
+      "path": "ui/phone_shell.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Linear"
     }
   ]
 }

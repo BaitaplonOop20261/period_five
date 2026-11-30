@@ -98,7 +98,7 @@ public final class StoryDirector {
             case REVEAL_GUARD_DOOR -> state.reached(Event.DUC_MET) && state.room == RoomId.HALLWAY;
             case RECEIVE_KEY -> state.reached(Event.GUARD_DOOR_REVEALED) && state.room == RoomId.GUARD_ROOM;
             case LOCK_REGISTER -> state.has(Item.CABINET_KEY) && state.book == BookLocation.CARRIED && state.room == RoomId.ROOM_304;
-            case VERIFY_EXIT -> state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && state.room == RoomId.GUARD_ROOM;
+            case VERIFY_EXIT -> state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case MEET_HUNG -> state.reached(Event.RETREAT_TRIAL_DONE) && state.room == RoomId.CLASSROOM;
             case REOPEN_REGISTER -> StoryConditions.canRetreat(state) && state.book == BookLocation.LOCKED_CABINET
                 && state.cabinetLocked && state.room == RoomId.ROOM_304;
@@ -115,11 +115,11 @@ public final class StoryDirector {
             case PREPARE_FINAL -> StoryConditions.canPrepareFinal(state);
             case REQUEST_A -> StoryConditions.canChooseA(state);
             case RESOLVE_A -> state.requestedEnding == Ending.A && state.book == BookLocation.FINAL_TABLE && state.room == RoomId.ROOM_304;
-            case EXIT_A -> state.requestedEnding == Ending.A && state.reached(Event.RESOLVED) && state.room == RoomId.GUARD_ROOM;
+            case EXIT_A -> state.requestedEnding == Ending.A && state.reached(Event.RESOLVED) && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case FINISH_A -> StoryConditions.canFinishA(state);
             case REQUEST_B -> StoryConditions.canRetreat(state);
             case LOCK_FOR_B -> state.requestedEnding == Ending.B && state.room == RoomId.ROOM_304;
-            case EXIT_B -> state.completed.contains(Action.LOCK_FOR_B.contentId) && state.requestedEnding == Ending.B && state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && state.room == RoomId.GUARD_ROOM;
+            case EXIT_B -> state.completed.contains(Action.LOCK_FOR_B.contentId) && state.requestedEnding == Ending.B && state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case FINISH_B -> StoryConditions.canFinishB(state);
             case REQUEST_C -> StoryConditions.canChooseA(state);
             case FINISH_C -> state.requestedEnding == Ending.C && StoryConditions.fullReady(state)
