@@ -131,7 +131,7 @@ public final class ProgressSnapshot {
         require(s.knows(Clue.SIGNED_ADDENDUM) == (s.supplement != SupplementLocation.NONE), "Supplement knowledge/location conflict");
         require(s.book != BookLocation.FINAL_TABLE || s.reached(Event.FINAL_PREPARED), "Final table without preparation");
         require(s.ending == Ending.NONE || s.ending == Ending.C || (s.ending == s.requestedEnding && s.reached(Event.OUTSIDE_ALL)
-            && s.room == RoomId.GUARD_ROOM && !s.has(Item.CABINET_KEY)), "Ending without exit/key return");
+            && (s.room == RoomId.GROUND_FLOOR || s.room == RoomId.GUARD_ROOM) && !s.has(Item.CABINET_KEY)), "Ending without exit/key return");
         require(s.ending != Ending.A || (s.reached(Event.RESOLVED) && s.clues.size() == Clue.values().length && s.book == BookLocation.CARRIED), "Incomplete A");
         require(s.ending != Ending.C || (s.requestedEnding == Ending.C && StoryConditions.fullReady(s)
             && s.reached(Event.FINAL_PREPARED) && s.book == BookLocation.FINAL_TABLE

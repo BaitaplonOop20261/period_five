@@ -21,7 +21,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.audio.OpeningAmbience;
 
 /** Menu and C0-01, followed by a transition into the existing playable scene. */
@@ -38,7 +38,7 @@ public final class OpeningScreen extends ScreenAdapter {
 
     private enum Step { MENU, LOCATION, NOTE, TRANSITION }
 
-    private final Stage stage = new Stage(new FitViewport(960f, 540f));
+    private final Stage stage = new Stage(new ExtendViewport(960f, 540f));
     private final BitmapFont titleFont;
     private final BitmapFont bodyFont;
     private final BitmapFont smallFont;

@@ -17,7 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.ui.PixelFrame;
 import com.room304.ui.UiFont;
@@ -60,7 +60,7 @@ public final class RegisterTiltView implements Disposable {
         this.font = font;
         register = assets.texture("document.register_open");
         revealedRegister = assets.texture("document.register_revealed");
-        stage = new Stage(new FitViewport(640, 480));
+        stage = new Stage(new ExtendViewport(640, 480));
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
         pixmap.fill();
@@ -129,7 +129,7 @@ public final class RegisterTiltView implements Disposable {
 
     private void drawDesk(Batch batch) {
         float previous = batch.getPackedColor();
-        fill(batch, 0, 0, 640, 480, DARK, 1);
+        fill(batch, (640-stage.getWidth())/2, (480-stage.getHeight())/2, stage.getWidth(), stage.getHeight(), DARK, 1);
         // Window light crosses the desk in two panes. It stays still as the book moves.
         light(batch, 155, 487, 225, 125, 431, .10f);
         light(batch, 258, 590, 225, 125, 431, .08f);
@@ -187,7 +187,10 @@ public final class RegisterTiltView implements Disposable {
     public Stage stage() { return stage; }
 
     public void resize(int w, int h) {
-        if (w > 0 && h > 0) stage.getViewport().update(w, h, true);
+        if (w > 0 && h > 0) {
+            stage.getViewport().update(w, h, true);
+            stage.getRoot().setPosition((stage.getWidth()-640)/2, (stage.getHeight()-480)/2);
+        }
     }
 
     public void draw(float delta, float tilt, float visibility, boolean canPhoto) {

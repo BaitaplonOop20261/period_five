@@ -130,7 +130,7 @@ public final class StorySession {
             case "C2-04-MAIN-E01" -> action(REVEAL_GUARD_DOOR);
             case "C3-01-MAIN-E13" -> { action(RECEIVE_KEY); move(RoomId.ROOM_304,"cabinet"); }
             case "C3-02-MAIN-E02" -> action(LOCK_REGISTER);
-            case "C3-02-MAIN-E05" -> move(RoomId.GUARD_ROOM,"gate");
+            case "C3-02-MAIN-E05" -> move(RoomId.GROUND_FLOOR,"gate");
             case "C3-02-MAIN-E08" -> action(VERIFY_EXIT);
             case "C3-03-MAIN-E10" -> action(MEET_HUNG);
             case "C3-04-CONFIRM-E04" -> action(REOPEN_REGISTER);
@@ -147,11 +147,11 @@ public final class StorySession {
             case "C5-06-MAIN-E11" -> action(WARNING);
             case "C6-01-GATHER-E12" -> action(PREPARE_FINAL);
             case "A-01-MAIN-E03" -> action(RESOLVE_A);
-            case "A-01-MAIN-E08" -> { move(RoomId.GUARD_ROOM,"outside"); action(EXIT_A); }
+            case "A-01-MAIN-E08" -> { move(RoomId.GROUND_FLOOR,"outside"); action(EXIT_A); }
             case "A-02-MAIN-E08" -> action(FINISH_A);
             case "B-01-ALREADY-E02", "B-01-LOCK-E02" -> action(LOCK_FOR_B);
-            case "B-01-EXIT-E01" -> move(RoomId.GUARD_ROOM,"gate");
-            case "B-01-EXIT-E03" -> { move(RoomId.GUARD_ROOM,"outside"); action(EXIT_B); }
+            case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"gate");
+            case "B-01-EXIT-E03" -> { move(RoomId.GROUND_FLOOR,"outside"); action(EXIT_B); }
             case "B-02-MAIN-E05" -> action(FINISH_B);
             case "C-02-MAIN-E14" -> action(FINISH_C);
             default -> { }
@@ -220,7 +220,10 @@ public final class StorySession {
         if (!state().reached(Event.DUC_ASKED_PHOTO)) ids.add("C2-02-CHOICE01");
         if (!state().reached(Event.DUC_ASKED_NAM)) ids.add("C2-02-CHOICE02");
         ids.add("C2-02-CHOICE03");
-        menu("DUC-QUESTIONS","",ids,c -> play(switch(c) { case "C2-02-CHOICE01" -> "C2-02-PHOTO"; case "C2-02-CHOICE02" -> "C2-02-NAM"; default -> "C2-04-MAIN"; }));
+        menu("DUC-QUESTIONS","",ids,c -> {
+            if (c.equals("C2-02-CHOICE03")) say("LOOP-KNOCK");
+            else play(c.equals("C2-02-CHOICE01") ? "C2-02-PHOTO" : "C2-02-NAM");
+        });
     }
     private void decision() {
         menu("DECIDE","",List.of("C3-04-CHOICE01","C3-04-CHOICE02"),c -> {
@@ -275,6 +278,7 @@ public final class StorySession {
         block=id; cue=null; elapsed=0; dialogue.start(new Dialogue(id,text.stream().map(t -> new DialogueLine(content.documentId(t),"",t,null)).toList()),c -> after.run());
     }
     private List<String> document(String prefix) {
+        if(prefix.equals("DOC-MSG")) return List.of(content.text("DOC-MSG-BODY"));
         if(prefix.equals("TRANSCRIPT")) return List.of("C4-05-MAIN-TXT04","C4-05-MAIN-D06","C4-05-MAIN-D07","C4-05-MAIN-D08","C4-05-MAIN-SFX09","C4-05-MAIN-SFX10","C4-05-MAIN-D11","C4-05-MAIN-D12","C4-05-MAIN-SFX13").stream().map(content::text).toList();
         int count=switch(prefix) { case "DOC-MSG","DOC-PHOTO","DOC-NEWS" -> 3; case "DOC-REGISTER","DOC-REPORT","DOC-INVENTORY" -> 5; case "DOC-GATE" -> 4; case "DOC-SIGNED" -> 7; default -> 1; };
         List<String> lines=new ArrayList<>(); for(int i=1;i<=count;i++) lines.add(content.text(prefix+"-"+String.format(java.util.Locale.ROOT,"%02d",i))); return lines;
@@ -283,11 +287,18 @@ public final class StorySession {
     private void objectRead(String reminder,List<String> pages) {
         say(reminder,() -> menu("OBJECT","",List.of("CHO-OBJECT-READ","CHO-OBJECT-BACK"),c -> { if(c.equals("CHO-OBJECT-READ")) read(reminder,pages,this::explore); else explore(); }));
     }
+    public boolean available(SceneCatalog.ObjectDef object) {
+        if (object.id.startsWith("chalk.")) {
+            return state().reached(Event.RETURNED_TO_MARK) && !state().reached(Event.LOOP_CONFIRMED)
+                && object.id.equals(state().reached(Event.MARK_RIGHT) ? "chalk.right" : "chalk.left");
+        }
+        return object.requiredEvent == null || state().reached(Event.valueOf(object.requiredEvent));
+    }
     public void interact(String id) {
         if(!exploring()) return; objectiveOverride=null;
         if (visibleNpcs().contains(id)) { interactNpc(id); return; }
         SceneCatalog.ObjectDef object=world.scene(state().room()).object(id); // Never execute a remote/unknown object.
-        if(object.requiredEvent!=null&&!state().reached(Event.valueOf(object.requiredEvent)))return;
+        if(!available(object))return;
         if(state().reached(Event.NAM_MET) && !state().reached(Event.RETREAT_TRIAL_DONE) && !id.equals("cabinet") && !id.equals("cabinet.upper")) { say("RE-TEST-FIRST"); return; }
         switch(id) {
             case "photo" -> { if(state().knows(Clue.CLASS_PHOTO)) objectRead("RE-PHOTO",document("DOC-PHOTO")); else play(present("trang")?"C1-02-WITH":"C1-02-ALONE"); }
@@ -317,18 +328,24 @@ public final class StorySession {
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
+            case "door.304" -> passage(id);
+            case "chalk.left", "chalk.right" -> play("C2-01-MAIN");
             case "stairs" -> stairs();
-            case "guard.wall" -> {
-                if(state().phenomenon()!=Phenomenon.ACTIVE || !state().reached(Event.GUARD_DOOR_REVEALED)) say("RE-WALL");
-                else { passage("guard.wall"); if(!state().reached(Event.NAM_MET)) play("C3-01-MAIN"); }
+            case "rail.trace" -> {
+                if (!state().reached(Event.GUARD_DOOR_REVEALED)) traceDoor(0);
+                else say("RE-STAIR-DOOR");
             }
-            case "gate" -> { if(state().phenomenon()==Phenomenon.ACTIVE) { move(RoomId.ROOM_304,"entry"); say("RE-GATE-LOOP"); } else if(StoryConditions.canRetreat(state())) decision(); else say("RE-TEST-FIRST"); }
+            case "stairs.up" -> passage(id);
+            case "guard.door" -> {
+                passage(id);
+                if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN");
+            }
+            case "gate" -> { if(state().phenomenon()==Phenomenon.ACTIVE) { move(RoomId.GROUND_FLOOR,"gate"); say("RE-GATE-LOOP"); } else if(StoryConditions.canRetreat(state())) decision(); else say("RE-TEST-FIRST"); }
             case "door.hung" -> {
                 if(!state().knows(Clue.ALTERED_REGISTER)) say("RE-HUNG-EARLY");
                 else if(!state().reached(Event.RETREAT_TRIAL_DONE)) say("RE-HUNG-LOOP");
                 else passage("door.hung");
             }
-            case "door.304" -> passage(id);
             case "door.hall" -> passage(id);
             case "records" -> { if(state().reached(Event.INVESTIGATION_STARTED)) records(); else say("RE-TEST-FIRST"); }
             case "evidence" -> { if(state().knows(Clue.SIGNED_ADDENDUM)) readDocs("DOC-SIGNED",this::explore); else interactNpc("hung"); }
@@ -338,10 +355,40 @@ public final class StorySession {
         }
     }
     private void passage(String id) {SceneCatalog.ObjectDef o=world.scene(state().room()).object(id);move(RoomId.valueOf(o.target),o.spawn);}
+    private void traceDoor(int segment) {
+        List<String> directions = List.of("TRACE-UP", "TRACE-ACROSS", "TRACE-DOWN");
+        menu("TRACE-" + segment,content.text("TRACE-HINT-" + segment),directions,choice -> {
+            if (!choice.equals(directions.get(segment))) say("TRACE-RETRY", () -> traceDoor(segment));
+            else if (segment == 2) play("C2-04-MAIN");
+            else traceDoor(segment + 1);
+        });
+    }
     private void stairs() {
         if(!state().knows(Clue.ALTERED_REGISTER)) play("C1-01-EXIT");
+        else if (state().reached(Event.GUARD_DOOR_REVEALED)) {
+            say("DESCENT-SECOND", () -> {
+                move(RoomId.GROUND_FLOOR,"entry");
+                if (state().reached(Event.NAM_MET)) explore();
+                else say("LOBBY-CALL", () -> say("LOBBY-DUC"));
+            });
+        }
         else if(state().phenomenon()==Phenomenon.ACTIVE) {
-            if(!state().reached(Event.LOOP_CONFIRMED)) play("C2-01-MAIN");
+            if (!state().reached(Event.LOOP_CONFIRMED)) {
+                move(RoomId.HALLWAY,"chalk");
+                if (!state().reached(Event.STAIRS_ONCE)) {
+                    state().events.add(Event.STAIRS_ONCE);
+                    say("LOOP-FIRST");
+                } else if (!state().reached(Event.CHALK_MARK)) {
+                    say("LOOP-SUSPECT", () -> menu("MARK",content.text("MARK-PROMPT"),List.of("MARK-LEFT","MARK-RIGHT"),side -> {
+                        state().events.add(Event.CHALK_MARK);
+                        if (side.equals("MARK-RIGHT")) state().events.add(Event.MARK_RIGHT);
+                        say("LOOP-TRY");
+                    }));
+                } else {
+                    state().events.add(Event.RETURNED_TO_MARK);
+                    explore();
+                }
+            }
             else { move(RoomId.HALLWAY,"chalk"); say(state().reached(Event.GUARD_DOOR_REVEALED)?"RE-STAIR-DOOR":"RE-STAIR-LOOP"); }
         } else passage("stairs");
     }
@@ -350,7 +397,7 @@ public final class StorySession {
         SceneCatalog.CharacterDef definition=world.npc(id);if(definition.requiredEvent!=null&&!state().reached(Event.valueOf(definition.requiredEvent)))return;
         switch(id) {
             case "trang" -> say(trangReminder());
-            case "duc" -> { if(!state().reached(Event.DUC_MET)) play("C2-02-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
+            case "duc" -> { if(!state().reached(Event.LOOP_CONFIRMED)) say("DUC-WAITING"); else if(!state().reached(Event.DUC_MET)) play("C2-02-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
             case "nam" -> say(state().reached(Event.FINAL_WARNING_DONE)?"RE-NAM-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-NAM-HEARD":state().has(Item.BATTERY_PACK)?"RE-NAM-BAT":state().knows(Clue.EVACUATION_AND_REPORT)?"RE-NAM-RECORDS":"RE-NAM-KEY",this::namMenu);
             case "hung" -> play(state().knows(Clue.SIGNED_ADDENDUM)?"C5-01-SIGNED":state().reached(Event.HUNG_CONFESSION_DONE)?"C5-01-AFTER":state().reached(Event.HUNG_MENU_OPENED)?"C5-01-MENU":"C5-01-OPEN");
             default -> {if(definition.dialogue!=null)play(definition.dialogue);}
@@ -399,7 +446,12 @@ public final class StorySession {
         if(s.reached(Event.HUNG_INTRO_DONE)) return "OBJ-07";
         if(s.reached(Event.RETREAT_TRIAL_DONE)) return "OBJ-06";
         if(s.reached(Event.NAM_MET)) return "OBJ-05";
-        if(s.reached(Event.DUC_MET)) return "OBJ-04";
+        if(s.reached(Event.DUC_MET) && !s.reached(Event.GUARD_DOOR_REVEALED)) return "OBJ-KNOCK";
+        if(!s.reached(Event.LOOP_CONFIRMED)) {
+            if(s.reached(Event.RETURNED_TO_MARK)) return "OBJ-MARK";
+            if(s.reached(Event.STAIRS_ONCE)) return "OBJ-STAIRS";
+        }
+        if(s.reached(Event.DUC_MET)) return s.room()==RoomId.HALLWAY ? "OBJ-DESCEND" : "OBJ-04";
         if(s.reached(Event.LOOP_CONFIRMED)) return "OBJ-03";
         if(s.knows(Clue.ALTERED_REGISTER)) return "OBJ-02";
         return s.reached(Event.INITIAL_SCENE_DONE)?"OBJ-01":null;

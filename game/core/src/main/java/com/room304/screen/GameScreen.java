@@ -4,7 +4,7 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.audio.StoryAudio;
 import com.room304.dialogue.*;
@@ -16,7 +16,7 @@ import static com.room304.story.GameState.*;
 
 /** Playable story runtime. Presentation borrows assets; all progress belongs to StorySession. */
 public final class GameScreen extends ScreenAdapter {
-    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, FADE, PAUSE }
+    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, CHALK, FADE, PAUSE }
 
     private final GameAssets assets;
     private final StoryContent content;
@@ -34,10 +34,11 @@ public final class GameScreen extends ScreenAdapter {
     private StorySession session;
     private final StoryInput input=new StoryInput();
     private final ShapeRenderer fade=new ShapeRenderer();
-    private final FitViewport fadeViewport=new FitViewport(640,480);
+    private final ExtendViewport fadeViewport=new ExtendViewport(640,480);
     private boolean paused,finished,skipFrame;
     private float fadeRemaining,walkDistance;
     private Mode mode;
+    private final ChalkPuzzle chalk = new ChalkPuzzle();
     private SceneCatalog.ObjectDef inspectedObject;
     private String inspectedBlock, inspectedRoom;
     public GameScreen(GameAssets assets,StoryContent content,SceneCatalog catalog,SaveStore saves,AudioSettings audio,boolean skipOpening,SaveStore.Loaded saved,Runnable menu,Consumer<Ending> finish) {
@@ -67,12 +68,14 @@ public final class GameScreen extends ScreenAdapter {
     private Mode currentMode() {
         if (paused) return Mode.PAUSE;
         if (fadeRemaining > 0) return Mode.FADE;
+        if (ChalkPuzzle.active(session.block())) return Mode.CHALK;
         if (session.registerTiltActive()) return Mode.REGISTER_TILT;
         return session.dialogue().isActive() ? Mode.DIALOGUE : Mode.EXPLORE;
     }
     private void sync() {
         Mode next = currentMode();
         if (next != mode) {
+            if (next == Mode.CHALK && mode != Mode.PAUSE) chalk.start(session.block());
             mode = next;
             input.modeChanged();
             dialogueUI.clearCommands();
@@ -87,7 +90,8 @@ public final class GameScreen extends ScreenAdapter {
         };
         if(Gdx.input.getInputProcessor()!=processor) Gdx.input.setInputProcessor(processor);
         // A close-up belongs to the initiating scene, not every conversation it chains into.
-        if(session.exploring()||session.isNotes()
+        if(session.exploring()||session.isNotes()||"MARK".equals(session.block())
+            || (session.block()!=null && session.block().startsWith("TRACE-"))
             || !Objects.equals(inspectedBlock,session.block())
             || !Objects.equals(inspectedRoom,world.scene().id)) inspectedObject=null;
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
@@ -118,7 +122,23 @@ public final class GameScreen extends ScreenAdapter {
         if(!paused && fadeRemaining==0 && !skipped) update(delta);
         sound.update(session,paused,delta,walkDistance);
         world.render(session,player,!paused && fadeRemaining==0);
-        if (session.registerTiltActive()) {
+        if ("DESCENT-SECOND".equals(session.block())) {
+            fadeViewport.apply();
+            fade.setProjectionMatrix(fadeViewport.getCamera().combined);
+            fade.begin(ShapeRenderer.ShapeType.Filled);
+            fade.setColor(.055f,.06f,.065f,1);
+            fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());
+            fade.end();
+            var batch = panel.stage().getBatch();
+            batch.setProjectionMatrix(fadeViewport.getCamera().combined);
+            batch.begin();
+            panel.font().setColor(Color.LIGHT_GRAY);
+            panel.font().draw(batch,"TẦNG 2",275,340);
+            batch.end();
+        }
+        if (ChalkPuzzle.active(session.block())) {
+            chalk.draw(assets.texture("map.story.hallway"),fadeViewport,fade,panel.stage().getBatch(),panel.font());
+        } else if (session.registerTiltActive()) {
             registerView.draw(paused ? 0 : delta, session.registerTilt(), session.registerInkVisibility(),
                 session.canPhotographRegister());
         } else {
@@ -127,12 +147,16 @@ public final class GameScreen extends ScreenAdapter {
         if(paused){panel.key(input.choiceDirection(),input.pressed(Input.Keys.ENTER));panel.adjustAudio((input.pressed(Input.Keys.RIGHT)?1:0)-(input.pressed(Input.Keys.LEFT)?1:0));panel.draw(delta);panel.executeCommand();}
         else if(fadeRemaining>0) {
             fadeViewport.apply();Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
-            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(new Color(0,0,0,fadeRemaining/.35f));fade.rect(0,0,640,480);fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(new Color(0,0,0,fadeRemaining/.35f));fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
         sync();if(session.ended()&&!finished){finished=true;finish.accept(session.state().ending());}
     }
     private void update(float delta) {
+        if (mode == Mode.CHALK) {
+            chalk.update(session,fadeViewport,input.horizontal(),input.vertical(),input.pressed(Input.Keys.E)||input.pressed(Input.Keys.ENTER),delta);
+            sync();return;
+        }
         if (mode == Mode.REGISTER_TILT) {
             float direction = com.badlogic.gdx.math.MathUtils.clamp(input.horizontal() + registerView.pointerDirection(), -1f, 1f);
             session.tiltRegister(direction, delta);
@@ -164,6 +188,7 @@ public final class GameScreen extends ScreenAdapter {
         }
         boolean move=exploration && session.exploring() && fadeRemaining==0 && revision==session.dialogue().getRevision() && !input.pressed(Input.Keys.N);
         float beforeX=player.getX(),beforeY=player.getY();
+        player.setMovementSpeedMultiplier(session.state().room() == RoomId.HALLWAY ? 1.15f : 1f);
         player.update(delta,move?input.horizontal():0,move?input.vertical():0,false,world.walls(session),null,List.of(),world.scene().width,world.scene().height);
         if(move)walkDistance=com.badlogic.gdx.math.Vector2.dst(beforeX,beforeY,player.getX(),player.getY());
         world.update(delta,session,player);sync();
@@ -183,7 +208,7 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void saveNow(){try{saves.save(session,player.getX(),player.getY(),player.facing(),catalog);pauseMenu("Đã lưu tiến độ.\n"+SaveMenu.summary(saves.load(),content));}catch(RuntimeException e){pauseMenu(e.getMessage());}}
     public void error(String message){paused=true;pauseMenu(message);sync();}
-    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);panel.resize(w,h);if(w>0&&h>0)fadeViewport.update(w,h,true);}
+    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);panel.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
     @Override public void pause(){pausePlay();}
     @Override public void hide(){
         InputProcessor processor = Gdx.input.getInputProcessor();

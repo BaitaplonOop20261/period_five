@@ -6,7 +6,7 @@ Game phiêu lưu pixel 2D / Visual Novel viết bằng Java 21 và libGDX, chạ
 
 Lobby đầu game dùng nền trường học lúc hoàng hôn, logo bên trên và menu bên trái: **Chơi / Chơi tiếp → Cài đặt → Hướng dẫn → Thoát**. Chưa có bản chính và backup thì hiện Chơi; có một trong hai thì chỉ hiện Chơi tiếp. Chơi tiếp xác nhận rồi tải bản chính nếu file tồn tại; chỉ khi không có bản chính mới hỏi tải backup. Không có màn chọn giữa hai bản và không tự dùng backup khi bản chính lỗi. Lobby dùng canvas 960×540; màn chơi, thoại và pause giữ viewport riêng. Xem [asset và bố cục lobby](ASSET_SPEC/15_MAIN_MENU_LOBBY_2026-11-06.md).
 
-Menu tạm dừng chỉ có tiếp tục, lưu, hướng dẫn, âm thanh và về menu; không tải hoặc quản lý bản lưu trong lúc chơi. Cài đặt ở màn hình chờ có **Bản lưu** để xem thông tin và xóa riêng bản chính/backup, luôn hỏi xác nhận. Mục **Khôi phục backup** hỏi xác nhận rồi mở lượt chơi từ backup; không có backup thì mục này bị vô hiệu. Muốn bắt đầu lượt mới, xóa cả hai bản trong Cài đặt. Esc quay lại từng cấp; Hủy được chọn mặc định trong các hộp xác nhận.
+Menu tạm dừng chỉ có tiếp tục, lưu, hướng dẫn, âm thanh và về menu; không tải hoặc quản lý bản lưu trong lúc chơi. Cài đặt ở màn hình chờ có **Bản lưu** để xem thông tin và xóa riêng bản chính/backup, luôn hỏi xác nhận. Mục **Khôi phục backup** hỏi xác nhận rồi mở lượt chơi từ backup; không có backup thì mục này bị vô hiệu. Màn hình chính có Chơi tiếp khi có bản lưu và luôn có Chơi mới. Chơi mới giữ bản lưu cũ cho đến khi người chơi xác nhận lưu đè. Esc quay lại từng cấp; Hủy được chọn mặc định trong các hộp xác nhận.
 
 Lưu thủ công dùng **một slot + một backup** tại `%LOCALAPPDATA%/Room304/saves/room304.json` trên Windows (fallback: `~/.room304/saves/room304.json`). Vị trí không phụ thuộc working directory; backup tên `room304.backup.json`. Chỉ lưu khi khám phá sau cảnh đầu; nút Lưu bị vô hiệu và có giải thích khi đang đọc thoại, ghi chú hoặc chạy cảnh. Bản lưu giữ tiến độ, phòng, tọa độ, hướng nhìn, mã lượt chơi, thời điểm và mục tiêu. Không có autosave hoặc lưu giữa hội thoại.
 
@@ -20,7 +20,9 @@ Thùng thiết bị nằm bên phải bục giảng, sát tường dưới bản
 
 Các bản bố trí 320×240 trước đây vẫn được lưu trong lịch sử Git và tài liệu tham khảo. Tọa độ, collision, spawn và vùng tương tác hiện tại lấy từ config/story-world.json; không áp lại tọa độ cũ vào nền hiện tại.
 
-Camera mặc định bám theo Linh trong cả bốn khu vực với khung nhìn 480×360 và dừng tại mép bản đồ. Mỗi scene trong story-world.json bật "followCamera": true; HUD và hội thoại giữ canvas 640×480 riêng, cố định trên màn hình.
+Hành lang tầng ba và sảnh tầng trệt dùng camera cuộn ngang khi Linh đến gần mép màn hình. Nhân vật ở hai khu vực hiển thị lớn 1,5 lần; tốc độ đi ở hành lang tăng 15%. Kiến trúc tầng trệt thu nhỏ 15% và bổ sung sàn phía trước. HUD neo góc trên trái, nền tối và minigame phủ toàn cửa sổ; khung hội thoại giữ canvas 640×480 căn giữa.
+
+Vòng lặp hành lang dùng minigame phấn trên tay vịn, sau đó xuống sảnh tầng trệt để gặp bà Năm tại phòng bảo vệ. Điện thoại hiển thị tin nhắn trong hai khung nội dung trên hình vỏ điện thoại.
 
 ## Điều khiển luồng chính
 

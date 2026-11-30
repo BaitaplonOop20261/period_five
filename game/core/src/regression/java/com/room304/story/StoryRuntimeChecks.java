@@ -112,7 +112,7 @@ public final class StoryRuntimeChecks {
         if (!automatic) session.advance();
     }
     private static void checkOptionalRoutes() {
-        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);s.interact("stairs");drain(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");s.interact("guard.wall");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
+        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
         go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE01");choice(s,"C5-01-CHOICE01");choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE06");
         go(s,RoomId.ROOM_304);s.interact("desk");drain(s);assert s.block().equals("MISSING");choice(s,"C6-01-CHOICE01");
@@ -147,7 +147,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkRemainingBlocks(Path fixtures,Path assets,AssetCatalog assetsCatalog) throws Exception {
-        StorySession photo=newGame();photo.interact("desk");drain(photo);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);photo.interact("door.hall");photo.interact("stairs");drain(photo);photo.interact("duc");drain(photo);choice(photo,"C2-02-CHOICE03");photo.interact("board");drain(photo);
+        StorySession photo=newGame();photo.interact("desk");drain(photo);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);photo.interact("door.hall");verifyLoop(photo);photo.interact("duc");drain(photo);choice(photo,"C2-02-CHOICE03");traceWall(photo);photo.interact("board");drain(photo);
         StorySession owned=investigate(false,false);owned.interact("crate");drain(owned);owned.interact("duc");drain(owned);choice(owned,"CHO-DUC-FAMILY");assert owned.state().has(Item.CASSETTE)&&!owned.state().knows(Clue.CASSETTE_CONTENT);
         // Source always places DUC at 304 for the first tape/power check. These ALONE
         // variants are defensive authored branches; exercise them with an absent-NPC config.
@@ -178,6 +178,25 @@ public final class StoryRuntimeChecks {
             com.badlogic.gdx.utils.Json json=new com.badlogic.gdx.utils.Json();SaveStore.Data outside=json.fromJson(SaveStore.Data.class,original);outside.x=99999;Files.writeString(file,json.toJson(outside));try{store.load(world);throw new AssertionError("Outside save accepted");}catch(IllegalArgumentException expected){}
         }finally{Files.deleteIfExists(file);Files.deleteIfExists(store.backupPath());Files.deleteIfExists(folder);}
     }
+    static void verifyLoop(StorySession s) {
+        assert s.present("duc");
+        s.interact("duc");
+        assert "DUC-WAITING".equals(s.block());
+        drain(s);
+        assert !s.state().reached(Event.DUC_MET);
+        s.interact("stairs");drain(s);
+        assert !s.state().reached(Event.CHALK_MARK);
+        s.interact("stairs");drain(s);choice(s,"MARK-RIGHT");
+        s.interact("stairs");drain(s);
+        assert !s.state().reached(Event.LOOP_CONFIRMED);
+        s.interact("chalk.right");drain(s);
+        assert s.state().reached(Event.LOOP_CONFIRMED);
+    }
+    static void traceWall(StorySession s) {
+        s.interact("rail.trace");drain(s);choice(s,"TRACE-DOWN");
+        assert !s.state().reached(Event.GUARD_DOOR_REVEALED);
+        choice(s,"TRACE-UP");choice(s,"TRACE-ACROSS");choice(s,"TRACE-DOWN");
+    }
     public static void drain(StorySession s) {
         for(int i=0;i<3000 && s.dialogue().isActive();i++) {
             if(content.blockIds().contains(s.block()))visited.add(s.block());
@@ -195,7 +214,7 @@ public final class StoryRuntimeChecks {
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
     public static StorySession toDecision() {
-        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");s.interact("stairs");drain(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");s.interact("guard.wall");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
     }
     public static StorySession investigate(boolean photo,boolean family) {
         StorySession s=toDecision();choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");assert s.canSave();
