@@ -85,6 +85,36 @@
       "required": false
     },
     {
+      "id": "sfx.rollcall.bell",
+      "path": "audio/sfx/roll_call_bell.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.chair",
+      "path": "audio/sfx/sfx_chair.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.siren",
+      "path": "audio/sfx/sfx_siren.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.paper",
+      "path": "audio/sfx/sfx_paper.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.phone",
+      "path": "audio/sfx/sfx_phone.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",

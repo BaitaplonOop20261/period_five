@@ -50,6 +50,8 @@ public final class StoryWorldView implements Disposable {
     private final Map<String,Float> poseTimes=new HashMap<>();
     private String visualBlock,lastVisualLine,effect,effectAsset,recordAsset,chairAsset;
     private boolean recording,chairShift;
+    private float ngaFocus;
+    private static final float NGA_FOCUS_ZOOM=.68f;
     public StoryWorldView(GameAssets assets,SceneCatalog catalog,StoryContent content,BitmapFont font) {
         this.assets=assets;this.catalog=catalog;this.content=content;this.font=font;
         try{objectiveHud=new ObjectiveHud();
@@ -137,7 +139,12 @@ public final class StoryWorldView implements Disposable {
     private boolean canStand(SceneCatalog.Scene s,float x,float y) {return catalog.canStand(s,x,y);}
     public boolean canStand(float x,float y) {return canStand(scene,x,y);}
     public void update(float delta,StorySession session,Player player) {
-        time+=delta;updateVisuals(session);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
+        time+=delta;updateVisuals(session);
+        // Roll-call close-up: ease toward Nga while she is shown, ease back once she disappears.
+        float focusTarget=ngaRollCallVisible(session)?1f:0f;
+        float focusStep=Math.max(0,delta)*(focusTarget>ngaFocus?.55f:.6f);
+        ngaFocus=focusTarget>ngaFocus?Math.min(focusTarget,ngaFocus+focusStep):Math.max(focusTarget,ngaFocus-focusStep);
+        List<RoomInteractionSystem.Target> targets=new ArrayList<>();
         for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
         for(String id:session.visibleNpcs()) if(!id.equals("nga") && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
             SceneCatalog.Point p=catalog.npcPosition(session.state(),id);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
@@ -168,6 +175,7 @@ public final class StoryWorldView implements Disposable {
             viewHeight = scene.height;
             viewWidth = Math.min(scene.width, viewHeight * screenWidth / screenHeight);
         }
+        camera.zoom = 1f;
         viewport.setWorldSize(viewWidth, viewHeight);
         viewport.update(screenWidth, screenHeight, false);
         if (hallway || session.state().room() == RoomId.GROUND_FLOOR) {
@@ -181,6 +189,7 @@ public final class StoryWorldView implements Disposable {
             camera.position.set(scene.width / 2f, scene.height - viewHeight / 2f, 0);
             camera.update();
         }
+        applyNgaFocus(session, player, viewWidth, viewHeight);
         shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
         boolean cold=session.state().phenomenon()==Phenomenon.ACTIVE || (session.block()!=null && session.block().startsWith("C1-04-HAUNT"));
         shapes.begin(ShapeRenderer.ShapeType.Filled);shapes.setColor(cold?new Color(.08f,.12f,.16f,1):new Color(.18f,.17f,.13f,1));shapes.rect(0,0,scene.width,scene.height);
@@ -376,6 +385,38 @@ public final class StoryWorldView implements Disposable {
         if(a.anchor()!=null){SceneCatalog.Point start=anchor(a.anchor(),fw);p.x=start.x;p.y=start.y;}p.x+=a.dx();p.y+=a.dy();
         if(a.to()!=null){SceneCatalog.Point end=anchor(a.to(),fw);float t=Math.min(1,(time-poseTimes.get(id))/a.seconds());p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
         return p;
+    }
+    /** True while Nga is visibly shown during a roll-call scene (call → answer → leaving). */
+    private boolean ngaRollCallVisible(StorySession session){
+        String block=session.block();
+        if(block==null || scene==null || !scene.id.equals("ROOM_304")) return false;
+        boolean rollCall=block.startsWith("C1-04-HAUNT")||block.startsWith("C6-01")||block.startsWith("A-01")
+            ||block.equals("FINAL")||block.equals("CONFIRM-C");
+        if(!rollCall) return false;
+        StoryVisuals.Actor a=poses.get("nga");
+        if(a!=null) return !a.hidden() && a.alpha()>0.01f;
+        return session.visibleNpcs().contains("nga");
+    }
+    private void applyNgaFocus(StorySession session,Player player,float viewWidth,float viewHeight){
+        camera.zoom=1f;
+        if(!scene.id.equals("ROOM_304")) ngaFocus=0f;
+        if(ngaFocus<=0f){camera.update();return;}
+        float t=ngaFocus*ngaFocus*(3-2*ngaFocus); // smoothstep
+        var npc=catalog.npc("nga");
+        SceneCatalog.Point p=actorPosition("nga",session,player);
+        float scale=actorScale();
+        float spriteHeight=npc.canvasHeight*npc.scale*scale;
+        float cx=p.x+npc.footWidth/2f;
+        float cy=p.y+spriteHeight*(.5f-npc.anchorY);
+        float zoom=MathUtils.lerp(1f,NGA_FOCUS_ZOOM,t);
+        float halfW=viewWidth*zoom/2f,halfH=viewHeight*zoom/2f;
+        // Keep Nga in the upper part of the frame so the dialogue box does not cover her.
+        float targetY=cy-viewHeight*zoom*.14f;
+        float tx=scene.width<=halfW*2?scene.width/2f:MathUtils.clamp(cx,halfW,scene.width-halfW);
+        float ty=scene.height<=halfH*2?scene.height/2f:MathUtils.clamp(targetY,halfH,scene.height-halfH);
+        camera.zoom=zoom;
+        camera.position.set(MathUtils.lerp(camera.position.x,tx,t),MathUtils.lerp(camera.position.y,ty,t),0);
+        camera.update();
     }
     private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
     private void drawActor(String id,StorySession session,Player player){

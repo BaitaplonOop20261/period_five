@@ -14,7 +14,7 @@ import java.util.function.Function;
 
 /** Optional clips; per-instance sound handles, never shared Sound.stop/pause/dispose. */
 public final class StoryAudio implements Disposable {
-    private record Binding(String asset,String channel,boolean loop,boolean decorative) {}
+    private record Binding(String asset,String channel,boolean loop,boolean decorative,boolean hold) {}
     private record Playing(Sound sound,long id,Binding binding) {}
     private final AudioSettings settings;
     private final Function<String,Sound> sounds;
@@ -22,6 +22,8 @@ public final class StoryAudio implements Disposable {
     private final Map<String,List<Binding>> bindings=new HashMap<>();
     private final Map<String,String> ambience=new HashMap<>();
     private final List<Playing> clips=new ArrayList<>();
+    /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
+    private final List<Playing> held=new ArrayList<>();
     private String currentLine,currentAmbience,stepAsset;
     private float stepDistance,travel,duck=1;
     private Sound step;private long stepId=-1;
@@ -39,7 +41,8 @@ public final class StoryAudio implements Disposable {
                 String cue=v.getString("cue"),asset=v.getString("asset"),channel=v.getString("channel");type(assets,asset,"sound");
                 boolean decorative=v.getBoolean("decorative",false);if(!Set.of("voice","fx").contains(channel)||!content.hasLine(cue)||(decorative&&!channel.equals("fx")))throw new IllegalArgumentException("Invalid audio binding "+cue);
                 List<Binding> values=bindings.computeIfAbsent(cue,k->new ArrayList<>());if(values.stream().anyMatch(b->b.asset().equals(asset)))throw new IllegalArgumentException("Duplicate audio binding "+cue+"/"+asset);
-                values.add(new Binding(asset,channel,v.getBoolean("loop",false),decorative));
+                boolean hold=v.getBoolean("hold",false);if(hold&&v.getBoolean("loop",false))throw new IllegalArgumentException("Held audio cannot loop "+cue);
+                values.add(new Binding(asset,channel,v.getBoolean("loop",false),decorative,hold));
             }
             JsonValue steps=data.get("footsteps");if(steps!=null){stepAsset=steps.getString("asset");type(assets,stepAsset,"sound");stepDistance=steps.getFloat("distance");if(!Float.isFinite(stepDistance)||stepDistance<=0)throw new IllegalArgumentException("Invalid footstep distance");}
         }catch(RuntimeException e){throw new IllegalArgumentException("Invalid story audio "+config.path()+": "+e.getMessage(),e);}
@@ -58,9 +61,11 @@ public final class StoryAudio implements Disposable {
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
         if(!paused&&!Objects.equals(line,currentLine)){
             stopClips();currentLine=line;
-            for(Binding b:bindings.getOrDefault(line,List.of())){Sound sound=sounds.apply(b.asset());if(sound!=null){long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)clips.add(new Playing(sound,id,b));}}
+            for(Binding b:bindings.getOrDefault(line,List.of())){Sound sound=sounds.apply(b.asset());if(sound!=null){
+                if(b.hold())stopHeld();
+                long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
-        for(Playing p:clips){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
+        for(List<Playing> list:List.of(clips,held))for(Playing p:list){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
         if(stepAsset!=null){
             if(!paused&&session.exploring()&&distance>0){travel+=distance;if(travel>=stepDistance){travel%=stepDistance;if(step!=null&&stepId>=0)step.stop(stepId);step=sounds.apply(stepAsset);stepId=step==null?-1:step.play(settings.level("fx")*(.4f+(duck-.25f)*.8f));}}
             else if(!paused){travel=0;if(step!=null&&stepId>=0){step.stop(stepId);stepId=-1;}}
@@ -69,5 +74,6 @@ public final class StoryAudio implements Disposable {
         wasPaused=paused;
     }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
-    @Override public void dispose(){if(music!=null)music.stop();stopClips();if(step!=null&&stepId>=0)step.stop(stepId);}
+    private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
+    @Override public void dispose(){if(music!=null)music.stop();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
 }
