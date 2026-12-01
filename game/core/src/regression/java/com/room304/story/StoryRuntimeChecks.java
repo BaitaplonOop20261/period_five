@@ -31,6 +31,7 @@ public final class StoryRuntimeChecks {
         checkMissingAndPermutations();
         checkRemainingBlocks(fixtures,assets,catalog);
         checkInvalidSnapshots();
+        checkGuardRoomGeometry();
         checkSaves(fixtures);
         SaveChecks.run(fixtures);
         Path endingsFolder = Files.createTempDirectory(fixtures, "ending-history-");
@@ -294,6 +295,27 @@ public final class StoryRuntimeChecks {
         GameState falseExit=new GameState();falseExit.events.add(Event.OUTSIDE_ALL);falseExit.npcStage=NpcStage.EXIT_B;rejectSnapshot(falseExit);
     }
     private static void rejectSnapshot(GameState state) {try{ProgressSnapshot.decode(ProgressSnapshot.encode(state),"invalid fixture");throw new AssertionError("Inconsistent snapshot accepted");}catch(IllegalArgumentException expected){}}
+    private static void checkGuardRoomGeometry() {
+        var room = world.scene(RoomId.GUARD_ROOM);
+        assert !world.canStand(room, 12, 200) : "Guard room west wall";
+        assert !world.canStand(room, 610, 200) : "Guard room east wall";
+        assert !world.canStand(room, 310, 12) : "Former guard-room exit";
+        assert !world.canStand(room, 200, 390) && !world.canStand(room, 420, 390) : "Guard room north wall";
+        assert world.canStand(room, 305, 380) && !world.canStand(room, 305, 405) : "North doorway threshold";
+        var door = room.object("door.hall");
+        assert door.bounds().contains(315, 380) && !door.bounds().contains(315, 25);
+        assert door.target.equals("GROUND_FLOOR") && door.spawn.equals("guard");
+
+        var state = new GameState();
+        state.enteredRoom(RoomId.GUARD_ROOM);
+        var saved = new SaveStore.Loaded(state, 310, 12, "down");
+        var resolved = SaveStore.resolvePosition(saved, world);
+        var entry = room.spawn("entry");
+        assert resolved.x() == entry.x && resolved.y() == entry.y;
+        assert resolved.state() == saved.state() && resolved.playthroughId().equals(saved.playthroughId());
+        var onFloor = new SaveStore.Loaded(state, 310, 120, "up");
+        assert SaveStore.resolvePosition(onFloor, world) == onFloor;
+    }
     private static void checkSaves(Path fixtures) throws Exception {
         Path folder=Files.createTempDirectory(fixtures,"save-check-");Path file=folder.resolve("slot.json");SaveStore store=new SaveStore(file);
         try {

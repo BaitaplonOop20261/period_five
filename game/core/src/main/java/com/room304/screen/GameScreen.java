@@ -52,7 +52,11 @@ public final class GameScreen extends ScreenAdapter {
         session=new StorySession(content,catalog,state,this::movePlayer,id -> {},saves::hasCompletedRequiredEndings);
         if(saved!=null){ProgressSnapshot.validateForResume(state);session.restorePlaythroughId(saved.playthroughId());}
         if(saved==null) session.start(skipOpening);
-        else {if(!world.canStand(saved.x(),saved.y())) throw new IllegalArgumentException("Bản đồ hiện tại không chấp nhận vị trí trong save.");player.setPosition(saved.x(),saved.y());player.restoreFacing(saved.facing());if(world.walls(session).stream().anyMatch(w->w.getBounds().overlaps(player.getBounds())))throw new IllegalArgumentException("Vị trí trong save bị NPC hoặc vật cản chặn.");}
+        else {
+            SaveStore.Loaded position = SaveStore.resolvePosition(saved, catalog);
+            player.setPosition(position.x(), position.y());
+            player.restoreFacing(position.facing());
+        }
         sound=new StoryAudio(assets,audio,content);world.update(0,session,player);sync();input.capture(Gdx.input);input.modeChanged();
         }catch(RuntimeException e){dispose();throw e;}
     }
