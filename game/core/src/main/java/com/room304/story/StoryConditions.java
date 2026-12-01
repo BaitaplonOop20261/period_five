@@ -22,17 +22,22 @@ public final class StoryConditions {
         return s.ending() == Ending.NONE && s.requestedEnding() == Ending.NONE && s.room() == RoomId.ROOM_304
             && s.book() == BookLocation.CARRIED && canRetreat(s) && fullReady(s);
     }
-    public static boolean canChooseA(GameState s) {
+    public static boolean canChooseFinalEnding(GameState s) {
         return s.ending() == Ending.NONE && s.requestedEnding() == Ending.NONE && s.room() == RoomId.ROOM_304
             && s.book() == BookLocation.FINAL_TABLE && s.reached(Event.FINAL_PREPARED) && fullReady(s);
+    }
+    public static boolean canRequestB(GameState s) {
+        if (s.reached(Event.INVESTIGATION_STARTED)) return canChooseFinalEnding(s);
+        return canRetreat(s) && s.requestedEnding() == Ending.NONE
+            && s.book() == BookLocation.LOCKED_CABINET && s.cabinetLocked();
     }
     public static boolean canFinishA(GameState s) {
         return s.ending() == Ending.NONE && s.requestedEnding() == Ending.A && fullReady(s)
             && s.reached(Event.FINAL_PREPARED) && s.reached(Event.RESOLVED) && s.reached(Event.OUTSIDE_ALL)
-            && s.room() == RoomId.GUARD_ROOM && s.book() == BookLocation.CARRIED;
+            && (s.room() == RoomId.GROUND_FLOOR || s.room() == RoomId.GUARD_ROOM) && s.book() == BookLocation.CARRIED;
     }
     public static boolean canFinishB(GameState s) {
         return canRetreat(s) && s.requestedEnding() == Ending.B && s.reached(Event.OUTSIDE_ALL)
-            && s.room() == RoomId.GUARD_ROOM && s.book() == BookLocation.LOCKED_CABINET && s.cabinetLocked();
+            && (s.room() == RoomId.GROUND_FLOOR || s.room() == RoomId.GUARD_ROOM) && s.book() == BookLocation.LOCKED_CABINET && s.cabinetLocked();
     }
 }

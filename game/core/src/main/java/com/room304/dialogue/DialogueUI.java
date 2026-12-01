@@ -41,6 +41,13 @@ public final class DialogueUI implements Disposable {
     private final Image avatarFrame;
     private final Image portrait = new Image();
     private final Image divider;
+    private final Table phone = new Table();
+    private final Label phoneSender;
+    private final Label phoneStatus;
+    private final Image[] messageBubbles = new Image[2];
+    private final Label[] messageLabels = new Label[2];
+    private boolean phoneMode;
+    private final com.badlogic.gdx.math.Matrix4 screenProjection = new com.badlogic.gdx.math.Matrix4();
     private final Table nameplate = new Table();
     private final Label name;
     private final Label text;
@@ -79,6 +86,7 @@ public final class DialogueUI implements Disposable {
         background.setScaling(Scaling.fill);
         Container<Image> backgroundClip = new Container<>(background).fill();
         backgroundClip.setClip(true);
+        backgroundClip.setName("dialogue-background");
         backgroundClip.setBounds(0, 0, layout.width, layout.height);
         backgroundClip.setTouchable(Touchable.disabled);
         root.addActor(backgroundClip);
@@ -100,6 +108,30 @@ public final class DialogueUI implements Disposable {
         inspectionTitle.setTouchable(Touchable.disabled);
         inspectionTitle.setVisible(false);
         root.addActor(inspectionTitle);
+
+        phone.setName("message-phone");
+        phone.setBackground(assets.texture("ui.phone.shell"));
+        phone.setTouchable(Touchable.disabled);
+        phone.setVisible(false);
+        root.addActor(phone);
+        for (int i=0;i<2;i++) {
+            messageBubbles[i]=phoneShape(new Color(.19f,.23f,.25f,1));
+            messageLabels[i]=new Label("",new Label.LabelStyle(assets.font,new Color(.94f,.92f,.87f,1)));
+            messageLabels[i].setName("phone-message-"+i);
+            UiFont.scale(messageLabels[i],.8f);
+            messageLabels[i].setWrap(true);
+            messageLabels[i].setAlignment(Align.topLeft);
+            messageLabels[i].setTouchable(Touchable.disabled);
+            phone.addActor(messageLabels[i]);
+        }
+        phoneSender = new Label("Thầy Hùng",new Label.LabelStyle(assets.font,new Color(.96f,.94f,.90f,1)));
+        phoneSender.setName("message-sender");
+        phoneSender.setTouchable(Touchable.disabled);
+        phone.addActor(phoneSender);
+        phoneStatus = new Label("Tin nhắn",new Label.LabelStyle(assets.font,new Color(.64f,.69f,.74f,1)));
+        UiFont.scale(phoneStatus,.65f);
+        phoneStatus.setTouchable(Touchable.disabled);
+        phone.addActor(phoneStatus);
 
         Image frame = new Image(com.room304.assets.GameAssets.skinDrawable(skin,"dialogue-frame",assets.frame));
         frame.setName("dialogue-frame");
@@ -175,8 +207,16 @@ public final class DialogueUI implements Disposable {
         root.addActor(hud);
     }
 
+    private Image phoneShape(Color color) {
+        Image image=new Image(assets.rounded(color));
+        image.setTouchable(Touchable.disabled);
+        phone.addActor(image);
+        return image;
+    }
+
     private float textHeight() { return assets.font.getLineHeight() * layout.textRows; }
     private float frameTop() { return layout.textBottom + textHeight() + layout.nameGap; }
+    public float worldClearance() { return (frameTop() + layout.nameplateHeight / 2) / layout.height; }
 
     /** Synchronize only in update; textures and labels are untouched in draw(). */
     public void present(DialogueController controller) {
@@ -195,8 +235,12 @@ public final class DialogueUI implements Disposable {
             inspectionReference=inspectionAsset;
             inspection.setDrawable(assets.texture(inspectionAsset));
         }
-        boolean inspecting=inspection.getDrawable()!=null;
-        dim.setColor(.02f,.025f,.04f,inspecting?.78f:layout.dimAlpha);
+        phoneMode = "document.msg".equals(documentBackground) || "document.msg".equals(inspectionAsset);
+        phone.setVisible(phoneMode);
+        dim.setVisible(false);
+        root.findActor("dialogue-frame").setVisible(!phoneMode);
+        boolean inspecting=!phoneMode && inspection.getDrawable()!=null;
+        dim.setColor(.02f,.025f,.04f,phoneMode?.86f:inspecting?.78f:layout.dimAlpha);
         inspectionTitle.setText(inspecting?escape(objectName==null?"Đồ vật":objectName):"");
         inspectionTitle.setVisible(inspecting);
         layoutInspection();
@@ -210,7 +254,7 @@ public final class DialogueUI implements Disposable {
         TextureRegionDrawable backgroundTexture = assets.texture(path==null?documentBackground:path);
         background.setScaling(documentBackground!=null?Scaling.fit:Scaling.fill);
         background.setDrawable(backgroundTexture);
-        background.setVisible(!inspecting && backgroundTexture != null);
+        background.setVisible(!phoneMode && !inspecting && backgroundTexture != null);
         DialogueSpeaker speaker = conversation.getSpeaker(line.getSpeakerId());
         String portraitPath = controller.getSpeakerPortraitTexturePath();
         TextureRegionDrawable portraitTexture = assets.texture(portraitPath);
@@ -218,7 +262,7 @@ public final class DialogueUI implements Disposable {
         if (usePlaceholder) portraitTexture = assets.texture(layout.fallbackPortrait);
         portrait.setDrawable(portraitTexture);
         boolean isCompact = layout.width <= 640;
-        boolean showPortrait = !inspecting && portraitTexture != null;
+        boolean showPortrait = !phoneMode && !inspecting && portraitTexture != null;
         portrait.setVisible(showPortrait);
         avatarFrame.setVisible(isCompact && showPortrait);
         placeholder.setVisible(!isCompact && !inspecting && !layout.fallbackPortrait.isBlank() && (usePlaceholder || assets.sameTextureReference(layout.fallbackPortrait, portraitPath)));
@@ -258,10 +302,45 @@ public final class DialogueUI implements Disposable {
             : layout.textLeft - 8;
         nameplate.setBounds(nameX, frameTop() - layout.nameplateHeight / 2, nameW, layout.nameplateHeight);
         nameplate.setVisible(!name.getText().toString().isBlank());
+        hud.setPosition(0,0);
+        enter.setVisible(!phoneMode);
+        hint.setVisible(!phoneMode);
+        text.setVisible(!phoneMode);
+        if (phoneMode) {
+            float phoneWidth = Math.min(332, layout.width-32);
+            float left = (layout.width-phoneWidth)/2;
+            float phoneHeight = layout.height-24;
+            phone.setBounds(left,12,phoneWidth,phoneHeight);
+            phoneStatus.setBounds(40,phoneHeight-105,phoneWidth-80,18);
+            phoneSender.setBounds(40,phoneHeight-80,phoneWidth-80,26);
+            textX=left+50;
+            textW=phoneWidth-100;
+            text.setBounds(textX,95,textW,phoneHeight-194);
+            divider.setBounds(left+34,12+phoneHeight-87,phoneWidth-68,1);
+            nameplate.setVisible(false);
+            placeholder.setVisible(false);
+            String[] messages=line.getText().split("\n\n",2);
+            float top=phoneHeight-118;
+            for (int i=0;i<messageLabels.length;i++) {
+                Label message=messageLabels[i];
+                message.setText(i<messages.length ? escape(messages[i]) : "");
+                message.setWidth(textW);
+                float height=message.getPrefHeight();
+                message.setBounds(50,top-height-10,textW,height);
+                messageBubbles[i].setBounds(40,top-height-20,phoneWidth-80,height+20);
+                message.setVisible(i<messages.length);
+                messageBubbles[i].setVisible(i<messages.length);
+                top-=height+32;
+            }
+            var controls=hud.findActor("dialogue-controls");
+            hud.setPosition(left+(phoneWidth-controls.getWidth())/2-controls.getX(),70-controls.getY());
+        }
         paginate(Normalizer.normalize(line.getText(), Normalizer.Form.NFC).replace("↑ / ↓","Lên / xuống"), textW);
+        if (phoneMode) {pages.clear();pages.add(line.getText());}
         buildChoices();
         pageIndex = 0;
         startPage();
+        if (phoneMode) {revealedCharacters=characterEnds.length;refreshText();}
     }
 
     // Split long text at word boundaries, with character-safe fallback for a very long word.
@@ -276,7 +355,7 @@ public final class DialogueUI implements Disposable {
                 int end = remaining.offsetByCodePoints(0, middle);
                 measure.setText(assets.font, escape(remaining.substring(0, end)), Color.WHITE,
                     wrapWidth, Align.left, true);
-                if (measure.height <= textHeight()) { fits = middle; low = middle + 1; }
+                if (measure.height <= text.getHeight()) { fits = middle; low = middle + 1; }
                 else high = middle - 1;
             }
             int end = remaining.offsetByCodePoints(0, fits);
@@ -329,6 +408,7 @@ public final class DialogueUI implements Disposable {
     }
 
     private void layoutInspection() {
+        if (phoneMode) {inspection.setVisible(false);inspectionTitle.setVisible(false);return;}
         float bottom=frameTop()+layout.nameplateHeight/2+12;
         if(choicePane.isVisible()) bottom=Math.max(bottom,choicePane.getTop()+12);
         float height=layout.height-72-bottom;
@@ -412,6 +492,7 @@ public final class DialogueUI implements Disposable {
         background.setDrawable(null);portrait.setDrawable(null);inspection.setDrawable(null);
         avatarFrame.setVisible(false);portrait.setVisible(false);
         inspection.setVisible(false);inspectionTitle.setVisible(false);inspectionReference=null;
+        phone.setVisible(false);phoneMode=false;
     }
     private void hide() {
         if (conversation == null) return;
@@ -426,6 +507,18 @@ public final class DialogueUI implements Disposable {
     }
     public void draw() {
         if (conversation == null) return;
+        {
+            int width=com.badlogic.gdx.Gdx.graphics.getBackBufferWidth();
+            int height=com.badlogic.gdx.Gdx.graphics.getBackBufferHeight();
+            com.badlogic.gdx.Gdx.gl.glViewport(0,0,width,height);
+            var batch=stage.getBatch();
+            batch.setProjectionMatrix(screenProjection.setToOrtho2D(0,0,width,height));
+            batch.begin();
+            batch.setColor(dim.getColor());
+            assets.pixel.draw(batch,0,0,width,height);
+            batch.setColor(Color.WHITE);
+            batch.end();
+        }
         stage.getViewport().apply();
         stage.draw();
     }

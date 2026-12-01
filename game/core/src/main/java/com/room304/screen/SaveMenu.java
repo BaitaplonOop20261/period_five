@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 final class SaveMenu {
     private SaveMenu(){}
     static String summary(SaveStore.Loaded saved,StoryContent content){
-        String room=switch(saved.state().room()){case ROOM_304->"Phòng 304";case HALLWAY->"Hành lang";case CLASSROOM->"Lớp học";case GUARD_ROOM->"Phòng bảo vệ";};
+        String room=switch(saved.state().room()){case ROOM_304->"Phòng 304";case HALLWAY->"Hành lang";case CLASSROOM->"Lớp học";case GROUND_FLOOR->"Sảnh tầng trệt";case GUARD_ROOM->"Phòng bảo vệ";};
         String time=saved.savedAt()==0?"Bản lưu cũ":DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(saved.savedAt()));
         return room+" · "+time+(saved.objectiveId()==null?"":"\n"+content.text(saved.objectiveId()));
     }

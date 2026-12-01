@@ -159,6 +159,15 @@ public class Player implements Disposable {
         return name;
     }
 
+    private float movementSpeedMultiplier = 1f;
+
+    public void setMovementSpeedMultiplier(float multiplier) {
+        if (!Float.isFinite(multiplier) || multiplier <= 0f) {
+            throw new IllegalArgumentException("Invalid movement speed multiplier");
+        }
+        movementSpeedMultiplier = multiplier;
+    }
+
     public void update(float delta, float horizontal, float vertical, boolean sprinting,
                        List<Wall> walls, List<Furniture> furniture, List<Npc> npcs,
                        float worldWidth, float worldHeight) {
@@ -174,7 +183,7 @@ public class Player implements Disposable {
         float previousY = bounds.y;
         movement.set(horizontal, vertical);
         if (!movement.isZero()) {
-            movement.nor().scl(speed * (sprinting ? SPRINT_MULTIPLIER : 1f) * delta);
+            movement.nor().scl(speed * movementSpeedMultiplier * (sprinting ? SPRINT_MULTIPLIER : 1f) * delta);
 
             // Small swept steps prevent frame stalls from jumping past thin walls.
             int steps = Math.max(1, (int) Math.ceil(Math.max(Math.abs(movement.x), Math.abs(movement.y)) / (bounds.height / 2f)));
@@ -233,20 +242,24 @@ public class Player implements Disposable {
     }
 
     public void render(SpriteBatch batch) {
+        render(batch, 1f);
+    }
+
+    public void render(SpriteBatch batch, float scale) {
         TextureRegion frame = frame();
         if (frame == null) return;
 
         // Center the 192x192 sprite horizontally over the feet hitbox
-        float drawX = bounds.x + bounds.width/2f - getSpriteWidth()*anchorX;
-        float drawY = bounds.y - getSpriteHeight()*anchorY;
-        float drawWidth = getSpriteWidth();
+        float drawX = bounds.x + bounds.width/2f - (getSpriteWidth()*scale)*anchorX;
+        float drawY = bounds.y - (getSpriteHeight()*scale)*anchorY;
+        float drawWidth = (getSpriteWidth()*scale);
 
         if (flipX && configured.isEmpty()) {
             drawX += drawWidth;
             drawWidth = -drawWidth;
         }
 
-        batch.draw(frame, drawX, drawY, drawWidth, getSpriteHeight());
+        batch.draw(frame, drawX, drawY, drawWidth, (getSpriteHeight()*scale));
     }
 
     public void renderDebug(ShapeRenderer shapeRenderer) {

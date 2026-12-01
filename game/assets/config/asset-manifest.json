@@ -85,6 +85,36 @@
       "required": false
     },
     {
+      "id": "sfx.rollcall.bell",
+      "path": "audio/sfx/roll_call_bell.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.chair",
+      "path": "audio/sfx/sfx_chair.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.siren",
+      "path": "audio/sfx/sfx_siren.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.paper",
+      "path": "audio/sfx/sfx_paper.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.phone",
+      "path": "audio/sfx/sfx_phone.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",
@@ -300,12 +330,6 @@
       "path": "sprites/props/cabinet.png",
       "type": "texture",
       "required": false
-    },
-    {
-      "id": "prop.papers",
-      "path": "sprites/props/papers.png",
-      "type": "texture",
-      "required": true
     },
     {
       "id": "story.audio",
@@ -709,13 +733,6 @@
       "filter": "Nearest"
     },
     {
-      "id": "prop.cabinet_open",
-      "path": "sprites/props/cabinet_open.png",
-      "type": "texture",
-      "required": true,
-      "filter": "Nearest"
-    },
-    {
       "id": "prop.desk_empty",
       "path": "sprites/props/desk_empty.png",
       "type": "texture",
@@ -790,6 +807,61 @@
       "path": "documents/register_open.png",
       "type": "texture",
       "required": true,
+      "filter": "Linear"
+    },
+    {
+      "id": "document.register_revealed",
+      "path": "documents/register_revealed.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Linear"
+    },
+    {
+      "id": "map.story.ground_floor",
+      "path": "maps/ground_floor.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "map.tmx.ground_floor",
+      "path": "maps/ground_floor.tmx",
+      "type": "file",
+      "required": false
+    },
+    {
+      "id": "ui.phone.shell",
+      "path": "ui/phone_shell.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Linear"
+    },
+    {
+      "id": "ui.achievement.begin",
+      "path": "ui/achievements/begin.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.a",
+      "path": "ui/achievements/ending-a.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.b",
+      "path": "ui/achievements/ending-b.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.achievement.c",
+      "path": "ui/achievements/ending-c.png",
+      "type": "texture",
+      "required": false,
       "filter": "Nearest"
     }
   ]

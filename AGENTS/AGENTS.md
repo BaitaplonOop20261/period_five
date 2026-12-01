@@ -70,7 +70,11 @@ game/
 4. Tạo lớp và thư mục khi tính năng cần dùng. Tránh tạo hàng loạt khung rỗng hoặc thêm thư viện chỉ để chuẩn bị cho khả năng xa hơn.
 5. Kiểm tra phần vừa sửa, đọc lại diff và báo kết quả cụ thể. Tiếp tục các bước đã được người dùng giao, không xin lại xác nhận cho thao tác thông thường trong phạm vi đó.
 
-Giải thích những lựa chọn ảnh hưởng việc ghép code bằng ngôn ngữ dễ hiểu. Nếu thiếu thông tin, tiếp tục phần độc lập và hỏi đúng điểm còn thiếu; không tự đổi cốt truyện hoặc mở rộng phạm vi để lấp chỗ trống.
+Giải thích những lựa chọn ảnh hưởng việc ghép code bằng ngôn ngữ dễ hiểu.
+
+- Khi câu hỏi hoặc yêu cầu còn mơ hồ, hỏi lại người dùng đúng điểm chưa rõ. Nếu câu trả lời vẫn có thể hiểu theo nhiều cách, tiếp tục hỏi cho đến khi hiểu người dùng muốn gì rồi mới trả lời hoặc thực hiện phần đó.
+- Khi tạo mới hoặc vẽ lại bản đồ hay hình nền, gửi ảnh mẫu để người dùng góp ý trước khi tích hợp. Dùng lại mẫu đã duyệt và làm theo chỉ dẫn nếu người dùng yêu cầu áp dụng ngay hoặc bỏ qua bước tạo ảnh.
+- Khi trao đổi về ý tưởng gameplay, minigame hoặc cốt truyện, mặc định mô tả ngắn bằng lời: người chơi làm gì, game phản hồi ra sao và chuyện gì xảy ra tiếp theo. Chỉ tạo ảnh minh họa khi người dùng yêu cầu rõ. Khi người dùng yêu cầu làm thử và lối chơi đã rõ, triển khai bản chơi được ngay để họ trải nghiệm rồi góp ý. Quy tắc duyệt ảnh bản đồ hoặc hình nền chỉ áp dụng nếu thực sự cần tạo hoặc vẽ lại các tài nguyên đó.
 
 ## 5. Ranh giới giữa các lớp
 
@@ -148,3 +152,5 @@ Khi bàn giao, nói rõ **đã sửa gì, đã kiểm tra gì, kết quả và p
 **Yêu cầu:** “Thêm chức năng nhặt ảnh lớp để nhận manh mối.”
 
 Đọc cảnh tương ứng và phần trạng thái trong SDD → kiểm tra hệ thống tương tác hiện có → thêm đối tượng/ID ảnh và xử lý ở `StoryDirector` → chỉ ghi `CLASS_PHOTO` sau khi đọc xong → kiểm tra giữ E, xem lại ảnh và đổi phòng. Báo những file đã sửa và kết quả chơi thử. Nếu tương tác/hội thoại chưa có, chỉ ra phần nền cần triển khai trước và thực hiện trong phạm vi công việc đã thống nhất.
+
+- Khi sửa một đoạn cốt truyện, ưu tiên kiểm thử từ điểm vào gần nhất đến khi đoạn vừa sửa kết thúc và người chơi đi tiếp được. Chỉ mở rộng kiểm thử nếu thay đổi ảnh hưởng đến nhánh khác hoặc cơ chế dùng chung.
