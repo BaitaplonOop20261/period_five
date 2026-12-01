@@ -177,7 +177,9 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void update(float delta) {
         if (mode == Mode.CHALK) {
+            String previousBlock=session.block();
             chalk.update(session,fadeViewport,input.horizontal(),input.vertical(),input.pressed(Input.Keys.E)||input.pressed(Input.Keys.ENTER),delta);
+            if(!previousBlock.equals(session.block()))sound.playEffect("sfx.chalk");
             sync();return;
         }
         if (mode == Mode.REGISTER_TILT) {

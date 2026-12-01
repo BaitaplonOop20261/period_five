@@ -792,6 +792,17 @@ public final class StoryDesktopChecks {
         MenuScreen main=new MenuScreen(assets,content,audio,save,skip->{check(!skip,"Play starts with opening");starts.incrementAndGet();},()->loaded.set(true),()->{},Ending.NONE);
         try {
             main.show();keys=Set.of();var stage=(com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor();
+            var lobbyMusic=assets.music("audio.menu");
+            check(lobbyMusic!=null&&lobbyMusic.isLooping()&&lobbyMusic.isPlaying(),"Lobby loads and loops packaged music");
+            main.render(1.5f);
+            check(Math.abs(lobbyMusic.getVolume()-audio.level("music"))<.001f,"Lobby music follows music and master volume");
+            audio.muted=true;main.render(0);
+            check(lobbyMusic.getVolume()==0,"Lobby mute updates immediately");
+            audio.muted=false;main.render(0);
+            main.pause();check(!lobbyMusic.isPlaying(),"Lobby music pauses");
+            main.resume();check(lobbyMusic.isPlaying(),"Lobby music resumes");
+            main.hide();check(!lobbyMusic.isPlaying(),"Lobby music stops when leaving");
+            main.show();
             String[] labels={"Chơi tiếp","Chơi mới","Cài đặt","Hướng dẫn","Thành tựu","Thoát"};
             for(int[] size:new int[][]{{960,540},{1280,720},{800,600},{640,480},{1280,960}}) {
                 Gdx.graphics.setWindowedMode(size[0],size[1]);Gdx.input=scripted;main.resize(size[0],size[1]);main.render(0);

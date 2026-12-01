@@ -50,6 +50,18 @@ public final class StoryAudio implements Disposable {
     private static void type(AssetCatalog assets,String id,String expected){if(!assets.entry(id).type().equals(expected))throw new IllegalArgumentException("Expected "+expected+": "+id);}
     private float volume(Binding b){return settings.level(b.channel())*(b.decorative()? .4f+(duck-.25f)*.8f:1);}
     public void update(StorySession session,boolean paused,float delta){update(session,paused,delta,0);}
+    /** Short gameplay effects share the normal pause, mute and screen disposal lifecycle. */
+    public void playEffect(String asset) {
+        Sound sound=sounds.apply(asset);
+        if(sound==null)return;
+        for(Iterator<Playing> it=held.iterator();it.hasNext();){
+            Playing p=it.next();
+            if(p.binding().asset().equals(asset)){p.sound().stop(p.id());it.remove();}
+        }
+        Binding binding=new Binding(asset,"fx",false,false,true);
+        long id=sound.play(volume(binding));
+        if(id>=0)held.add(new Playing(sound,id,binding));
+    }
     public void update(StorySession session,boolean paused,float delta,float distance){
         if(!Float.isFinite(delta)||delta<0||!Float.isFinite(distance)||distance<0)throw new IllegalArgumentException("Invalid audio update");
         boolean reading=session.dialogue().isActive()&&!session.dialogue().getLine().getText().isBlank();if(!paused)duck=reading?.25f:Math.min(1,duck+delta*3);
