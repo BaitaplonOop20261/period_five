@@ -25,4 +25,4 @@ Khi bổ sung asset từ bên ngoài, ghi nguồn, giấy phép và credit ở �
 
 - `NPCs_and_Player_Dialogue.wav`: Hiệu ứng gõ chữ cho lời thoại nhân vật (`audio.sfx.dialogue`).
 - `Object_Interactions.wav`: Hiệu ứng gõ chữ cho tương tác đồ vật / chỉ dẫn (`audio.sfx.interaction`).
-- `door_slam.wav`: Hiệu ứng âm thanh mở/đóng cửa gỗ (`audio.sfx.door`), nguồn từ freesound_community (#46791). Định dạng WAV PCM 16-bit mono 44.1 kHz. Chỉ phát khi mở cửa di chuyển giữa các phòng (`door.304`, `door.hall`, cửa bảo vệ sau khi hiện `guard.wall`, cửa phòng thầy Hùng `door.hung` khi đã mở khóa). Tuyệt đối không phát khi tương tác với bức tường ở đầu game, cầu thang hoặc khi cửa còn đang khóa.
+- `door_slam.wav`: Hiệu ứng âm thanh mở/đóng cửa gỗ (`audio.sfx.door`), nguồn từ freesound_community (#46791). Định dạng WAV PCM 16-bit mono 44.1 kHz. Chỉ phát khi mở cửa di chuyển giữa các phòng (`door.304`, `door.hall`, cửa phòng bảo vệ ở tầng trệt `guard.door`, cửa phòng thầy Hùng `door.hung` khi đã mở khóa). Tuyệt đối không phát khi tương tác với bức tường ở đầu game, cầu thang hoặc khi cửa còn đang khóa.

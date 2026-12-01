@@ -27,25 +27,7 @@
       "loop": true
     },
     {
-      "cue": "C0-02-MAIN-E01",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C0-02-MAIN-T02",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C0-02-MAIN-T02__1",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C0-02-MAIN-T02__2",
       "asset": "audio.sfx.interaction",
       "channel": "fx",
       "loop": true
@@ -375,18 +357,6 @@
       "loop": true
     },
     {
-      "cue": "C1-04-HAUNT-E02",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C1-04-HAUNT-E03",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C1-04-HAUNT-D04",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -412,30 +382,6 @@
     },
     {
       "cue": "C1-04-HAUNT-D10",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C2-01-MAIN-D02",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C2-01-MAIN-D03",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C2-01-MAIN-D04",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C2-01-MAIN-D06",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
       "loop": true
@@ -585,12 +531,6 @@
       "loop": true
     },
     {
-      "cue": "C2-04-MAIN-T02",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C2-04-MAIN-D03",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -604,12 +544,6 @@
     },
     {
       "cue": "C2-04-MAIN-D05",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C2-04-MAIN-D06",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
       "loop": true
@@ -1305,12 +1239,6 @@
       "loop": true
     },
     {
-      "cue": "C4-05-MAIN-E10",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C4-05-MAIN-D11",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -1324,12 +1252,6 @@
     },
     {
       "cue": "C4-05-MAIN-E13",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C4-05-MAIN-E14",
       "asset": "audio.sfx.interaction",
       "channel": "fx",
       "loop": true
@@ -1389,12 +1311,6 @@
       "loop": true
     },
     {
-      "cue": "C5-01-MENU-TXT01",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C5-02-DENY-D01",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -1443,30 +1359,6 @@
       "loop": true
     },
     {
-      "cue": "C5-02-REPEAT-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C5-02-REPEAT-D02",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C5-02-CONFIRMED-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C5-02-CONFIRMED-D02",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C5-03-DENY-D01",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -1503,12 +1395,6 @@
       "loop": true
     },
     {
-      "cue": "C5-03-REPEAT-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C5-03-UNHEARD-D01",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
@@ -1516,18 +1402,6 @@
     },
     {
       "cue": "C5-03-HEARD-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C5-03-CONFIRMED-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "C5-03-CONFIRMED-D02",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
       "loop": true
@@ -1881,12 +1755,6 @@
       "loop": true
     },
     {
-      "cue": "C6-01-GATHER-E10",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C6-01-GATHER-D11",
       "asset": "audio.sfx.interaction",
       "channel": "fx",
@@ -1901,12 +1769,6 @@
     {
       "cue": "A-01-MAIN-D02",
       "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "A-01-MAIN-E03",
-      "asset": "audio.sfx.interaction",
       "channel": "fx",
       "loop": true
     },
@@ -1971,12 +1833,6 @@
       "loop": true
     },
     {
-      "cue": "A-02-MAIN-E08",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "A-02-MAIN-T09",
       "asset": "audio.sfx.interaction",
       "channel": "fx",
@@ -2008,24 +1864,6 @@
     },
     {
       "cue": "B-01-EARLY-D03",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "B-01-HEARD-D01",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "B-01-HEARD-D02",
-      "asset": "audio.sfx.dialogue",
-      "channel": "fx",
-      "loop": true
-    },
-    {
-      "cue": "B-01-HEARD-D03",
       "asset": "audio.sfx.dialogue",
       "channel": "fx",
       "loop": true
@@ -2163,12 +2001,6 @@
       "loop": true
     },
     {
-      "cue": "C-02-MAIN-E11",
-      "asset": "audio.sfx.interaction",
-      "channel": "fx",
-      "loop": true
-    },
-    {
       "cue": "C-02-MAIN-TXT12",
       "asset": "audio.sfx.interaction",
       "channel": "fx",
@@ -2191,6 +2023,60 @@
       "asset": "audio.sfx.interaction",
       "channel": "fx",
       "loop": true
+    },
+    {
+      "cue": "C1-04-HAUNT-E02",
+      "asset": "sfx.rollcall.bell",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "A-02-MAIN-E08",
+      "asset": "sfx.rollcall.bell",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C1-04-HAUNT-E03",
+      "asset": "sfx.chair",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C4-05-MAIN-E14",
+      "asset": "sfx.chair",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C4-05-MAIN-E10",
+      "asset": "sfx.siren",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C6-01-GATHER-E10",
+      "asset": "sfx.paper",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "A-01-MAIN-E03",
+      "asset": "sfx.paper",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C0-02-MAIN-E01",
+      "asset": "sfx.phone",
+      "channel": "fx",
+      "hold": true
+    },
+    {
+      "cue": "C-02-MAIN-E11",
+      "asset": "sfx.phone",
+      "channel": "fx",
+      "hold": true
     }
   ]
 }

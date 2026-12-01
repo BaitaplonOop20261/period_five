@@ -79,7 +79,7 @@ public final class SceneCatalog {
                 for (Point p : s.spawns.values()) if (!catalog.canStand(s,p.x,p.y)) throw new IllegalArgumentException("Blocked/outside spawn " + s.id);
                 for (var slot : s.npcSlots.entrySet()) if (!catalog.npcs.containsKey(slot.getKey()) || !catalog.npcCanStand(s,slot.getKey(),slot.getValue().x,slot.getValue().y)) throw new IllegalArgumentException("Invalid NPC slot " + s.id + "/" + slot.getKey());
             }
-            if (catalog.scenes.size() != RoomId.values().length) throw new IllegalArgumentException("Expected all four rooms");
+            if (catalog.scenes.size() != RoomId.values().length) throw new IllegalArgumentException("Expected all configured rooms");
             for (Scene s : d.scenes) for (ObjectDef o : s.objects) if (o.target != null) catalog.scene(RoomId.valueOf(o.target)).spawn(o.spawn);
             for (NpcStage stage : NpcStage.values()) {
                 List<Placement> placements = d.placements.get(stage.name());

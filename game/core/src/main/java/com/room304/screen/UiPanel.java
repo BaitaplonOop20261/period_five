@@ -8,7 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.*;
 import com.badlogic.gdx.utils.*;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.ui.PixelFrame;
 import com.room304.ui.UiFont;
@@ -47,9 +48,9 @@ public final class UiPanel implements Disposable {
     private ScrollPane optionsPane;
     private boolean hasBackgroundArt;
     public UiPanel(GameAssets assets) { this(assets,false); }
-    public UiPanel(GameAssets assets,boolean pauseOverlay) { this(assets,pauseOverlay,new FitViewport(640,480)); }
-    public UiPanel(GameAssets assets,FitViewport viewport) { this(assets,false,viewport); }
-    private UiPanel(GameAssets assets,boolean pauseOverlay,FitViewport viewport) {
+    public UiPanel(GameAssets assets,boolean pauseOverlay) { this(assets,pauseOverlay,new ExtendViewport(640,480)); }
+    public UiPanel(GameAssets assets,Viewport viewport) { this(assets,false,viewport); }
+    private UiPanel(GameAssets assets,boolean pauseOverlay,Viewport viewport) {
         stage=new Stage(viewport);
         this.assets=assets;
         this.pauseOverlay=pauseOverlay;
@@ -125,7 +126,9 @@ public final class UiPanel implements Disposable {
             Label title=new Label(fallbackTitle,labels);title.setWrap(true);UiFont.scale(title,1.6f);title.setBounds(44,322,305,170);title.setTouchable(Touchable.disabled);root.addActor(title);
         }
         Table choices=new Table();choices.setName("lobby-actions");
-        for(int i=0;i<options.size();i++)choices.add(menuButton(i,240,true)).width(240).height(34).padBottom(i+1<options.size()?5:0).row();
+        boolean compact = options.size() > 5;
+        for(int i=0;i<options.size();i++)choices.add(menuButton(i,240,true)).width(240)
+            .height(compact ? 30 : 34).padBottom(i+1<options.size() ? (compact ? 4 : 5) : 0).row();
         choices.pack();optionsPane=scroll(choices);optionsPane.setName("menu-options");optionsPane.setBounds(40,114,240,choices.getPrefHeight());root.addActor(optionsPane);
         Label hint=new Label("Lên / xuống · Chọn    Enter · Xác nhận",new Label.LabelStyle(font,new Color(.84f,.80f,.70f,1)));
         UiFont.scale(hint,.7f);hint.setBounds(22,28,480,22);hint.setTouchable(Touchable.disabled);root.addActor(hint);

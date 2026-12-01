@@ -17,7 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +62,7 @@ public class WardrobeView implements Disposable {
     public WardrobeView(WardrobeController controller) {
         this.controller = Objects.requireNonNull(controller, "controller");
         // Keep the wardrobe panel at a predictable size in fullscreen.
-        stage = new Stage(new FitViewport(960f, 540f));
+        stage = new Stage(new ExtendViewport(960f, 540f));
         font = new BitmapFont();
 
         // 1. Semi-transparent background dim

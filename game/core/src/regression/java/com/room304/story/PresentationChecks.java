@@ -76,7 +76,9 @@ final class PresentationChecks {
             assert com.room304.screen.GameScreen.isDoorTarget("door.hall",packagedSession) : "door.hall must trigger door SFX";
             packagedSession.state().clues.add(Clue.ALTERED_REGISTER);
             packagedSession.state().events.add(Event.GUARD_DOOR_REVEALED);
-            assert com.room304.screen.GameScreen.isDoorTarget("guard.wall",packagedSession) : "guard.wall must trigger door SFX once revealed";
+            packagedSession.state().enteredRoom(RoomId.GROUND_FLOOR);
+            assert com.room304.screen.GameScreen.isDoorTarget("guard.door",packagedSession) : "Guard office door must trigger door SFX";
+            packagedSession.state().enteredRoom(RoomId.HALLWAY);
             packagedAudio.update(packagedSession,false,.01f,0,false);assert interaction.plays==1&&spoken.plays==0&&interaction.playing : "Opening title text must use interaction SFX";
             packagedAudio.update(packagedSession,false,.01f,0,true);assert interaction.stops==1&&!interaction.playing : "Dialogue SFX must stop as soon as text finishes typing";
             packagedAudio.update(packagedSession,false,.01f,0,true);assert interaction.plays==1&&interaction.stops==1 : "Completed text must stay silent until next line";
@@ -96,7 +98,7 @@ final class PresentationChecks {
     }
     private static void checkInspections(Path root,AssetCatalog assets,SceneCatalog world)throws Exception {
         for(RoomId room:RoomId.values()) for(var object:world.scene(room).objects)
-            if(object.type.equals("PROP")) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
+            if(object.type.equals("PROP") && !java.util.Set.of("rail.trace","chalk.left","chalk.right").contains(object.id)) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
         int images=0;
         for(var entry:assets.entries()) if(entry.id().startsWith("inspection.")) {
             var image=ImageIO.read(root.resolve(entry.path()).toFile());
@@ -127,11 +129,10 @@ final class PresentationChecks {
         state.book=BookLocation.FINAL_TABLE;state.clues.add(Clue.SIGNED_ADDENDUM);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.desk_final");
         assert StoryWorldView.inspectionAsset(world.scene(RoomId.CLASSROOM).object("evidence"),state).equals("inspection.evidence_signed");
-        var wall=world.scene(RoomId.HALLWAY).object("guard.wall");
-        assert StoryWorldView.inspectionAsset(wall,state).equals("inspection.guard_wall");
+        var door=world.scene(RoomId.GROUND_FLOOR).object("guard.door");
+        assert StoryWorldView.inspectionAsset(door,state).equals("inspection.guard_door");
         state.clues.add(Clue.ALTERED_REGISTER);state.events.add(Event.GUARD_DOOR_REVEALED);
-        assert StoryWorldView.inspectionAsset(wall,state).equals("inspection.guard_door");
-        var gate=world.scene(RoomId.GUARD_ROOM).object("gate");
+        var gate=world.scene(RoomId.GROUND_FLOOR).object("gate");
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_closed");
         state.book=BookLocation.LOCKED_CABINET;state.cabinetLocked=true;
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_open");

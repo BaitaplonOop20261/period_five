@@ -15,11 +15,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 /** Owns the pause overlay and the black layer used to reveal the world. */
 public final class PauseMenuView implements Disposable {
-    private final Stage stage = new Stage(new FitViewport(960f, 540f));
+    private final Stage stage = new Stage(new ExtendViewport(960f, 540f));
     private final Texture pixelTexture;
     private final BitmapFont font;
     private final Image overlay;

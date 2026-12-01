@@ -25,6 +25,24 @@ final class DialogueAssets implements Disposable {
     private final Texture arrowTexture;
     private final Texture avatarFrameTexture;
     private Texture phoneMsgTexture;
+    private Texture roundedTexture;
+
+    com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable rounded(Color color) {
+        if (roundedTexture == null) {
+            Pixmap pixels = new Pixmap(128,128,Pixmap.Format.RGBA8888);
+            pixels.setColor(Color.WHITE);
+            pixels.fillRectangle(32,0,64,128);
+            pixels.fillRectangle(0,32,128,64);
+            for (int x : new int[]{32,95}) for (int y : new int[]{32,95}) pixels.fillCircle(x,y,32);
+            roundedTexture = new Texture(pixels);
+            roundedTexture.setFilter(Texture.TextureFilter.Linear,Texture.TextureFilter.Linear);
+            pixels.dispose();
+        }
+        var patch = new com.badlogic.gdx.graphics.g2d.NinePatch(roundedTexture,40,40,40,40);
+        patch.scale(.3f,.3f);
+        patch.setColor(color);
+        return new com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable(patch);
+    }
 
     DialogueAssets(GameAssets sharedAssets, DialogueLayout layout) {
         ownsAssets = sharedAssets == null;
@@ -197,5 +215,6 @@ final class DialogueAssets implements Disposable {
         arrowTexture.dispose();
         if (avatarFrameTexture != null) avatarFrameTexture.dispose();
         if (phoneMsgTexture != null) phoneMsgTexture.dispose();
+        if (roundedTexture != null) roundedTexture.dispose();
     }
 }
