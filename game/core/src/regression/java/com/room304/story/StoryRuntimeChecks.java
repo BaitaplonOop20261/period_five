@@ -225,7 +225,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkOptionalRoutes() {
-        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
+        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
         go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
         assertChoices(s, "C5-01-CHOICE01", "C5-01-CHOICE02", "C5-01-CHOICE06");
@@ -366,7 +366,7 @@ public final class StoryRuntimeChecks {
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
     public static StorySession toDecision() {
-        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
     }
     public static StorySession investigate(boolean photo,boolean family) {
         StorySession s=toDecision();choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");assert s.canSave();

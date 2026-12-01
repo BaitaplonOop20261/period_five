@@ -367,6 +367,12 @@ public final class StorySession {
                 else say("RE-STAIR-DOOR");
             }
             case "stairs.up" -> passage(id);
+            case "second.notice" -> say("SECOND-NOTICE");
+            case "second.down" -> say("SECOND-SOUND", () -> {
+                passage(id);
+                if (state().reached(Event.NAM_MET)) explore();
+                else say("LOBBY-CALL", () -> say("LOBBY-DUC"));
+            });
             case "guard.door" -> {
                 passage(id);
                 if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN");
@@ -397,11 +403,8 @@ public final class StorySession {
     private void stairs() {
         if(!state().knows(Clue.ALTERED_REGISTER)) play("C1-01-EXIT");
         else if (state().reached(Event.GUARD_DOOR_REVEALED)) {
-            say("DESCENT-SECOND", () -> {
-                move(RoomId.GROUND_FLOOR,"entry");
-                if (state().reached(Event.NAM_MET)) explore();
-                else say("LOBBY-CALL", () -> say("LOBBY-DUC"));
-            });
+            move(RoomId.SECOND_FLOOR,"entry");
+            say("SECOND-ARRIVAL");
         }
         else if(state().phenomenon()==Phenomenon.ACTIVE) {
             if (!state().reached(Event.LOOP_CONFIRMED)) {
@@ -487,6 +490,7 @@ public final class StorySession {
     public String objectiveId() {
         GameState s=state(); if(s.ending()!=Ending.NONE) return null;
         if(s.requestedEnding()!=Ending.NONE) return "OBJ-18";
+        if(s.room()==RoomId.SECOND_FLOOR) return "OBJ-SECOND";
         if(s.reached(Event.FINAL_PREPARED)) return "OBJ-17";
         if(objectiveOverride!=null) return objectiveOverride;
         if(s.reached(Event.INVESTIGATION_STARTED)) {

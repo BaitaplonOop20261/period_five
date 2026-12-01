@@ -580,6 +580,10 @@
     "LOBBY-CALL": "Từ phòng bảo vệ vang lên tiếng kéo chốt cổng.\nBà Năm: Có ai ngoài đó không? Nãy giờ bà cứ nghe tiếng chân trên cầu thang!",
     "LOBBY-DUC": "Đức: Giọng bà Năm! Bà ơi, tụi con xuống được rồi!",
     "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+    "SECOND-ARRIVAL": "Trang: Biển lớp 203… Khác rồi. Lần này xuống được thật.",
+    "SECOND-NOTICE": "Một bức ảnh lớp 12A3 đã bạc màu. Ở mép ảnh, một người phụ nữ cầm chổi đứng bên hành lang.\nLinh: Hình như tớ từng thấy cô này quét sân trường.",
+    "SECOND-SOUND": "Từ dưới cầu thang vọng lên tiếng chổi quét sân, đều đều.\nĐức: Có người ở dưới. Đi cùng nhau nhé.",
+    "OBJ-SECOND": "Khám phá tầng hai hoặc xuống tầng trệt tìm người trực trường.",
     "RE-CABINET-INVESTIGATE": "Linh: Mình sẽ giữ sổ bên mình để đối chiếu."
   },
   "choices": [

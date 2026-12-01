@@ -212,10 +212,10 @@ public final class StoryWorldView implements Disposable {
 
     private void positionCamera(StorySession session, Player player) {
         camera.zoom = 1f;
-        boolean hallway = session.state().room() == RoomId.HALLWAY;
+        boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         float viewWidth = scene.followCamera ? 480 : scene.width;
         float viewHeight = scene.followCamera ? 360 : scene.height;
-        if (session.state().room() == RoomId.ROOM_304) {
+        if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM) {
             float aspect = (float) screenWidth / screenHeight;
             viewWidth = Math.min(scene.width, viewHeight * aspect);
             viewHeight = viewWidth / aspect;
@@ -252,7 +252,7 @@ public final class StoryWorldView implements Disposable {
     }
 
     public void render(StorySession session,Player player,boolean interactionsEnabled) {
-        boolean hallway = session.state().room() == RoomId.HALLWAY;
+        boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         positionCamera(session, player);
         shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
         boolean cold=session.state().phenomenon()==Phenomenon.ACTIVE || (session.block()!=null && session.block().startsWith("C1-04-HAUNT"));
@@ -275,13 +275,21 @@ public final class StoryWorldView implements Disposable {
             else if(region==null)batch.draw(bg,0,0,scene.width,scene.height);
             else batch.draw(bg,0,0,scene.width,scene.height,region.x,region.y,region.width,region.height,false,false);
         }
+        if (session.state().room() == RoomId.SECOND_FLOOR) {
+            batch.end(); shapes.begin(ShapeRenderer.ShapeType.Filled);
+            shapes.setColor(.30f,.27f,.21f,1);
+            for (int x : new int[]{59,389,979,1319}) shapes.rect(x,424,48,26);
+            shapes.end(); batch.begin(); font.setColor(Color.LIGHT_GRAY);
+            int number=201;
+            for (int x : new int[]{62,392,982,1322}) font.draw(batch,Integer.toString(number++),x,445);
+        }
         // Keep placeholders for missing items, without covering furniture painted into the map.
         if(renderer==null && bg!=null){
             batch.end();shapes.begin(ShapeRenderer.ShapeType.Filled);
             for(SceneCatalog.ObjectDef o:scene.objects)if(!o.inBackground && propTexture(o,session.state(),line)==null){shapes.setColor(o.type.equals("DOOR")?.28f:.30f,.28f,.22f,1);shapes.rect(o.x,o.y,o.width,o.height);}
             shapes.end();batch.begin();
         }
-        if (hallway && session.state().reached(Event.CHALK_MARK)) {
+        if (session.state().room() == RoomId.HALLWAY && session.state().reached(Event.CHALK_MARK)) {
             batch.end();
             shapes.begin(ShapeRenderer.ShapeType.Filled);
             shapes.setColor(.94f, .91f, .78f, 1);
@@ -477,7 +485,7 @@ public final class StoryWorldView implements Disposable {
         if(a.to()!=null){SceneCatalog.Point end=anchor(a.to(),fw);float t=Math.min(1,(time-poseTimes.get(id))/a.seconds());p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
         return p;
     }
-    private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
+    private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("SECOND_FLOOR") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
     private void drawActor(String id,StorySession session,Player player){
         boolean bookPose=id.equals("linh")&&!poses.containsKey(id)&&!player.isMoving()&&session.state().book()==BookLocation.CARRIED&&animations.containsKey("linh/pose.book");
         if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}

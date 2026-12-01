@@ -107,3 +107,7 @@ Xem [hướng dẫn Dialogue Presentation](game/assets/dialogue/README.md) cho s
 `Room304Game` sở hữu `GameAssets`, chuyển screen sau khi frame/callback kết thúc và dispose screen cũ. Entity, view và `StoryAudio` mượn texture/audio từ AssetManager; không dispose tài nguyên mượn. Screen/view sở hữu và giải phóng batch, Stage, font và tài nguyên UI do mình tạo. `StoryWorldView` sở hữu renderer và cache TMX trong lượt chơi, giải phóng khi dispose screen. `hide()` tháo input processor thuộc screen và xóa lệnh UI đang chờ; `show()` khôi phục theo trạng thái.
 
 Không tạo texture/font/listener mỗi frame. Getter bounds trả đối tượng mutable để đọc; caller không tự sửa tọa độ/hitbox. Khi thêm tài nguyên ngoài, ghi nguồn, giấy phép và credit. Đọc [CODEX.md](CODEX.md) và [AGENTS/AGENTS.md](AGENTS/AGENTS.md) trước khi sửa; giữ UTF-8 và dấu tiếng Việt. Sửa logic cần regression phù hợp; sửa input/render/lifecycle cần kiểm tra desktop và chơi thử. Compile và test logic không chứng minh chất lượng art/audio cuối cùng.
+
+### Bản thử tầng hai
+
+Sau khi phá vòng lặp tầng ba, nhóm đi qua hành lang tầng hai trước khi xuống tầng trệt gặp bà Năm. Tầng hai dùng lại nền hành lang, biển lớp 201–204, bảng ảnh có thể xem hoặc bỏ qua, và cầu thang đi hai chiều. Tiếng chổi hiện được mô tả bằng lời, chưa có âm thanh riêng.
