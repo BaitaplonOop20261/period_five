@@ -62,7 +62,7 @@ final class SaveChecks {
             StorySession key=StoryRuntimeChecks.newGame();key.interact("desk");StoryRuntimeChecks.drain(key);
             key.interact("door.hall");StoryRuntimeChecks.verifyLoop(key);
             key.interact("duc");StoryRuntimeChecks.drain(key);StoryRuntimeChecks.choice(key,"C2-02-CHOICE03");StoryRuntimeChecks.traceWall(key);
-            key.interact("stairs");StoryRuntimeChecks.drain(key);key.interact("guard.door");StoryRuntimeChecks.drain(key);assert key.canSave();
+            key.interact("stairs");StoryRuntimeChecks.drain(key);key.interact("second.down");StoryRuntimeChecks.drain(key);key.interact("guard.door");StoryRuntimeChecks.drain(key);assert key.canSave();
             ProgressSnapshot.validateForResume(key.state());
             key.state().completed.add(StoryDirector.Action.LOCK_REGISTER.contentId());
             reject(()->ProgressSnapshot.validateForResume(key.state()));

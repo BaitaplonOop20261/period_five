@@ -1181,14 +1181,14 @@
           "id": "stairs.up",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
-          "name": "Cầu thang lên tầng ba",
+          "name": "Lên tầng hai",
           "x": 85.0,
           "y": 226.7,
           "width": 131.75,
           "height": 22.1,
           "range": 44,
-          "target": "HALLWAY",
-          "spawn": "chalk",
+          "target": "SECOND_FLOOR",
+          "spawn": "entry",
           "inBackground": true
         },
         {
@@ -1244,6 +1244,124 @@
           "x": 340.0,
           "y": 169.75
         }
+      }
+    },
+    {
+      "id": "SECOND_FLOOR",
+      "tmx": "map.tmx.hallway",
+      "followCamera": true,
+      "name": "Hành lang tầng hai",
+      "width": 1536,
+      "height": 480,
+      "background": "map.story.hallway",
+      "spawns": {
+        "entry": {
+          "x": 850,
+          "y": 215
+        }
+      },
+      "collisions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 18
+        },
+        {
+          "x": 0,
+          "y": 248,
+          "width": 1536,
+          "height": 232
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 480
+        },
+        {
+          "x": 1524,
+          "y": 0,
+          "width": 12,
+          "height": 480
+        }
+      ],
+      "objects": [
+        {
+          "id": "stairs.up",
+          "type": "DOOR",
+          "name": "Lên tầng ba",
+          "x": 820,
+          "y": 244,
+          "width": 65,
+          "height": 22,
+          "range": 44,
+          "target": "HALLWAY",
+          "spawn": "chalk",
+          "inBackground": true,
+          "label": "WORLD-SIGN-STAIR"
+        },
+        {
+          "id": "second.down",
+          "type": "DOOR",
+          "name": "Xuống tầng trệt",
+          "x": 704,
+          "y": 244,
+          "width": 65,
+          "height": 22,
+          "range": 44,
+          "target": "GROUND_FLOOR",
+          "spawn": "entry",
+          "inBackground": true,
+          "label": "WORLD-SIGN-STAIR"
+        },
+        {
+          "id": "second.notice",
+          "type": "PROP",
+          "name": "Bảng ảnh cũ",
+          "x": 337,
+          "y": 285,
+          "width": 24,
+          "height": 32,
+          "range": 60,
+          "inspection": "inspection.board",
+          "interactionArea": {
+            "x": 330,
+            "y": 232,
+            "width": 40,
+            "height": 16
+          },
+          "label": "SECOND-NOTICE",
+          "asset": "prop.board"
+        }
+      ],
+      "npcSlots": {
+        "trang": {
+          "x": 940,
+          "y": 195
+        },
+        "duc": {
+          "x": 1010,
+          "y": 200
+        },
+        "nam": {
+          "x": 880,
+          "y": 145
+        },
+        "hung": {
+          "x": 370,
+          "y": 170
+        },
+        "nga": {
+          "x": 475,
+          "y": 180
+        }
+      },
+      "backgroundRegion": {
+        "x": 0,
+        "y": 32,
+        "width": 2048,
+        "height": 619
       }
     }
   ]

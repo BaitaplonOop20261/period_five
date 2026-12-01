@@ -4,7 +4,7 @@ import java.util.*;
 
 /** Progress of ONE playthrough. No textures, UI, timers or duplicated player coordinates. */
 public final class GameState {
-    public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR }
+    public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR, SECOND_FLOOR }
     public enum BookLocation { TABLE_304, CARRIED, LOCKED_CABINET, DESK_HUNG, FINAL_TABLE }
     public enum Item { CABINET_KEY, CASSETTE, BATTERY_PACK }
     public enum Clue { CLASS_PHOTO, ALTERED_REGISTER, EVACUATION_AND_REPORT, CASSETTE_CONTENT, SIGNED_ADDENDUM }
