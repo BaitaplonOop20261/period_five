@@ -2,6 +2,7 @@ package com.room304.story;
 
 import static com.room304.story.GameState.*;
 import java.util.*;
+import java.util.function.BooleanSupplier;
 
 /** Java conditions/effects, not a scripting language. Screen executes presentation then completes a ticket. */
 public final class StoryDirector {
@@ -21,9 +22,15 @@ public final class StoryDirector {
     }
     public record Step(long token, Action action, String contentId) {}
     private final GameState state;
+    private final BooleanSupplier endingCUnlocked;
     private long sequence;
     private Step active;
-    public StoryDirector(GameState state) { this.state = Objects.requireNonNull(state); }
+    public StoryDirector(GameState state) { this(state, () -> false); }
+
+    public StoryDirector(GameState state, BooleanSupplier endingCUnlocked) {
+        this.state = Objects.requireNonNull(state);
+        this.endingCUnlocked = Objects.requireNonNull(endingCUnlocked);
+    }
     public GameState state() { return state; }
     public Step activeStep() { return active; }
     public boolean blocksExploration() { return active != null || state.book == BookLocation.DESK_HUNG || state.requestedEnding != Ending.NONE || state.ending != Ending.NONE; }
@@ -52,7 +59,7 @@ public final class StoryDirector {
         return true;
     }
     public void cancel() { active = null; }
-    /** Stable repeat/knowledge flags, committed by the runtime only after the named block finishes. */
+    /** Stable conversation flags, committed by the runtime after the named block finishes. */
     public void finishedBlock(String id) {
         Event event = switch (id) {
             case "C1-01-MAIN" -> Event.INITIAL_SCENE_DONE;
@@ -61,7 +68,7 @@ public final class StoryDirector {
             case "C2-02-NAM" -> Event.DUC_ASKED_NAM;
             case "C3-04-STAY" -> Event.STAY_EXPLAINED;
             case "C5-01-OPEN" -> Event.HUNG_MENU_OPENED;
-            case "C5-02-DENY", "C5-02-HINT", "C5-02-REPEAT" -> Event.ASKED_REGISTER;
+            case "C5-02-DENY" -> Event.ASKED_REGISTER;
             case "C5-02-PHOTO" -> Event.ASKED_REGISTER_PHOTO;
             case "C5-03-DENY" -> Event.ASKED_COUNT;
             default -> null;
@@ -102,26 +109,30 @@ public final class StoryDirector {
             case MEET_HUNG -> state.reached(Event.RETREAT_TRIAL_DONE) && state.room == RoomId.CLASSROOM;
             case REOPEN_REGISTER -> StoryConditions.canRetreat(state) && state.book == BookLocation.LOCKED_CABINET
                 && state.cabinetLocked && state.room == RoomId.ROOM_304;
-            case READ_RECORDS -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.GUARD_ROOM;
+            case READ_RECORDS -> state.reached(Event.INVESTIGATION_STARTED) && !state.knows(Clue.EVACUATION_AND_REPORT)
+                && state.room == RoomId.GUARD_ROOM;
             case FAMILY_PHOTO -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
             case READ_NEWSLETTER -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.HALLWAY;
             case TAKE_TAPE -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
             case CHECK_POWER -> state.has(Item.CASSETTE) && state.room == RoomId.ROOM_304;
-            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && state.room == RoomId.GUARD_ROOM;
+            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && !state.has(Item.BATTERY_PACK)
+                && state.room == RoomId.GUARD_ROOM;
             case HEAR_TAPE -> state.has(Item.CASSETTE) && state.has(Item.BATTERY_PACK) && state.room == RoomId.ROOM_304;
-            case CONFESS -> state.knows(Clue.CASSETTE_CONTENT) && state.room == RoomId.CLASSROOM;
-            case SIGN -> StoryConditions.evidenceComplete(state) && (state.book == BookLocation.CARRIED || state.book == BookLocation.DESK_HUNG) && state.room == RoomId.CLASSROOM;
+            case CONFESS -> state.knows(Clue.CASSETTE_CONTENT) && !state.reached(Event.HUNG_CONFESSION_DONE)
+                && state.room == RoomId.CLASSROOM;
+            case SIGN -> StoryConditions.evidenceComplete(state) && !state.knows(Clue.SIGNED_ADDENDUM)
+                && (state.book == BookLocation.CARRIED || state.book == BookLocation.DESK_HUNG) && state.room == RoomId.CLASSROOM;
             case WARNING -> state.knows(Clue.SIGNED_ADDENDUM) && state.book == BookLocation.DESK_HUNG && state.room == RoomId.CLASSROOM;
             case PREPARE_FINAL -> StoryConditions.canPrepareFinal(state);
-            case REQUEST_A -> StoryConditions.canChooseA(state);
+            case REQUEST_A -> StoryConditions.canChooseFinalEnding(state);
             case RESOLVE_A -> state.requestedEnding == Ending.A && state.book == BookLocation.FINAL_TABLE && state.room == RoomId.ROOM_304;
             case EXIT_A -> state.requestedEnding == Ending.A && state.reached(Event.RESOLVED) && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case FINISH_A -> StoryConditions.canFinishA(state);
-            case REQUEST_B -> StoryConditions.canRetreat(state);
+            case REQUEST_B -> StoryConditions.canRequestB(state);
             case LOCK_FOR_B -> state.requestedEnding == Ending.B && state.room == RoomId.ROOM_304;
             case EXIT_B -> state.completed.contains(Action.LOCK_FOR_B.contentId) && state.requestedEnding == Ending.B && state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case FINISH_B -> StoryConditions.canFinishB(state);
-            case REQUEST_C -> StoryConditions.canChooseA(state);
+            case REQUEST_C -> endingCUnlocked.getAsBoolean() && StoryConditions.canChooseFinalEnding(state);
             case FINISH_C -> state.requestedEnding == Ending.C && StoryConditions.fullReady(state)
                 && state.reached(Event.FINAL_PREPARED) && state.room == RoomId.ROOM_304
                 && state.book == BookLocation.FINAL_TABLE;

@@ -28,6 +28,7 @@ public final class GameScreen extends ScreenAdapter {
     private UiPanel panel;
     private DialogueUI dialogueUI;
     private RegisterTiltView registerView;
+    private AchievementView achievements;
     private StoryWorldView world;
     private Player player;
     private StoryAudio sound;
@@ -35,7 +36,7 @@ public final class GameScreen extends ScreenAdapter {
     private final StoryInput input=new StoryInput();
     private final ShapeRenderer fade=new ShapeRenderer();
     private final ExtendViewport fadeViewport=new ExtendViewport(640,480);
-    private boolean paused,finished,skipFrame;
+    private boolean paused,finished,skipFrame,showingAchievements;
     private float fadeRemaining,walkDistance;
     private Mode mode;
     private final ChalkPuzzle chalk = new ChalkPuzzle();
@@ -45,13 +46,17 @@ public final class GameScreen extends ScreenAdapter {
         this.assets=assets;this.content=content;this.catalog=catalog;this.saves=saves;this.audio=audio;this.menu=menu;this.finish=finish;
         try {panel=new UiPanel(assets,true);dialogueUI=new DialogueUI(assets,DialogueLayout.load(assets.catalog().path("story.ui.layout")));
         registerView=new RegisterTiltView(assets,panel.font());
-        world=new StoryWorldView(assets,catalog,content,panel.font());
+        world=new StoryWorldView(assets,catalog,content,panel.font(),dialogueUI.worldClearance());
         GameState state=saved==null?new GameState():saved.state();world.enter(state.room());
         SceneCatalog.Point initial=world.scene().spawn("entry");player=new Player(assets,initial.x,initial.y,catalog.player());
-        session=new StorySession(content,catalog,state,this::movePlayer);
+        session=new StorySession(content,catalog,state,this::movePlayer,id -> {},saves::hasCompletedRequiredEndings);
         if(saved!=null){ProgressSnapshot.validateForResume(state);session.restorePlaythroughId(saved.playthroughId());}
         if(saved==null) session.start(skipOpening);
-        else {if(!world.canStand(saved.x(),saved.y())) throw new IllegalArgumentException("Bản đồ hiện tại không chấp nhận vị trí trong save.");player.setPosition(saved.x(),saved.y());player.restoreFacing(saved.facing());if(world.walls(session).stream().anyMatch(w->w.getBounds().overlaps(player.getBounds())))throw new IllegalArgumentException("Vị trí trong save bị NPC hoặc vật cản chặn.");}
+        else {
+            SaveStore.Loaded position = SaveStore.resolvePosition(saved, catalog);
+            player.setPosition(position.x(), position.y());
+            player.restoreFacing(position.facing());
+        }
         sound=new StoryAudio(assets,audio,content);world.update(0,session,player);sync();input.capture(Gdx.input);input.modeChanged();
         }catch(RuntimeException e){dispose();throw e;}
     }
@@ -83,14 +88,14 @@ public final class GameScreen extends ScreenAdapter {
             registerView.clearCommands();
         }
         InputProcessor processor = switch (mode) {
-            case PAUSE -> panel.stage();
+            case PAUSE -> showingAchievements ? achievements.stage() : panel.stage();
             case REGISTER_TILT -> registerView.stage();
             case DIALOGUE -> dialogueUI.getStage();
             default -> null;
         };
         if(Gdx.input.getInputProcessor()!=processor) Gdx.input.setInputProcessor(processor);
         // A close-up belongs to the initiating scene, not every conversation it chains into.
-        if(session.exploring()||session.isNotes()||"MARK".equals(session.block())
+        if(session.exploring()||session.isNotes()||session.ngaRevealActive()||"MARK".equals(session.block())
             || (session.block()!=null && session.block().startsWith("TRACE-"))
             || !Objects.equals(inspectedBlock,session.block())
             || !Objects.equals(inspectedRoom,world.scene().id)) inspectedObject=null;
@@ -118,10 +123,10 @@ public final class GameScreen extends ScreenAdapter {
     @Override public void render(float delta) {
         ScreenUtils.clear(.025f,.03f,.04f,1);delta=Math.min(Math.max(0,delta),.25f);input.capture(Gdx.input);
         walkDistance=0;boolean skipped=skipFrame;skipFrame=false;
-        if(input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest()){if(paused) resumePlay();else pausePlay();skipped=true;}
+        if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
         if(!paused && fadeRemaining==0 && !skipped) update(delta);
         sound.update(session,paused,delta,walkDistance);
-        world.render(session,player,!paused && fadeRemaining==0);
+        world.render(session,player,!paused && fadeRemaining==0 && !world.ngaCameraActive());
         if ("DESCENT-SECOND".equals(session.block())) {
             fadeViewport.apply();
             fade.setProjectionMatrix(fadeViewport.getCamera().combined);
@@ -144,13 +149,31 @@ public final class GameScreen extends ScreenAdapter {
         } else {
             dialogueUI.draw();
         }
-        if(paused){panel.key(input.choiceDirection(),input.pressed(Input.Keys.ENTER));panel.adjustAudio((input.pressed(Input.Keys.RIGHT)?1:0)-(input.pressed(Input.Keys.LEFT)?1:0));panel.draw(delta);panel.executeCommand();}
+        if(paused) {
+            if (!showingAchievements) {
+                panel.key(input.choiceDirection(),input.pressed(Input.Keys.ENTER));
+                panel.adjustAudio((input.pressed(Input.Keys.RIGHT)?1:0)-(input.pressed(Input.Keys.LEFT)?1:0));
+                panel.draw(delta);
+                panel.executeCommand();
+            }
+            if (showingAchievements) achievements.render(delta);
+        }
         else if(fadeRemaining>0) {
             fadeViewport.apply();Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
             fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(new Color(0,0,0,fadeRemaining/.35f));fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
-        sync();if(session.ended()&&!finished){finished=true;finish.accept(session.state().ending());}
+        sync();
+        if (session.ended() && !finished) {
+            finished = true;
+            Ending ending = session.state().ending();
+            try {
+                saves.recordCompletedEnding(ending);
+            } catch (IllegalStateException e) {
+                Gdx.app.error("Room304", "Không thể ghi lại kết thúc đã hoàn thành.", e);
+            }
+            finish.accept(ending);
+        }
     }
     private void update(float delta) {
         if (mode == Mode.CHALK) {
@@ -165,16 +188,17 @@ public final class GameScreen extends ScreenAdapter {
             sync();
             return;
         }
-        boolean exploration=session.exploring();long revision=session.dialogue().getRevision();
+        boolean exploration=session.exploring() && !world.ngaCameraActive();long revision=session.dialogue().getRevision();
         session.update(delta);sync();dialogueUI.update(delta);
         boolean automaticChanged=revision!=session.dialogue().getRevision();
         if(!automaticChanged) {
-            if(input.pressed(Input.Keys.N)){session.toggleNotes();input.modeChanged();}
+            if(input.pressed(Input.Keys.N) && !world.ngaCameraActive()){session.toggleNotes();input.modeChanged();}
             else if(session.dialogue().isActive()) {
                 dialogueUI.moveChoice(input.choiceDirection());String choice=dialogueUI.consumeChoiceRequest();
                 boolean confirm=input.pressed(Input.Keys.ENTER)||dialogueUI.getHud().consumeContinueRequest();
                 if(choice==null && confirm && dialogueUI.isChoosing()) choice=dialogueUI.selectedChoiceId();
-                if(choice!=null) session.choose(choice);else if(confirm && dialogueUI.continueText()) session.advance();
+                if(choice!=null) session.choose(choice);
+                else if(confirm && (session.dialogue().getLine().getText().isBlank() || dialogueUI.continueText())) session.advance();
             } else if(exploration && (input.pressed(Input.Keys.E)||input.pressed(Input.Keys.ENTER))) {
                 world.update(0,session,player);
                 String target=world.target();
@@ -195,10 +219,27 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void pausePlay(){paused=true;input.modeChanged();dialogueUI.clearCommands();pauseMenu("");sync();}
     private void resumePlay(){paused=false;skipFrame=true;input.modeChanged();panel.clearCommands();sync();}
+    private void openAchievements() {
+        if (achievements == null) achievements = new AchievementView(assets, content, saves, this::closeAchievements);
+        achievements.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        achievements.show();
+        showingAchievements = true;
+        input.modeChanged();
+        sync();
+    }
+
+    private void closeAchievements() {
+        showingAchievements = false;
+        input.capture(Gdx.input);
+        input.modeChanged();
+        sync();
+    }
+
     private void pauseMenu(String message) {
         List<UiPanel.Option> options=new ArrayList<>();options.add(new UiPanel.Option(content.text("UI-RESUME"),this::resumePlay));
         options.add(new UiPanel.Option("Lưu game",this::saveRequested,session.canSave()));
         options.add(new UiPanel.Option(content.text("UI-HELP"),()->panel.help(content,()->pauseMenu(""))));options.add(new UiPanel.Option(content.text("UI-AUDIO"),()->panel.audio(content,audio,()->pauseMenu(""))));
+        options.add(new UiPanel.Option(content.text("UI-ACHIEVEMENTS"),this::openAchievements));
         options.add(new UiPanel.Option(content.text("UI-MENU"),()->panel.show(content.text("UI-LEAVE-TITLE"),"Tiến độ chưa lưu sẽ mất; bản lưu hiện có được giữ lại.",List.of(new UiPanel.Option("Ở lại",()->pauseMenu("")),new UiPanel.Option("Về menu",menu)))));
         panel.show(content.text("UI-PAUSE-TITLE"),message.isBlank()?session.saveUnavailableReason():message,options);
     }
@@ -208,16 +249,17 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void saveNow(){try{saves.save(session,player.getX(),player.getY(),player.facing(),catalog);pauseMenu("Đã lưu tiến độ.\n"+SaveMenu.summary(saves.load(),content));}catch(RuntimeException e){pauseMenu(e.getMessage());}}
     public void error(String message){paused=true;pauseMenu(message);sync();}
-    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);panel.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
-    @Override public void pause(){pausePlay();}
+    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
+    @Override public void pause(){if(!paused)pausePlay();}
     @Override public void hide(){
         InputProcessor processor = Gdx.input.getInputProcessor();
         if ((dialogueUI != null && processor == dialogueUI.getStage())
             || (panel != null && processor == panel.stage())
-            || (registerView != null && processor == registerView.stage())) Gdx.input.setInputProcessor(null);
+            || (registerView != null && processor == registerView.stage())
+            || (achievements != null && processor == achievements.stage())) Gdx.input.setInputProcessor(null);
         if (dialogueUI != null) dialogueUI.clearCommands();
         if (registerView != null) registerView.clearCommands();
         if (panel != null) panel.clearCommands();
     }
-    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(player!=null)player.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(panel!=null)panel.dispose();fade.dispose();}
+    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(achievements!=null)achievements.dispose();if(panel!=null)panel.dispose();fade.dispose();}
 }

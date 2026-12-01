@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "enableC": false,
+  "enableC": true,
   "player": {
     "speed": 120,
     "scale": 1.5,
@@ -621,9 +621,6 @@
           "inspectionVariants": {
             "locked": "inspection.cabinet_locked",
             "open": "inspection.cabinet_open"
-          },
-          "variants": {
-            "open": "prop.cabinet_open"
           }
         },
         {
@@ -938,30 +935,42 @@
           "x": 0,
           "y": 0,
           "width": 640,
-          "height": 8
+          "height": 24
         },
         {
           "x": 0,
-          "y": 472,
-          "width": 640,
-          "height": 8
+          "y": 24,
+          "width": 28,
+          "height": 346
+        },
+        {
+          "x": 620,
+          "y": 24,
+          "width": 20,
+          "height": 346
         },
         {
           "x": 0,
-          "y": 0,
-          "width": 8,
-          "height": 480
+          "y": 370,
+          "width": 277,
+          "height": 110
         },
         {
-          "x": 632,
-          "y": 0,
-          "width": 8,
-          "height": 480
+          "x": 352,
+          "y": 370,
+          "width": 288,
+          "height": 110
         },
         {
-          "x": 65,
-          "y": 330,
-          "width": 70,
+          "x": 277,
+          "y": 410,
+          "width": 75,
+          "height": 70
+        },
+        {
+          "x": 89,
+          "y": 332,
+          "width": 111,
           "height": 10
         }
       ],
@@ -970,10 +979,16 @@
           "id": "door.hall",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
-          "x": 290,
-          "y": 8,
-          "width": 85,
-          "height": 25,
+          "x": 277,
+          "y": 358,
+          "width": 75,
+          "height": 52,
+          "usableFrom": {
+            "x": 270,
+            "y": 330,
+            "width": 90,
+            "height": 80
+          },
           "range": 44,
           "target": "GROUND_FLOOR",
           "spawn": "guard",
@@ -984,13 +999,19 @@
           "id": "records",
           "type": "PROP",
           "label": "UI-RECORDS",
-          "x": 65,
-          "y": 330,
-          "width": 70,
-          "height": 32,
+          "x": 131,
+          "y": 371,
+          "width": 30,
+          "height": 20,
+          "interactionArea": {
+            "x": 126,
+            "y": 331,
+            "width": 40,
+            "height": 12
+          },
           "range": 44,
-          "asset": "prop.papers",
           "name": "Giấy tờ sơ tán",
+          "inBackground": true,
           "inspection": "inspection.papers"
         }
       ],

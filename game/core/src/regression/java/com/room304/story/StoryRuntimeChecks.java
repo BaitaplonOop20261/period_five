@@ -15,36 +15,81 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==99;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==93;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");assert immediate.ended() && immediate.state().ending()==Ending.B;
-        StorySession early=investigate(false,false);early.interact("cabinet");choice(early,"CHO-CAB-LEAVE");drain(early);assert early.ended() && early.state().ending()==Ending.B;
+        checkRetreatDuringInvestigation();
         StorySession a=ready(false);a.interact("desk");drain(a);choice(a,"C6-01-CHOICE03");drain(a);assert a.ended() && a.state().ending()==Ending.A;
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
         StorySession cancel=toDecision();choice(cancel,"C3-04-CHOICE02");drain(cancel);choice(cancel,"C3-04-CHOICE04");assert !cancel.state().reached(Event.INVESTIGATION_STARTED) && cancel.state().book()==BookLocation.LOCKED_CABINET;
         StorySession notes=investigate(false,false);notes.toggleNotes();choice(notes,"BOOK");drain(notes);choice(notes,"CHO-REG-CLOSE");drain(notes);assert notes.state().phenomenon()==Phenomenon.ACTIVE && notes.state().bookCoverClosed();
+        checkNamTopics();
         checkOptionalRoutes();
         checkMissingAndPermutations();
         checkRemainingBlocks(fixtures,assets,catalog);
         checkInvalidSnapshots();
+        checkGuardRoomGeometry();
         checkSaves(fixtures);
         SaveChecks.run(fixtures);
-        StorySession disabled=ready(false);disabled.interact("desk");drain(disabled);assert disabled.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C6-01-CHOICE05"));
-        Path enabledFile=Files.createTempFile(fixtures,"world-c-",".json");SceneCatalog original=world;
+        Path endingsFolder = Files.createTempDirectory(fixtures, "ending-history-");
+        Path slot = endingsFolder.resolve("slot.json");
+        SaveStore endings = new SaveStore(slot);
+        StorySession cc = finalWithHistory(endings);
+        checkLockedC(cc);
+        endings.recordCompletedEnding(b.state().ending());
+        checkLockedC(finalWithHistory(new SaveStore(slot)));
+        endings.recordCompletedEnding(a.state().ending());
+        endings.recordCompletedEnding(a.state().ending());
+        endings.delete(false);
+        cc = finalWithHistory(new SaveStore(slot));
+        assertChoices(cc, "C6-01-CHOICE03", "C6-01-CHOICE04", "C6-01-CHOICE05");
+        choice(cc, "C6-01-CHOICE05");
+        assert cc.block().equals("CONFIRM-C");
+        assertChoices(cc, "C-01-CHOICE02", "C-01-CHOICE01");
+        choice(cc, "C-01-CHOICE02");
+        assert cc.block().equals("FINAL") && !cc.ended();
+        choice(cc, "C6-01-CHOICE05");
+        choice(cc, "C-01-CHOICE01");
+        assert cc.ended() && cc.state().ending() == Ending.C && !cc.state().reached(Event.OUTSIDE_ALL)
+            && cc.state().has(Item.CABINET_KEY);
+        GameState decoded = ProgressSnapshot.decode(ProgressSnapshot.encode(cc.state()), "C ending");
+        assert decoded.ending() == Ending.C;
+
+        Path disabledFile = Files.createTempFile(fixtures, "world-without-c-", ".json");
+        SceneCatalog original = world;
         try {
-            Files.writeString(enabledFile,Files.readString(assets.resolve(catalog.path("story.world"))).replace("\"enableC\": false","\"enableC\": true"));
-            world=SceneCatalog.load(new FileHandle(enabledFile.toFile()),catalog);
-            StorySession cc=ready(false);cc.interact("desk");drain(cc);choice(cc,"C6-01-CHOICE05");assert cc.block().equals("CONFIRM-C");
-            assert cc.dialogue().getLine().getChoices().get(0).getId().equals("C-01-CHOICE02");choice(cc,"C-01-CHOICE02");assert cc.block().equals("FINAL")&&!cc.ended();
-            choice(cc,"C6-01-CHOICE05");choice(cc,"C-01-CHOICE01");assert cc.ended()&&cc.state().ending()==Ending.C&&!cc.state().reached(Event.OUTSIDE_ALL)&&cc.state().has(Item.CABINET_KEY);
-            GameState decoded=ProgressSnapshot.decode(ProgressSnapshot.encode(cc.state()),"C ending");assert decoded.ending()==Ending.C;
-        } finally {world=original;Files.deleteIfExists(enabledFile);}
+            String worldJson = Files.readString(assets.resolve(catalog.path("story.world")));
+            Files.writeString(disabledFile, worldJson.replace("\"enableC\": true", "\"enableC\": false"));
+            world = SceneCatalog.load(new FileHandle(disabledFile.toFile()), catalog);
+            checkLockedC(finalWithHistory(endings));
+        } finally {
+            world = original;
+            Files.deleteIfExists(disabledFile);
+            try (var files = Files.list(endingsFolder)) {
+                for (Path file : files.toList()) Files.delete(file);
+            }
+            Files.delete(endingsFolder);
+        }
         Set<String> missing=new TreeSet<>(content.blockIds());missing.removeAll(visited);System.out.println("Unvisited story blocks: "+missing);
         System.out.println("Authored runtime block coverage: "+visited.size()+"/"+content.blockIds().size());
-        System.out.println("Story runtime checks passed: full A, early/late B, owned/unheard gate, reopen cancel, notes/book, all 99 blocks loaded.");
+        System.out.println("Story runtime checks passed: full A, early/late B, owned/unheard gate, reopen cancel, NPC topics, notes/book.");
+    }
+    private static StorySession finalWithHistory(SaveStore endings) {
+        StorySession ready = ready(false);
+        StorySession session = new StorySession(content, world, ready.state(),
+            (room, spawn) -> world.scene(room).spawn(spawn), visited::add, endings::hasCompletedRequiredEndings);
+        session.interact("desk");
+        drain(session);
+        return session;
+    }
+
+    private static void checkLockedC(StorySession session) {
+        assertChoices(session, "C6-01-CHOICE03", "C6-01-CHOICE04");
+        rejectMenuChoice(session, "C6-01-CHOICE05");
+        assert !session.director().canBegin(StoryDirector.Action.REQUEST_C);
     }
     private static void checkRegisterTilt(boolean classPhotoFirst) {
         StorySession session = newGame();
@@ -111,20 +156,99 @@ public final class StoryRuntimeChecks {
         session.update(5f);
         if (!automatic) session.advance();
     }
+    private static void checkNamTopics() {
+        StorySession session = investigate(false, false);
+        go(session, RoomId.GUARD_ROOM);
+        session.interact("nam");
+        drain(session);
+        assertChoices(session, "CHO-NAM-RECORDS", "CHO-NAM-LEAVE");
+        rejectMenuChoice(session, "CHO-NAM-BAT");
+        choice(session, "CHO-NAM-RECORDS");
+        assert session.state().knows(Clue.EVACUATION_AND_REPORT);
+        assert !session.director().canBegin(StoryDirector.Action.READ_RECORDS);
+        session.interact("nam");
+        drain(session);
+        assert session.exploring();
+        session.interact("records");
+        assert "RECORDS".equals(session.block());
+        drain(session);
+
+        go(session, RoomId.ROOM_304);
+        session.interact("crate");
+        drain(session);
+        session.interact("player");
+        drain(session);
+        go(session, RoomId.GUARD_ROOM);
+        session.interact("nam");
+        drain(session);
+        assertChoices(session, "CHO-NAM-BAT", "CHO-NAM-LEAVE");
+        rejectMenuChoice(session, "CHO-NAM-RECORDS");
+        choice(session, "CHO-NAM-BAT");
+        assert session.state().has(Item.BATTERY_PACK);
+        assert !session.director().canBegin(StoryDirector.Action.RECEIVE_BATTERIES);
+        GameState saved = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Năm topics");
+        StorySession resumed = new StorySession(content, world, saved, (room, spawn) -> {});
+        resumed.interact("nam");
+        drain(resumed);
+        assert resumed.exploring();
+    }
+    private static void assertChoices(StorySession session, String... ids) {
+        assert session.dialogue().isActive() : "Expected active choice menu";
+        var actual = session.dialogue().getLine().getChoices().stream().map(c -> c.getId()).toList();
+        assert actual.equals(List.of(ids)) : actual;
+    }
+    private static void rejectMenuChoice(StorySession session, String id) {
+        long revision = session.dialogue().getRevision();
+        try {
+            session.choose(id);
+            throw new AssertionError("Accepted obsolete choice: " + id);
+        } catch (IllegalArgumentException expected) {
+            assert session.dialogue().getRevision() == revision;
+        }
+    }
+    private static void checkRetreatDuringInvestigation() {
+        StorySession session = investigate(false, false);
+        GameState saved = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Retreat during investigation");
+        for (StorySession run : List.of(session, new StorySession(content, world, saved, (room, spawn) -> {}))) {
+            assert !run.director().canBegin(StoryDirector.Action.REQUEST_B);
+            run.interact("cabinet");
+            assert "RE-CABINET-INVESTIGATE".equals(run.block());
+            rejectMenuChoice(run, "CHO-CAB-LEAVE");
+            drain(run);
+            assert run.exploring() && run.state().book() == BookLocation.CARRIED;
+            run.interact("desk");
+            assert "C6-01-MISS-PHOTO".equals(run.block());
+            rejectMenuChoice(run, "C6-01-CHOICE02");
+            drain(run);
+            assert run.exploring() && "OBJ-14".equals(run.objectiveId());
+            assert run.state().requestedEnding() == Ending.NONE;
+        }
+    }
     private static void checkOptionalRoutes() {
         StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
-        go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE01");choice(s,"C5-01-CHOICE01");choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE06");
-        go(s,RoomId.ROOM_304);s.interact("desk");drain(s);assert s.block().equals("MISSING");choice(s,"C6-01-CHOICE01");
+        go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
+        assertChoices(s, "C5-01-CHOICE01", "C5-01-CHOICE02", "C5-01-CHOICE06");
+        choice(s,"C5-01-CHOICE01");
+        assertChoices(s, "C5-01-CHOICE02", "C5-01-CHOICE06");
+        rejectMenuChoice(s, "C5-01-CHOICE01");
+        choice(s,"C5-01-CHOICE02");
+        assert s.exploring();
+        s.interact("hung");drain(s);assert s.exploring();
+        go(s,RoomId.ROOM_304);s.interact("desk");drain(s);assert s.exploring();
         StorySession family=investigate(false,true);assert family.state().knows(Clue.CLASS_PHOTO)&&family.state().reached(Event.NGA_IDENTIFIED);
         for(boolean reverse:List.of(false,true)) {
-            StorySession r=ready(reverse);go(r,RoomId.CLASSROOM);r.interact("hung");drain(r);choice(r,"C5-01-CHOICE01");choice(r,"C5-01-CHOICE06");r.toggleNotes();for(StorySession.Note note:r.notes())assert !note.text().isEmpty();r.toggleNotes();
+            StorySession r=ready(reverse);go(r,RoomId.CLASSROOM);
+            r.interact("hung");drain(r);assert r.exploring();
+            r.interact("evidence");assert "DOC-SIGNED".equals(r.block());drain(r);
+            r.toggleNotes();for(StorySession.Note note:r.notes())assert !note.text().isEmpty();r.toggleNotes();
         }
     }
     private static void checkMissingAndPermutations() {
         StorySession e=newGame();e.interact("door.hall");e.interact("stairs");drain(e);assert !e.state().knows(Clue.ALTERED_REGISTER)&&e.exploring();
         StorySession earlyNews=toDecision();choice(earlyNews,"C3-04-CHOICE02");choice(earlyNews,"C3-04-CHOICE03");go(earlyNews,RoomId.HALLWAY);earlyNews.interact("board");drain(earlyNews);assert earlyNews.state().reached(Event.NEWSLETTER_READ)&&!earlyNews.state().reached(Event.FINAL_WARNING_DONE);
-        StorySession gates=investigate(false,false);gates.interact("desk");drain(gates);assert gates.block().equals("MISSING");choice(gates,"C6-01-CHOICE01");gates.interact("photo");drain(gates);gates.interact("desk");drain(gates);choice(gates,"C6-01-CHOICE01");
+        StorySession gates=investigate(false,false);gates.interact("desk");drain(gates);assert gates.exploring();
+        gates.interact("photo");drain(gates);gates.interact("desk");drain(gates);assert gates.exploring() && "OBJ-08".equals(gates.objectiveId());
         for(int variant=0;variant<24;variant++) {
             boolean recordsFirst=(variant&1)!=0,familyLate=(variant&2)!=0,photoEarly=(variant&4)!=0,exitB=variant>=12;
             StorySession s=investigate(photoEarly,false);
@@ -132,18 +256,25 @@ public final class StoryRuntimeChecks {
             if(recordsFirst){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
             s.interact("player");drain(s); // Alone in investigation, cassette still absent.
             s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);
-            if(variant==0){s.interact("cabinet");choice(s,"CHO-CAB-LEAVE");assert s.ended()&&s.state().ending()==Ending.B;continue;}
-            if(recordsFirst && s.state().knows(Clue.CLASS_PHOTO)){s.interact("desk");drain(s);choice(s,"C6-01-CHOICE01");}
+            assert !s.director().canBegin(StoryDirector.Action.REQUEST_B);
+            if(recordsFirst && s.state().knows(Clue.CLASS_PHOTO)){s.interact("desk");drain(s);assert s.exploring();}
             go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
-            if(recordsFirst){choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE02");}
+            if(recordsFirst)choice(s,"C5-01-CHOICE02");
             choice(s,"C5-01-CHOICE03");assert s.state().reached(Event.HUNG_CONFESSION_DONE);
-            choice(s,"C5-01-CHOICE06");
-            if(s.state().knows(Clue.CLASS_PHOTO)&&s.state().knows(Clue.EVACUATION_AND_REPORT)){go(s,RoomId.ROOM_304);s.interact("desk");drain(s);choice(s,"C6-01-CHOICE01");go(s,RoomId.CLASSROOM);}
+            assert !s.director().canBegin(StoryDirector.Action.CONFESS);
+            if (s.state().knows(Clue.CLASS_PHOTO) && s.state().knows(Clue.EVACUATION_AND_REPORT)) {
+                assertChoices(s, "C5-01-CHOICE04", "C5-01-CHOICE06");
+                rejectMenuChoice(s, "C5-01-CHOICE03");
+                rejectMenuChoice(s, "C5-01-CHOICE01");
+                rejectMenuChoice(s, "C5-01-CHOICE02");
+                choice(s, "C5-01-CHOICE06");
+            } else assert s.exploring();
+            if(s.state().knows(Clue.CLASS_PHOTO)&&s.state().knows(Clue.EVACUATION_AND_REPORT)){go(s,RoomId.ROOM_304);s.interact("desk");drain(s);assert s.exploring();go(s,RoomId.CLASSROOM);}
             if(familyLate){s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().room()==RoomId.ROOM_304&&!s.present("duc")&&s.state().reached(Event.DUC_PHOTO_SEEN);go(s,RoomId.CLASSROOM);}
-            if(!recordsFirst){s.interact("hung");drain(s);choice(s,"C5-01-CHOICE04");assert !s.state().knows(Clue.SIGNED_ADDENDUM);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);}
+            if(!recordsFirst){s.interact("hung");drain(s);assert s.exploring() && !s.director().canBegin(StoryDirector.Action.SIGN);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);}
             s.interact("hung");drain(s);choice(s,"C5-01-CHOICE04");assert s.state().reached(Event.FINAL_WARNING_DONE)&&s.exploring();
             ProgressSnapshot.validateForResume(s.state());GameState restored=ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()),"permutation "+variant);assert restored.completedSteps().equals(s.state().completedSteps());
-            s.interact("hung");drain(s);choice(s,"C5-01-CHOICE02");choice(s,"C5-01-CHOICE06");go(s,RoomId.ROOM_304);s.interact("desk");drain(s);choice(s,exitB?"C6-01-CHOICE04":"C6-01-CHOICE03");assert s.ended()&&s.state().ending()==(exitB?Ending.B:Ending.A);
+            s.interact("hung");drain(s);assert s.exploring();go(s,RoomId.ROOM_304);s.interact("desk");drain(s);choice(s,exitB?"C6-01-CHOICE04":"C6-01-CHOICE03");assert s.ended()&&s.state().ending()==(exitB?Ending.B:Ending.A);
         }
     }
     private static void checkRemainingBlocks(Path fixtures,Path assets,AssetCatalog assetsCatalog) throws Exception {
@@ -164,6 +295,27 @@ public final class StoryRuntimeChecks {
         GameState falseExit=new GameState();falseExit.events.add(Event.OUTSIDE_ALL);falseExit.npcStage=NpcStage.EXIT_B;rejectSnapshot(falseExit);
     }
     private static void rejectSnapshot(GameState state) {try{ProgressSnapshot.decode(ProgressSnapshot.encode(state),"invalid fixture");throw new AssertionError("Inconsistent snapshot accepted");}catch(IllegalArgumentException expected){}}
+    private static void checkGuardRoomGeometry() {
+        var room = world.scene(RoomId.GUARD_ROOM);
+        assert !world.canStand(room, 12, 200) : "Guard room west wall";
+        assert !world.canStand(room, 610, 200) : "Guard room east wall";
+        assert !world.canStand(room, 310, 12) : "Former guard-room exit";
+        assert !world.canStand(room, 200, 390) && !world.canStand(room, 420, 390) : "Guard room north wall";
+        assert world.canStand(room, 305, 380) && !world.canStand(room, 305, 405) : "North doorway threshold";
+        var door = room.object("door.hall");
+        assert door.bounds().contains(315, 380) && !door.bounds().contains(315, 25);
+        assert door.target.equals("GROUND_FLOOR") && door.spawn.equals("guard");
+
+        var state = new GameState();
+        state.enteredRoom(RoomId.GUARD_ROOM);
+        var saved = new SaveStore.Loaded(state, 310, 12, "down");
+        var resolved = SaveStore.resolvePosition(saved, world);
+        var entry = room.spawn("entry");
+        assert resolved.x() == entry.x && resolved.y() == entry.y;
+        assert resolved.state() == saved.state() && resolved.playthroughId().equals(saved.playthroughId());
+        var onFloor = new SaveStore.Loaded(state, 310, 120, "up");
+        assert SaveStore.resolvePosition(onFloor, world) == onFloor;
+    }
     private static void checkSaves(Path fixtures) throws Exception {
         Path folder=Files.createTempDirectory(fixtures,"save-check-");Path file=folder.resolve("slot.json");SaveStore store=new SaveStore(file);
         try {
@@ -226,10 +378,12 @@ public final class StoryRuntimeChecks {
         StorySession s=investigate(!reverse,false);
         if(!reverse){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
         s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE03");
-        assert s.block().equals("HUNG-MENU");choice(s,"C5-01-CHOICE04");
         if(reverse) {
-            assert !s.state().knows(Clue.SIGNED_ADDENDUM);go(s,RoomId.ROOM_304);s.interact("photo");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE04");
+            assert s.exploring() && !s.director().canBegin(StoryDirector.Action.SIGN);
+            go(s,RoomId.ROOM_304);s.interact("photo");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
         }
+        assertChoices(s, "C5-01-CHOICE04", "C5-01-CHOICE06");
+        choice(s,"C5-01-CHOICE04");
         assert s.state().reached(Event.FINAL_WARNING_DONE) && s.exploring();go(s,RoomId.ROOM_304);return s;
     }
 }

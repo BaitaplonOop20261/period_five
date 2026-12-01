@@ -35,6 +35,16 @@ final class SaveChecks {
                 Files.writeString(store.path(),change);reject(store::load);
             }
             Files.writeString(store.path()," ".repeat(1_000_001));reject(store::load);
+            // Every authored objective must survive save decoding, including hallway and floor two.
+            Json objectiveJson=new Json();objectiveJson.setUsePrototypes(false);
+            SaveStore.Data objectiveSave=objectiveJson.fromJson(SaveStore.Data.class,good);
+            for(String objective:List.of("OBJ-SECOND","OBJ-DESCEND","OBJ-KNOCK","OBJ-MARK","OBJ-STAIRS")) {
+                objectiveSave.objectiveId=objective;
+                Files.writeString(store.path(),objectiveJson.toJson(objectiveSave));
+                assert objective.equals(store.load().objectiveId());
+            }
+            objectiveSave.objectiveId="OBJ-UNKNOWN";
+            Files.writeString(store.path(),objectiveJson.toJson(objectiveSave));reject(store::load);
             Files.writeString(store.path(),good);
 
             // A blocked backup destination must abort before touching the primary.

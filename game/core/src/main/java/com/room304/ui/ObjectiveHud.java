@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
 
@@ -25,6 +26,7 @@ public final class ObjectiveHud implements Disposable {
     private final PixelFrame frame;
     private final GlyphLayout roomLayout = new GlyphLayout();
     private final GlyphLayout objectiveLayout = new GlyphLayout();
+    private final Rectangle bounds = new Rectangle();
 
     public ObjectiveHud() {
         Pixmap solid = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -39,19 +41,25 @@ public final class ObjectiveHud implements Disposable {
             new Color(.57f, .45f, .29f, 1), false);
     }
 
-    public void draw(Batch batch, BitmapFont font, float viewportHeight, String room, String objective) {
+    public Rectangle layout(BitmapFont font, float viewportHeight, String objective) {
         float top = viewportHeight - INSET;
-        boolean hasObjective = !objective.isBlank();
         float height = 28;
-        if (hasObjective) {
+        if (!objective.isBlank()) {
             UiFont.scale(font, .82f);
             objectiveLayout.setText(font, objective, TEXT, WIDTH - PADDING * 2, Align.left, true);
             height = BODY_TOP + objectiveLayout.height + PADDING;
         }
+        return bounds.set(INSET, top - height, WIDTH, height);
+    }
+
+    public void draw(Batch batch, BitmapFont font, float viewportHeight, String room, String objective) {
+        Rectangle card = layout(font, viewportHeight, objective);
+        float top = card.y + card.height;
+        boolean hasObjective = !objective.isBlank();
 
         float batchColor = batch.getPackedColor();
         batch.setColor(Color.WHITE);
-        frame.draw(batch, INSET, top - height, WIDTH, height);
+        frame.draw(batch, card.x, card.y, card.width, card.height);
         batch.setColor(GOLD);
         float markerX = INSET + PADDING;
         for (int row = 0; row < 5; row++) {

@@ -43,7 +43,12 @@ public final class DialogueLoader {
         Set<String> ids = new HashSet<>();
         for (int i = 0; i < dialogue.getLineCount(); i++) {
             DialogueLine line = dialogue.getLine(i);
-            if (line == null || line.getText() == null || (line.getText().isBlank() && !line.isAutomatic())) {
+            if (line == null || line.getText() == null) {
+                throw new IllegalArgumentException("Dialogue line " + i + " is missing speaker or text: " + path);
+            }
+            boolean timedCue = line.getCue() != null && !line.getCue().isBlank()
+                && line.getDuration() > 0 && line.getChoices().isEmpty();
+            if (line.getText().isBlank() && !line.isAutomatic() && !timedCue) {
                 throw new IllegalArgumentException("Dialogue line " + i + " is missing speaker or text: " + path);
             }
             if (!Float.isFinite(line.getDuration()) || line.getDuration() < 0

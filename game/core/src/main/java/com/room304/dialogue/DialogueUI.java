@@ -216,6 +216,7 @@ public final class DialogueUI implements Disposable {
 
     private float textHeight() { return assets.font.getLineHeight() * layout.textRows; }
     private float frameTop() { return layout.textBottom + textHeight() + layout.nameGap; }
+    public float worldClearance() { return (frameTop() + layout.nameplateHeight / 2) / layout.height; }
 
     /** Synchronize only in update; textures and labels are untouched in draw(). */
     public void present(DialogueController controller) {

@@ -24,6 +24,9 @@ import static com.room304.story.GameState.*;
 public final class StoryWorldView implements Disposable {
     public static final String OPEN_REGISTER_ART = "document.register_open";
     private static final float INTERACTION_MARK_HEIGHT = 18f;
+    private static final float NGA_CAMERA_SECONDS = .45f;
+    private static final float SHOT_MARGIN = 12f;
+    private static final float SILENT_SHOT_CLEARANCE = .1f;
     private final GameAssets assets;
     private final SceneCatalog catalog;
     private final StoryContent content;
@@ -36,6 +39,11 @@ public final class StoryWorldView implements Disposable {
     private final FitViewport viewport=new FitViewport(640,480,camera);
     private final RoomInteractionSystem selector=new RoomInteractionSystem(List.of());
     private final Rectangle visibleBounds=new Rectangle();
+    private final Rectangle ngaBounds = new Rectangle();
+    private final Rectangle shotBounds = new Rectangle();
+    private final Rectangle actorBounds = new Rectangle();
+    private final float dialogueClearance;
+    private float ngaFocus, shotX, shotY, shotZoom, shotClearance;
     private Animation<TextureRegion> interactionMarkAnimation;
     private final Map<String,Animation<TextureRegion>> animations=new HashMap<>();
     private final Map<String,Texture> textures=new HashMap<>();
@@ -50,8 +58,9 @@ public final class StoryWorldView implements Disposable {
     private final Map<String,Float> poseTimes=new HashMap<>();
     private String visualBlock,lastVisualLine,effect,effectAsset,recordAsset,chairAsset;
     private boolean recording,chairShift;
-    public StoryWorldView(GameAssets assets,SceneCatalog catalog,StoryContent content,BitmapFont font) {
+    public StoryWorldView(GameAssets assets,SceneCatalog catalog,StoryContent content,BitmapFont font,float dialogueClearance) {
         this.assets=assets;this.catalog=catalog;this.content=content;this.font=font;
+        this.dialogueClearance=dialogueClearance;
         try{objectiveHud=new ObjectiveHud();
         visuals=StoryVisuals.load(Gdx.files.internal(assets.catalog().path("story.visuals")),assets.catalog(),content,catalog);
         interactionMarkAnimation=assets.animation("ui.interaction");
@@ -65,6 +74,8 @@ public final class StoryWorldView implements Disposable {
     private Texture texture(String id){if(id==null)return null;if(!textures.containsKey(id))textures.put(id,assets.texture(id));return textures.get(id);}
     public boolean recording(){return recording;}
     public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":a.pose();}
+    public boolean ngaCameraActive() { return ngaFocus > 0; }
+    public void cameraBounds(Rectangle result) { camera.visibleBounds(result); }
     public void enter(RoomId id) {
         SceneCatalog.Scene candidate=catalog.scene(id);TiledMap nextMap=null;OrthogonalTiledMapRenderer nextRenderer=null;
         String path=assets.catalog().path(candidate.tmx);
@@ -92,6 +103,7 @@ public final class StoryWorldView implements Disposable {
         if(renderer!=null) renderer.dispose();if(nextMap!=null)mapCache.put(id,nextMap);
         scene=candidate;catalog.useGeometry(candidate);map=nextMap;renderer=nextRenderer;
         walls=scene.collisions.stream().map(b->new Wall(b.x,b.y,b.width,b.height)).toList();
+        ngaFocus=0;camera.zoom=1;
         viewport.setWorldSize(scene.width,scene.height);camera.position.set(scene.width/2,scene.height/2,0);camera.update();
     }
     private SceneCatalog.Scene importGeometry(SceneCatalog.Scene original,TiledMap map) {
@@ -138,6 +150,9 @@ public final class StoryWorldView implements Disposable {
     public boolean canStand(float x,float y) {return canStand(scene,x,y);}
     public void update(float delta,StorySession session,Player player) {
         time+=delta;updateVisuals(session);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
+        boolean reveal = session.ngaRevealActive() && poses.containsKey("nga");
+        if (reveal) frameNga(session, player);
+        ngaFocus = MathUtils.clamp(ngaFocus + (reveal ? delta : -delta) / NGA_CAMERA_SECONDS, 0f, 1f);
         for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
         for(String id:session.visibleNpcs()) if(!id.equals("nga") && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
             SceneCatalog.Point p=catalog.npcPosition(session.state(),id);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
@@ -156,7 +171,47 @@ public final class StoryWorldView implements Disposable {
         for(String id:session.visibleNpcs()) if(!id.equals("nga")) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}
         return result;
     }
-    public void render(StorySession session,Player player,boolean interactionsEnabled) {
+    private void frameNga(StorySession session, Player player) {
+        spriteBounds("nga", session, player, ngaBounds);
+        spriteBounds("linh", session, player, shotBounds);
+        shotBounds.merge(ngaBounds);
+        for (String id : session.visibleNpcs()) {
+            if (!id.equals("nga")) {
+                spriteBounds(id, session, player, actorBounds);
+                shotBounds.merge(actorBounds);
+            }
+        }
+        // Reserve the bottom of the projection for the dialogue frame or the silent beat's prompt.
+        shotClearance = session.block().equals("C1-04-HAUNT") ? SILENT_SHOT_CLEARANCE : dialogueClearance;
+        float viewWidth = viewport.getWorldWidth();
+        float viewHeight = viewport.getWorldHeight();
+        shotZoom = Math.max(1f, Math.max((shotBounds.width + 2 * SHOT_MARGIN) / viewWidth,
+            (shotBounds.height + 2 * SHOT_MARGIN) / (viewHeight * (1f - shotClearance))));
+        float halfWidth = viewWidth * shotZoom / 2f;
+        float height = viewHeight * shotZoom;
+        float preferredX = (ngaBounds.x + ngaBounds.width / 2 + shotBounds.x + shotBounds.width / 2) / 2;
+        float groupX = MathUtils.clamp(preferredX,
+            shotBounds.x + shotBounds.width + SHOT_MARGIN - halfWidth, shotBounds.x - SHOT_MARGIN + halfWidth);
+        shotX = halfWidth * 2 >= scene.width ? scene.width / 2 : MathUtils.clamp(groupX, halfWidth, scene.width - halfWidth);
+        float visibleCenterY = height * (.5f - shotClearance);
+        shotY = MathUtils.clamp(height / 2, shotBounds.y + shotBounds.height + SHOT_MARGIN - height / 2,
+            shotBounds.y - SHOT_MARGIN + visibleCenterY);
+    }
+
+    private void spriteBounds(String id, StorySession session, Player player, Rectangle result) {
+        SceneCatalog.Point position = actorPosition(id, session, player);
+        var main = catalog.player();
+        var npc = id.equals("linh") ? null : catalog.npc(id);
+        float width = npc == null ? main.canvasWidth * main.scale : npc.canvasWidth * npc.scale;
+        float height = npc == null ? player.getSpriteHeight() : npc.canvasHeight * npc.scale;
+        float feet = npc == null ? main.footWidth : npc.footWidth;
+        float anchorX = npc == null ? main.anchorX : npc.anchorX;
+        float anchorY = npc == null ? main.anchorY : npc.anchorY;
+        result.set(position.x + feet / 2 - width * anchorX, position.y - height * anchorY, width, height + 18);
+    }
+
+    private void positionCamera(StorySession session, Player player) {
+        camera.zoom = 1f;
         boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         float viewWidth = scene.followCamera ? 480 : scene.width;
         float viewHeight = scene.followCamera ? 360 : scene.height;
@@ -181,6 +236,24 @@ public final class StoryWorldView implements Disposable {
             camera.position.set(scene.width / 2f, scene.height - viewHeight / 2f, 0);
             camera.update();
         }
+        if (ngaCameraActive()) {
+            float blend = Interpolation.smooth.apply(ngaFocus);
+            camera.zoom = MathUtils.lerp(1f, shotZoom, blend);
+            camera.position.x = MathUtils.lerp(camera.position.x, shotX, blend);
+            camera.position.y = MathUtils.lerp(camera.position.y, shotY, blend);
+            camera.update();
+        }
+    }
+
+    private boolean ngaClearOfDialogue() {
+        camera.visibleBounds(visibleBounds);
+        float dialogueTop = visibleBounds.y + visibleBounds.height * shotClearance;
+        return ngaBounds.y >= dialogueTop + 4 && visibleBounds.contains(ngaBounds);
+    }
+
+    public void render(StorySession session,Player player,boolean interactionsEnabled) {
+        boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
+        positionCamera(session, player);
         shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
         boolean cold=session.state().phenomenon()==Phenomenon.ACTIVE || (session.block()!=null && session.block().startsWith("C1-04-HAUNT"));
         shapes.begin(ShapeRenderer.ShapeType.Filled);shapes.setColor(cold?new Color(.08f,.12f,.16f,1):new Color(.18f,.17f,.13f,1));shapes.rect(0,0,scene.width,scene.height);
@@ -255,6 +328,7 @@ public final class StoryWorldView implements Disposable {
             else depthDraws.add(new DepthDraw(o.depthSortY,draw));
         }
         List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)&&poses.get(id).hidden());actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
+        if (session.ngaRevealActive() && !ngaClearOfDialogue()) actors.remove("nga");
         if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
             var desk=scene.object("lastdesk");
             Texture chair=textures.get(chairAsset==null?"prop.chair":chairAsset);
@@ -272,14 +346,23 @@ public final class StoryWorldView implements Disposable {
         font.setColor(Color.LIGHT_GRAY);
         UiFont.scale(font, .74f);
         String selected=target();
+        float hintOffsetY = 0;
         if(selected!=null && interactionsEnabled && session.exploring() && selector.getActiveTarget().getKind()!=RoomInteractionSystem.Kind.NPC) {
             SceneCatalog.ObjectDef object=scene.objects.stream().filter(o->o.id.equals(selected)).findFirst().orElse(null);
             Rectangle b=object==null?selector.getActiveTarget().getBounds():object.bounds();
             String label=object==null?catalog.npc(selected).name:(object.name==null?object.id:object.name);
-            GlyphLayout measured=new GlyphLayout(font,label);font.setColor(Color.YELLOW);
-            font.draw(batch,label,Math.max(8,Math.min(b.x+(b.width-measured.width)/2,scene.width-8-measured.width)),Math.min(scene.height-60,b.y+b.height+18));
+            GlyphLayout measured = new GlyphLayout(font, label);
+            float labelX = MathUtils.clamp(b.x + (b.width - measured.width) / 2, 8, scene.width - 8 - measured.width);
+            float labelY = Math.min(scene.height - 60, b.y + b.height + 18);
+            float markerCenter = b.x + b.width / 2;
+            hintOffsetY = interactionHintOffset(session, Math.min(labelX, markerCenter - INTERACTION_MARK_HEIGHT / 2),
+                Math.max(labelX + measured.width, markerCenter + INTERACTION_MARK_HEIGHT / 2), labelY - measured.height,
+                b.y + b.height + 22 + INTERACTION_MARK_HEIGHT);
+            UiFont.scale(font, .74f);
+            font.setColor(Color.YELLOW);
+            font.draw(batch, label, labelX, labelY + hintOffsetY);
         }
-        if(interactionsEnabled && session.exploring()) drawInteractionMark(session,player);
+        if(interactionsEnabled && session.exploring()) drawInteractionMark(session, player, hintOffsetY);
         batch.end();hudViewport.apply();batch.setProjectionMatrix(hudViewport.getCamera().combined);batch.begin();
         if("phone".equals(effect) && ("C-02-MAIN-E11".equals(line) || "C-02-MAIN-TXT12".equals(line) || "C-02-MAIN-TXT13".equals(line))) {
             Texture phone=textures.get(effectAsset);
@@ -290,7 +373,12 @@ public final class StoryWorldView implements Disposable {
             }
         }
         if(!session.overlay().equals("NONE")){font.setColor(session.overlay().equals("CLEAR_LINH")?Color.WHITE:Color.GRAY);font.draw(batch,session.overlay().equals("CLEAR_LINH")?"33. Linh":"Linh",260,390);}
-        if(session.exploring()) {
+        if (session.ngaRevealActive() && session.dialogue().getLine().getText().isBlank()) {
+            font.setColor(Color.WHITE);
+            UiFont.scale(font, .72f);
+            font.draw(batch, "Enter · Tiếp tục", 478, 28);
+        }
+        if(session.exploring() && !ngaCameraActive()) {
             if (interactionsEnabled) {
                 objectiveHud.draw(batch, font, hudViewport.getWorldHeight(), scene.name, session.objective());
             }
@@ -303,7 +391,19 @@ public final class StoryWorldView implements Disposable {
         UiFont.scale(font, 1);
         batch.end();
     }
-    private void drawInteractionMark(StorySession session,Player player) {
+    private float interactionHintOffset(StorySession session, float left, float right, float bottom, float top) {
+        Rectangle card = objectiveHud.layout(font, hudViewport.getWorldHeight(), session.objective());
+        camera.visibleBounds(visibleBounds);
+        float scaleX = visibleBounds.width / hudViewport.getWorldWidth();
+        float scaleY = visibleBounds.height / hudViewport.getWorldHeight();
+        float cardLeft = visibleBounds.x + card.x * scaleX;
+        float cardBottom = visibleBounds.y + card.y * scaleY;
+        if (right <= cardLeft || left >= cardLeft + card.width * scaleX
+            || top <= cardBottom || bottom >= cardBottom + card.height * scaleY) return 0;
+        return cardBottom - top - 4 * scaleY;
+    }
+
+    private void drawInteractionMark(StorySession session,Player player,float hintOffsetY) {
         RoomInteractionSystem.Target target=selector.getActiveTarget();
         if(target==null || interactionMarkAnimation==null) return;
         TextureRegion frame=interactionMarkAnimation.getKeyFrame(time,true);
@@ -320,7 +420,7 @@ public final class StoryWorldView implements Disposable {
         // Keep the original frame aspect ratio and leave room for the target's name.
         camera.visibleBounds(visibleBounds);
         float x=MathUtils.clamp(centerX-width/2,visibleBounds.x+4,visibleBounds.x+visibleBounds.width-width-4);
-        float y=MathUtils.clamp(bottom,visibleBounds.y+4,visibleBounds.y+visibleBounds.height-height-4);
+        float y=MathUtils.clamp(bottom + hintOffsetY,visibleBounds.y+4,visibleBounds.y+visibleBounds.height-height-4);
         batch.setColor(Color.WHITE);batch.draw(frame,x,y,width,height);
     }
     private void updateVisuals(StorySession session){

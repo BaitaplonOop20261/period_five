@@ -42,6 +42,32 @@ public final class SaveStore {
     public Path backupPath(){return backup;}
     public boolean exists(){return Files.isRegularFile(file);}
     public boolean hasBackup(){return Files.isRegularFile(backup);}
+    public boolean hasCompletedEnding(Ending ending) {
+        return ending != Ending.NONE && Files.isRegularFile(endingMarker(ending));
+    }
+
+    public boolean hasCompletedRequiredEndings() {
+        return hasCompletedEnding(Ending.A) && hasCompletedEnding(Ending.B);
+    }
+
+    public void recordCompletedEnding(Ending ending) {
+        if (ending == Ending.NONE) throw new IllegalArgumentException("Chưa hoàn thành kết thúc.");
+        Path marker = endingMarker(ending);
+        try {
+            Files.createDirectories(marker.getParent());
+            Files.createFile(marker);
+        } catch (FileAlreadyExistsException e) {
+            if (!Files.isRegularFile(marker)) throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+        } catch (IOException e) {
+            throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+        }
+    }
+
+    // One marker per ending keeps completion independent of the manual slot, even when writes overlap.
+    private Path endingMarker(Ending ending) {
+        return file.resolveSibling(file.getFileName() + ".ending-" + ending.name());
+    }
+
     /** Only called after a user confirms deleting this specific slot. */
     public void delete(boolean useBackup){
         // A deleted migrated slot must not be silently imported again on the next launch.
@@ -91,11 +117,11 @@ public final class SaveStore {
     /** Import only into an empty destination; the old slot is never deleted or rewritten. */
     public boolean importLegacy(Path legacy,SceneCatalog world){
         if(Files.exists(migrationMarker)||Files.exists(file)||Files.exists(backup)||!Files.isRegularFile(legacy))return false;
-        Loaded saved=read(legacy);validatePosition(saved.state(),saved.x(),saved.y(),world);write(file,encode(saved));write(migrationMarker,"1\n");return true;
+        Loaded saved=resolvePosition(read(legacy),world);write(file,encode(saved));write(migrationMarker,"1\n");return true;
     }
     public Loaded load(){return read(file);}
     public Loaded loadBackup(){return read(backup);}
-    public Loaded load(SceneCatalog world){Loaded saved=load();validatePosition(saved.state(),saved.x(),saved.y(),world);return saved;}
+    public Loaded load(SceneCatalog world){return resolvePosition(load(),world);}
     private static Loaded read(Path source){
         try{
             if(!Files.isRegularFile(source))throw new IllegalArgumentException("Chưa có file lưu: "+source);
@@ -119,8 +145,23 @@ public final class SaveStore {
         if(d.facing==null||!Set.of("up","down","left","right").contains(d.facing))throw new IllegalArgumentException("Hướng nhân vật không hợp lệ");
         if(d.version==1)d.playthroughId=UUID.nameUUIDFromBytes(d.progress.getBytes(StandardCharsets.UTF_8)).toString();
         else{UUID.fromString(d.playthroughId);if(d.savedAt<0)throw new IllegalArgumentException("Thời điểm lưu không hợp lệ");}
-        if(d.objectiveId!=null&&!d.objectiveId.matches("OBJ-(0[1-9]|1[0-8]|SECOND)"))throw new IllegalArgumentException("Mục tiêu lưu không hợp lệ");
+        if(d.objectiveId!=null&&!d.objectiveId.matches("OBJ-(0[1-9]|1[0-8]|SECOND|DESCEND|KNOCK|MARK|STAIRS)"))throw new IllegalArgumentException("Mục tiêu lưu không hợp lệ");
         return new Loaded(state,d.x,d.y,d.facing,d.playthroughId,d.savedAt,d.objectiveId);
+    }
+    public static Loaded resolvePosition(Loaded saved, SceneCatalog world) {
+        var room = world.scene(saved.state().room());
+        float x = saved.x(), y = saved.y();
+        // Older guard-room saves can be inside the newly blocked perimeter.
+        if (saved.state().room() == RoomId.GUARD_ROOM && !world.canStand(room, x, y)
+            && x >= 8 && y >= 8 && x + world.player().footWidth <= room.width - 8
+            && y + world.player().footHeight <= room.height - 8) {
+            var entry = room.spawn("entry");
+            validatePosition(saved.state(), entry.x, entry.y, world);
+            return new Loaded(saved.state(), entry.x, entry.y, saved.facing(), saved.playthroughId(),
+                saved.savedAt(), saved.objectiveId());
+        }
+        validatePosition(saved.state(), x, y, world);
+        return saved;
     }
     private static void validatePosition(GameState state,float x,float y,SceneCatalog world){
         if(!world.canStand(world.scene(state.room()),x,y))throw new IllegalArgumentException("Vị trí lưu nằm trong tường hoặc ngoài bản đồ");
