@@ -2,6 +2,10 @@
   "version": 1,
   "ambience": {},
   "footsteps": { "asset": "sfx.footstep", "distance": 45 },
+  "typing": {
+    "dialogue": { "asset": "sfx.dialogue.voice", "channel": "voice" },
+    "interaction": { "asset": "sfx.object.interaction", "channel": "fx" }
+  },
   "bindings": [
     { "cue": "C3-04-MAIN-E01",   "asset": "sfx.knock.one",     "channel": "fx", "hold": true },
     { "cue": "C4-05-MAIN-E05",   "asset": "sfx.tape.noise",    "channel": "fx", "hold": true },

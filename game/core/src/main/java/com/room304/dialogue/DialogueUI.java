@@ -69,6 +69,7 @@ public final class DialogueUI implements Disposable {
     private final List<TextButton> choiceButtons = new ArrayList<>();
     private int selectedChoice;
     private long revision = -1;
+    private long typingInstance;
     private String inspectionReference;
 
     public DialogueUI(DialogueLayout layout) {
@@ -377,6 +378,7 @@ public final class DialogueUI implements Disposable {
         characterEnds = ends.stream().mapToInt(Integer::intValue).toArray();
         revealedCharacters = 0;
         renderedCharacters = -1;
+        typingInstance++;
         refreshText();
     }
 
@@ -482,6 +484,8 @@ public final class DialogueUI implements Disposable {
         return Normalizer.normalize(value, Normalizer.Form.NFC).replace("[", "[[");
     }
     public boolean isTextComplete() { return renderedCharacters == characterEnds.length; }
+    public boolean isTyping() { return conversation != null && line != null && !phoneMode && !isTextComplete(); }
+    public long typingInstance() { return typingInstance; }
     public Stage getStage() { return stage; }
     public DialogueHud getHud() { return hud; }
     public String consumeChoiceRequest() { String request = choiceRequest; choiceRequest = null; return request; }

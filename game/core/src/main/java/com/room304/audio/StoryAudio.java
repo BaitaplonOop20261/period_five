@@ -24,6 +24,9 @@ public final class StoryAudio implements Disposable {
     private final List<Playing> clips=new ArrayList<>();
     /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
     private final List<Playing> held=new ArrayList<>();
+    private Binding dialogueTyping,interactionTyping;
+    private Playing typingClip;
+    private long currentTypingToken=-1;
     private String currentLine,currentAmbience,stepAsset;
     private float stepDistance,travel,duck=1;
     private Sound step;private long stepId=-1;
@@ -45,8 +48,10 @@ public final class StoryAudio implements Disposable {
                 values.add(new Binding(asset,channel,v.getBoolean("loop",false),decorative,hold));
             }
             JsonValue steps=data.get("footsteps");if(steps!=null){stepAsset=steps.getString("asset");type(assets,stepAsset,"sound");stepDistance=steps.getFloat("distance");if(!Float.isFinite(stepDistance)||stepDistance<=0)throw new IllegalArgumentException("Invalid footstep distance");}
+            JsonValue typing=data.get("typing");if(typing!=null){dialogueTyping=parseTyping(assets,typing.get("dialogue"));interactionTyping=parseTyping(assets,typing.get("interaction"));}
         }catch(RuntimeException e){throw new IllegalArgumentException("Invalid story audio "+config.path()+": "+e.getMessage(),e);}
     }
+    private static Binding parseTyping(AssetCatalog assets,JsonValue v){if(v==null)return null;String asset=v.getString("asset"),channel=v.getString("channel");type(assets,asset,"sound");if(!Set.of("voice","fx").contains(channel))throw new IllegalArgumentException("Invalid typing channel "+channel);return new Binding(asset,channel,true,false,false);}
     private static void type(AssetCatalog assets,String id,String expected){if(!assets.entry(id).type().equals(expected))throw new IllegalArgumentException("Expected "+expected+": "+id);}
     private float volume(Binding b){return settings.level(b.channel())*(b.decorative()? .4f+(duck-.25f)*.8f:1);}
     public void update(StorySession session,boolean paused,float delta){update(session,paused,delta,0);}
@@ -62,7 +67,8 @@ public final class StoryAudio implements Disposable {
         long id=sound.play(volume(binding));
         if(id>=0)held.add(new Playing(sound,id,binding));
     }
-    public void update(StorySession session,boolean paused,float delta,float distance){
+    public void update(StorySession session,boolean paused,float delta,float distance){update(session,paused,delta,distance,false,0);}
+    public void update(StorySession session,boolean paused,float delta,float distance,boolean typing,long typingToken){
         if(!Float.isFinite(delta)||delta<0||!Float.isFinite(distance)||distance<0)throw new IllegalArgumentException("Invalid audio update");
         boolean reading=session.dialogue().isActive()&&!session.dialogue().getLine().getText().isBlank();if(!paused)duck=reading?.25f:Math.min(1,duck+delta*3);
         String desired=ambience.get(session.state().room().name()+"/"+session.state().phenomenon().name());
@@ -78,6 +84,7 @@ public final class StoryAudio implements Disposable {
                 long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
         for(List<Playing> list:List.of(clips,held))for(Playing p:list){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
+        updateTyping(session,paused,typing,typingToken);
         if(stepAsset!=null){
             if(!paused&&session.exploring()&&distance>0){travel+=distance;if(travel>=stepDistance){travel%=stepDistance;if(step!=null&&stepId>=0)step.stop(stepId);step=sounds.apply(stepAsset);stepId=step==null?-1:step.play(settings.level("fx")*(.4f+(duck-.25f)*.8f));}}
             else if(!paused){travel=0;if(step!=null&&stepId>=0){step.stop(stepId);stepId=-1;}}
@@ -85,7 +92,40 @@ public final class StoryAudio implements Disposable {
         }
         wasPaused=paused;
     }
+    private void updateTyping(StorySession session,boolean paused,boolean typing,long typingToken){
+        Binding desired=null;
+        if(typing&&session.dialogue().isActive()&&!session.dialogue().getLine().getText().isBlank()){
+            String speaker=session.dialogue().getSpeakerName();
+            desired=(speaker!=null&&!speaker.isBlank())?dialogueTyping:interactionTyping;
+        }
+        if(paused){
+            if(typingClip!=null){
+                typingClip.sound().setVolume(typingClip.id(),volume(typingClip.binding()));
+                if(!wasPaused)typingClip.sound().pause(typingClip.id());
+            }
+            return;
+        }
+        if(desired==null){
+            stopTyping();
+            return;
+        }
+        if(typingClip!=null&&desired.asset().equals(typingClip.binding().asset())&&typingToken==currentTypingToken){
+            typingClip.sound().setVolume(typingClip.id(),volume(typingClip.binding()));
+            if(wasPaused)typingClip.sound().resume(typingClip.id());
+            return;
+        }
+        stopTyping();
+        Sound sound=sounds.apply(desired.asset());
+        if(sound!=null){
+            long id=sound.loop(volume(desired));
+            if(id>=0){
+                typingClip=new Playing(sound,id,desired);
+                currentTypingToken=typingToken;
+            }
+        }
+    }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(music!=null)music.stop();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    private void stopTyping(){if(typingClip!=null){typingClip.sound().stop(typingClip.id());typingClip=null;}currentTypingToken=-1;}
+    @Override public void dispose(){if(music!=null)music.stop();stopClips();stopHeld();stopTyping();if(step!=null&&stepId>=0)step.stop(stepId);}
 }

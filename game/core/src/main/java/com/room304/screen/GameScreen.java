@@ -125,7 +125,7 @@ public final class GameScreen extends ScreenAdapter {
         walkDistance=0;boolean skipped=skipFrame;skipFrame=false;
         if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
         if(!paused && fadeRemaining==0 && !skipped) update(delta);
-        sound.update(session,paused,delta,walkDistance);
+        sound.update(session,paused,delta,walkDistance,mode==Mode.DIALOGUE&&dialogueUI.isTyping(),dialogueUI.typingInstance());
         world.render(session,player,!paused && fadeRemaining==0 && !world.ngaCameraActive());
         if ("DESCENT-SECOND".equals(session.block())) {
             fadeViewport.apply();
@@ -207,6 +207,7 @@ public final class GameScreen extends ScreenAdapter {
                 if(target!=null){
                     inspectedObject=world.scene().objects.stream().filter(o->o.id.equals(target)).findFirst().orElse(null);
                     inspectedRoom=world.scene().id;
+                    if(isDoorTarget(inspectedObject))sound.playEffect("sfx.door.slam");
                     session.interact(target);
                     inspectedBlock=session.block();
                 }
@@ -219,6 +220,7 @@ public final class GameScreen extends ScreenAdapter {
         if(move)walkDistance=com.badlogic.gdx.math.Vector2.dst(beforeX,beforeY,player.getX(),player.getY());
         world.update(delta,session,player);sync();
     }
+    private static boolean isDoorTarget(SceneCatalog.ObjectDef object){return object!=null&&"DOOR".equals(object.type)&&object.id.contains("door");}
     private void pausePlay(){paused=true;input.modeChanged();dialogueUI.clearCommands();pauseMenu("");sync();}
     private void resumePlay(){paused=false;skipFrame=true;input.modeChanged();panel.clearCommands();sync();}
     private void openAchievements() {

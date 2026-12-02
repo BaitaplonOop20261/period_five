@@ -163,6 +163,24 @@
       "required": false
     },
     {
+      "id": "sfx.door.slam",
+      "path": "audio/sfx/Door_slam_sound.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.dialogue.voice",
+      "path": "audio/sfx/NPCs_and_Player_Dialogue.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.object.interaction",
+      "path": "audio/sfx/Object_Interactions.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",

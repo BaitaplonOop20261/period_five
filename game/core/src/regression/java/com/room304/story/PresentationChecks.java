@@ -33,6 +33,7 @@ final class PresentationChecks {
     static void run(Path fixtures,Path assetRoot,AssetCatalog assets,StoryContent content,SceneCatalog world)throws Exception{
         checkInspections(assetRoot,assets,world);
         checkRegisterShutter(assetRoot,assets,content,world);
+        checkTypingAndDoorAudio(assetRoot,assets,content,world);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
         assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E09").actors().get(0).pose().equals("pose.seated");assert v.document("UNKNOWN")==null;
         String raw=Files.readString(visualFile);Path bad=fixtures.resolve("visual-invalid.json");
@@ -105,6 +106,84 @@ final class PresentationChecks {
             assert shutter.resumes==1;
         } finally {audio.dispose();session.close();}
         assert shutter.stops==1&&shutter.disposes==0;
+    }
+    private static void checkTypingAndDoorAudio(Path root,AssetCatalog assets,StoryContent content,SceneCatalog world) {
+        for (String id : List.of("sfx.door.slam", "sfx.dialogue.voice", "sfx.object.interaction")) {
+            assert Files.exists(root.resolve(assets.path(id))) : "Missing audio asset: " + id;
+        }
+        Backend dialogue = new Backend(), interaction = new Backend(), door = new Backend();
+        Map<String, Sound> clips = Map.of(
+            "sfx.dialogue.voice", (Sound) dialogue.proxy(Sound.class),
+            "sfx.object.interaction", (Sound) interaction.proxy(Sound.class),
+            "sfx.door.slam", (Sound) door.proxy(Sound.class)
+        );
+        AudioSettings settings = new AudioSettings();
+        settings.master = 1f; settings.voice = 0.8f; settings.fx = 0.5f;
+        StorySession session = new StorySession(content, world, new GameState(), (r, s) -> {});
+        session.start(true); // Starts C1-01-MAIN: D01..D05 (speakers), then T06..T06__4 (instructions).
+        StoryAudio audio = new StoryAudio(new FileHandle(root.resolve(assets.path("story.audio")).toFile()),
+            assets, clips::get, id -> null, settings, content);
+        try {
+            // Line 1: Trang (speech) -> dialogue typing sound plays on voice channel.
+            audio.update(session, false, .01f, 0f, true, 1L);
+            assert dialogue.plays == 1 && interaction.plays == 0;
+            assert Math.abs(dialogue.volume - 0.8f) < .001f;
+            audio.update(session, false, .01f, 0f, true, 1L);
+            assert dialogue.plays == 1 : "Same line/page keeps existing typing loop";
+
+            // Pause and resume preserve the active typing loop.
+            audio.update(session, true, .01f, 0f, false, 1L);
+            assert dialogue.pauses == 1 && dialogue.stops == 0;
+            settings.muted = true;
+            audio.update(session, true, .01f, 0f, false, 1L);
+            assert dialogue.volume == 0f;
+            settings.muted = false;
+            audio.update(session, false, .01f, 0f, true, 1L);
+            assert dialogue.resumes == 1 && Math.abs(dialogue.volume - 0.8f) < .001f;
+
+            // Typing completes -> typing loop stops immediately.
+            audio.update(session, false, .01f, 0f, false, 1L);
+            assert dialogue.stops == 1;
+
+            // Advance to D02 (Linh) with a new typing token -> restarts dialogue typing sound.
+            session.update(5f); session.advance();
+            audio.update(session, false, .01f, 0f, true, 2L);
+            assert dialogue.plays == 2 && interaction.plays == 0;
+
+            // Advance to C1-01-MAIN-T06 (controls instruction, no speaker) -> object interaction typing sound plays on fx channel.
+            for (int i = 0; i < 4; i++) { session.update(5f); session.advance(); }
+            assert "C1-01-MAIN-T06".equals(session.dialogue().getLine().getId());
+            audio.update(session, false, .01f, 0f, true, 3L);
+            assert dialogue.stops == 2 && interaction.plays == 1;
+            assert Math.abs(interaction.volume - 0.5f) < .001f;
+
+            // Complete all tutorial lines and verify WORLD-NOTICE (say without speaker) vs RE-TEST-FIRST (say with speaker).
+            for (int i = 0; i < 10 && session.dialogue().isActive(); i++) { session.update(5f); session.advance(); }
+            assert session.exploring();
+            audio.update(session, false, .01f, 0f, false, 3L);
+            assert interaction.stops == 1;
+
+            session.state().enteredRoom(RoomId.HALLWAY);
+            session.interact("board"); // WORLD-NOTICE (no speaker)
+            audio.update(session, false, .01f, 0f, true, 4L);
+            assert interaction.plays == 2 && dialogue.plays == 2;
+            session.update(5f); session.advance();
+
+            session.state().events.add(Event.NAM_MET);
+            session.state().enteredRoom(RoomId.ROOM_304);
+            session.interact("photo"); // RE-TEST-FIRST ("Linh: ...")
+            audio.update(session, false, .01f, 0f, true, 5L);
+            assert dialogue.plays == 3 && interaction.stops == 2;
+
+            // Door slam plays on fx channel and survives dialogue updates until disposal.
+            audio.playEffect("sfx.door.slam");
+            assert door.plays == 1 && Math.abs(door.volume - 0.5f) < .001f;
+        } finally {
+            audio.dispose();
+            session.close();
+        }
+        assert dialogue.stops == 3 && interaction.stops == 2 && door.stops == 1;
+        assert dialogue.disposes == 0 && interaction.disposes == 0 && door.disposes == 0;
     }
     private static void checkInspections(Path root,AssetCatalog assets,SceneCatalog world)throws Exception {
         for(RoomId room:RoomId.values()) for(var object:world.scene(room).objects)
