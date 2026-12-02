@@ -110,7 +110,7 @@ public final class MenuScreen extends ScreenAdapter {
         }
         panel.draw(delta);
         if (!showingAchievements) panel.executeCommand();
-        if (showingAchievements) achievements.render(delta);
+        if (showingAchievements) achievements.render();
         if(visible&&!musicPaused&&menuMusic!=null){
             musicFade=Math.min(1f,musicFade+Math.max(0,delta)/1.5f);
             menuMusic.setVolume(audio.level("music")*musicFade);
