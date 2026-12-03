@@ -23,6 +23,9 @@ public final class MenuScreen extends ScreenAdapter {
     private final GameState.Ending ending;
     private AchievementView achievements;
     private boolean showingAchievements;
+    private com.badlogic.gdx.audio.Music menuMusic;
+    private boolean visible, musicPaused;
+    private float musicFade;
     public MenuScreen(GameAssets assets,StoryContent content,AudioSettings audio,SaveStore saves,Consumer<Boolean> start,Runnable load,Runnable menu,GameState.Ending ending) {
         this(assets,content,audio,saves,start,saved->load.run(),menu,ending);
     }
@@ -83,7 +86,19 @@ public final class MenuScreen extends ScreenAdapter {
         Gdx.input.setInputProcessor(panel.stage());
     }
 
-    @Override public void show(){input.capture(Gdx.input);input.modeChanged();Gdx.input.setInputProcessor(showingAchievements ? achievements.stage() : panel.stage());}
+    @Override public void show(){
+        input.capture(Gdx.input);input.modeChanged();Gdx.input.setInputProcessor(showingAchievements ? achievements.stage() : panel.stage());
+        visible=true;musicPaused=false;musicFade=0;
+        if(ending==GameState.Ending.NONE){
+            menuMusic=assets.music("audio.menu");
+            if(menuMusic!=null){menuMusic.setLooping(true);menuMusic.setVolume(0);menuMusic.play();}
+        }
+    }
+    @Override public void pause(){musicPaused=true;if(menuMusic!=null)menuMusic.pause();}
+    @Override public void resume(){
+        musicPaused=false;
+        if(visible&&menuMusic!=null){menuMusic.setVolume(audio.level("music")*musicFade);menuMusic.play();}
+    }
     public void error(String message){home(message);Gdx.input.setInputProcessor(panel.stage());}
     @Override public void render(float delta) {
         ScreenUtils.clear(.02f,.025f,.04f,1);
@@ -96,10 +111,16 @@ public final class MenuScreen extends ScreenAdapter {
         panel.draw(delta);
         if (!showingAchievements) panel.executeCommand();
         if (showingAchievements) achievements.render(delta);
+        if(visible&&!musicPaused&&menuMusic!=null){
+            musicFade=Math.min(1f,musicFade+Math.max(0,delta)/1.5f);
+            menuMusic.setVolume(audio.level("music")*musicFade);
+        }
     }
 
     @Override public void resize(int w,int h){panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);}
     @Override public void hide() {
+        visible=false;
+        if(menuMusic!=null)menuMusic.stop();
         InputProcessor processor = Gdx.input.getInputProcessor();
         if (processor == panel.stage() || (achievements != null && processor == achievements.stage()))
             Gdx.input.setInputProcessor(null);

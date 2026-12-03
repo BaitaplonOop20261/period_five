@@ -32,6 +32,7 @@ final class PresentationChecks {
     }
     static void run(Path fixtures,Path assetRoot,AssetCatalog assets,StoryContent content,SceneCatalog world)throws Exception{
         checkInspections(assetRoot,assets,world);
+        checkRegisterShutter(assetRoot,assets,content,world);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
         assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E09").actors().get(0).pose().equals("pose.seated");assert v.document("UNKNOWN")==null;
         String raw=Files.readString(visualFile);Path bad=fixtures.resolve("visual-invalid.json");
@@ -57,12 +58,53 @@ final class PresentationChecks {
                 audio.update(session,false,.01f,9);audio.update(session,false,.01f,0);assert steps.plays==0 : "Idle/collision must not emit steps";
                 audio.update(session,false,.01f,10);assert steps.plays==1;audio.update(session,true,.1f,100);assert steps.plays==1&&steps.pauses==1;
                 audio.update(session,false,.01f,0);assert steps.stops==1;
+                audio.playEffect("test.fx");
+                audio.update(session,false,.01f);
+                assert fx.plays==2&&fx.stops==1 : "Gameplay effect survives dialogue changes";
+                audio.update(session,true,.01f);
+                assert fx.pauses==2 : "Gameplay effect pauses with the game";
+                audio.update(session,false,.01f);
+                assert fx.resumes==2;
+                settings.muted=true;audio.update(session,false,.01f);
+                assert fx.volume==0 : "Gameplay effect follows mute";
+                settings.muted=false;
+                audio.playEffect("test.fx");
+                assert fx.plays==3&&fx.stops==2 : "Repeated chalk effect replaces its previous instance";
             }finally{audio.dispose();}
+            assert fx.stops==3 : "Gameplay effect stops when leaving the screen";
             assert voice.disposes==0&&fx.disposes==0&&music.disposes==0&&steps.disposes==0 : "Adapter disposed borrowed assets";
             Files.writeString(audioConfig,config.replace(cue,"NO-SUCH-CUE"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
             Files.writeString(audioConfig,config.replace("\"distance\":10","\"distance\":0"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
         }finally{Files.deleteIfExists(fakeManifest);Files.deleteIfExists(audioConfig);}
         System.out.println("Presentation checks passed: document/pose refs, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+    }
+    private static void checkRegisterShutter(Path root,AssetCatalog assets,StoryContent content,SceneCatalog world) {
+        Backend shutter=new Backend();
+        Sound clip=(Sound)shutter.proxy(Sound.class);
+        StorySession session=new StorySession(content,world,new GameState(),(r,s)->{});
+        session.start(true);
+        for(int i=0;i<100&&session.dialogue().isActive();i++){session.update(5);session.advance();}
+        session.interact("desk");
+        for(int i=0;i<100&&!session.registerTiltActive();i++){session.update(5);session.advance();}
+        assert session.registerTiltActive();
+        StoryAudio audio=new StoryAudio(new FileHandle(root.resolve(assets.path("story.audio")).toFile()),
+            assets,id->id.equals("sfx.camera")?clip:null,id->null,new AudioSettings(),content);
+        try {
+            audio.update(session,false,.01f);
+            assert !session.photographRegister()&&shutter.plays==0;
+            session.tiltRegister(1,1);
+            assert session.photographRegister();
+            audio.update(session,false,.01f);
+            assert shutter.plays==1 : "Register photograph must play the shutter";
+            session.update(.41f);
+            audio.update(session,false,.41f);
+            assert shutter.plays==1&&shutter.stops==0 : "Shutter must finish across the 0.4-second photo cue";
+            audio.update(session,true,.01f);
+            assert shutter.pauses==1;
+            audio.update(session,false,.01f);
+            assert shutter.resumes==1;
+        } finally {audio.dispose();session.close();}
+        assert shutter.stops==1&&shutter.disposes==0;
     }
     private static void checkInspections(Path root,AssetCatalog assets,SceneCatalog world)throws Exception {
         for(RoomId room:RoomId.values()) for(var object:world.scene(room).objects)

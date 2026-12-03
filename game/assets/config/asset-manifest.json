@@ -73,6 +73,12 @@
       "filter": "Linear"
     },
     {
+      "id": "audio.menu",
+      "path": "audio/ambience/menu.mp3",
+      "type": "music",
+      "required": false
+    },
+    {
       "id": "audio.school.birds",
       "path": "audio/ambience/school_birds.ogg",
       "type": "music",
@@ -111,6 +117,48 @@
     {
       "id": "sfx.phone",
       "path": "audio/sfx/sfx_phone.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.camera",
+      "path": "audio/sfx/sfx_camera.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.footstep",
+      "path": "audio/sfx/sfx_footstep.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.chalk",
+      "path": "audio/sfx/sfx_chalk.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.battery.lid",
+      "path": "audio/sfx/sfx_battery_lid.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.knock.three",
+      "path": "audio/sfx/sfx_knock_three.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.knock.one",
+      "path": "audio/sfx/sfx_knock_one.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.noise",
+      "path": "audio/sfx/sfx_tape_noise.mp3",
       "type": "sound",
       "required": false
     },
