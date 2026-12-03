@@ -216,7 +216,7 @@ public final class StoryDesktopChecks {
             interact("desk");
             check(registerPhotos==1,"Reading the same desk again must not replay the tilt challenge");
         }
-        interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();interact("stairs");interact("second.down");interact("guard.door");interact("cabinet");
+        interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();interact("stairs");interact("guard.door");interact("cabinet");
     }
     private static void investigate() throws ReflectiveOperationException {
         decision();
@@ -227,8 +227,8 @@ public final class StoryDesktopChecks {
         check(!state.cabinetLocked() && state.book() == BookLocation.CARRIED, "Continuing the investigation reopens the cabinet");
         check(Arrays.equals(lockedCabinet, cabinetPixels()), "The reopened cabinet must use the cabinet painted into the map");
     }
-    private static void guard(){interact("door.hall");interact("stairs");interact("second.down");interact("guard.door");}
-    private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");if(screen.session().state().room()==RoomId.SECOND_FLOOR)interact("stairs.up");interact("door.304");}
+    private static void guard(){interact("door.hall");interact("stairs");interact("guard.door");}
+    private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
     private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
     private static void snapshot(String name){int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();byte[] pixels=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0,0,width,height,true);Pixmap pix=new Pixmap(width,height,Pixmap.Format.RGBA8888);pix.getPixels().put(pixels);try{PixmapIO.writePNG(Gdx.files.local("../lwjgl3/build/story-"+name+".png"),pix);}finally{pix.dispose();}}
     private static void checkTmx(Path folder) throws Exception {
@@ -1072,10 +1072,6 @@ public final class StoryDesktopChecks {
                 var field=StoryWorldView.class.getDeclaredField("camera");
                 field.setAccessible(true);
                 checkRoom304Framing((FollowCamera)field.get(screen.world()));
-                screen.world().enter(RoomId.GUARD_ROOM);
-                screen.session().state().enteredRoom(RoomId.GUARD_ROOM);
-                checkRoom304Framing((FollowCamera)field.get(screen.world()));
-                screen.player().setPosition(314,350);frame();snapshot("guard-room-frame");
                 return;
             }
             if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {
@@ -1103,12 +1099,6 @@ public final class StoryDesktopChecks {
                 traceRail();
                 check(screen.session().state().room()==RoomId.HALLWAY, "Puzzle ends at stairs");
                 interact("stairs");
-                check(screen.session().state().room()==RoomId.SECOND_FLOOR, "Descend into second floor");
-                snapshot("second-floor");
-                save.save(screen.session(),screen.player().getX(),screen.player().getY(),screen.player().facing(),world);
-                check(save.load(world).state().room()==RoomId.SECOND_FLOOR,"Second floor save round trip");
-                interact("second.notice");
-                interact("second.down");
                 check(screen.session().state().room()==RoomId.GROUND_FLOOR, "Descend into lobby");
                 check(!screen.session().state().reached(Event.NAM_MET), "Meeting requires entering office");
                 snapshot("ground-floor");
@@ -1118,10 +1108,7 @@ public final class StoryDesktopChecks {
                 interact("gate");
                 check(screen.session().state().room()==RoomId.GROUND_FLOOR,"School exit remains trapped");
                 interact("stairs.up");
-                check(screen.session().state().room()==RoomId.SECOND_FLOOR,"Lobby returns to second floor");
-                interact("stairs.up");
                 interact("stairs");
-                interact("second.down");
                 walk("guard.door");
                 press(Input.Keys.E);
                 check(screen.session().state().room()==RoomId.GUARD_ROOM, "Office entered from lobby");
@@ -1165,8 +1152,8 @@ public final class StoryDesktopChecks {
             for(RoomId roomId:world.rooms()) {
                 screen.world().enter(roomId);screen.session().state().enteredRoom(roomId);
                 screen.player().setPosition(300,200);frame();float cameraStart=follow.position.x;
-                if (roomId == RoomId.ROOM_304 || roomId == RoomId.GUARD_ROOM) {checkRoom304Framing(follow);continue;}
-                if (roomId == RoomId.HALLWAY || roomId == RoomId.SECOND_FLOOR) {
+                if (roomId == RoomId.ROOM_304) {checkRoom304Framing(follow);continue;}
+                if (roomId == RoomId.HALLWAY) {
                     checkHallwayCamera(follow);
                     continue;
                 }

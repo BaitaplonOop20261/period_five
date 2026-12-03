@@ -972,6 +972,48 @@
           "y": 332,
           "width": 111,
           "height": 10
+        },
+        {
+          "x": 42,
+          "y": 350,
+          "width": 36,
+          "height": 78
+        },
+        {
+          "x": 88,
+          "y": 332,
+          "width": 116,
+          "height": 68
+        },
+        {
+          "x": 205,
+          "y": 350,
+          "width": 22,
+          "height": 40
+        },
+        {
+          "x": 250,
+          "y": 370,
+          "width": 44,
+          "height": 110
+        },
+        {
+          "x": 568,
+          "y": 345,
+          "width": 40,
+          "height": 85
+        },
+        {
+          "x": 596,
+          "y": 252,
+          "width": 32,
+          "height": 90
+        },
+        {
+          "x": 595,
+          "y": 166,
+          "width": 33,
+          "height": 68
         }
       ],
       "objects": [
@@ -1202,14 +1244,14 @@
           "id": "stairs.up",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
-          "name": "Lên tầng hai",
+          "name": "Cầu thang lên tầng ba",
           "x": 85.0,
           "y": 226.7,
           "width": 131.75,
           "height": 22.1,
           "range": 44,
-          "target": "SECOND_FLOOR",
-          "spawn": "entry",
+          "target": "HALLWAY",
+          "spawn": "chalk",
           "inBackground": true
         },
         {
@@ -1276,36 +1318,13 @@
       "height": 480,
       "background": "map.story.hallway",
       "spawns": {
-        "entry": {
-          "x": 850,
-          "y": 215
-        }
+        "entry": { "x": 850, "y": 215 }
       },
       "collisions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1536,
-          "height": 18
-        },
-        {
-          "x": 0,
-          "y": 248,
-          "width": 1536,
-          "height": 232
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "width": 12,
-          "height": 480
-        },
-        {
-          "x": 1524,
-          "y": 0,
-          "width": 12,
-          "height": 480
-        }
+        { "x": 0, "y": 0, "width": 1536, "height": 18 },
+        { "x": 0, "y": 248, "width": 1536, "height": 232 },
+        { "x": 0, "y": 0, "width": 12, "height": 480 },
+        { "x": 1524, "y": 0, "width": 12, "height": 480 }
       ],
       "objects": [
         {
@@ -1346,44 +1365,19 @@
           "height": 32,
           "range": 60,
           "inspection": "inspection.board",
-          "interactionArea": {
-            "x": 330,
-            "y": 232,
-            "width": 40,
-            "height": 16
-          },
+          "interactionArea": { "x": 330, "y": 232, "width": 40, "height": 16 },
           "label": "SECOND-NOTICE",
           "asset": "prop.board"
         }
       ],
       "npcSlots": {
-        "trang": {
-          "x": 940,
-          "y": 195
-        },
-        "duc": {
-          "x": 1010,
-          "y": 200
-        },
-        "nam": {
-          "x": 880,
-          "y": 145
-        },
-        "hung": {
-          "x": 370,
-          "y": 170
-        },
-        "nga": {
-          "x": 475,
-          "y": 180
-        }
+        "trang": { "x": 940, "y": 195 },
+        "duc": { "x": 1010, "y": 200 },
+        "nam": { "x": 880, "y": 145 },
+        "hung": { "x": 370, "y": 170 },
+        "nga": { "x": 475, "y": 180 }
       },
-      "backgroundRegion": {
-        "x": 0,
-        "y": 32,
-        "width": 2048,
-        "height": 619
-      }
+      "backgroundRegion": { "x": 0, "y": 32, "width": 2048, "height": 619 }
     }
   ]
 }
