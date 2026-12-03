@@ -156,7 +156,7 @@ public final class GameScreen extends ScreenAdapter {
                 panel.draw(delta);
                 panel.executeCommand();
             }
-            if (showingAchievements) achievements.render(delta);
+            if (showingAchievements) achievements.render();
         }
         else if(fadeRemaining>0) {
             fadeViewport.apply();Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);

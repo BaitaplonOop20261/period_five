@@ -8,9 +8,11 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.room304.*;
 import com.room304.assets.*;
@@ -28,6 +30,7 @@ public final class StoryDesktopChecks {
     private static GameScreen screen;
     private static Input original,scripted;
     private static Set<Integer> keys=Set.of();
+    private static Vector2 achievementPointer;
     private static int frames,interactions,registerPhotos;
     private static boolean reachedRegisterTilt;
     private static final Set<String> visualChecks=new HashSet<>();
@@ -579,11 +582,17 @@ public final class StoryDesktopChecks {
             "Achievement panel leaves space around the chart");
         check(Math.abs(bounds.x+bounds.width/2-stage.getWidth()/2)<1
             && Math.abs(bounds.y+bounds.height/2-stage.getHeight()/2)<1,"Achievement panel stays centered");
-        for (String name:List.of("achievement-count","achievement-zoom-out","achievement-zoom-reset","achievement-zoom-in"))
-            check(panel.findActor(name)==null,"Achievement panel has no counter or visible zoom controls: "+name);
+        for (String name:List.of("achievement-back","achievement-count","achievement-zoom-out","achievement-zoom-reset","achievement-zoom-in"))
+            check(panel.findActor(name)==null,"Achievement panel has no navigation controls or counter: "+name);
         for (Actor child:panel.getChildren())
             if (child instanceof Label label && label.isVisible())
                 check(label.getText().toString().equals("Thành tựu"),"The heading is the only standalone panel label");
+        var graph=(Group)panel.findActor("achievement-graph");
+        var graphBounds=actorBounds(graph);
+        check(bounds.contains(graphBounds),"The graph fits inside the panel");
+        for (Actor tile:graph.getChildren()) {
+            if (tile.isVisible()) check(graphBounds.contains(actorBounds(tile)),tile.getName()+" fits inside the graph");
+        }
     }
 
     private static String achievementLabel(com.badlogic.gdx.scenes.scene2d.Stage stage,String name) {
@@ -592,26 +601,60 @@ public final class StoryDesktopChecks {
         return ((com.badlogic.gdx.scenes.scene2d.ui.Label)actor).getText().toString();
     }
 
-    private static void achievementKey(com.badlogic.gdx.scenes.scene2d.Stage stage,int key) {
-        check(stage.keyDown(key),"Achievement screen handles "+Input.Keys.toString(key));
-        stage.keyUp(key);
+    private static void achievementEscape(Stage stage) {
+        keys=Set.of(Input.Keys.ESCAPE);
+        check(stage.keyDown(Input.Keys.ESCAPE),"Achievements handle Escape");
     }
 
-    private static void checkAchievementGraph(com.badlogic.gdx.scenes.scene2d.Stage stage) {
-        var graph=stage.getRoot().findActor("achievement-graph");
-        var tree=stage.getRoot().findActor("achievement-tree");
-        check(graph!=null && tree!=null,"Achievement graph and clipped tree are present");
-        var dragStart=stage.stageToScreenCoordinates(graph.localToStageCoordinates(new com.badlogic.gdx.math.Vector2(16,16)));
-        int x=Math.round(dragStart.x),y=Math.round(dragStart.y);
-        float beforeX=tree.getX();
-        stage.touchDown(x,y,0,Input.Buttons.LEFT);
-        stage.touchDragged(x+62,y-30,0);
-        stage.touchUp(x+62,y-30,0,Input.Buttons.LEFT);
-        check(tree.getX()>beforeX,"Dragging a clear part of the graph pans its contents");
-        float beforeScale=tree.getScaleX();
-        stage.scrolled(0,-1);
-        check(tree.getScaleX()>beforeScale,"Mouse wheel zooms the tree");
-        achievementKey(stage,Input.Keys.HOME);
+    private static void checkFixedAchievementGraph(Stage stage) {
+        achievementPointer=new Vector2();
+        frame();
+        var initial=achievementNode(stage,"initial");
+        var initialBounds=actorBounds(initial);
+        var begin=(Group)achievementNode(stage,"begin");
+        var beginBounds=actorBounds(begin);
+        var beginBorder=(Image)begin.getChildren().first();
+        var beginNeutral=beginBorder.getDrawable();
+        checkAchievementNote(stage,"begin",null,null,StoryDesktopChecks::frame);
+        check(beginBorder.getDrawable()!=beginNeutral,"Begin is highlighted only when hovered");
+        var border=(Image)((Group)initial).getChildren().first();
+        var neutral=border.getDrawable();
+        checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
+        check(border.getDrawable()!=neutral && beginBorder.getDrawable()==beginNeutral,"Only the hovered tile is highlighted");
+        int x=Math.round(achievementPointer.x),y=Math.round(achievementPointer.y);
+        check(!stage.touchDown(x,y,0,Input.Buttons.LEFT),"Click does not select the tile");
+        stage.touchUp(x,y,0,Input.Buttons.LEFT);
+        for (int button:new int[]{Input.Buttons.LEFT,Input.Buttons.MIDDLE}) {
+            stage.touchDown(x,y,0,button);
+            achievementPointer.set(0,0);
+            stage.touchDragged(0,0,0);
+            frame();
+            check(!stage.getRoot().findActor("achievement-detail").isVisible() && border.getDrawable()==neutral,
+                "Leaving the tile hides the tooltip and clears its highlight");
+            stage.touchUp(0,0,0,button);
+            achievementPointer.set(x,y);
+        }
+        achievementPointer.set(0,0);
+        check(!stage.scrolled(0,-1) && !stage.scrolled(0,1),"Mouse wheel has no zoom action");
+        for (int key:new int[]{Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D,
+            Input.Keys.UP,Input.Keys.LEFT,Input.Keys.DOWN,Input.Keys.RIGHT,Input.Keys.TAB,
+            Input.Keys.ENTER,Input.Keys.SPACE,Input.Keys.HOME,Input.Keys.EQUALS,Input.Keys.MINUS,
+            Input.Keys.NUMPAD_ADD,Input.Keys.NUMPAD_SUBTRACT}) {
+            check(!stage.keyDown(key),"Achievements ignore "+Input.Keys.toString(key));
+            frame(key);
+            stage.keyUp(key);
+        }
+        keys=Set.of(Input.Keys.SHIFT_LEFT,Input.Keys.TAB);
+        stage.keyDown(Input.Keys.SHIFT_LEFT);
+        check(!stage.keyDown(Input.Keys.TAB),"Achievements ignore Shift+Tab");
+        frame(Input.Keys.SHIFT_LEFT,Input.Keys.TAB);
+        stage.keyUp(Input.Keys.TAB);
+        stage.keyUp(Input.Keys.SHIFT_LEFT);
+        frame();
+        check(appStage()==stage && !stage.getRoot().findActor("achievement-detail").isVisible(),
+            "The graph stays open without a selected tile");
+        check(initialBounds.equals(actorBounds(initial)) && beginBounds.equals(actorBounds(begin)),
+            "Input keeps the graph fixed");
     }
 
     private static Actor achievementNode(Stage stage,String id) {
@@ -670,12 +713,12 @@ public final class StoryDesktopChecks {
     }
 
     private static void hoverAchievementNode(Stage stage,String id) {
-        var point=actorScreenCenter(stage,"achievement-node-"+id);
-        stage.mouseMoved(Math.round(point.x),Math.round(point.y));
+        achievementPointer=actorScreenCenter(stage,"achievement-node-"+id);
     }
 
-    private static void checkAchievementNote(Stage stage,String id,String title,String body) {
+    private static void checkAchievementNote(Stage stage,String id,String title,String body,Runnable render) {
         hoverAchievementNode(stage,id);
+        render.run();
         var detail=stage.getRoot().findActor("achievement-detail");
         check(detail!=null && detail.isVisible()==(body!=null),"Hover detail visibility matches the marked reference tile: "+id);
         if (body!=null) {
@@ -697,28 +740,30 @@ public final class StoryDesktopChecks {
         click(pause,"menu-option-4");frame();frame(Input.Keys.D);
         var stage=achievementStage();
         check(stage!=pause && screen.isPaused(),"Opening achievements keeps the session paused");
-        checkAchievementGraph(stage);
         checkAchievementLayout(stage,Set.of());
-        achievementKey(stage,Input.Keys.RIGHT);frame();
-        checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi");
-        frame();
+        checkFixedAchievementGraph(stage);
+        checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
         snapshot("achievements-pause-960x540");
         Gdx.graphics.setWindowedMode(800,600);Gdx.input=scripted;screen.resize(800,600);frame();
         check(achievementStage()==stage,"Resizing keeps the achievement screen focused");
+        checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
         snapshot("achievements-pause-800x600");
-        click(stage,"achievement-back");frame();frame();
-        check(appStage()==pause && screen.isPaused(),"Back returns from achievements to the paused menu");
-        click(pause,"menu-option-4");frame();frame();
-        achievementKey(achievementStage(),Input.Keys.ESCAPE);frame();
-        check(appStage()==pause && screen.isPaused(),"Escape returns from achievements to the paused menu");
+        achievementEscape(stage);
+        frame(Input.Keys.ESCAPE);
+        frame(Input.Keys.ESCAPE);
+        check(appStage()==pause && screen.isPaused(),"Holding the Escape that closes achievements keeps the pause menu open");
+        pause.keyUp(Input.Keys.ESCAPE);
+        frame();
         check(screen.player().getX()==x && screen.player().getY()==y
             && progress.equals(ProgressSnapshot.encode(screen.session().state())),"Inspecting achievements preserves position and story progress");
         Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);frame();
         press(Input.Keys.ESCAPE);
         check(!screen.isPaused(),"Resume still works after closing achievements");
+        achievementPointer=null;
     }
 
     private static void checkAchievementHistory(MenuScreen main,SaveStore profile,Set<Ending> completed,String snapshotName) {
+        Runnable render=()->main.render(0);
         var lobby=appStage();
         var achievementButton=(com.badlogic.gdx.scenes.scene2d.ui.TextButton)lobby.getRoot()
             .findActor("menu-option-"+(profile.exists()||profile.hasBackup()?4:3));
@@ -729,30 +774,44 @@ public final class StoryDesktopChecks {
         var stage=achievementStage();
         check(stage!=lobby,"Keyboard opens the achievement view from the lobby");
         checkAchievementLayout(stage,completed);
-        checkAchievementNote(stage,"begin",null,null);
+        checkAchievementNote(stage,"begin",null,null,render);
         if (completed.isEmpty()) {
-            checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi");
+            checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",render);
         } else {
             boolean hasA=completed.contains(Ending.A),hasB=completed.contains(Ending.B);
             checkAchievementNote(stage,"b",hasB?"Căn phòng tiếp tục đóng":null,
-                hasB?"Mọi thứ đã trở lại bình thường, nhưng còn sự thật?":null);
-            checkAchievementNote(stage,"a",hasA?"Đủ cả ba mươi ba":null,hasA?"Sự thật động trời":null);
+                hasB?"Mọi thứ đã trở lại bình thường, nhưng còn sự thật?":null,render);
+            checkAchievementNote(stage,"a",hasA?"Đủ cả ba mươi ba":null,hasA?"Sự thật động trời":null,render);
             if (hasA&&hasB) {
                 boolean hasC=completed.contains(Ending.C);
-                if (!hasC) {
-                    main.render(0);
-                    snapshot("achievements-lobby-ab-a-note");
-                }
+                if (!hasC) snapshot("achievements-lobby-ab-a-note");
                 checkAchievementNote(stage,"c",hasC?"Người trả lời thay":"",
-                    hasC?"Mãi mãi bị lời nguyền giam cầm":"???");
+                    hasC?"Mãi mãi bị lời nguyền giam cầm":"???",render);
             } else if (hasB) {
-                checkAchievementNote(stage,"b","Căn phòng tiếp tục đóng","Mọi thứ đã trở lại bình thường, nhưng còn sự thật?");
+                checkAchievementNote(stage,"b","Căn phòng tiếp tục đóng","Mọi thứ đã trở lại bình thường, nhưng còn sự thật?",render);
             }
         }
-        main.render(0);
         snapshot(snapshotName);
-        achievementKey(stage,Input.Keys.ESCAPE);main.render(0);
+        if (completed.size()==3) {
+            for (int[] size:new int[][]{{1280,720},{800,600},{640,480},{1280,960},{1200,500},{960,540}}) {
+                Gdx.graphics.setWindowedMode(size[0],size[1]);
+                Gdx.input=scripted;
+                main.resize(size[0],size[1]);
+                check(achievementStage()==stage,"Resizing keeps the achievement graph open and fitted");
+                checkAchievementNote(stage,"c","Người trả lời thay","Mãi mãi bị lời nguyền giam cầm",render);
+            }
+            achievementPointer.set(0,0);
+            render.run();
+            check(!stage.getRoot().findActor("achievement-detail").isVisible(),"Moving away from a tile hides its tooltip");
+        }
+        achievementEscape(stage);
+        render.run();
+        render.run();
         check(appStage()==lobby && lobby.getRoot().findActor("lobby-actions")!=null,"Escape returns to the main menu");
+        lobby.keyUp(Input.Keys.ESCAPE);
+        keys=Set.of();
+        achievementPointer=null;
+        render.run();
     }
 
     private static void checkAchievementMilestones() {
@@ -873,7 +932,17 @@ public final class StoryDesktopChecks {
     }
 
     private static void checkAll() throws Exception {
-        original=Gdx.input;scripted=(Input)Proxy.newProxyInstance(Input.class.getClassLoader(),new Class<?>[]{Input.class},(proxy,method,args)->{if(method.getName().equals("isKeyPressed")||method.getName().equals("isKeyJustPressed"))return keys.contains((Integer)args[0]);return method.invoke(original,args);});Gdx.input=scripted;
+        original=Gdx.input;
+        scripted=(Input)Proxy.newProxyInstance(Input.class.getClassLoader(),new Class<?>[]{Input.class},(proxy,method,args)->{
+            String name=method.getName();
+            if(name.equals("isKeyPressed") || name.equals("isKeyJustPressed")) return keys.contains((Integer)args[0]);
+            if(achievementPointer!=null && args==null) {
+                if(name.equals("getX")) return Math.round(achievementPointer.x);
+                if(name.equals("getY")) return Math.round(achievementPointer.y);
+            }
+            return method.invoke(original,args);
+        });
+        Gdx.input=scripted;
         assets=new GameAssets();assets.validateRequired();AssetCatalog manifest=assets.catalog();content=StoryContent.load(Gdx.files.internal(manifest.path("story.content")));world=SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")),manifest);
         Path folder=Files.createTempDirectory("room304-story-save-");save=new SaveStore(folder.resolve("slot.json"));
         try {
