@@ -162,6 +162,7 @@ public final class AchievementView implements Disposable {
             if (saves.hasCompletedEnding(ending)) completed.add(ending);
         }
         hovered = null;
+        graph.reset();
         refresh();
     }
 
@@ -177,7 +178,7 @@ public final class AchievementView implements Disposable {
         // Track the cursor even while a mouse button is held or the window is resized.
         stage.screenToStageCoordinates(pointer.set(Gdx.input.getX(), Gdx.input.getY()));
         Actor actor = stage.hit(pointer.x, pointer.y, true);
-        Node node = actor instanceof NodeTile tile ? tile.node : null;
+        Node node = !graph.dragging && actor instanceof NodeTile tile ? tile.node : null;
         if (hovered != node) {
             hovered = node;
             refresh();
@@ -328,14 +329,67 @@ public final class AchievementView implements Disposable {
     }
 
     private final class Graph extends Group {
+        private final Group tree = new Group() {
+            @Override protected void drawChildren(Batch batch, float parentAlpha) {
+                if (visible(INITIAL)) {
+                    drawBranch(batch, BEGIN.x() + NODE_SIZE / 2, BEGIN.y(), INITIAL, CONNECTION);
+                } else {
+                    drawBranch(batch, BEGIN.x() + NODE_SIZE / 2, BEGIN.y(), B, edgeColor(B));
+                    drawBranch(batch, FIRST_FORK, B.y(), A, edgeColor(A));
+                    if (visible(C)) drawBranch(batch, SECOND_FORK, A.y(), C, edgeColor(C));
+                }
+                super.drawChildren(batch, parentAlpha);
+            }
+        };
+        private float startX, startY, startPanX, startPanY;
+        private int dragPointer = -1;
+        private boolean dragging;
+
         private Graph() {
             setName("achievement-graph");
-            setTouchable(Touchable.childrenOnly);
+            tree.setName("achievement-tree");
+            tree.setSize(GRAPH_WIDTH, GRAPH_HEIGHT);
+            addActor(tree);
             for (Node node : NODES) {
                 NodeTile tile = new NodeTile(node);
                 tiles.add(tile);
-                addActor(tile);
+                tree.addActor(tile);
             }
+            addListener(new InputListener() {
+                @Override public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    if (dragPointer != -1 || (button != Input.Buttons.LEFT && button != Input.Buttons.MIDDLE)) return false;
+                    dragPointer = pointer;
+                    startX = x;
+                    startY = y;
+                    startPanX = tree.getX();
+                    startPanY = tree.getY();
+                    return true;
+                }
+                @Override public void touchDragged(InputEvent event, float x, float y, int pointer) {
+                    if (pointer != dragPointer) return;
+                    float dx = x - startX, dy = y - startY;
+                    if (!dragging && dx * dx + dy * dy < 16) return;
+                    dragging = true;
+                    tree.setPosition(MathUtils.clamp(startPanX + dx, -94, 94),
+                        MathUtils.clamp(startPanY + dy, -72, 72));
+                }
+                @Override public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
+                    if (pointer != dragPointer) return;
+                    dragPointer = -1;
+                    dragging = false;
+                }
+            });
+        }
+
+        private void reset() {
+            stage.cancelTouchFocus();
+            dragPointer = -1;
+            dragging = false;
+            tree.setPosition(0, 0);
+        }
+
+        @Override public Actor hit(float x, float y, boolean touchable) {
+            return x >= 0 && y >= 0 && x < getWidth() && y < getHeight() ? super.hit(x, y, touchable) : null;
         }
 
         @Override public void draw(Batch batch, float parentAlpha) {
@@ -345,14 +399,12 @@ public final class AchievementView implements Disposable {
             batch.draw(solid, 0, 0, getWidth(), getHeight());
             drawGrid(batch, getWidth(), getHeight(), false);
             drawGrid(batch, getHeight(), getWidth(), true);
-            if (visible(INITIAL)) {
-                drawBranch(batch, BEGIN.x() + NODE_SIZE / 2, BEGIN.y(), INITIAL, CONNECTION);
-            } else {
-                drawBranch(batch, BEGIN.x() + NODE_SIZE / 2, BEGIN.y(), B, edgeColor(B));
-                drawBranch(batch, FIRST_FORK, B.y(), A, edgeColor(A));
-                if (visible(C)) drawBranch(batch, SECOND_FORK, A.y(), C, edgeColor(C));
+            batch.flush();
+            if (clipBegin(0, 0, getWidth(), getHeight())) {
+                drawChildren(batch, parentAlpha);
+                batch.flush();
+                clipEnd();
             }
-            drawChildren(batch, parentAlpha);
             batch.setColor(LINE);
             batch.draw(solid, 0, 0, getWidth(), 1);
             batch.draw(solid, 0, getHeight() - 1, getWidth(), 1);
@@ -390,8 +442,9 @@ public final class AchievementView implements Disposable {
         private void positionDetail(Node node) {
             float margin = NODE_SIZE / 2 + 14;
             // Keep B's tooltip clear of the A tile below it.
-            float x = (node == B ? A.x() : node.x()) + margin;
-            float y = MathUtils.clamp(node.y() - detail.getHeight() / 2, 6, getHeight() - detail.getHeight() - 6);
+            float x = tree.getX() + (node == B ? A.x() : node.x()) + margin;
+            x = MathUtils.clamp(x, 6, getWidth() - detail.getWidth() - 6);
+            float y = MathUtils.clamp(tree.getY() + node.y() - detail.getHeight() / 2, 6, getHeight() - detail.getHeight() - 6);
             detail.setPosition(getX() + Math.round(x), getY() + Math.round(y));
         }
     }
