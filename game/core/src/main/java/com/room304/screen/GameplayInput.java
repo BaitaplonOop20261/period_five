@@ -22,8 +22,9 @@ public final class GameplayInput {
             - (input.isKeyPressed(Input.Keys.A) ? 1f : 0f);
         vertical = (input.isKeyPressed(Input.Keys.W) ? 1f : 0f)
             - (input.isKeyPressed(Input.Keys.S) ? 1f : 0f);
-        sprinting = input.isKeyPressed(Input.Keys.CONTROL_LEFT)
-            || input.isKeyPressed(Input.Keys.CONTROL_RIGHT);
+        // Hold either Shift key while moving to sprint.
+        sprinting = input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+            || input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
         interactionRequested = input.isKeyJustPressed(Input.Keys.F);
         dialogueAdvanceRequested = interactionRequested || input.isKeyJustPressed(Input.Keys.ENTER);
         dialogueChoiceUpRequested = input.isKeyJustPressed(Input.Keys.W)
