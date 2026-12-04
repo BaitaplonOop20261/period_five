@@ -17,5 +17,7 @@ public final class StoryInput {
     public int choiceDirection() { return pressed(Input.Keys.DOWN)?1:pressed(Input.Keys.UP)?-1:0; }
     public float horizontal() { return (down(Input.Keys.D)||down(Input.Keys.RIGHT)?1:0)-(down(Input.Keys.A)||down(Input.Keys.LEFT)?1:0); }
     public float vertical() { return (down(Input.Keys.W)||down(Input.Keys.UP)?1:0)-(down(Input.Keys.S)||down(Input.Keys.DOWN)?1:0); }
+    /** Shift is a held modifier, not a command, so it never needs edge suppression. */
+    public boolean sprinting() { return input!=null && (input.isKeyPressed(Input.Keys.SHIFT_LEFT)||input.isKeyPressed(Input.Keys.SHIFT_RIGHT)); }
     private boolean down(int key) { return input!=null && input.isKeyPressed(key) && !suppressed.contains(key); }
 }

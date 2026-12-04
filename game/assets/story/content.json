@@ -44,7 +44,7 @@
     "UI-REPLAY-BACK": "Quay lại màn kết thúc",
     "UI-EXIT-WEB": "Phiên chơi đã kết thúc. Bạn có thể đóng thẻ này.",
     "UI-HELP-TITLE": "Hướng dẫn",
-    "UI-HELP-01": "WASD / phím mũi tên: di chuyển.",
+    "UI-HELP-01": "WASD / phím mũi tên: di chuyển; giữ Shift để chạy.",
     "UI-HELP-02": "E: tương tác với người hoặc đồ vật ở gần.",
     "UI-HELP-03": "Enter: đọc tiếp hoặc xác nhận. ↑ / ↓: chọn câu trả lời.",
     "UI-HELP-04": "N: mở hoặc đóng ghi chú khi đang khám phá. Esc: tạm dừng.",
@@ -4306,7 +4306,7 @@
         {
           "id": "C1-01-MAIN-T06",
           "speaker": "",
-          "text": "WASD / phím mũi tên: di chuyển.",
+          "text": "WASD / phím mũi tên: di chuyển; giữ Shift để chạy.",
           "cue": null
         },
         {

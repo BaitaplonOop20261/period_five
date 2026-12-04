@@ -215,7 +215,7 @@ public final class GameScreen extends ScreenAdapter {
         boolean move=exploration && session.exploring() && fadeRemaining==0 && revision==session.dialogue().getRevision() && !input.pressed(Input.Keys.N);
         float beforeX=player.getX(),beforeY=player.getY();
         player.setMovementSpeedMultiplier(session.state().room() == RoomId.HALLWAY ? 1.15f : 1f);
-        player.update(delta,move?input.horizontal():0,move?input.vertical():0,false,world.walls(session),null,List.of(),world.scene().width,world.scene().height);
+        player.update(delta,move?input.horizontal():0,move?input.vertical():0,move&&input.sprinting(),world.walls(session),null,List.of(),world.scene().width,world.scene().height);
         if(move)walkDistance=com.badlogic.gdx.math.Vector2.dst(beforeX,beforeY,player.getX(),player.getY());
         world.update(delta,session,player);sync();
     }

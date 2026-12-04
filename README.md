@@ -31,6 +31,7 @@ Vòng lặp hành lang dùng minigame phấn trên tay vịn, sau đó xuống s
 | Thao tác | Phím |
 | --- | --- |
 | Di chuyển | WASD hoặc phím hướng |
+| Chạy nhanh | Giữ Shift khi di chuyển |
 | Tương tác với vật/NPC gần nhất | E hoặc Enter |
 | Hiện hết chữ / tiếp tục thoại | Enter hoặc nút Tiếp tục |
 | Nghiêng sổ về phía ánh sáng | Giữ ←/→, A/D hoặc nút nghiêng trên màn hình. Thả để giữ góc. |

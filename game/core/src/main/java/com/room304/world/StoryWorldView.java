@@ -386,7 +386,7 @@ public final class StoryWorldView implements Disposable {
             if (!hallway && session.state().room() != RoomId.GROUND_FLOOR) {
                 font.setColor(Color.WHITE);
                 UiFont.scale(font, .72f);
-                font.draw(batch,"WASD / phím hướng · E tương tác · N ghi chú · Esc tạm dừng",16,24);
+                font.draw(batch,"WASD / phím hướng · Shift chạy · E tương tác · N ghi chú · Esc tạm dừng",16,24);
             }
         }
         UiFont.scale(font, 1);

@@ -1905,7 +1905,7 @@ Chuỗi trong các bảng nhịp mục 4 và 8 là phần của danh mục chữ
 | UI-REPLAY-BACK | Quay lại màn kết thúc | Hủy chưa reset |
 | UI-EXIT-WEB | Phiên chơi đã kết thúc. Bạn có thể đóng thẻ này. | Chỉ nếu nền tảng không thể tự đóng |
 | UI-HELP-TITLE | Hướng dẫn | Màn hướng dẫn |
-| UI-HELP-01 | WASD / phím mũi tên: di chuyển. | Khi khám phá |
+| UI-HELP-01 | WASD / phím mũi tên: di chuyển; giữ Shift để chạy. | Khi khám phá |
 | UI-HELP-02 | E: tương tác với người hoặc đồ vật ở gần. | Khi khám phá |
 | UI-HELP-03 | Enter: đọc tiếp hoặc xác nhận. ↑ / ↓: chọn câu trả lời. | Khi đọc/chọn |
 | UI-HELP-04 | N: mở hoặc đóng ghi chú khi đang khám phá. Esc: tạm dừng. | Hướng dẫn |

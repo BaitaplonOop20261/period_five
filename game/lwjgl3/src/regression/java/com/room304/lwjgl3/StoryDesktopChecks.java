@@ -929,6 +929,21 @@ public final class StoryDesktopChecks {
         } finally {main.dispose();}
         System.out.println("Lobby passed: Play/Continue, Settings/Help/Exit, metadata, five sizes, direct confirmation and save preservation.");
     }
+    private static void checkShiftSprint() {
+        screen.world().enter(RoomId.HALLWAY);screen.session().state().enteredRoom(RoomId.HALLWAY);
+        check(screen.session().exploring(),"Sprint check needs free movement");
+        screen.player().setPosition(700,215);frame(Input.Keys.SHIFT_LEFT);
+        check(screen.player().getX()==700&&screen.player().getY()==215,"Shift alone does not move Linh");
+        float walk=distanceOver(20,Input.Keys.D),sprint=distanceOver(20,Input.Keys.D,Input.Keys.SHIFT_LEFT),right=distanceOver(20,Input.Keys.D,Input.Keys.SHIFT_RIGHT);
+        check(walk>0&&Math.abs(sprint/walk-1.8f)<.05f&&Math.abs(right/walk-1.8f)<.05f,"Holding Shift sprints in the story screen: "+walk+" / "+sprint+" / "+right);
+        frame();
+        System.out.println("Sprint passed: Shift (left/right) moves 1.8x, Shift alone stays still.");
+    }
+    private static float distanceOver(int frames,int...held) {
+        screen.player().setPosition(700,215);frame();
+        for(int i=0;i<frames;i++)frame(held);
+        return screen.player().getX()-700;
+    }
     private static void checkRoomFraming(FollowCamera camera,RoomId roomId) {
         var scene=world.scene(roomId);
         for (int[] size : new int[][]{{960,540},{800,600},{1200,500}}) {
@@ -1198,6 +1213,7 @@ public final class StoryDesktopChecks {
                 var scene=screen.world().scene();screen.player().setPosition(scene.width-32,scene.height-58);frame();
                 check(follow.position.x==scene.width-240&&follow.position.y==scene.height-180,"Camera stops at upper-right map edge in "+roomId);
             }
+            checkShiftSprint();
             begin(false,null);frame();
             screen.player().setPosition(112,368);frame();snapshot("desk-behind");
             screen.player().setPosition(112,318);frame();snapshot("desk-front");
