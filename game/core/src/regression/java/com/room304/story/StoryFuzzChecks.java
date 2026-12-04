@@ -18,13 +18,16 @@ public final class StoryFuzzChecks {
         Map<Ending,Integer> endings = new EnumMap<>(Ending.class);
         int unfinished = 0;
         int[] diskSaves = {0};
+        int earlyB = 0;
         Path folder = Files.createTempDirectory(fixtures, "fuzz-saves-");
         SaveStore store = new SaveStore(folder.resolve("slot.json"));
         try {
             for (int seed = 0; seed < runs; seed++) {
-                Ending ending = play(content, world, store, diskSaves, seed, steps);
+                GameState finalState = play(content, world, store, diskSaves, seed, steps);
+                Ending ending = finalState.ending();
                 if (ending == Ending.NONE) unfinished++;
                 else endings.merge(ending, 1, Integer::sum);
+                if (ending == Ending.B && !finalState.reached(Event.INVESTIGATION_STARTED)) earlyB++;
             }
         } finally {
             try (var files = Files.list(folder)) { for (Path file : files.toList()) Files.delete(file); }
@@ -33,14 +36,15 @@ public final class StoryFuzzChecks {
         assert endings.getOrDefault(Ending.A, 0) > 0 && endings.getOrDefault(Ending.B, 0) > 0
             && endings.getOrDefault(Ending.C, 0) > 0 : "Random play never reached every ending " + endings;
         assert unfinished == 0 : unfinished + " random runs never reached an ending (possible soft lock)";
-        System.out.println("Story fuzz passed: " + runs + " seeded runs, endings " + endings + ", unfinished " + unfinished + ", " + diskSaves[0] + " disk save/load resumes.");
+        assert earlyB > 0 && earlyB < endings.get(Ending.B) : "Random play must reach both early and late B: " + earlyB;
+        System.out.println("Story fuzz passed: " + runs + " seeded runs, endings " + endings + ", early B " + earlyB + ", unfinished " + unfinished + ", " + diskSaves[0] + " disk save/load resumes.");
     }
 
     private static StorySession session(StoryContent content, SceneCatalog world, GameState state, boolean cUnlocked) {
         return new StorySession(content, world, state, (room, spawn) -> world.scene(room).spawn(spawn), id -> {}, () -> cUnlocked);
     }
 
-    private static Ending play(StoryContent content, SceneCatalog world, SaveStore store, int[] diskSaves, int seed, int steps) {
+    private static GameState play(StoryContent content, SceneCatalog world, SaveStore store, int[] diskSaves, int seed, int steps) {
         Random random = new Random(seed);
         boolean cUnlocked = seed % 3 == 0;
         StorySession s = session(content, world, new GameState(), cUnlocked);
@@ -50,8 +54,10 @@ public final class StoryFuzzChecks {
             s.start(random.nextBoolean());
             for (int step = 0; step < steps; step++) {
                 if (s.ended()) {
+                    // Decoding re-validates the complete A/B/C ending invariants.
                     ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "fuzz ending");
-                    return s.state().ending();
+                    assert s.state().ending() != Ending.C || cUnlocked : "C reached before A and B were completed";
+                    return s.state();
                 }
                 if (trail.size() > 60) trail.removeFirst();
                 if (s.dialogue().isActive()) {
@@ -103,7 +109,7 @@ public final class StoryFuzzChecks {
                 trail.addLast(s.state().room() + ":" + target);
                 s.interact(target);
             }
-            return Ending.NONE;
+            return s.state();
         } catch (Throwable e) {
             throw new AssertionError("Fuzz seed " + seed + " failed; recent actions " + trail, e);
         }
