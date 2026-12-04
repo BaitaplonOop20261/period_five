@@ -73,6 +73,7 @@ public final class StoryRuntimeChecks {
             }
             Files.delete(endingsFolder);
         }
+        StoryFuzzChecks.run(content, world, 200, 40000);
         Set<String> missing=new TreeSet<>(content.blockIds());missing.removeAll(visited);System.out.println("Unvisited story blocks: "+missing);
         System.out.println("Authored runtime block coverage: "+visited.size()+"/"+content.blockIds().size());
         System.out.println("Story runtime checks passed: full A, early/late B, owned/unheard gate, reopen cancel, NPC topics, notes/book.");
