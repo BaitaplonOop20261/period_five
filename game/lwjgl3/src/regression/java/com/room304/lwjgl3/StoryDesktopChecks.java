@@ -216,8 +216,10 @@ public final class StoryDesktopChecks {
             interact("desk");
             check(registerPhotos==1,"Reading the same desk again must not replay the tilt challenge");
         }
-        interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();interact("stairs");interact("guard.door");interact("cabinet");
+        interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();downstairs();interact("guard.door");interact("cabinet");
     }
+    // Once the guard door is revealed, the hallway stairs lead to the second floor, whose stairway reaches the lobby.
+    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR)interact("second.down");}
     private static void investigate() throws ReflectiveOperationException {
         decision();
         byte[] lockedCabinet = cabinetPixels();
@@ -227,7 +229,7 @@ public final class StoryDesktopChecks {
         check(!state.cabinetLocked() && state.book() == BookLocation.CARRIED, "Continuing the investigation reopens the cabinet");
         check(Arrays.equals(lockedCabinet, cabinetPixels()), "The reopened cabinet must use the cabinet painted into the map");
     }
-    private static void guard(){interact("door.hall");interact("stairs");interact("guard.door");}
+    private static void guard(){interact("door.hall");downstairs();interact("guard.door");}
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
     private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
     private static void snapshot(String name){int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();byte[] pixels=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0,0,width,height,true);Pixmap pix=new Pixmap(width,height,Pixmap.Format.RGBA8888);pix.getPixels().put(pixels);try{PixmapIO.writePNG(Gdx.files.local("../lwjgl3/build/story-"+name+".png"),pix);}finally{pix.dispose();}}
@@ -590,7 +592,12 @@ public final class StoryDesktopChecks {
         var graph=(Group)panel.findActor("achievement-graph");
         var graphBounds=actorBounds(graph);
         check(bounds.contains(graphBounds),"The graph fits inside the panel");
-        for (Actor tile:graph.getChildren()) {
+        // The pannable tree is a clipped layer exactly the graph's size; an opened panel starts unpanned.
+        var tree=(Group)graph.findActor("achievement-tree");
+        check(tree!=null&&tree.getParent()==graph,"The graph owns the pannable achievement tree");
+        check(tree.getX()==0&&tree.getY()==0&&tree.getWidth()==graph.getWidth()&&tree.getHeight()==graph.getHeight(),
+            "The achievement tree fills the graph at its reset position");
+        for (Actor tile:tree.getChildren()) {
             if (tile.isVisible()) check(graphBounds.contains(actorBounds(tile)),tile.getName()+" fits inside the graph");
         }
     }
@@ -622,19 +629,35 @@ public final class StoryDesktopChecks {
         checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
         check(border.getDrawable()!=neutral && beginBorder.getDrawable()==beginNeutral,"Only the hovered tile is highlighted");
         int x=Math.round(achievementPointer.x),y=Math.round(achievementPointer.y);
-        check(!stage.touchDown(x,y,0,Input.Buttons.LEFT),"Click does not select the tile");
-        stage.touchUp(x,y,0,Input.Buttons.LEFT);
+        var tree=stage.getRoot().findActor("achievement-tree");
+        var detail=stage.getRoot().findActor("achievement-detail");
+        stage.touchDown(x,y,0,Input.Buttons.LEFT);
+        stage.touchDragged(x+1,y+1,0);
+        frame();
+        stage.touchUp(x+1,y+1,0,Input.Buttons.LEFT);
+        check(tree.getX()==0&&tree.getY()==0&&detail.isVisible()&&border.getDrawable()!=neutral,
+            "A click with a small jitter neither pans the graph nor drops the hover");
+        check(!stage.touchDown(x,y,0,Input.Buttons.RIGHT),"Right click does not grab the graph");
+        stage.touchUp(x,y,0,Input.Buttons.RIGHT);
+        // Dragging back by the same screen delta must land exactly on the start, so later layout checks see an unpanned tree.
+        var center=actorScreenCenter(stage,"achievement-graph");
+        int gx=Math.round(center.x),gy=Math.round(center.y);
         for (int button:new int[]{Input.Buttons.LEFT,Input.Buttons.MIDDLE}) {
-            stage.touchDown(x,y,0,button);
-            achievementPointer.set(0,0);
-            stage.touchDragged(0,0,0);
+            stage.touchDown(gx,gy,0,button);
+            achievementPointer.set(gx+40,gy+30);
+            stage.touchDragged(gx+40,gy+30,0);
             frame();
-            check(!stage.getRoot().findActor("achievement-detail").isVisible() && border.getDrawable()==neutral,
-                "Leaving the tile hides the tooltip and clears its highlight");
-            stage.touchUp(0,0,0,button);
-            achievementPointer.set(x,y);
+            check(tree.getX()>0&&tree.getY()<0,"Dragging pans the achievement tree with the pointer");
+            check(!detail.isVisible()&&border.getDrawable()==neutral,"Dragging hides the tooltip and clears the highlight");
+            stage.touchUp(gx+40,gy+30,0,button);
+            stage.touchDown(gx+40,gy+30,0,button);
+            stage.touchDragged(gx,gy,0);
+            stage.touchUp(gx,gy,0,button);
+            check(tree.getX()==0&&tree.getY()==0,"Dragging back returns the tree to its start");
         }
         achievementPointer.set(0,0);
+        frame();
+        check(!detail.isVisible()&&border.getDrawable()==neutral,"Leaving the tile hides the tooltip and clears its highlight");
         check(!stage.scrolled(0,-1) && !stage.scrolled(0,1),"Mouse wheel has no zoom action");
         for (int key:new int[]{Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D,
             Input.Keys.UP,Input.Keys.LEFT,Input.Keys.DOWN,Input.Keys.RIGHT,Input.Keys.TAB,
@@ -654,7 +677,7 @@ public final class StoryDesktopChecks {
         check(appStage()==stage && !stage.getRoot().findActor("achievement-detail").isVisible(),
             "The graph stays open without a selected tile");
         check(initialBounds.equals(actorBounds(initial)) && beginBounds.equals(actorBounds(begin)),
-            "Input keeps the graph fixed");
+            "Keys, wheel and a returned drag leave the tiles in place");
     }
 
     private static Actor achievementNode(Stage stage,String id) {
@@ -792,6 +815,16 @@ public final class StoryDesktopChecks {
             }
         }
         snapshot(snapshotName);
+        if (completed.isEmpty()) {
+            // Leave the tree panned to its limit; the next opening must reset it (checked in checkCompactAchievementPanel).
+            var center=actorScreenCenter(stage,"achievement-graph");
+            int gx=Math.round(center.x),gy=Math.round(center.y);
+            stage.touchDown(gx,gy,0,Input.Buttons.LEFT);
+            stage.touchDragged(gx+2000,gy-2000,0);
+            stage.touchUp(gx+2000,gy-2000,0,Input.Buttons.LEFT);
+            var tree=stage.getRoot().findActor("achievement-tree");
+            check(tree.getX()==94&&tree.getY()==72,"Panning stops at the tree's limits");
+        }
         if (completed.size()==3) {
             for (int[] size:new int[][]{{1280,720},{800,600},{640,480},{1280,960},{1200,500},{960,540}}) {
                 Gdx.graphics.setWindowedMode(size[0],size[1]);
@@ -896,24 +929,24 @@ public final class StoryDesktopChecks {
         } finally {main.dispose();}
         System.out.println("Lobby passed: Play/Continue, Settings/Help/Exit, metadata, five sizes, direct confirmation and save preservation.");
     }
-    private static void checkRoom304Framing(FollowCamera camera) {
+    private static void checkRoomFraming(FollowCamera camera,RoomId roomId) {
         for (int[] size : new int[][]{{960,540},{800,600},{1200,500}}) {
             screen.resize(size[0],size[1]);
             screen.player().setPosition(16,16);
             frame();
             check(Math.abs(camera.viewportWidth / camera.viewportHeight - (float)size[0]/size[1]) < .001f,
-                "Room 304 fills the window at its native aspect ratio");
+                roomId+" fills the window at its native aspect ratio");
             check(camera.position.x == camera.viewportWidth/2 && camera.position.y == camera.viewportHeight/2,
-                "Room 304 camera stops at the lower left");
+                roomId+" camera stops at the lower left");
             screen.player().setPosition(610,450);
             frame();
             check(camera.position.x + camera.viewportWidth/2 == 640 && camera.position.y + camera.viewportHeight/2 == 480,
-                "Room 304 camera stops at the upper right");
+                roomId+" camera stops at the upper right");
         }
         screen.resize(960,540);
     }
 
-    private static void checkHallwayCamera(FollowCamera camera) {
+    private static void checkHallwayCamera(FollowCamera camera,RoomId roomId) {
         for (int width : new int[]{960, 720}) {
             screen.resize(width, 540);
             float half = 240f * width / 540;
@@ -921,12 +954,12 @@ public final class StoryDesktopChecks {
                 screen.player().setPosition(x, 150);
                 frame();
                 float expected = x == 20 ? half : screen.world().scene().width - half;
-                check(Math.abs(camera.position.x - expected) < .01f, "Camera clamps at hallway edge");
+                check(Math.abs(camera.position.x - expected) < .01f, "Camera clamps at the edge of "+roomId);
             }
             screen.player().setPosition(camera.position.x, 150);
             float center = camera.position.x;
             frame(Input.Keys.A);
-            check(camera.position.x == center, "Camera stays still inside central band");
+            check(camera.position.x == center, "Camera stays still inside the central band of "+roomId);
         }
         screen.resize(960, 540);
     }
@@ -1071,7 +1104,7 @@ public final class StoryDesktopChecks {
                 begin(false,null);
                 var field=StoryWorldView.class.getDeclaredField("camera");
                 field.setAccessible(true);
-                checkRoom304Framing((FollowCamera)field.get(screen.world()));
+                checkRoomFraming((FollowCamera)field.get(screen.world()),RoomId.ROOM_304);
                 return;
             }
             if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {
@@ -1093,7 +1126,7 @@ public final class StoryDesktopChecks {
                 check(screen.session().state().reached(Event.LOOP_CONFIRMED), "Verify chalk at the landing");
                 var field=StoryWorldView.class.getDeclaredField("camera");
                 field.setAccessible(true);
-                checkHallwayCamera((FollowCamera)field.get(screen.world()));
+                checkHallwayCamera((FollowCamera)field.get(screen.world()),RoomId.HALLWAY);
                 interact("duc");
                 choice("C2-02-CHOICE03");
                 traceRail();
@@ -1152,9 +1185,10 @@ public final class StoryDesktopChecks {
             for(RoomId roomId:world.rooms()) {
                 screen.world().enter(roomId);screen.session().state().enteredRoom(roomId);
                 screen.player().setPosition(300,200);frame();float cameraStart=follow.position.x;
-                if (roomId == RoomId.ROOM_304) {checkRoom304Framing(follow);continue;}
-                if (roomId == RoomId.HALLWAY) {
-                    checkHallwayCamera(follow);
+                // StoryWorldView frames the guard room like room 304 and pans the second floor like the hallway.
+                if (roomId == RoomId.ROOM_304 || roomId == RoomId.GUARD_ROOM) {checkRoomFraming(follow,roomId);continue;}
+                if (roomId == RoomId.HALLWAY || roomId == RoomId.SECOND_FLOOR) {
+                    checkHallwayCamera(follow,roomId);
                     continue;
                 }
                 if(roomId==RoomId.GROUND_FLOOR){check(follow.viewportHeight==480,"Lobby fills height");continue;}
