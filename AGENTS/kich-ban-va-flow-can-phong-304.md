@@ -710,7 +710,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Mục tiêu trước:** OBJ-05: “Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm.”
 
-**Mục tiêu sau:** OBJ-06: “Gặp thầy Hùng ở lớp bên cạnh.”
+**Mục tiêu sau:** OBJ-06: “Gặp thầy Hùng ở phòng giáo viên dưới sảnh.”
 
 **Khối C3-02-MAIN** — E ngăn dưới
 
@@ -750,7 +750,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
-**Mục tiêu trước:** OBJ-06: “Gặp thầy Hùng ở lớp bên cạnh.”
+**Mục tiêu trước:** OBJ-06: “Gặp thầy Hùng ở phòng giáo viên dưới sảnh.”
 
 **Mục tiêu sau:** OBJ-07: “Quyết định rời trường hoặc tiếp tục tìm hiểu.”
 
@@ -815,7 +815,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C3-04-STAY-D02 | Thoại | Trang: Tớ ở cùng. Có chìa thì mình vẫn có đường rút lui. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-STAY-D03 |
 | C3-04-STAY-D03 | Thoại | Đức: Tớ cũng ở lại. Tớ muốn biết chị đã ở đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-STAY-D04 |
 | C3-04-STAY-D04 | Thoại | Bà Năm: Bà đưa được sổ về ngăn này. Còn giấy tờ cũ, bà lấy cho các con xem. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-STAY-D05 |
-| C3-04-STAY-D05 | Thoại | Thầy Hùng: Thầy ở lớp bên cạnh. Để thầy xem lại những gì còn giữ được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-CONFIRMBOX |
+| C3-04-STAY-D05 | Thoại | Thầy Hùng: Thầy ở phòng giáo viên dưới sảnh. Để thầy xem lại những gì còn giữ được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-CONFIRMBOX |
 
 **Khối C3-04-CONFIRMBOX** — Trước khi mở sổ
 
@@ -828,7 +828,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C3-04-CONFIRM-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh mở khóa, lấy sổ, mở trang ngày cháy. Ánh chiều nhạt lạnh, không phát lại C1-04. | `C3-04-CONFIRM-SFX01`: [Âm thanh ngoài sân lại lặng đi.] | 0,7 giây; Enter giữ phụ đề | cabinet_locked=false; register_location=LINH; book_cover_closed=false; investigate=true; phenomenon=ACTIVE | C3-04-CONFIRM-D02 |
-| C3-04-CONFIRM-D02 | Thoại | Trang: Tớ sang lớp bên cạnh xem giấy tờ cùng thầy. Cậu cần thì qua đó nhé. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-CONFIRM-D03 |
+| C3-04-CONFIRM-D02 | Thoại | Trang: Tớ xuống phòng giáo viên xem giấy tờ cùng thầy. Cậu cần thì xuống đó nhé. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-CONFIRM-D03 |
 | C3-04-CONFIRM-D03 | Thoại | Bà Năm: Bà về phòng bảo vệ lấy bản ghi. Các con muốn xem thì sang bàn của bà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-04-CONFIRM-E04 |
 | C3-04-CONFIRM-E04 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Mờ chuyển ngắn đặt Trang/Hùng ở lớp, bà Năm ở bảo vệ; Đức giữ 304. | Gió nhỏ. | 0,4 giây | npc_stage=INVESTIGATE; OBJ tính lại | EXP |
 
@@ -1618,13 +1618,13 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C6-01-MISS-CONFESS-D01 | Thoại | Linh: Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng tới lớp bên cạnh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE nhóm MISSING |
+| C6-01-MISS-CONFESS-D01 | Thoại | Linh: Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng xuống phòng giáo viên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE nhóm MISSING |
 
 **Khối C6-01-MISS-SIGNED** — Ưu tiên thiếu 5: signed=false
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C6-01-MISS-SIGNED-D01 | Thoại | Linh: Mình cần thầy viết và ký bản bổ sung. Thầy ở lớp bên cạnh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE nhóm MISSING |
+| C6-01-MISS-SIGNED-D01 | Thoại | Linh: Mình cần thầy viết và ký bản bổ sung. Thầy ở phòng giáo viên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE nhóm MISSING |
 
 **Khối C6-01-GATHER** — full_ready và chưa final_prepared
 
@@ -1950,7 +1950,7 @@ Chuỗi trong các bảng nhịp mục 4 và 8 là phần của danh mục chữ
 | UI-SPEAKER-NGA-TAPE | Nga (trên băng) | Băng/bản chép |
 | WORLD-SIGN-304 | 304 | Biển cửa |
 | WORLD-SIGN-GUARD | Phòng bảo vệ | Cửa/cuối hành lang |
-| WORLD-SIGN-HUNG | Lớp học bên cạnh | Nhãn định vị lối Hùng, không đặt số lớp mới |
+| WORLD-SIGN-HUNG | Phòng giáo viên | Nhãn định vị lối Hùng, không đặt số lớp mới |
 | WORLD-SIGN-STAIR | Cầu thang | Nhãn định vị |
 | WORLD-SIGN-GATE | Cổng trường | Nhãn lối ra |
 | WORLD-CRATE | Thiết bị phát thanh 12A3 | Nhãn thùng |
@@ -1968,7 +1968,7 @@ Các con số phần trăm trong màn âm là giá trị của thanh, hiển th�
 | OBJ-03 | Nói chuyện với người đang đứng ở hành lang. | loop_verified, chưa duc_met |
 | OBJ-04 | Đến phòng bảo vệ ở sảnh để gặp bà Năm. | duc_met, chưa nam_met |
 | OBJ-05 | Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm. | nam_met, chưa lock_verified |
-| OBJ-06 | Gặp thầy Hùng ở lớp bên cạnh. | lock_verified, chưa hung_met |
+| OBJ-06 | Gặp thầy Hùng ở phòng giáo viên dưới sảnh. | lock_verified, chưa hung_met |
 | OBJ-07 | Quyết định rời trường hoặc tiếp tục tìm hiểu. | C3-04 trước xác nhận |
 | OBJ-08 | Đọc bản ghi sơ tán và báo cáo ở phòng bảo vệ. | Thiếu bản ghi theo bộ chọn |
 | OBJ-09 | Tìm bằng chứng về vị trí của Nga lúc báo động. | Đã records_read, chưa băng |
@@ -1994,7 +1994,7 @@ G06 áp dụng cho cách trình bày các giấy tờ bên dưới. Không giả
 | --- | --- | --- |
 | DOC-MSG-01 | Thầy Hùng | Người gửi; DOC-MSG |
 | DOC-MSG-02 | Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi. | Tin nhận trước khi mắc kẹt |
-| DOC-MSG-03 | Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh. | Tin nhắn |
+| DOC-MSG-03 | Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh. | Tin nhắn |
 | DOC-PHOTO-01 | LỚP 12A3 — NĂM HỌC 2015–2016 | Dòng in dưới ảnh |
 | DOC-PHOTO-02 | Ảnh chụp 33 học sinh. | Chú giải khi phóng ảnh; không phải xác nhận buổi cháy |
 | DOC-PHOTO-03 | Mép chú thích bị bong. Một phần tên dưới hàng cuối không còn đọc trọn vẹn. | Mô tả trong khung xem |

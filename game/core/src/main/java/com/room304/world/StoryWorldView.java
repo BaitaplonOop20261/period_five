@@ -215,7 +215,8 @@ public final class StoryWorldView implements Disposable {
         boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         float viewWidth = scene.followCamera ? 480 : scene.width;
         float viewHeight = scene.followCamera ? 360 : scene.height;
-        if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM) {
+        if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM
+            || session.state().room() == RoomId.CLASSROOM) {
             float aspect = (float) screenWidth / screenHeight;
             viewWidth = Math.min(scene.width, viewHeight * aspect);
             viewHeight = viewWidth / aspect;

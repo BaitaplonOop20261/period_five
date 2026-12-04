@@ -231,7 +231,7 @@ public final class StoryDesktopChecks {
     }
     private static void guard(){interact("door.hall");downstairs();interact("guard.door");}
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
-    private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
+    private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");downstairs();interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
     private static void snapshot(String name){int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();byte[] pixels=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0,0,width,height,true);Pixmap pix=new Pixmap(width,height,Pixmap.Format.RGBA8888);pix.getPixels().put(pixels);try{PixmapIO.writePNG(Gdx.files.local("../lwjgl3/build/story-"+name+".png"),pix);}finally{pix.dispose();}}
     private static void checkTmx(Path folder) throws Exception {
         SceneCatalog.Scene original=world.scene(RoomId.ROOM_304);StringBuilder xml=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?><map version=\"1.10\" orientation=\"orthogonal\" renderorder=\"right-down\" width=\"20\" height=\"15\" tilewidth=\"32\" tileheight=\"32\" infinite=\"0\">");
@@ -930,6 +930,7 @@ public final class StoryDesktopChecks {
         System.out.println("Lobby passed: Play/Continue, Settings/Help/Exit, metadata, five sizes, direct confirmation and save preservation.");
     }
     private static void checkRoomFraming(FollowCamera camera,RoomId roomId) {
+        var scene=world.scene(roomId);
         for (int[] size : new int[][]{{960,540},{800,600},{1200,500}}) {
             screen.resize(size[0],size[1]);
             screen.player().setPosition(16,16);
@@ -938,9 +939,9 @@ public final class StoryDesktopChecks {
                 roomId+" fills the window at its native aspect ratio");
             check(camera.position.x == camera.viewportWidth/2 && camera.position.y == camera.viewportHeight/2,
                 roomId+" camera stops at the lower left");
-            screen.player().setPosition(610,450);
+            screen.player().setPosition(scene.width-30,scene.height-30);
             frame();
-            check(camera.position.x + camera.viewportWidth/2 == 640 && camera.position.y + camera.viewportHeight/2 == 480,
+            check(camera.position.x + camera.viewportWidth/2 == scene.width && camera.position.y + camera.viewportHeight/2 == scene.height,
                 roomId+" camera stops at the upper right");
         }
         screen.resize(960,540);
@@ -1112,7 +1113,6 @@ public final class StoryDesktopChecks {
                 interact("desk");
                 interact("door.hall");
                 walk("door.304");
-                walk("door.hung");
                 interact("duc");
                 interact("stairs");
                 check(screen.session().state().room()==RoomId.HALLWAY, "First descent returns to hallway");
@@ -1184,9 +1184,9 @@ public final class StoryDesktopChecks {
             var follow=(FollowCamera)cameraField.get(screen.world());
             for(RoomId roomId:world.rooms()) {
                 screen.world().enter(roomId);screen.session().state().enteredRoom(roomId);
-                screen.player().setPosition(300,200);frame();float cameraStart=follow.position.x;
-                // StoryWorldView frames the guard room like room 304 and pans the second floor like the hallway.
-                if (roomId == RoomId.ROOM_304 || roomId == RoomId.GUARD_ROOM) {checkRoomFraming(follow,roomId);continue;}
+                screen.player().setPosition(300,200);frame();snapshot("room-"+roomId.name().toLowerCase());float cameraStart=follow.position.x;
+                // StoryWorldView frames the guard and teacher rooms like room 304 and pans the second floor like the hallway.
+                if (roomId == RoomId.ROOM_304 || roomId == RoomId.GUARD_ROOM || roomId == RoomId.CLASSROOM) {checkRoomFraming(follow,roomId);continue;}
                 if (roomId == RoomId.HALLWAY || roomId == RoomId.SECOND_FLOOR) {
                     checkHallwayCamera(follow,roomId);
                     continue;
