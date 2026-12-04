@@ -109,10 +109,23 @@ public final class SaveStore {
             try(FileChannel channel=FileChannel.open(temporary,StandardOpenOption.WRITE)){
                 ByteBuffer bytes=StandardCharsets.UTF_8.encode(text);while(bytes.hasRemaining())channel.write(bytes);channel.force(true);
             }
-            try{Files.move(temporary,destination,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}
-            catch(AtomicMoveNotSupportedException e){Files.move(temporary,destination,StandardCopyOption.REPLACE_EXISTING);}
+            replace(temporary,destination);
         }catch(IOException e){throw new IllegalStateException("Không thể lưu "+destination+": "+e.getMessage(),e);}
         finally{if(temporary!=null)try{Files.deleteIfExists(temporary);}catch(IOException ignored){}}
+    }
+    private static final int REPLACE_ATTEMPTS=8;
+    /** Windows briefly denies replacing a file that antivirus/indexing still holds open; a later attempt succeeds. */
+    private static void replace(Path temporary,Path destination)throws IOException{
+        for(int attempt=1;;attempt++){
+            try{
+                try{Files.move(temporary,destination,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}
+                catch(AtomicMoveNotSupportedException e){Files.move(temporary,destination,StandardCopyOption.REPLACE_EXISTING);}
+                return;
+            }catch(AccessDeniedException e){
+                if(attempt==REPLACE_ATTEMPTS||Files.isDirectory(destination))throw e;
+                try{Thread.sleep(25L*attempt);}catch(InterruptedException interrupted){Thread.currentThread().interrupt();throw e;}
+            }
+        }
     }
     /** Import only into an empty destination; the old slot is never deleted or rewritten. */
     public boolean importLegacy(Path legacy,SceneCatalog world){

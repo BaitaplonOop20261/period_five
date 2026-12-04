@@ -1,6 +1,8 @@
 package com.room304.story;
 
 import com.room304.world.SceneCatalog;
+import java.io.IOException;
+import java.nio.file.*;
 import java.util.*;
 import static com.room304.story.GameState.*;
 
@@ -12,25 +14,33 @@ import static com.room304.story.GameState.*;
 public final class StoryFuzzChecks {
     private StoryFuzzChecks() {}
 
-    public static void run(StoryContent content, SceneCatalog world, int runs, int steps) {
+    public static void run(Path fixtures, StoryContent content, SceneCatalog world, int runs, int steps) throws IOException {
         Map<Ending,Integer> endings = new EnumMap<>(Ending.class);
         int unfinished = 0;
-        for (int seed = 0; seed < runs; seed++) {
-            Ending ending = play(content, world, seed, steps);
-            if (ending == Ending.NONE) unfinished++;
-            else endings.merge(ending, 1, Integer::sum);
+        int[] diskSaves = {0};
+        Path folder = Files.createTempDirectory(fixtures, "fuzz-saves-");
+        SaveStore store = new SaveStore(folder.resolve("slot.json"));
+        try {
+            for (int seed = 0; seed < runs; seed++) {
+                Ending ending = play(content, world, store, diskSaves, seed, steps);
+                if (ending == Ending.NONE) unfinished++;
+                else endings.merge(ending, 1, Integer::sum);
+            }
+        } finally {
+            try (var files = Files.list(folder)) { for (Path file : files.toList()) Files.delete(file); }
+            Files.delete(folder);
         }
         assert endings.getOrDefault(Ending.A, 0) > 0 && endings.getOrDefault(Ending.B, 0) > 0
             && endings.getOrDefault(Ending.C, 0) > 0 : "Random play never reached every ending " + endings;
         assert unfinished == 0 : unfinished + " random runs never reached an ending (possible soft lock)";
-        System.out.println("Story fuzz passed: " + runs + " seeded runs, endings " + endings + ", unfinished " + unfinished + ".");
+        System.out.println("Story fuzz passed: " + runs + " seeded runs, endings " + endings + ", unfinished " + unfinished + ", " + diskSaves[0] + " disk save/load resumes.");
     }
 
     private static StorySession session(StoryContent content, SceneCatalog world, GameState state, boolean cUnlocked) {
         return new StorySession(content, world, state, (room, spawn) -> world.scene(room).spawn(spawn), id -> {}, () -> cUnlocked);
     }
 
-    private static Ending play(StoryContent content, SceneCatalog world, int seed, int steps) {
+    private static Ending play(StoryContent content, SceneCatalog world, SaveStore store, int[] diskSaves, int seed, int steps) {
         Random random = new Random(seed);
         boolean cUnlocked = seed % 3 == 0;
         StorySession s = session(content, world, new GameState(), cUnlocked);
@@ -66,11 +76,24 @@ public final class StoryFuzzChecks {
                 if (s.canSave()) {
                     ProgressSnapshot.validateForResume(s.state());
                     GameState copy = ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "fuzz seed " + seed);
-                    if (random.nextInt(25) == 0) {
+                    int reload = random.nextInt(50);
+                    if (reload == 0) {
                         String id = s.playthroughId();
                         s = session(content, world, copy, cUnlocked);
                         s.restorePlaythroughId(id);
                         trail.addLast("reload");
+                    } else if (reload == 1) {
+                        // Same path as pause > Lưu game, then lobby > Chơi tiếp in a fresh screen.
+                        SceneCatalog.Point at = world.scene(s.state().room()).spawn("entry");
+                        String before = ProgressSnapshot.encode(s.state());
+                        store.save(s, at.x, at.y, "down", world);
+                        SaveStore.Loaded loaded = store.load(world);
+                        assert ProgressSnapshot.encode(loaded.state()).equals(before) : "Disk save changed progress";
+                        assert loaded.playthroughId().equals(s.playthroughId()) : "Disk save changed playthrough";
+                        s = session(content, world, loaded.state(), cUnlocked);
+                        s.restorePlaythroughId(loaded.playthroughId());
+                        diskSaves[0]++;
+                        trail.addLast("disk-reload");
                     }
                 }
                 if (random.nextInt(20) == 0) { trail.addLast("notes"); s.toggleNotes(); continue; }
