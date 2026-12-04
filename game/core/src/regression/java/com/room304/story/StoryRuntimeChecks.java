@@ -363,12 +363,21 @@ public final class StoryRuntimeChecks {
         if(s.dialogue().isActive() && s.dialogue().getLine().getChoices().isEmpty()) throw new AssertionError("Sequence stuck " + s.block());
     }
     public static void choice(StorySession s,String id) { s.choose(id);drain(s); }
+    // The arrival line and the lobby call play once, on the first descent after the loop breaks.
+    static void repeatDescentIsSilent(StorySession s) {
+        assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR && s.state().reached(Event.SECOND_FLOOR_REACHED) && s.state().reached(Event.LOBBY_REACHED);
+        s.interact("stairs.up");drain(s);
+        s.interact("stairs");
+        assert s.exploring() && s.state().room()==RoomId.SECOND_FLOOR : "Second floor arrival repeated: "+s.block();
+        s.interact("second.down");
+        assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Lobby descent repeated: "+s.block();
+    }
     // Trang's reminder must point at the route that is actually open: the handrail chalk first, then the lobby guard room.
     static void trangSays(StorySession s,String id) { assert s.exploring()&&s.present("trang"):"Trang must be available for "+id; s.interact("trang"); assert id.equals(s.block()):"Trang reminder "+s.block()+" instead of "+id; drain(s); }
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
     public static StorySession toDecision() {
-        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");trangSays(s,"RE-TRANG-TRACE");traceWall(s);trangSays(s,"RE-TRANG-DOOR");s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");trangSays(s,"RE-TRANG-TRACE");traceWall(s);trangSays(s,"RE-TRANG-DOOR");s.interact("stairs");assert "SECOND-ARRIVAL".equals(s.block());drain(s);s.interact("second.down");assert "SECOND-SOUND".equals(s.block());drain(s);repeatDescentIsSilent(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
     }
     public static StorySession investigate(boolean photo,boolean family) {
         StorySession s=toDecision();choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");assert s.canSave();

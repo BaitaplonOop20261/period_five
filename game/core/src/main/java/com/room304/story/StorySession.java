@@ -368,11 +368,18 @@ public final class StorySession {
             }
             case "stairs.up" -> passage(id);
             case "second.notice" -> say("SECOND-NOTICE");
-            case "second.down" -> say("SECOND-SOUND", () -> {
-                passage(id);
-                if (state().reached(Event.NAM_MET)) explore();
-                else say("LOBBY-CALL", () -> say("LOBBY-DUC"));
-            });
+            case "second.down" -> {
+                // The sweeping sound and Nam's call belong to the first descent after the loop breaks.
+                if (state().reached(Event.LOBBY_REACHED)) { passage(id); explore(); }
+                else {
+                    Runnable done = () -> { state().events.add(Event.LOBBY_REACHED); explore(); };
+                    say("SECOND-SOUND", () -> {
+                        passage(id);
+                        if (state().reached(Event.NAM_MET)) done.run();
+                        else say("LOBBY-CALL", () -> say("LOBBY-DUC", done));
+                    });
+                }
+            }
             case "guard.door" -> {
                 passage(id);
                 if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN");
@@ -404,7 +411,8 @@ public final class StorySession {
         if(!state().knows(Clue.ALTERED_REGISTER)) play("C1-01-EXIT");
         else if (state().reached(Event.GUARD_DOOR_REVEALED)) {
             move(RoomId.SECOND_FLOOR,"entry");
-            say("SECOND-ARRIVAL");
+            if (state().reached(Event.SECOND_FLOOR_REACHED)) explore();
+            else say("SECOND-ARRIVAL", () -> { state().events.add(Event.SECOND_FLOOR_REACHED); explore(); });
         }
         else if(state().phenomenon()==Phenomenon.ACTIVE) {
             if (!state().reached(Event.LOOP_CONFIRMED)) {
