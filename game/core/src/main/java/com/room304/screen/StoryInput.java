@@ -10,7 +10,7 @@ public final class StoryInput {
     private Input input;
     public void capture(Input input) {
         this.input=input;pressed.clear();
-        for(int key:COMMANDS) {boolean down=input.isKeyPressed(key);if(down && !held.contains(key) && !suppressed.contains(key)) pressed.add(key);if(down) held.add(key);else {held.remove(key);suppressed.remove(key);}}
+        for(int key:COMMANDS) {boolean down=isDown(input,key);if(down && !held.contains(key) && !suppressed.contains(key)) pressed.add(key);if(down) held.add(key);else {held.remove(key);suppressed.remove(key);}}
     }
     public void modeChanged() { suppressed.addAll(held);pressed.clear(); }
     public boolean pressed(int key) { return pressed.contains(key); }
@@ -19,5 +19,9 @@ public final class StoryInput {
     public float vertical() { return (down(Input.Keys.W)||down(Input.Keys.UP)?1:0)-(down(Input.Keys.S)||down(Input.Keys.DOWN)?1:0); }
     /** Shift is a held modifier, not a command, so it never needs edge suppression. */
     public boolean sprinting() { return input!=null && (input.isKeyPressed(Input.Keys.SHIFT_LEFT)||input.isKeyPressed(Input.Keys.SHIFT_RIGHT)); }
-    private boolean down(int key) { return input!=null && input.isKeyPressed(key) && !suppressed.contains(key); }
+    private boolean down(int key) { return input!=null && isDown(input,key) && !suppressed.contains(key); }
+    /** The keypad Enter confirms exactly like the main Enter key. */
+    private static boolean isDown(Input input,int key) {
+        return input.isKeyPressed(key) || (key==Input.Keys.ENTER && input.isKeyPressed(Input.Keys.NUMPAD_ENTER));
+    }
 }
