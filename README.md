@@ -86,7 +86,7 @@ Chạy từ thư mục gốc repository sau khi `build` trả mã 0. Có hai d�
 - **JAR**: chạy `java -jar Room304-1.0.0.jar` từ bất kỳ thư mục nào; asset đã nằm trong JAR.
 - Cả hai dạng lưu game ở `%LOCALAPPDATA%\Room304\saves\` (không nằm trong thư mục game). Xóa thư mục này để thử như máy mới, gồm cả lịch sử ending dùng để mở khóa C.
 
-Đã chạy thử ngày 05/12/2026 trên Windows 11: cả JAR (chạy từ thư mục ngoài repo) và `Room304.exe` trong gói giải nén đều mở tới màn hình chính. Chưa thử trên máy Windows thứ hai.
+Đã chạy thử ngày 05/12/2026 trên Windows 11: cả JAR (chạy từ thư mục ngoài repo) và `Room304.exe` trong gói giải nén đều mở tới màn hình chính. Runtime Java rút gọn trong gói cũng chạy trọn `StoryDesktopChecks` (A/B/C, lưu/tải) với mã thoát 0, bằng cách tạm đổi `app/Room304.json` của một bản sao sang lớp kiểm tra. Chưa thử trên máy Windows thứ hai.
 
 ## Kiến trúc và nội dung
 
