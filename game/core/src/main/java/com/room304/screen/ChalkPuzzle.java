@@ -121,7 +121,7 @@ final class ChalkPuzzle {
         batch.setProjectionMatrix(view.getCamera().combined);batch.begin();font.setColor(Color.WHITE);
         font.draw(batch,marking?"Đánh dấu ở chiếu nghỉ":"Nối nét phấn trên tay vịn",122,370);
         com.room304.ui.UiFont.scale(font,.76f);
-        font.draw(batch,marking?"Chọn vệt bằng ← / → rồi nhấn E, hoặc nhấp vào vệt.":slipped?"Lệch khỏi nét phấn. Thử lại từ đầu nét này.":"Giữ kéo đầu phấn hoặc dùng phím hướng tới chấm vàng.",122,109);
+        font.draw(batch,marking?"Chọn vệt bằng phím trái / phải rồi nhấn E, hoặc nhấp vào vệt.":slipped?"Lệch khỏi nét phấn. Thử lại từ đầu nét này.":"Giữ kéo đầu phấn hoặc dùng phím hướng tới chấm vàng.",122,109);
         com.room304.ui.UiFont.scale(font,1);batch.end();
     }
 }
