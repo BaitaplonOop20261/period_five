@@ -2106,7 +2106,8 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-TRANG-START2 | Trang: Sổ ở bàn giáo viên. Mình chụp trang tên lớp rồi về. | INITIAL, đã ảnh |
 | RE-TRANG-LOOP | Trang: Mình thử cầu thang để tìm bà Năm. | Sau sổ, chưa loop_verified |
 | RE-TRANG-DUC | Trang: Có người ở cuối hành lang. Mình hỏi thử nhé. | loop_verified, chưa duc_met |
-| RE-TRANG-DOOR | Trang: Cửa phòng bảo vệ ở cuối hành lang. Mình sang đó. | duc_met, chưa nam_met |
+| RE-TRANG-TRACE | Trang: Cạnh tay vịn cầu thang có nét phấn mờ. Thử nối nó xem, biết đâu lối xuống ở đó. | duc_met, chưa door_revealed |
+| RE-TRANG-DOOR | Trang: Cầu thang thông rồi. Phòng bảo vệ ở sảnh tầng trệt, mình xuống tìm bà Năm. | door_revealed, chưa nam_met |
 | RE-TRANG-LOCK | Trang: Bà Năm giữ chìa. Mình thử cách cất sổ trước. | nam_met, chưa lock_verified; trong cảnh thử |
 | RE-TRANG-RECORDS | Trang: Bà Năm có giấy đếm người ra sân. Mình cần đọc bản đó. | Thiếu records theo ưu tiên |
 | RE-TRANG-TAPE | Trang: Nhãn thùng ghi thiết bị phát thanh 12A3. Kiểm tra thùng trong 304 nhé. | Chưa băng |

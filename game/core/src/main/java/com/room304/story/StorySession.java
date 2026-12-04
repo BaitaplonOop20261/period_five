@@ -481,7 +481,7 @@ public final class StorySession {
         if(s.has(Item.CASSETTE)) return "RE-TRANG-UNHEARD";
         if(s.reached(Event.INVESTIGATION_STARTED)) return s.knows(Clue.EVACUATION_AND_REPORT)?"RE-TRANG-TAPE":"RE-TRANG-RECORDS";
         if(s.reached(Event.NAM_MET)) return "RE-TRANG-LOCK";
-        if(s.reached(Event.DUC_MET)) return "RE-TRANG-DOOR";
+        if(s.reached(Event.DUC_MET)) return s.reached(Event.GUARD_DOOR_REVEALED)?"RE-TRANG-DOOR":"RE-TRANG-TRACE";
         if(s.reached(Event.LOOP_CONFIRMED)) return "RE-TRANG-DUC";
         if(s.knows(Clue.ALTERED_REGISTER)) return "RE-TRANG-LOOP";
         return s.knows(Clue.CLASS_PHOTO)?"RE-TRANG-START2":"RE-TRANG-START";
