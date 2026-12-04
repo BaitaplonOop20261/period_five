@@ -160,7 +160,7 @@ public final class GameScreen extends ScreenAdapter {
         }
         else if(fadeRemaining>0) {
             fadeViewport.apply();Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
-            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(new Color(0,0,0,fadeRemaining/.35f));fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(0,0,0,fadeRemaining/.35f);fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
         sync();
