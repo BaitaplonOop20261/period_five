@@ -521,6 +521,10 @@ public final class StoryWorldView implements Disposable {
         font.setColor(Color.WHITE);
         UiFont.scale(font, .76f);
         GlyphLayout measured=new GlyphLayout(font,name);
+        // A dark offset copy keeps white names readable over light sprites and floors.
+        font.setColor(0,0,0,.75f);
+        font.draw(batch,name,centerX-measured.width/2+1,topY+13);
+        font.setColor(Color.WHITE);
         font.draw(batch,name,centerX-measured.width/2,topY+14);
         UiFont.scale(font, 1);
     }
