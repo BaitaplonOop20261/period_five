@@ -33,3 +33,7 @@ before redistributing the game.
 | `sfx_footsteps_distant.mp3` | `dragon-studio-footsteps-on-wood-397989.mp3` | Not provided |
 | `sfx_lock_double.mp3` | `tieng_khoa_cua-www_tiengdong_com.mp3` | Not provided |
 | `sfx_running.mp3` | `tieng_chay_cham-www_tiengdong_com.mp3` | Not provided |
+| `sfx_button_press.mp3` | `tieng_bip_khi_nhan_nut_1_tieng-www_tiengdong_com.mp3` | Not provided |
+| `sfx_page_turn.mp3` | `Am_thanh_chuyen_trang-www_tiengdong_com.mp3` | Not provided |
+| `sfx_writing.mp3` | `tieng_dung_but_may_viet_cham-www_tiengdong_com.mp3` | Not provided |
+| `sfx_gate_open.mp3` | First 4.5 seconds of `tieng_mo_cua_sat_nha_xuong_va_tieng_buoc_chan_di-www_tiengdong_com.mp3` | Not provided |
