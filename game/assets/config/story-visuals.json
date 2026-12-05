@@ -139,14 +139,8 @@
     },
     {
       "cue": "C-02-MAIN-E02",
-      "room": null,
-      "actors": [
-        {
-          "id": "linh",
-          "pose": "pose.phone"
-        }
-      ],
-      "effect": "camera"
+      "room": "ROOM_304",
+      "actors": []
     },
     {
       "cue": "C1-04-HAUNT-E03",
@@ -354,11 +348,19 @@
       "room": "ROOM_304",
       "actors": [
         {
+          "id": "nga",
+          "pose": "idle.down",
+          "anchor": "lastdesk",
+          "dx": -44,
+          "dy": 32,
+          "alpha": 0.5
+        },
+        {
           "id": "trang",
           "pose": "walk.auto",
           "to": "door.hall",
-          "toDx": 22,
-          "toDy": 20,
+          "toDx": 5,
+          "toDy": 14,
           "speed": 120,
           "endPose": "idle.left",
           "waitArrival": true
@@ -367,10 +369,40 @@
           "id": "linh",
           "pose": "walk.auto",
           "to": "door.hall",
-          "toDx": -22,
-          "toDy": 20,
+          "toDx": -46,
+          "toDy": 44,
           "speed": 120,
-          "endPose": "idle.right",
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
+        {
+          "id": "nam",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": -105,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
+        {
+          "id": "duc",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 55,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
+        {
+          "id": "hung",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 120,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
           "waitArrival": true
         }
       ]
@@ -396,11 +428,20 @@
       "actors": [
         {
           "id": "trang",
-          "pose": "pose.phone"
+          "pose": "pose.phone",
+          "anchor": "door.hall",
+          "dx": 5,
+          "dy": 14
         }
       ],
       "effect": "phone",
       "asset": "document.c_phone"
+    },
+    {
+      "cue": "C-02-MAIN-E16",
+      "room": "ROOM_304",
+      "actors": [],
+      "effect": "lastdesk"
     }
   ],
   "blockImages": {

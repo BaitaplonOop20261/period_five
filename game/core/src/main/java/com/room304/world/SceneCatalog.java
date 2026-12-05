@@ -23,7 +23,9 @@ public final class SceneCatalog {
         public float speed, scale, footWidth, footHeight, canvasWidth, canvasHeight; public float anchorX=.5f,anchorY=0;
         public HashMap<String,String> animations = new HashMap<>();
     }
-    public static final class Placement { public String id, room, event; public Float x,y; }
+    /** A stage position; pose "pose.seated" marks a seat at a desk, so it is exempt from the free-floor check. */
+    public static final class Placement { public String id, room, event, pose; public Float x,y; }
+    public static final String SEATED = "pose.seated";
     /** Source pixels measured from the top-left of a background image. */
     public static final class ImageRegion { public int x,y,width,height; }
     public static final class Scene {
@@ -90,7 +92,8 @@ public final class SceneCatalog {
                     if (!"CURRENT".equals(p.room)) catalog.scene(RoomId.valueOf(p.room));
                     if (p.event != null) Event.valueOf(p.event);
                     if((p.x==null)!=(p.y==null))throw new IllegalArgumentException("Incomplete stage position "+p.id);
-                    if(p.x!=null){if(p.room.equals("CURRENT")){for(Scene scene:catalog.scenes.values())if(!catalog.npcCanStand(scene,p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}else if(!catalog.npcCanStand(catalog.scene(RoomId.valueOf(p.room)),p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}
+                    if(p.pose!=null&&(!SEATED.equals(p.pose)||p.x==null||"CURRENT".equals(p.room)))throw new IllegalArgumentException("Placement pose needs a fixed seat: "+p.id+" "+p.pose);
+                    if(p.x!=null&&p.pose==null){if(p.room.equals("CURRENT")){for(Scene scene:catalog.scenes.values())if(!catalog.npcCanStand(scene,p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}else if(!catalog.npcCanStand(catalog.scene(RoomId.valueOf(p.room)),p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}
                 }
             }
             for (CharacterDef n : d.npcs) {validateAnimations(n.animations,assets);if(!positive(n.canvasWidth)||!positive(n.canvasHeight)||!positive(n.footWidth)||!positive(n.footHeight)||!positive(n.scale)||!anchor(n.anchorX)||!anchor(n.anchorY))throw new IllegalArgumentException("Invalid NPC render profile "+n.id);}
@@ -143,6 +146,11 @@ public final class SceneCatalog {
     public Point npcPosition(GameState state,String id) {
         for(Placement p:data.placements.get(state.npcStage().name()))if(p.id.equals(id)&&(p.room.equals("CURRENT")||p.room.equals(state.room().name()))&&p.x!=null){Point point=new Point();point.x=p.x;point.y=p.y;return point;}
         return Objects.requireNonNull(scene(state.room()).npcSlots.get(id),"Missing NPC slot "+id);
+    }
+    /** The authored pose of an NPC's current stage position, or null when it simply stands. */
+    public String npcPose(GameState state,String id) {
+        for(Placement p:data.placements.get(state.npcStage().name()))if(p.id.equals(id)&&p.room.equals(state.room().name()))return p.pose;
+        return null;
     }
     public List<String> visibleNpcs(GameState state) {
         return data.placements.get(state.npcStage().name()).stream().filter(p -> ("CURRENT".equals(p.room) || p.room.equals(state.room().name()))

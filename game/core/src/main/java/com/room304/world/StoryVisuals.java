@@ -37,7 +37,7 @@ public final class StoryVisuals {
                 String cue=v.getString("cue");if(!content.hasLine(cue))throw new IllegalArgumentException("Unknown visual cue "+cue);
                 String room=v.getString("room",null),effect=v.getString("effect",null),asset=v.getString("asset",null);
                 SceneCatalog.Scene scene=room==null?null:world.scene(com.room304.story.GameState.RoomId.valueOf(room));
-                if(effect!=null&&!Set.of("camera","chair","record","memory","phone","handoff").contains(effect))throw new IllegalArgumentException("Unknown visual effect "+effect);
+                if(effect!=null&&!Set.of("camera","chair","record","memory","phone","handoff","lastdesk").contains(effect))throw new IllegalArgumentException("Unknown visual effect "+effect);
                 if(asset!=null)texture(asset,assets);
                 List<Actor> actors=new ArrayList<>();Set<String> ids=new HashSet<>();
                 for(JsonValue a:v.get("actors")){

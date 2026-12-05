@@ -212,7 +212,9 @@
       },
       {
         "id": "duc",
-        "room": "ROOM_304"
+        "room": "ROOM_304",
+        "x": 44,
+        "y": 56
       },
       {
         "id": "nam",
@@ -224,7 +226,10 @@
       },
       {
         "id": "nga",
-        "room": "ROOM_304"
+        "room": "ROOM_304",
+        "x": 128,
+        "y": 73,
+        "pose": "pose.seated"
       }
     ],
     "LEAVE_B": [

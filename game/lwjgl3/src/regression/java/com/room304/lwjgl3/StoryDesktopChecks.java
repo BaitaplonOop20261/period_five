@@ -59,7 +59,7 @@ public final class StoryDesktopChecks {
             String walking=screen.session().dialogue().getLine().getId();
             check(!screen.dialogueUI().isTextComplete(),"A line must stay hidden while actors walk: "+walking);
             walkingLines.add(walking);
-            if("C-02-MAIN".equals(screen.session().block()))for(String id:List.of("linh","trang")){
+            if("C-02-MAIN".equals(screen.session().block()))for(String id:List.of("linh","trang","nam","duc","hung")){
                 var q=screen.world().actorPosition(id,screen.session(),screen.player());
                 walkSamples.add(new WalkSample(walking,id,q.x,q.y,screen.world().canStand(q.x,q.y)));
             }
@@ -110,11 +110,12 @@ public final class StoryDesktopChecks {
                 continue;
             }
             if ("C-02-MAIN-E06".equals(lineId) && visualChecks.add("c-door-shot")) {
-                checkEndingCShot(lineId, List.of("linh", "trang"), "ending-c-door");
+                checkEndingCShot(lineId, List.of("linh", "trang", "nam", "duc", "hung", "nga"), "ending-c-door");
                 continue;
             }
             if ("C-02-MAIN-E11".equals(lineId) && visualChecks.add("c-seated-shot")) {
-                checkEndingCShot(lineId, List.of("linh"), "ending-c-seated");
+                checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-seated");
+                check(screen.world().pose("nga").equals("idle.down"), "Nga stands beside the last desk once Linh takes her seat");
                 continue;
             }
             if ("B-02-MAIN-D02".equals(lineId) && visualChecks.add("b-farewell")) {
@@ -130,6 +131,39 @@ public final class StoryDesktopChecks {
                 check(screen.epilogueA().active() && !screen.epilogueA().showingCaption(),"A closing card keeps the captioned photo above the dialogue box");
                 snapshot("ending-a-final");continue;
             }
+            if ("C5-06-MAIN-D04".equals(lineId) && visualChecks.add("c-register-faint")) {
+                for(int k=0;k<4;k++)tick();
+                check(screen.registerName().active() && screen.registerName().faint(),"C5-06 shows Linh's name faintly on the register page");
+                checkRegisterName("c-register-faint");continue;
+            }
+            if ("C5-06-MAIN-D08".equals(lineId) && visualChecks.add("c-register-gone")) {
+                for(int k=0;k<4;k++)tick();
+                check(!screen.registerName().active(),"The faint name is gone once C5-06 moves on");
+            }
+            if ("C-01-MAIN-D02".equals(lineId) && visualChecks.add("c-confirm")) {
+                for(int k=0;k<8;k++)tick();
+                checkLastDeskSeat("C-01 confirmation");
+                var shot=new Rectangle();screen.world().cameraBounds(shot);
+                float dialogueTop=shot.y+shot.height*screen.dialogueUI().worldClearance();
+                check(screen.world().focusCameraActive(),"C-01 frames the room around the last desk");
+                for(String npc:List.of("linh","nga","duc","trang","nam","hung")){var p=screen.world().actorPosition(npc,session,screen.player());check(p.y>dialogueTop && shot.contains(p.x,p.y),npc+" stays in the C-01 frame above the dialogue box: "+p.x+","+p.y);}
+                snapshot("c-confirm");
+            }
+            if ("C-02-MAIN-D05".equals(lineId) && visualChecks.add("c-register-clear")) {
+                for(int k=0;k<4;k++)tick();
+                check(screen.registerName().active() && !screen.registerName().faint(),"C-02 writes Linh into line 33 of the register page");
+                check(!"camera".equals(screen.world().effect()),"Answering for Nga is not a photo beat");
+                checkRegisterName("c-register-clear");continue;
+            }
+            if ("C-02-MAIN-E13".equals(lineId) && visualChecks.add("c-phone")) {
+                for(int k=0;k<3;k++)tick();
+                var door=screen.world().scene().object("door.hall");
+                var trang=screen.world().actorPosition("trang",session,screen.player());
+                check(screen.world().pose("trang").equals("pose.phone") && Math.abs(trang.y-door.y)<40 && trang.x>door.x && trang.x<door.x+door.width,
+                    "Trang reads Linh's message where she stands, at the door: "+trang.x+","+trang.y);
+                snapshot("c-phone");
+            }
+            if ("C-02-MAIN-TXT18".equals(lineId) && visualChecks.add("c-final")) { checkLastDeskClose(); continue; }
             if ("C-02-MAIN-TXT17".equals(lineId) && visualChecks.add("c-recorded")) {
                 check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded when the story sets it, before the end page");
                 continue;
@@ -204,6 +238,37 @@ public final class StoryDesktopChecks {
     private static void chalkKeys(int key,int frames) {
         for(int i=0;i<frames;i++) frame(key);
         frame();
+    }
+    /** After the gathering Nga stays the shadow seated at the last desk, with Đức standing beside it. */
+    private static void checkLastDeskSeat(String moment) {
+        var session=screen.session();var desk=screen.world().scene().object("lastdesk");
+        var nga=screen.world().actorPosition("nga",session,screen.player());var duc=screen.world().actorPosition("duc",session,screen.player());
+        check(session.visibleNpcs().contains("nga") && desk.bounds().contains(nga.x+world.npc("nga").footWidth/2,nga.y),"Nga sits at the last desk: "+moment+" "+nga.x+","+nga.y);
+        check(duc.x+world.npc("duc").footWidth<=desk.x && duc.x>=desk.x-80 && duc.y<desk.y+desk.height,"Đức stands beside the last desk: "+moment+" "+duc.x+","+duc.y);
+        check(screen.world().canStand(duc.x,duc.y),"Đức stands on free floor: "+moment);
+    }
+    /** The register layer is drawn above the dialogue box; the name row sits inside the page. */
+    private static void checkRegisterName(String name) {
+        var view=screen.registerName();
+        Rectangle page=view.pageBounds(new Rectangle()),row=view.nameBounds(new Rectangle());
+        check(page.width>0 && page.contains(row),"Register name row stays on the page: "+page+" / "+row);
+        check(page.y>=480*screen.dialogueUI().worldClearance()-1,"Register page clears the dialogue box: "+page);
+        press(Input.Keys.ESCAPE);check(screen.isPaused(),"Pause over the register page");press(Input.Keys.ESCAPE);
+        for(int k=0;k<3;k++)tick();
+        check(view.active(),"Pause keeps the register page");
+        snapshot(name);
+    }
+    /** C closes on the last desk only: Linh seated, Nga beside her, after the dip to black. */
+    private static void checkLastDeskClose() {
+        for(int k=0;k<6;k++)tick();
+        var view=screen.world();var session=screen.session();
+        check("lastdesk".equals(view.effect()) && view.lastDeskFramed(session),"C closes on the last desk");
+        check(view.pose("linh").equals("pose.seated"),"Linh is still seated at the close");
+        var shot=new Rectangle();view.cameraBounds(shot);
+        float dialogueTop=shot.y+shot.height*screen.dialogueUI().worldClearance();
+        for(String id:List.of("linh","nga")){var p=view.actorPosition(id,session,screen.player());check(p.y>dialogueTop && shot.contains(p.x,p.y),id+" stays in the last-desk frame");}
+        check(!screen.registerName().active(),"The register page is closed by the end of C");
+        snapshot("c-final");
     }
     // Ending C stages Linh at the 304 door and at the last desk; the camera must lift both above the dialogue frame.
     private static void checkEndingCShot(String line, List<String> staged, String name) {
@@ -1392,7 +1457,7 @@ public final class StoryDesktopChecks {
             checkTmx(folder);
             world.npc("trang").animations.put("idle.down","npc.trang.idle");world.npc("trang").canvasWidth=40;world.npc("trang").anchorX=.4f;world.player().animations.put("pose.phone","player.idle");
             begin(true,null);check(assets.loadedCount()>0,"Existing demo sheets load through story profile config");
-            ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");check(visualChecks.containsAll(Set.of("a-farewell","a-handoff","a-photo","a-final")),"A farewell, hand-off, photo and closing card shown: "+visualChecks);System.out.println("Desktop A complete");
+            ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");checkLastDeskSeat("final choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");check(visualChecks.containsAll(Set.of("a-farewell","a-handoff","a-photo","a-final")),"A farewell, hand-off, photo and closing card shown: "+visualChecks);System.out.println("Desktop A complete");
             check(new SaveStore(save.path()).hasCompletedEnding(Ending.A),"Finishing A records it across store instances");
             begin(true,null);ready();checkEndingCLocked();
             begin(true,null);decision();choice("C3-04-CHOICE01");

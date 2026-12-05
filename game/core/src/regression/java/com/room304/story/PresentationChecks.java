@@ -51,6 +51,9 @@ final class PresentationChecks {
         checkRegisterShutter(assetRoot,assets,content,world);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
         assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E11").actors().get(0).endPose().equals("pose.seated")&&v.cue("C-02-MAIN-E11").actors().get(0).waitArrival();assert v.document("UNKNOWN")==null;
+        assert v.cue("C-02-MAIN-E02").effect()==null:"Answering for Nga is not a photo beat";
+        assert v.cue("C-02-MAIN-E06").actors().stream().map(StoryVisuals.Actor::id).collect(java.util.stream.Collectors.toSet()).equals(Set.of("nga","trang","linh","nam","duc","hung")):"Everyone goes to the door in C-02-E06";
+        assert "lastdesk".equals(v.cue("C-02-MAIN-E16").effect()):"C closes on the last desk";
         // Ending A: the photo beat is drawn by EndingAEpilogueView (caption below the untouched photo), the
         // hand-off is a world effect, and the haunting roll-call bell no longer rings over the ordinary ending.
         assert v.document("A-02-MAIN-T09")==null : "A photo must not fall back to the full-screen document";

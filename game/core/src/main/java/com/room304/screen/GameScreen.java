@@ -30,6 +30,7 @@ public final class GameScreen extends ScreenAdapter {
     private RegisterTiltView registerView;
     private EndingBEpilogueView epilogue;
     private EndingAEpilogueView photoEpilogue;
+    private RegisterNameView registerName;
     private AchievementView achievements;
     private StoryWorldView world;
     private Player player;
@@ -51,6 +52,7 @@ public final class GameScreen extends ScreenAdapter {
         world=new StoryWorldView(assets,catalog,content,panel.font(),dialogueUI.worldClearance());
         epilogue=new EndingBEpilogueView(assets,content);
         photoEpilogue=new EndingAEpilogueView(assets,content,dialogueUI.worldClearance());
+        registerName=new RegisterNameView(assets,dialogueUI.worldClearance());
         GameState state=saved==null?new GameState():saved.state();world.enter(state.room());
         SceneCatalog.Point initial=world.scene().spawn("entry");player=new Player(assets,initial.x,initial.y,catalog.player());
         session=new StorySession(content,catalog,state,this::movePlayer,id -> {},saves::hasCompletedRequiredEndings);
@@ -75,6 +77,7 @@ public final class GameScreen extends ScreenAdapter {
     public DialogueUI dialogueUI(){return dialogueUI;}
     public EndingBEpilogueView epilogue(){return epilogue;}
     public EndingAEpilogueView epilogueA(){return photoEpilogue;}
+    public RegisterNameView registerName(){return registerName;}
     public boolean isPaused(){return paused;}
     private Mode currentMode() {
         if (paused) return Mode.PAUSE;
@@ -151,6 +154,8 @@ public final class GameScreen extends ScreenAdapter {
         epilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         photoEpilogue.update(session,paused?0:delta);
         photoEpilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
+        registerName.update(session,paused?0:delta);
+        registerName.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         if (ChalkPuzzle.active(session.block())) {
             chalk.draw(assets.texture("map.story.hallway"),fadeViewport,fade,panel.stage().getBatch(),panel.font());
         } else if (session.registerTiltActive()) {
