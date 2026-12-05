@@ -322,7 +322,7 @@ public final class StoryWorldView implements Disposable {
                     if(book!=null) batch.draw(book,o.x+o.width*.48f,o.y+o.height*.46f,28,14);
                 } else if(o.id.equals("evidence") && session.state().book()==BookLocation.DESK_HUNG) {
                     Texture book=textures.get(OPEN_REGISTER_ART);
-                    if(book!=null) batch.draw(book,o.x+o.width*.14f,o.y+o.height*.42f,16,8);
+                    if(book!=null) batch.draw(book,o.x-20,o.y+3,16,8);
                 }
             };
             if(o.depthSortY==null) draw.run();

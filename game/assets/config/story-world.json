@@ -1122,9 +1122,9 @@
       },
       "collisions": [
         { "x": 0, "y": 0, "width": 640, "height": 8 },
-        { "x": 0, "y": 478.9, "width": 640, "height": 108.1 },
-        { "x": 0, "y": 0, "width": 11.8, "height": 587 },
-        { "x": 633, "y": 0, "width": 7, "height": 587 },
+        { "x": 0, "y": 460, "width": 640, "height": 127 },
+        { "x": 0, "y": 0, "width": 30, "height": 587 },
+        { "x": 610, "y": 0, "width": 30, "height": 587 },
         { "x": 0, "y": 0, "width": 374.4, "height": 15.2 },
         { "x": 460.4, "y": 0, "width": 179.6, "height": 15.2 },
         { "x": 33.4, "y": 442.3, "width": 51.3, "height": 40.7 },
@@ -1136,7 +1136,13 @@
         { "x": 556, "y": 350.1, "width": 81, "height": 88.1 },
         { "x": 394, "y": 363.7, "width": 128.3, "height": 115.2 },
         { "x": 353.5, "y": 417.9, "width": 37.8, "height": 61 },
-        { "x": 231.9, "y": 180.6, "width": 175.6, "height": 172.2 }
+        { "x": 270, "y": 180.6, "width": 100, "height": 144.4 },
+        { "x": 231.7, "y": 213.7, "width": 38.3, "height": 113.3 },
+        { "x": 370, "y": 213.7, "width": 38.3, "height": 113.3 },
+        { "x": 300.7, "y": 325, "width": 37.6, "height": 29.3 },
+        { "x": 301, "y": 155, "width": 36, "height": 25.6 },
+        { "x": 560, "y": 438, "width": 67, "height": 22 },
+        { "x": 522.3, "y": 408, "width": 37.7, "height": 52 }
       ],
       "objects": [
         {
@@ -1157,12 +1163,18 @@
           "id": "evidence",
           "type": "PROP",
           "label": "UI-INTERACT",
-          "x": 269.7,
-          "y": 196,
-          "width": 99.9,
-          "height": 40.7,
-          "range": 44,
+          "x": 326,
+          "y": 209,
+          "width": 39,
+          "height": 17,
+          "range": 30,
           "name": "Bàn tài liệu",
+          "interactionArea": {
+            "x": 269.7,
+            "y": 165,
+            "width": 99.9,
+            "height": 71.7
+          },
           "inspection": "inspection.evidence",
           "inspectionVariants": {
             "final": "inspection.evidence_signed"

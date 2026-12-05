@@ -274,8 +274,8 @@
           "id": "hung",
           "pose": "pose.write",
           "anchor": "evidence",
-          "dx": -34,
-          "dy": -24
+          "dx": -60,
+          "dy": -37
         }
       ]
     },
