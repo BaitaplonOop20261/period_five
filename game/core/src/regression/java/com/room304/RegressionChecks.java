@@ -36,6 +36,7 @@ public final class RegressionChecks {
             checkHotbarTransfer();
             checkWardrobeState();
             checkGameplayInput();
+            checkKeypadEnter();
             checkDialogueProgression();
             checkDialogueLoading(Path.of(args[0]));
             checkDialogueReferences(Path.of(args[0]));
@@ -277,6 +278,21 @@ public final class RegressionChecks {
             Files.writeString(directory.resolve(path), invalid[i]);
             expectInvalidDialogue(path);
         }
+    }
+
+    private static void checkKeypadEnter() {
+        var input = new com.room304.screen.StoryInput();
+        press(-1, Input.Keys.NUMPAD_ENTER);
+        input.capture(Gdx.input);
+        assert input.pressed(Input.Keys.ENTER) : "Keypad Enter confirms like Enter";
+        input.capture(Gdx.input);
+        assert !input.pressed(Input.Keys.ENTER) : "Held keypad Enter is a single press";
+        input.modeChanged();
+        press(-1);
+        input.capture(Gdx.input);
+        press(-1, Input.Keys.NUMPAD_ENTER);
+        input.capture(Gdx.input);
+        assert input.pressed(Input.Keys.ENTER) : "Released keypad Enter works after a mode change";
     }
 
     private static void press(int key, int... held) {

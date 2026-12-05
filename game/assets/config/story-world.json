@@ -227,6 +227,32 @@
         "room": "ROOM_304"
       }
     ],
+    "LEAVE_B": [
+      {
+        "id": "hung",
+        "room": "GROUND_FLOOR",
+        "x": 540,
+        "y": 192
+      },
+      {
+        "id": "trang",
+        "room": "GROUND_FLOOR",
+        "x": 590,
+        "y": 212
+      },
+      {
+        "id": "duc",
+        "room": "GROUND_FLOOR",
+        "x": 775,
+        "y": 212
+      },
+      {
+        "id": "nam",
+        "room": "GROUND_FLOOR",
+        "x": 825,
+        "y": 192
+      }
+    ],
     "EXIT_A": [
       {
         "id": "trang",
@@ -257,26 +283,26 @@
       {
         "id": "trang",
         "room": "GUARD_ROOM",
-        "x": 260,
-        "y": 36
+        "x": 241,
+        "y": 200
       },
       {
         "id": "duc",
         "room": "GUARD_ROOM",
-        "x": 210,
-        "y": 36
+        "x": 171,
+        "y": 200
       },
       {
         "id": "nam",
         "room": "GUARD_ROOM",
-        "x": 460,
-        "y": 36
+        "x": 451,
+        "y": 200
       },
       {
         "id": "hung",
         "room": "GUARD_ROOM",
-        "x": 390,
-        "y": 36
+        "x": 381,
+        "y": 200
       }
     ]
   },
@@ -770,20 +796,6 @@
           "inBackground": true
         },
         {
-          "id": "door.hung",
-          "type": "DOOR",
-          "label": "WORLD-SIGN-HUNG",
-          "x": 378,
-          "y": 244,
-          "width": 70,
-          "height": 23,
-          "range": 44,
-          "target": "CLASSROOM",
-          "spawn": "entry",
-          "name": "Cửa lớp thầy Hùng",
-          "inBackground": true
-        },
-        {
           "id": "stairs",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
@@ -928,6 +940,10 @@
         "outside": {
           "x": 318,
           "y": 36
+        },
+        "farewell": {
+          "x": 311,
+          "y": 200
         }
       },
       "collisions": [
@@ -1083,75 +1099,68 @@
     {
       "id": "CLASSROOM",
       "followCamera": true,
-      "name": "Lớp học bên cạnh",
+      "name": "Phòng giáo viên",
       "width": 640,
-      "height": 480,
+      "height": 587,
       "background": "map.story.classroom",
+      "backgroundRegion": {
+        "x": 188,
+        "y": 35,
+        "width": 1070,
+        "height": 981
+      },
       "tmx": "map.tmx.classroom",
       "spawns": {
         "entry": {
-          "x": 315,
-          "y": 90
+          "x": 404.8,
+          "y": 65.4
         },
         "table": {
-          "x": 310,
-          "y": 245
+          "x": 307.5,
+          "y": 126.4
         }
       },
       "collisions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 640,
-          "height": 8
-        },
-        {
-          "x": 0,
-          "y": 472,
-          "width": 640,
-          "height": 8
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "width": 8,
-          "height": 480
-        },
-        {
-          "x": 632,
-          "y": 0,
-          "width": 8,
-          "height": 480
-        },
-        {
-          "x": 430,
-          "y": 320,
-          "width": 74,
-          "height": 10
-        }
+        { "x": 0, "y": 0, "width": 640, "height": 8 },
+        { "x": 0, "y": 478.9, "width": 640, "height": 108.1 },
+        { "x": 0, "y": 0, "width": 11.8, "height": 587 },
+        { "x": 633, "y": 0, "width": 7, "height": 587 },
+        { "x": 0, "y": 0, "width": 374.4, "height": 15.2 },
+        { "x": 460.4, "y": 0, "width": 179.6, "height": 15.2 },
+        { "x": 33.4, "y": 442.3, "width": 51.3, "height": 40.7 },
+        { "x": 22.6, "y": 205, "width": 37.8, "height": 54.2 },
+        { "x": 22.6, "y": 55.9, "width": 43.2, "height": 113.9 },
+        { "x": 583, "y": 55.9, "width": 54, "height": 122 },
+        { "x": 573.6, "y": 177.9, "width": 59.4, "height": 54.2 },
+        { "x": 587.1, "y": 228.1, "width": 52.9, "height": 237.3 },
+        { "x": 556, "y": 350.1, "width": 81, "height": 88.1 },
+        { "x": 394, "y": 363.7, "width": 128.3, "height": 115.2 },
+        { "x": 353.5, "y": 417.9, "width": 37.8, "height": 61 },
+        { "x": 231.9, "y": 180.6, "width": 175.6, "height": 172.2 }
       ],
       "objects": [
         {
           "id": "door.hall",
           "type": "DOOR",
           "label": "WORLD-SIGN-HUNG",
-          "x": 300,
-          "y": 36,
-          "width": 60,
-          "height": 22,
+          "x": 376.4,
+          "y": 5.7,
+          "width": 81,
+          "height": 29.8,
           "range": 44,
-          "target": "HALLWAY",
-          "spawn": "hung",
-          "name": "Cửa hành lang"
+          "target": "GROUND_FLOOR",
+          "spawn": "teacher",
+          "name": "Cửa ra sảnh",
+          "inBackground": true
         },
         {
           "id": "evidence",
           "type": "PROP",
           "label": "UI-INTERACT",
-          "x": 430,
-          "y": 320,
-          "width": 74,
-          "height": 30,
+          "x": 269.7,
+          "y": 196,
+          "width": 99.9,
+          "height": 40.7,
           "range": 44,
           "name": "Bàn tài liệu",
           "inspection": "inspection.evidence",
@@ -1166,24 +1175,24 @@
       ],
       "npcSlots": {
         "trang": {
-          "x": 170,
-          "y": 200
+          "x": 117.1,
+          "y": 228.1
         },
         "duc": {
-          "x": 460,
-          "y": 205
+          "x": 508.8,
+          "y": 234.9
         },
         "nam": {
-          "x": 150,
-          "y": 270
+          "x": 90.1,
+          "y": 323
         },
         "hung": {
-          "x": 370,
-          "y": 270
+          "x": 421,
+          "y": 282.3
         },
         "nga": {
-          "x": 475,
-          "y": 355
+          "x": 481.8,
+          "y": 312.1
         }
       }
     },
@@ -1191,39 +1200,43 @@
       "id": "GROUND_FLOOR",
       "followCamera": true,
       "name": "Sảnh tầng trệt",
-      "width": 1020,
+      "width": 1224,
       "height": 480,
       "background": "map.story.ground_floor",
       "tmx": "map.tmx.ground_floor",
       "spawns": {
         "entry": {
-          "x": 140.25,
+          "x": 426.0,
           "y": 191.0
         },
         "guard": {
-          "x": 679.15,
+          "x": 905.0,
           "y": 191.0
         },
         "gate": {
-          "x": 416.5,
+          "x": 681.0,
           "y": 191.0
         },
         "outside": {
-          "x": 416.5,
+          "x": 681.0,
           "y": 220.75
+        },
+        "teacher": {
+          "x": 248.0,
+          "y": 191.0
         }
       },
       "collisions": [
         {
           "x": 0.0,
           "y": 0,
-          "width": 1020.0,
+          "width": 1224.0,
           "height": 12
         },
         {
           "x": 0.0,
           "y": 237.75,
-          "width": 1020.0,
+          "width": 1224.0,
           "height": 242.25
         },
         {
@@ -1233,7 +1246,7 @@
           "height": 480
         },
         {
-          "x": 1009.8,
+          "x": 1213.8,
           "y": 0,
           "width": 10.2,
           "height": 480
@@ -1241,13 +1254,27 @@
       ],
       "objects": [
         {
+          "id": "door.hung",
+          "type": "DOOR",
+          "label": "WORLD-SIGN-HUNG",
+          "x": 222.0,
+          "y": 226.7,
+          "width": 70.0,
+          "height": 22.1,
+          "range": 44,
+          "target": "CLASSROOM",
+          "spawn": "entry",
+          "name": "Phòng giáo viên",
+          "inBackground": true
+        },
+        {
           "id": "stairs.up",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
           "name": "Cầu thang lên tầng ba",
-          "x": 85.0,
+          "x": 371.0,
           "y": 226.7,
-          "width": 131.75,
+          "width": 128.0,
           "height": 22.1,
           "range": 44,
           "target": "HALLWAY",
@@ -1259,9 +1286,9 @@
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
           "name": "Phòng bảo vệ",
-          "x": 652.8,
+          "x": 879.0,
           "y": 226.7,
-          "width": 69.7,
+          "width": 71.0,
           "height": 22.1,
           "range": 44,
           "target": "GUARD_ROOM",
@@ -1274,9 +1301,9 @@
           "type": "DOOR",
           "label": "WORLD-SIGN-GATE",
           "name": "Lối ra cổng trường",
-          "x": 323.0,
+          "x": 595.0,
           "y": 226.7,
-          "width": 199.75,
+          "width": 191.0,
           "height": 21.25,
           "range": 44,
           "inBackground": true,
@@ -1288,23 +1315,23 @@
       ],
       "npcSlots": {
         "trang": {
-          "x": 195.5,
+          "x": 481.0,
           "y": 169.75
         },
         "duc": {
-          "x": 246.5,
+          "x": 532.0,
           "y": 182.5
         },
         "nam": {
-          "x": 731.0,
+          "x": 957.0,
           "y": 191.0
         },
         "hung": {
-          "x": 297.5,
+          "x": 583.0,
           "y": 169.75
         },
         "nga": {
-          "x": 340.0,
+          "x": 626.0,
           "y": 169.75
         }
       }

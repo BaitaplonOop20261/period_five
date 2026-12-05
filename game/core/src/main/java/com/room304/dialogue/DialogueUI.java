@@ -335,7 +335,8 @@ public final class DialogueUI implements Disposable {
             var controls=hud.findActor("dialogue-controls");
             hud.setPosition(left+(phoneWidth-controls.getWidth())/2-controls.getX(),70-controls.getY());
         }
-        paginate(Normalizer.normalize(line.getText(), Normalizer.Form.NFC).replace("↑ / ↓","Lên / xuống"), textW);
+        // NotoSans-Regular has no arrow or U+2212 minus glyphs; keep authored text, show readable equivalents.
+        paginate(Normalizer.normalize(line.getText(), Normalizer.Form.NFC).replace("↑ / ↓","Lên / xuống").replace('−','-'), textW);
         if (phoneMode) {pages.clear();pages.add(line.getText());}
         buildChoices();
         pageIndex = 0;

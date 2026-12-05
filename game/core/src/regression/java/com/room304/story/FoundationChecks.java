@@ -95,7 +95,10 @@ public final class FoundationChecks {
         GameState s = d.state(); done(d, REQUEST_B); rejects(() -> d.begin(FINISH_B));
         s.enteredRoom(RoomId.ROOM_304); done(d, LOCK_FOR_B);
         assert s.book() == BookLocation.LOCKED_CABINET && s.cabinetLocked();
-        s.enteredRoom(RoomId.GUARD_ROOM); done(d, EXIT_B); done(d, FINISH_B);
+        assert s.npcStage() == NpcStage.LEAVE_B && StoryConditions.leavingForB(s) && !d.blocksExploration();
+        s.enteredRoom(RoomId.GUARD_ROOM); done(d, EXIT_B);
+        assert s.npcStage() == NpcStage.EXIT_B && !StoryConditions.leavingForB(s) && d.blocksExploration();
+        done(d, FINISH_B);
         assert s.ending() == Ending.B && !s.has(Item.CABINET_KEY);
         assert ProgressSnapshot.decode(ProgressSnapshot.encode(s), "ending-B").ending() == Ending.B;
         s.events.add(Event.RESOLVED);

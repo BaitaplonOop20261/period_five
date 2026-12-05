@@ -225,7 +225,7 @@ public final class AchievementView implements Disposable {
     private String earnedTitle(Node node) {
         String titleId = switch (node.ending()) {
             case A -> "A-02-MAIN-TXT10";
-            case B -> "B-02-MAIN-TXT06";
+            case B -> "B-02-MAIN-TXT07";
             case C -> "C-02-MAIN-TXT15";
             case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
         };

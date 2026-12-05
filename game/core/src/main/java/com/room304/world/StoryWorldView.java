@@ -215,7 +215,8 @@ public final class StoryWorldView implements Disposable {
         boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         float viewWidth = scene.followCamera ? 480 : scene.width;
         float viewHeight = scene.followCamera ? 360 : scene.height;
-        if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM) {
+        if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM
+            || session.state().room() == RoomId.CLASSROOM) {
             float aspect = (float) screenWidth / screenHeight;
             viewWidth = Math.min(scene.width, viewHeight * aspect);
             viewHeight = viewWidth / aspect;
@@ -385,7 +386,7 @@ public final class StoryWorldView implements Disposable {
             if (!hallway && session.state().room() != RoomId.GROUND_FLOOR) {
                 font.setColor(Color.WHITE);
                 UiFont.scale(font, .72f);
-                font.draw(batch,"WASD / phím hướng · E tương tác · N ghi chú · Esc tạm dừng",16,24);
+                font.draw(batch,"WASD / phím hướng · Shift chạy · E tương tác · N ghi chú · Esc tạm dừng",16,24);
             }
         }
         UiFont.scale(font, 1);
@@ -520,6 +521,10 @@ public final class StoryWorldView implements Disposable {
         font.setColor(Color.WHITE);
         UiFont.scale(font, .76f);
         GlyphLayout measured=new GlyphLayout(font,name);
+        // A dark offset copy keeps white names readable over light sprites and floors.
+        font.setColor(0,0,0,.75f);
+        font.draw(batch,name,centerX-measured.width/2+1,topY+13);
+        font.setColor(Color.WHITE);
         font.draw(batch,name,centerX-measured.width/2,topY+14);
         UiFont.scale(font, 1);
     }

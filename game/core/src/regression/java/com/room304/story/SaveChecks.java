@@ -86,7 +86,10 @@ final class SaveChecks {
             reject(()->ProgressSnapshot.validateForResume(ready.state()));
             ready.state().events.add(Event.FINAL_WARNING_DONE);ready.interact("desk");StoryRuntimeChecks.drain(ready);
             reject(()->ProgressSnapshot.validateForResume(ready.state()));
-            System.out.println("Save v2 checks passed: backup recovery, corrupt primary, write failure, v1 migration, stable path, resume invariants.");
+            // Windows can briefly deny replacing a file that was just written; saving again quickly must still succeed.
+            for(int i=0;i<300;i++)store.save(s,point.x,point.y,i%2==0?"up":"down",world);
+            assert store.load().facing().equals("down")&&store.loadBackup().facing().equals("up");
+            System.out.println("Save v2 checks passed: backup recovery, corrupt primary, write failure, v1 migration, stable path, resume invariants, rapid repeated saves.");
         }finally{
             try(var paths=Files.walk(dir)){for(Path path:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(path);}
         }

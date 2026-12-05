@@ -31,6 +31,7 @@ Vòng lặp hành lang dùng minigame phấn trên tay vịn, sau đó xuống s
 | Thao tác | Phím |
 | --- | --- |
 | Di chuyển | WASD hoặc phím hướng |
+| Chạy nhanh | Giữ Shift khi di chuyển |
 | Tương tác với vật/NPC gần nhất | E hoặc Enter |
 | Hiện hết chữ / tiếp tục thoại | Enter hoặc nút Tiếp tục |
 | Nghiêng sổ về phía ánh sáng | Giữ ←/→, A/D hoặc nút nghiêng trên màn hình. Thả để giữ góc. |
@@ -68,9 +69,24 @@ Trong PowerShell tại thư mục gốc repository:
 
 Linux/macOS dùng `./game/gradlew -p game`. Khi Wrapper và dependencies đã được cache, có thể thêm `--offline`; cache riêng dùng `-g .gradle-user-home` (Git bỏ qua).
 
-`build` compile hai module, chạy `check` và đóng gói desktop. `core:regressionTest` được nối vào `check`, chạy assertion Java không cần OpenGL: inventory, input, thoại/choice/reference, điều kiện truyện, routing và save. Task `test` tiêu chuẩn chưa có suite JUnit; `NO-SOURCE` không có nghĩa đã chạy test.
+`build` compile hai module, chạy `check` và đóng gói desktop. `core:regressionTest` được nối vào `check`, chạy assertion Java không cần OpenGL: inventory, input, thoại/choice/reference, điều kiện truyện, routing và save. Bộ này gồm cả 200 lượt chơi ngẫu nhiên có seed cố định (`StoryFuzzChecks`): mỗi lượt chọn vật/NPC hợp lệ, lựa chọn thoại, ghi chú và lưu/tải lại qua file ở các mốc khám phá; lỗi báo kèm seed và chuỗi thao tác gần nhất. Task `test` tiêu chuẩn chưa có suite JUnit; `NO-SOURCE` không có nghĩa đã chạy test.
 
 Hai task desktop cần OpenGL, chạy cửa sổ ẩn và không tự nằm trong `build`. `desktopRegressionTest` kiểm tra bản demo cũ: tương tác gần nhất, movement/collision, thoại, pause, tủ đồ và vòng đời screen. `storyDesktopTest` kiểm tra A/B/C với cấu hình mặc định qua input, UI và render thật, cùng các luồng đi tới vật tương tác, ghi chú, pause, save/load, menu/chơi lại và resize. Source kiểm tra nằm trong `game/core/src/regression/java/` và `game/lwjgl3/src/regression/java/`. Chỉ báo một kiểm tra đạt khi lệnh thực tế kết thúc với mã 0.
+
+## Đóng gói bản nộp
+
+Chạy từ thư mục gốc repository sau khi `build` trả mã 0. Có hai dạng:
+
+| Dạng | Lệnh | File nộp | Máy chạy cần |
+| --- | --- | --- | --- |
+| Gói Windows kèm Java (khuyên dùng) | `.\game\gradlew.bat -p game :lwjgl3:packageWinX64` | `game/lwjgl3/build/construo/dist/Room304-winX64.zip` (~90 MB) | Windows 64-bit, không cần cài Java |
+| JAR chạy mọi hệ điều hành | `.\game\gradlew.bat -p game :lwjgl3:jar` | `game/lwjgl3/build/libs/Room304-1.0.0.jar` (~68 MB) | Java 21 trở lên |
+
+- **Gói Windows**: giải nén zip rồi chạy `Room304.exe`. Giữ nguyên các thư mục `app/` và `runtime/` cạnh file exe. Lần đóng gói đầu tiên cần mạng để tải JDK Temurin 21 cho runtime (cấu hình trong `game/lwjgl3/build.gradle`); các lần sau dùng bản đã tải trong `game/lwjgl3/build/construo/`.
+- **JAR**: chạy `java -jar Room304-1.0.0.jar` từ bất kỳ thư mục nào; asset đã nằm trong JAR.
+- Cả hai dạng lưu game ở `%LOCALAPPDATA%\Room304\saves\` (không nằm trong thư mục game). Xóa thư mục này để thử như máy mới, gồm cả lịch sử ending dùng để mở khóa C.
+
+Đã chạy thử ngày 05/12/2026 trên Windows 11: cả JAR (chạy từ thư mục ngoài repo) và `Room304.exe` trong gói giải nén đều mở tới màn hình chính. Runtime Java rút gọn trong gói cũng chạy trọn `StoryDesktopChecks` (A/B/C, lưu/tải) với mã thoát 0, bằng cách tạm đổi `app/Room304.json` của một bản sao sang lớp kiểm tra. Chưa thử trên máy Windows thứ hai.
 
 ## Kiến trúc và nội dung
 

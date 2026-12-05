@@ -44,7 +44,7 @@
     "UI-REPLAY-BACK": "Quay lại màn kết thúc",
     "UI-EXIT-WEB": "Phiên chơi đã kết thúc. Bạn có thể đóng thẻ này.",
     "UI-HELP-TITLE": "Hướng dẫn",
-    "UI-HELP-01": "WASD / phím mũi tên: di chuyển.",
+    "UI-HELP-01": "WASD / phím mũi tên: di chuyển; giữ Shift để chạy.",
     "UI-HELP-02": "E: tương tác với người hoặc đồ vật ở gần.",
     "UI-HELP-03": "Enter: đọc tiếp hoặc xác nhận. ↑ / ↓: chọn câu trả lời.",
     "UI-HELP-04": "N: mở hoặc đóng ghi chú khi đang khám phá. Esc: tạm dừng.",
@@ -89,7 +89,7 @@
     "UI-SPEAKER-NGA-TAPE": "Nga (trên băng)",
     "WORLD-SIGN-304": "304",
     "WORLD-SIGN-GUARD": "Phòng bảo vệ",
-    "WORLD-SIGN-HUNG": "Lớp học bên cạnh",
+    "WORLD-SIGN-HUNG": "Phòng giáo viên",
     "WORLD-SIGN-STAIR": "Cầu thang",
     "WORLD-SIGN-GATE": "Cổng trường",
     "WORLD-CRATE": "Thiết bị phát thanh 12A3",
@@ -100,7 +100,7 @@
     "OBJ-03": "Nói chuyện với người đang đứng ở hành lang.",
     "OBJ-04": "Đến phòng bảo vệ ở sảnh để gặp bà Năm.",
     "OBJ-05": "Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm.",
-    "OBJ-06": "Gặp thầy Hùng ở lớp bên cạnh.",
+    "OBJ-06": "Gặp thầy Hùng ở phòng giáo viên dưới sảnh.",
     "OBJ-07": "Quyết định rời trường hoặc tiếp tục tìm hiểu.",
     "OBJ-08": "Đọc bản ghi sơ tán và báo cáo ở phòng bảo vệ.",
     "OBJ-09": "Tìm bằng chứng về vị trí của Nga lúc báo động.",
@@ -115,7 +115,7 @@
     "OBJ-18": "Cùng mọi người ra khỏi trường.",
     "DOC-MSG-01": "Thầy Hùng",
     "DOC-MSG-02": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.",
-    "DOC-MSG-03": "Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+    "DOC-MSG-03": "Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh.",
     "DOC-PHOTO-01": "LỚP 12A3 — NĂM HỌC 2015–2016",
     "DOC-PHOTO-02": "Ảnh chụp 33 học sinh.",
     "DOC-PHOTO-03": "Mép chú thích bị bong. Một phần tên dưới hàng cuối không còn đọc trọn vẹn.",
@@ -192,11 +192,20 @@
     "NOTE-WARNING-01": "Nội san kể một học sinh suýt đáp thay tên Nga, thấy tên mình hiện rồi mờ khi im lặng. Chưa biết ai viết; nhóm ghi nhận lời cảnh báo.",
     "NOTE-WARNING-02": "Nhóm đã tận mắt thấy tên Linh hiện mờ dưới dòng 33 khi tên Nga được gọi. Linh im lặng, tên biến mất. Không đáp thay; để Nga tự trả lời.",
     "NOTE-READY": "Bộ tư liệu đã đủ, Hùng đã ký và nhóm đã thấy cảnh báo. Có thể trở về bàn giáo viên trong 304 để chuẩn bị. Nga phải tự trả lời; không ai trả lời thay.",
+    "NOTE-B-TITLE": "Trang cuối sổ ghi chú",
+    "NOTE-B-PHOTO": "Ảnh lớp 12A3 năm học 2015–2016 có 33 học sinh.",
+    "NOTE-B-REGISTER": "Dòng 33, Nguyễn Thu Nga, bị sửa từ “có mặt” thành “vắng”.",
+    "NOTE-B-RECORDS": "Ở cổng, bà Năm đếm được 32 người; báo cáo vẫn ghi “12A3 đã đủ”.",
+    "NOTE-B-TAPE": "Băng ghi lại: khi báo động vang, Nga vẫn ở trong lớp.",
+    "NOTE-B-SIGNED": "Thầy Hùng đã ký bản bổ sung: thầy báo đủ khi chưa kiểm tra và đã sửa sổ.",
+    "NOTE-B-EARLY": "Sổ đã khóa lại. Mình vẫn chưa biết ai sửa dòng của Nga, và vì sao.",
+    "NOTE-B-FULL": "Mình đã biết đủ. Mình vẫn chọn khóa cửa. Tên Nga vẫn chưa có lời đáp.",
     "RE-TRANG-START": "Trang: Mình xem ảnh lớp rồi đối chiếu với sổ nhé.",
     "RE-TRANG-START2": "Trang: Sổ ở bàn giáo viên. Mình chụp trang tên lớp rồi về.",
     "RE-TRANG-LOOP": "Trang: Mình thử cầu thang để tìm bà Năm.",
     "RE-TRANG-DUC": "Trang: Có người ở cuối hành lang. Mình hỏi thử nhé.",
-    "RE-TRANG-DOOR": "Trang: Cửa phòng bảo vệ ở cuối hành lang. Mình sang đó.",
+    "RE-TRANG-TRACE": "Trang: Cạnh tay vịn cầu thang có nét phấn mờ. Thử nối nó xem, biết đâu lối xuống ở đó.",
+    "RE-TRANG-DOOR": "Trang: Cầu thang thông rồi. Phòng bảo vệ ở sảnh tầng trệt, mình xuống tìm bà Năm.",
     "RE-TRANG-LOCK": "Trang: Bà Năm giữ chìa. Mình thử cách cất sổ trước.",
     "RE-TRANG-RECORDS": "Trang: Bà Năm có giấy đếm người ra sân. Mình cần đọc bản đó.",
     "RE-TRANG-TAPE": "Trang: Nhãn thùng ghi thiết bị phát thanh 12A3. Kiểm tra thùng trong 304 nhé.",
@@ -235,6 +244,8 @@
     "RE-STAIR-LOOP": "Linh: Lối này vẫn đưa mình về 304.",
     "RE-STAIR-DOOR": "Linh: Lối xuống đã rõ rồi. Mọi người đi sát nhau nhé.",
     "RE-GATE-LOOP": "Linh bước qua cổng, nhưng lại đứng trong sảnh. Cầu thang đã thông, còn ngôi trường vẫn giữ cả nhóm lại.",
+    "RE-B-WAIT": "Trang: Đủ người rồi. Mình ra cổng thôi, Linh.",
+    "RE-B-BACK": "Linh: Không quay lại nữa. Mọi người đang chờ ở cổng.",
     "RE-HUNG-EARLY": "Linh: Thầy đang thu xếp sách. Mình chụp trang sổ rồi quay lại.",
     "RE-HUNG-LOOP": "Linh: Mình tìm bà Năm để xem đường ra trước.",
     "RE-ENDDESK-NORMAL": "Linh: Bàn cuối gần cửa sổ. Mặt bàn phủ bụi.",
@@ -390,10 +401,10 @@
     "C3-04-STAY-D02": "Trang: Tớ ở cùng. Có chìa thì mình vẫn có đường rút lui.",
     "C3-04-STAY-D03": "Đức: Tớ cũng ở lại. Tớ muốn biết chị đã ở đâu.",
     "C3-04-STAY-D04": "Bà Năm: Bà đưa được sổ về ngăn này. Còn giấy tờ cũ, bà lấy cho các con xem.",
-    "C3-04-STAY-D05": "Thầy Hùng: Thầy ở lớp bên cạnh. Để thầy xem lại những gì còn giữ được.",
+    "C3-04-STAY-D05": "Thầy Hùng: Thầy ở phòng giáo viên dưới sảnh. Để thầy xem lại những gì còn giữ được.",
     "C3-04-CONFIRMBOX-TXT01": "Mở lại sổ sẽ kích hoạt ký ức và chặn đường ra. Bạn vẫn giữ chìa khóa để cất sổ và rút lui.",
     "C3-04-CONFIRM-SFX01": "[Âm thanh ngoài sân lại lặng đi.]",
-    "C3-04-CONFIRM-D02": "Trang: Tớ sang lớp bên cạnh xem giấy tờ cùng thầy. Cậu cần thì qua đó nhé.",
+    "C3-04-CONFIRM-D02": "Trang: Tớ xuống phòng giáo viên xem giấy tờ cùng thầy. Cậu cần thì xuống đó nhé.",
     "C3-04-CONFIRM-D03": "Bà Năm: Bà về phòng bảo vệ lấy bản ghi. Các con muốn xem thì sang bàn của bà.",
     "C3-05-MAIN-D01": "Linh: Ngày xảy ra cháy, bà ở cổng phải không?",
     "C3-05-MAIN-D02": "Bà Năm: Ừ. Bà đếm học sinh lúc các cháu ra sân.",
@@ -518,8 +529,8 @@
     "C6-01-MISS-PHOTO-D01": "Linh: Mình chưa đối chiếu sĩ số. Ảnh lớp ở trên tường 304.",
     "C6-01-MISS-RECORDS-D01": "Linh: Cần bản ghi số người ở cổng và báo cáo của thầy. Hỏi bà Năm ở phòng bảo vệ.",
     "C6-01-MISS-TAPE-D01": "Linh: Mình chưa nghe băng ngày 11/09. Kiểm tra thùng thiết bị và máy trong phòng này.",
-    "C6-01-MISS-CONFESS-D01": "Linh: Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng tới lớp bên cạnh.",
-    "C6-01-MISS-SIGNED-D01": "Linh: Mình cần thầy viết và ký bản bổ sung. Thầy ở lớp bên cạnh.",
+    "C6-01-MISS-CONFESS-D01": "Linh: Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng xuống phòng giáo viên.",
+    "C6-01-MISS-SIGNED-D01": "Linh: Mình cần thầy viết và ký bản bổ sung. Thầy ở phòng giáo viên.",
     "C6-01-GATHER-D01": "Linh: Mình đã có đủ tư liệu. Tớ sẽ gọi mọi người về 304.",
     "C6-01-GATHER-D03": "Bà Năm: Bà mang bản ghi và báo cáo tới đây. Mình giữ cả giấy gốc lẫn bản chụp.",
     "C6-01-GATHER-D05": "Trang: Để trang gốc ở đây. Bản bổ sung đặt cạnh nó.",
@@ -558,8 +569,8 @@
     "B-02-MAIN-D02": "Bà Năm: Bà sẽ ghi lại chuyện hôm nay. Không mở cái ngăn đó một mình nữa.",
     "B-02-MAIN-SFX03": "[Chìa khóa khẽ rung trên bảng.]",
     "B-02-MAIN-D04": "Giọng điểm danh: Nguyễn Thu Nga.",
-    "B-02-MAIN-TXT06": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
-    "B-02-MAIN-TXT07": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
+    "B-02-MAIN-TXT07": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
+    "B-02-MAIN-TXT08": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
     "C-01-MAIN-TXT01": "Bạn đã thấy tên Linh xuất hiện khi có nguy cơ đáp thay. Trả lời tên Nga có thể giữ Linh lại trong buổi điểm danh.",
     "C-02-MAIN-D01": "Linh: Có.",
     "C-02-MAIN-TXT03": "33. Linh",
@@ -579,7 +590,7 @@
     "DESCENT-SECOND": "Trang: Tầng hai… Mình xuống được rồi!\nCả ba đi sát nhau, tiếp tục xuống tầng trệt.",
     "LOBBY-CALL": "Từ phòng bảo vệ vang lên tiếng kéo chốt cổng.\nBà Năm: Có ai ngoài đó không? Nãy giờ bà cứ nghe tiếng chân trên cầu thang!",
     "LOBBY-DUC": "Đức: Giọng bà Năm! Bà ơi, tụi con xuống được rồi!",
-    "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+    "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh.",
     "SECOND-ARRIVAL": "Trang: Biển lớp 203… Khác rồi. Lần này xuống được thật.",
     "SECOND-NOTICE": "Một bức ảnh lớp 12A3 đã bạc màu. Ở mép ảnh, một người phụ nữ cầm chổi đứng bên hành lang.\nLinh: Hình như tớ từng thấy cô này quét sân trường.",
     "SECOND-SOUND": "Từ dưới cầu thang vọng lên tiếng chổi quét sân, đều đều.\nĐức: Có người ở dưới. Đi cùng nhau nhé.",
@@ -3822,7 +3833,7 @@
           "visual": "Bà thử tay nắm; ngăn không mở. Không có sổ trên tay Linh, không diễn đặt sổ lần nữa.",
           "audio": "Tiếng tay nắm nhỏ.",
           "wait": "0,3 giây",
-          "effect": "Giữ CABINET và cabinet_locked=true"
+          "effect": "Giữ CABINET và cabinet_locked=true; npc_stage=LEAVE_B"
         }
       ],
       "targets": [
@@ -3845,7 +3856,7 @@
           "visual": "Nếu FINAL_TABLE Linh lấy sổ từ bàn; sau đó đặt đúng ngăn dưới, đóng và xoay chìa. Giữ giấy ký/băng riêng nếu đã có.",
           "audio": "`B-01-LOCK-SFX02`: [Ổ khóa khép lại. Tiếng điểm danh ngừng.]",
           "wait": "0,8 giây; Enter giữ phụ đề",
-          "effect": "register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED"
+          "effect": "register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED; npc_stage=LEAVE_B"
         }
       ],
       "targets": [
@@ -3854,11 +3865,11 @@
     },
     {
       "id": "B-01-EXIT",
-      "next": "B-02",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "B-01-EXIT-E01",
-          "visual": "Nhóm đi xuống bằng cầu thang thật, tới cổng; không còn quay về 304.",
+          "visual": "Nhóm đi xuống bằng cầu thang thật. Mọi người ra trước, đứng chờ ở cổng sảnh; Linh đứng ở chân cầu thang.",
           "audio": "Bước chân thường.",
           "wait": "0,5 giây",
           "effect": "Không đổi."
@@ -3869,10 +3880,17 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
-        },
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "B-01-GATE",
+      "next": "B-02",
+      "sourceRows": [
         {
-          "id": "B-01-EXIT-E03",
-          "visual": "Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối.",
+          "id": "B-01-GATE-E01",
+          "visual": "Linh tự đi tới cổng và nhấn E. Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối. Cắt sang phòng bảo vệ: cả nhóm đứng giữa phòng, Linh ở giữa hàng.",
           "audio": "Cổng mở nhẹ.",
           "wait": "0,5 giây",
           "effect": "npc_stage=EXIT_B; outside_all=true; tape_location=LINH nếu tape_owned; records_location=NAM nếu trước đó FINAL_TABLE, ngược lại giữ GUARD"
@@ -3902,7 +3920,7 @@
         },
         {
           "id": "B-02-MAIN-E03",
-          "visual": "Đèn phòng bảo vệ hạ chậm; chìa rung nhẹ. Cắt về 304, tủ vẫn đóng khóa, không có người mở sổ.",
+          "visual": "Cắt ra mặt tiền trường lúc chiều tối; ô cửa sổ tầng ba còn sáng. Tiếng chìa rung vọng ra từ phòng bảo vệ.",
           "audio": "`B-02-MAIN-SFX03`: [Chìa khóa khẽ rung trên bảng.]",
           "wait": "1 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
@@ -3916,20 +3934,27 @@
         },
         {
           "id": "B-02-MAIN-E05",
-          "visual": "Giữ phòng trống, không lời đáp. Đây là cắt cảnh kết, không nối lại bản đồ chơi.",
+          "visual": "Giữ mặt tiền, không lời đáp; đèn ô cửa tầng ba tắt dần. Đây là cắt cảnh kết, không nối lại bản đồ chơi.",
           "audio": "Im lặng.",
           "wait": "1,5 giây",
           "effect": "ending=B; replay_available=true"
         },
         {
-          "id": "B-02-MAIN-TXT06",
+          "id": "B-02-MAIN-E06",
+          "visual": "Trang cuối sổ ghi chú của Linh trên nền mặt tiền tối: chỉ những manh mối lượt này đã tìm được, dòng cuối theo tiến độ.",
+          "audio": "Tiếng lật giấy nhỏ.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "B-02-MAIN-TXT07",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
         },
         {
-          "id": "B-02-MAIN-TXT07",
+          "id": "B-02-MAIN-TXT08",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
@@ -4125,7 +4150,7 @@
         {
           "id": "C0-02-MAIN-T02",
           "speaker": "",
-          "text": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở lớp bên cạnh.",
+          "text": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh.",
           "cue": "C0-02-MAIN-T02"
         },
         {
@@ -4305,7 +4330,7 @@
         {
           "id": "C1-01-MAIN-T06",
           "speaker": "",
-          "text": "WASD / phím mũi tên: di chuyển.",
+          "text": "WASD / phím mũi tên: di chuyển; giữ Shift để chạy.",
           "cue": null
         },
         {
@@ -5631,7 +5656,7 @@
         {
           "id": "C3-04-STAY-D05",
           "speaker": "Thầy Hùng",
-          "text": "Thầy ở lớp bên cạnh. Để thầy xem lại những gì còn giữ được.",
+          "text": "Thầy ở phòng giáo viên dưới sảnh. Để thầy xem lại những gì còn giữ được.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5669,7 +5694,7 @@
         {
           "id": "C3-04-CONFIRM-D02",
           "speaker": "Trang",
-          "text": "Tớ sang lớp bên cạnh xem giấy tờ cùng thầy. Cậu cần thì qua đó nhé.",
+          "text": "Tớ xuống phòng giáo viên xem giấy tờ cùng thầy. Cậu cần thì xuống đó nhé.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7529,7 +7554,7 @@
         {
           "id": "C6-01-MISS-CONFESS-D01",
           "speaker": "Linh",
-          "text": "Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng tới lớp bên cạnh.",
+          "text": "Thầy Hùng chưa xác nhận chuyện giao Nga ở lại và báo sai. Mình đem băng xuống phòng giáo viên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7545,7 +7570,7 @@
         {
           "id": "C6-01-MISS-SIGNED-D01",
           "speaker": "Linh",
-          "text": "Mình cần thầy viết và ký bản bổ sung. Thầy ở lớp bên cạnh.",
+          "text": "Mình cần thầy viết và ký bản bổ sung. Thầy ở phòng giáo viên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8024,15 +8049,21 @@
           "automatic": false,
           "cue": null,
           "speakerId": "trang",
-          "expression": "normal"
-        },
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "B-01-GATE",
+      "lines": [
         {
-          "id": "B-01-EXIT-E03",
+          "id": "B-01-GATE-E01",
           "speaker": "",
           "text": "",
           "duration": 0.5,
           "automatic": true,
-          "cue": "B-01-EXIT-E03",
+          "cue": "B-01-GATE-E01",
           "next": "END"
         }
       ]
@@ -8085,7 +8116,15 @@
           "cue": "B-02-MAIN-E05"
         },
         {
-          "id": "B-02-MAIN-TXT06",
+          "id": "B-02-MAIN-E06",
+          "speaker": "",
+          "text": "",
+          "duration": 1,
+          "automatic": false,
+          "cue": "B-02-MAIN-E06"
+        },
+        {
+          "id": "B-02-MAIN-TXT07",
           "speaker": "",
           "text": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
           "duration": 0,
@@ -8093,7 +8132,7 @@
           "cue": null
         },
         {
-          "id": "B-02-MAIN-TXT07",
+          "id": "B-02-MAIN-TXT08",
           "speaker": "",
           "text": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
           "duration": 0,

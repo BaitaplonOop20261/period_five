@@ -28,6 +28,7 @@ public final class GameScreen extends ScreenAdapter {
     private UiPanel panel;
     private DialogueUI dialogueUI;
     private RegisterTiltView registerView;
+    private EndingBEpilogueView epilogue;
     private AchievementView achievements;
     private StoryWorldView world;
     private Player player;
@@ -47,6 +48,7 @@ public final class GameScreen extends ScreenAdapter {
         try {panel=new UiPanel(assets,true);dialogueUI=new DialogueUI(assets,DialogueLayout.load(assets.catalog().path("story.ui.layout")));
         registerView=new RegisterTiltView(assets,panel.font());
         world=new StoryWorldView(assets,catalog,content,panel.font(),dialogueUI.worldClearance());
+        epilogue=new EndingBEpilogueView(assets,content);
         GameState state=saved==null?new GameState():saved.state();world.enter(state.room());
         SceneCatalog.Point initial=world.scene().spawn("entry");player=new Player(assets,initial.x,initial.y,catalog.player());
         session=new StorySession(content,catalog,state,this::movePlayer,id -> {},saves::hasCompletedRequiredEndings);
@@ -69,6 +71,7 @@ public final class GameScreen extends ScreenAdapter {
     public Player player(){return player;}
     public StoryWorldView world(){return world;}
     public DialogueUI dialogueUI(){return dialogueUI;}
+    public EndingBEpilogueView epilogue(){return epilogue;}
     public boolean isPaused(){return paused;}
     private Mode currentMode() {
         if (paused) return Mode.PAUSE;
@@ -141,6 +144,8 @@ public final class GameScreen extends ScreenAdapter {
             panel.font().draw(batch,"TẦNG 2",275,340);
             batch.end();
         }
+        epilogue.update(session,paused?0:delta);
+        epilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         if (ChalkPuzzle.active(session.block())) {
             chalk.draw(assets.texture("map.story.hallway"),fadeViewport,fade,panel.stage().getBatch(),panel.font());
         } else if (session.registerTiltActive()) {
@@ -160,7 +165,7 @@ public final class GameScreen extends ScreenAdapter {
         }
         else if(fadeRemaining>0) {
             fadeViewport.apply();Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
-            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(new Color(0,0,0,fadeRemaining/.35f));fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+            fade.setProjectionMatrix(fadeViewport.getCamera().combined);fade.begin(ShapeRenderer.ShapeType.Filled);fade.setColor(0,0,0,fadeRemaining/.35f);fade.rect((640-fadeViewport.getWorldWidth())/2,(480-fadeViewport.getWorldHeight())/2,fadeViewport.getWorldWidth(),fadeViewport.getWorldHeight());fade.end();Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
         sync();
@@ -215,7 +220,7 @@ public final class GameScreen extends ScreenAdapter {
         boolean move=exploration && session.exploring() && fadeRemaining==0 && revision==session.dialogue().getRevision() && !input.pressed(Input.Keys.N);
         float beforeX=player.getX(),beforeY=player.getY();
         player.setMovementSpeedMultiplier(session.state().room() == RoomId.HALLWAY ? 1.15f : 1f);
-        player.update(delta,move?input.horizontal():0,move?input.vertical():0,false,world.walls(session),null,List.of(),world.scene().width,world.scene().height);
+        player.update(delta,move?input.horizontal():0,move?input.vertical():0,move&&input.sprinting(),world.walls(session),null,List.of(),world.scene().width,world.scene().height);
         if(move)walkDistance=com.badlogic.gdx.math.Vector2.dst(beforeX,beforeY,player.getX(),player.getY());
         world.update(delta,session,player);sync();
     }
