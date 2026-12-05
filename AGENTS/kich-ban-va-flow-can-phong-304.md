@@ -1752,13 +1752,13 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Khu vực và môi trường:** 304; đang yên nếu chưa mở lại, đang hiện tượng nếu đã mở; tủ đúng ngăn dưới là lối rút.
 
-**Nhân vật, đầu → cuối:** Đầu có thể rải bốn vùng; TRANS tập hợp cả năm quanh tủ, Hùng đứng gần cửa → tất cả tại ngưỡng ngoài cổng.
+**Nhân vật, đầu → cuối:** Đầu có thể rải bốn vùng; TRANS tập hợp cả năm quanh tủ, Hùng đứng gần cửa → sau khóa, bốn người chờ ở cổng sảnh → tất cả tại ngưỡng ngoài cổng.
 
 **Điều kiện vào:** can_retreat và người chơi chọn nút B; không tự kích hoạt từ đóng bìa/cầu thang.
 
 **Kích hoạt:** C3-04, menu tủ hoặc C6-01.
 
-**Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
+**Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP: sau B-01-EXIT, Linh tự đi trong sảnh tới cổng. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
 **Mục tiêu trước:** OBJ hiện tại.
 
@@ -1801,28 +1801,35 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-01-ALREADY-D01 | Thoại | Bà Năm: Sổ vẫn ở đúng ngăn. Bà kiểm tra khóa rồi; mình có thể đi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-ALREADY-E02 |
-| B-01-ALREADY-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bà thử tay nắm; ngăn không mở. Không có sổ trên tay Linh, không diễn đặt sổ lần nữa. | Tiếng tay nắm nhỏ. | 0,3 giây | Giữ CABINET và cabinet_locked=true | B-01-EXIT |
+| B-01-ALREADY-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bà thử tay nắm; ngăn không mở. Không có sổ trên tay Linh, không diễn đặt sổ lần nữa. | Tiếng tay nắm nhỏ. | 0,3 giây | Giữ CABINET và cabinet_locked=true; npc_stage=LEAVE_B | B-01-EXIT |
 
 **Khối B-01-LOCK** — Sổ ở LINH hoặc FINAL_TABLE
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-01-LOCK-D01 | Thoại | Bà Năm: Cất sổ đúng ngăn. Con giữ chìa mà, khoá lại đi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-LOCK-E02 |
-| B-01-LOCK-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nếu FINAL_TABLE Linh lấy sổ từ bàn; sau đó đặt đúng ngăn dưới, đóng và xoay chìa. Giữ giấy ký/băng riêng nếu đã có. | `B-01-LOCK-SFX02`: [Ổ khóa khép lại. Tiếng điểm danh ngừng.] | 0,8 giây; Enter giữ phụ đề | register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED | B-01-EXIT |
+| B-01-LOCK-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nếu FINAL_TABLE Linh lấy sổ từ bàn; sau đó đặt đúng ngăn dưới, đóng và xoay chìa. Giữ giấy ký/băng riêng nếu đã có. | `B-01-LOCK-SFX02`: [Ổ khóa khép lại. Tiếng điểm danh ngừng.] | 0,8 giây; Enter giữ phụ đề | register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED; npc_stage=LEAVE_B | B-01-EXIT |
 
 **Khối B-01-EXIT** — Chỉ sau xác nhận khóa hợp lệ
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-01-EXIT-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nhóm đi xuống bằng cầu thang thật, tới cổng; không còn quay về 304. | Bước chân thường. | 0,5 giây | Không đổi. | B-01-EXIT-D02 |
-| B-01-EXIT-D02 | Thoại | Trang: Cổng mở rồi. Mình đi cùng nhau. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-EXIT-E03 |
-| B-01-EXIT-E03 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối. | Cổng mở nhẹ. | 0,5 giây | npc_stage=EXIT_B; outside_all=true; tape_location=LINH nếu tape_owned; records_location=NAM nếu trước đó FINAL_TABLE, ngược lại giữ GUARD | B-02 |
+| B-01-EXIT-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nhóm đi xuống bằng cầu thang thật. Mọi người ra trước, đứng chờ ở cổng sảnh; Linh đứng ở chân cầu thang. | Bước chân thường. | 0,5 giây | Không đổi. | B-01-EXIT-D02 |
+| B-01-EXIT-D02 | Thoại | Trang: Cổng mở rồi. Mình đi cùng nhau. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | EXP: Linh tự đi tới cổng sảnh (OBJ-18) |
+
+**Khối B-01-GATE** — Linh tự bước qua cổng
+
+Sau B-01-EXIT, người chơi điều khiển Linh từ chân cầu thang tới cổng sảnh. Trang, Đức, bà Năm và thầy Hùng đứng chờ hai bên cổng; Nga không xuất hiện. Cầu thang, cửa phòng giáo viên và cửa phòng bảo vệ chỉ trả RE-B-BACK; nói chuyện với người đang chờ trả RE-B-WAIT. Không lưu được trong đoạn này. E tại cổng mở khối dưới.
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B-01-GATE-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh tự đi tới cổng và nhấn E. Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối. Cắt sang phòng bảo vệ: cả nhóm đứng giữa phòng, Linh ở giữa hàng. | Cổng mở nhẹ. | 0,5 giây | npc_stage=EXIT_B; outside_all=true; tape_location=LINH nếu tape_owned; records_location=NAM nếu trước đó FINAL_TABLE, ngược lại giữ GUARD | B-02 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
 **Lối quay lại và tương tác sau:** Đã chọn B thì không trở lại điều tra trong phiên. Sổ không mất ảnh chụp hoặc ký ức.
 
-**Kết quả, đường ra:** Khóa thật, cùng ra ngoài; chưa giải thoát; sang B-02. Giữ băng và giấy đã có, không cấp đồ chưa tìm.
+**Kết quả, đường ra:** Khóa thật, Linh tự bước qua cổng cùng mọi người; chưa giải thoát; sang B-02. Giữ băng và giấy đã có, không cấp đồ chưa tìm.
 
 **Tài nguyên:** MAP-304, MAP-GUARD, PROP-CABINET, AUD-LOCK. **Ước tính:** đọc 20–40 giây; khám phá 0; hiệu ứng 2 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
@@ -1830,9 +1837,9 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Vai trò:** Kết thúc B.
 
-**Khu vực và môi trường:** Ngưỡng ngoài cổng cùng bản đồ bảo vệ, sau đó cắt bảng chìa rồi 304; không trở lại điều khiển.
+**Khu vực và môi trường:** Ngưỡng ngoài cổng cùng bản đồ bảo vệ, sau đó cắt ra mặt tiền trường lúc chiều tối (ảnh menu, bỏ phần chữ tiêu đề); không trở lại điều khiển.
 
-**Nhân vật, đầu → cuối:** Năm người đã ngoài; bà Năm nhận chìa rồi trở vào mép bàn treo → khung tủ 304, không hiện người bị bỏ lại.
+**Nhân vật, đầu → cuối:** Năm người đã ngoài; bà Năm nhận chìa rồi trở vào mép bàn treo → mặt tiền trường, ô cửa tầng ba tắt đèn, không hiện người bị bỏ lại.
 
 **Điều kiện vào:** outside_all và register_location=CABINET và cabinet_locked; chìa vẫn Linh giữ.
 
@@ -1850,11 +1857,12 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-02-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh trả chìa qua ngưỡng; bà Năm treo đúng móc bảng chìa. | Tiếng chìa chạm móc. | 0,5 giây | key_held=false; key_location=BOARD | B-02-MAIN-D02 |
 | B-02-MAIN-D02 | Thoại | Bà Năm: Bà sẽ ghi lại chuyện hôm nay. Không mở cái ngăn đó một mình nữa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-02-MAIN-E03 |
-| B-02-MAIN-E03 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Đèn phòng bảo vệ hạ chậm; chìa rung nhẹ. Cắt về 304, tủ vẫn đóng khóa, không có người mở sổ. | `B-02-MAIN-SFX03`: [Chìa khóa khẽ rung trên bảng.] | 1 giây; Enter giữ phụ đề | Không đổi. | B-02-MAIN-D04 |
+| B-02-MAIN-E03 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cắt ra mặt tiền trường lúc chiều tối; ô cửa sổ tầng ba còn sáng. Tiếng chìa rung vọng ra từ phòng bảo vệ. | `B-02-MAIN-SFX03`: [Chìa khóa khẽ rung trên bảng.] | 1 giây; Enter giữ phụ đề | Không đổi. | B-02-MAIN-D04 |
 | B-02-MAIN-D04 | Thoại | Giọng điểm danh: Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-02-MAIN-E05 |
-| B-02-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Giữ phòng trống, không lời đáp. Đây là cắt cảnh kết, không nối lại bản đồ chơi. | Im lặng. | 1,5 giây | ending=B; replay_available=true | B-02-MAIN-TXT06 |
-| B-02-MAIN-TXT06 | Chữ màn hình | CĂN PHÒNG TIẾP TỤC ĐÓNG | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | B-02-MAIN-TXT07 |
-| B-02-MAIN-TXT07 | Chữ màn hình | Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người. | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | UI-END |
+| B-02-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Giữ mặt tiền, không lời đáp; đèn ô cửa tầng ba tắt dần. Đây là cắt cảnh kết, không nối lại bản đồ chơi. | Im lặng. | 1,5 giây | ending=B; replay_available=true | B-02-MAIN-E06 |
+| B-02-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài trang sổ NOTE-B-*. | Trang cuối sổ ghi chú của Linh trên nền mặt tiền tối: chỉ những manh mối lượt này đã tìm được, dòng cuối theo tiến độ. | Tiếng lật giấy nhỏ. | Enter | Không đổi. | B-02-MAIN-TXT07 |
+| B-02-MAIN-TXT07 | Chữ màn hình | CĂN PHÒNG TIẾP TỤC ĐÓNG | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | B-02-MAIN-TXT08 |
+| B-02-MAIN-TXT08 | Chữ màn hình | Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người. | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | UI-END |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
@@ -1862,7 +1870,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Kết quả, đường ra:** ending=B; resolved=false; chứng cứ giữ; không trách người chơi.
 
-**Tài nguyên:** MAP-GUARD, PROP-KEYBOARD, MAP-304, AUD-CALL, UI-END. **Ước tính:** đọc 12–20 giây; khám phá 0; hiệu ứng 3 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
+**Tài nguyên:** MAP-GUARD, PROP-KEYBOARD, ảnh mặt tiền ui/menu.png, AUD-CALL, UI-END. **Ước tính:** đọc 12–20 giây; khám phá 0; hiệu ứng 3 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
 ## 5. Toàn bộ chữ giao diện, tài liệu, ghi chú và tương tác lại
 
@@ -2095,6 +2103,14 @@ G06 áp dụng cho cách trình bày các giấy tờ bên dưới. Không giả
 | NOTE-WARNING-01 | Nội san kể một học sinh suýt đáp thay tên Nga, thấy tên mình hiện rồi mờ khi im lặng. Chưa biết ai viết; nhóm ghi nhận lời cảnh báo. | newsletter_read, chưa warning_seen |
 | NOTE-WARNING-02 | Nhóm đã tận mắt thấy tên Linh hiện mờ dưới dòng 33 khi tên Nga được gọi. Linh im lặng, tên biến mất. Không đáp thay; để Nga tự trả lời. | warning_seen; ưu tiên hơn nội san, kể cả chưa đọc nội san |
 | NOTE-READY | Bộ tư liệu đã đủ, Hùng đã ký và nhóm đã thấy cảnh báo. Có thể trở về bàn giáo viên trong 304 để chuẩn bị. Nga phải tự trả lời; không ai trả lời thay. | full_ready; mục gợi ý cuối |
+| NOTE-B-TITLE | Trang cuối sổ ghi chú | B-02-MAIN-E06; tiêu đề trang |
+| NOTE-B-PHOTO | Ảnh lớp 12A3 năm học 2015–2016 có 33 học sinh. | B-02-MAIN-E06; photo_seen |
+| NOTE-B-REGISTER | Dòng 33, Nguyễn Thu Nga, bị sửa từ “có mặt” thành “vắng”. | B-02-MAIN-E06; register_read |
+| NOTE-B-RECORDS | Ở cổng, bà Năm đếm được 32 người; báo cáo vẫn ghi “12A3 đã đủ”. | B-02-MAIN-E06; records_read |
+| NOTE-B-TAPE | Băng ghi lại: khi báo động vang, Nga vẫn ở trong lớp. | B-02-MAIN-E06; tape_heard |
+| NOTE-B-SIGNED | Thầy Hùng đã ký bản bổ sung: thầy báo đủ khi chưa kiểm tra và đã sửa sổ. | B-02-MAIN-E06; signed |
+| NOTE-B-EARLY | Sổ đã khóa lại. Mình vẫn chưa biết ai sửa dòng của Nga, và vì sao. | B-02-MAIN-E06; dòng cuối khi B trước final_prepared |
+| NOTE-B-FULL | Mình đã biết đủ. Mình vẫn chọn khóa cửa. Tên Nga vẫn chưa có lời đáp. | B-02-MAIN-E06; dòng cuối khi B sau final_prepared |
 
 Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần. NOTE-RECORDS-02/03 là đoạn nối có điều kiện vào cùng mục, không thay mất nguồn gốc bản ghi. NOTE-DUC-02 nối vào thông tin Đức thay riêng phần lời đồn. NOTE-PHOTO/REGISTER/POWER/WARNING chọn đúng một bản. Không mở ghi chú bản ghi chỉ vì Hùng thú nhận; records_read vẫn phải do C3-05. Tin nhắn/bản chép/tài liệu mở lại dùng nguyên chuỗi nguồn, không tạo chứng cứ mới khi xem.
 
@@ -2146,6 +2162,8 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-STAIR-LOOP | Linh: Lối này vẫn đưa mình về 304. | Đã xác nhận, chưa cửa bảo vệ |
 | RE-STAIR-DOOR | Linh: Lối xuống đã rõ rồi. Mọi người đi sát nhau nhé. | Đã door_revealed và ACTIVE |
 | RE-GATE-LOOP | Linh bước qua cổng, nhưng lại đứng trong sảnh. Cầu thang đã thông, còn ngôi trường vẫn giữ cả nhóm lại. | Sau investigate, thử cổng ACTIVE |
+| RE-B-WAIT | Trang: Đủ người rồi. Mình ra cổng thôi, Linh. | B sau khóa: nói với người đang chờ ở cổng sảnh |
+| RE-B-BACK | Linh: Không quay lại nữa. Mọi người đang chờ ở cổng. | B sau khóa: cầu thang, cửa phòng giáo viên/bảo vệ |
 | RE-HUNG-EARLY | Linh: Thầy đang thu xếp sách. Mình chụp trang sổ rồi quay lại. | Trước register_read ở cửa lớp |
 | RE-HUNG-LOOP | Linh: Mình tìm bà Năm để xem đường ra trước. | Sau sổ, trước C3-03; cửa lớp chưa dẫn hội thoại Hùng |
 | RE-ENDDESK-NORMAL | Linh: Bàn cuối gần cửa sổ. Mặt bàn phủ bụi. | Bàn cuối trước sổ |

@@ -36,6 +36,10 @@ public final class StoryConditions {
             && s.reached(Event.FINAL_PREPARED) && s.reached(Event.RESOLVED) && s.reached(Event.OUTSIDE_ALL)
             && (s.room() == RoomId.GROUND_FLOOR || s.room() == RoomId.GUARD_ROOM) && s.book() == BookLocation.CARRIED;
     }
+    /** B is locked in and the others wait at the gate; only the walk through the gate remains. */
+    public static boolean leavingForB(GameState s) {
+        return s.ending() == Ending.NONE && s.requestedEnding() == Ending.B && s.npcStage() == NpcStage.LEAVE_B;
+    }
     public static boolean canFinishB(GameState s) {
         return canRetreat(s) && s.requestedEnding() == Ending.B && s.reached(Event.OUTSIDE_ALL)
             && (s.room() == RoomId.GROUND_FLOOR || s.room() == RoomId.GUARD_ROOM) && s.book() == BookLocation.LOCKED_CABINET && s.cabinetLocked();

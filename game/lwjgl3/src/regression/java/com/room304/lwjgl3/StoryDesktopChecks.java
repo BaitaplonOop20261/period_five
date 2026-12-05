@@ -97,6 +97,13 @@ public final class StoryDesktopChecks {
                 checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
                 continue;
             }
+            if ("B-02-MAIN-D02".equals(lineId) && visualChecks.add("b-farewell")) {
+                for(int k=0;k<3;k++)tick();
+                check(session.state().room()==RoomId.GUARD_ROOM && session.visibleNpcs().containsAll(List.of("trang","duc","nam","hung")),"B farewell shows everyone in the guard room");
+                snapshot("ending-b-farewell");continue;
+            }
+            if ("B-02-MAIN-D04".equals(lineId) && visualChecks.add("b-facade")) { checkBFacade(); continue; }
+            if ("B-02-MAIN-E06".equals(lineId) && visualChecks.add("b-notebook")) { checkBNotebook(); continue; }
             if(!session.dialogue().getLine().getChoices().isEmpty()){
                 for(int k=0;k<3;k++)tick();
                 screen.dialogueUI().continueText();
@@ -107,6 +114,23 @@ public final class StoryDesktopChecks {
             if(session.dialogue().isActive() && !session.registerTiltActive())press(Input.Keys.ENTER);
         }
         throw new AssertionError("Dialogue stalled "+screen.session().block());
+    }
+    /** The unanswered call plays over the school facade with the third-floor window still lit. */
+    private static void checkBFacade() {
+        for(int k=0;k<3;k++)tick();
+        var epilogue=screen.epilogue();
+        check(epilogue.active() && !epilogue.showingNote() && epilogue.lightOut()==0,"B call shows the lit facade");
+        snapshot("ending-b-facade");
+    }
+    /** Linh's page waits for Enter, survives pause, and is drawn after the window has gone dark. */
+    private static void checkBNotebook() {
+        for(int k=0;k<12;k++)tick();
+        var epilogue=screen.epilogue();
+        check("B-02-MAIN-E06".equals(screen.session().dialogue().getLine().getId()) && epilogue.showingNote() && epilogue.lightOut()==1,"B notebook waits for the player");
+        press(Input.Keys.ESCAPE);check(screen.isPaused(),"Pause over B notebook");press(Input.Keys.ESCAPE);
+        for(int k=0;k<3;k++)tick();
+        check("B-02-MAIN-E06".equals(screen.session().dialogue().getLine().getId()),"Pause does not skip the B notebook");
+        snapshot("ending-b-notebook");
     }
     private static void chalkKeys(int key,int frames) {
         for(int i=0;i<frames;i++) frame(key);
@@ -1275,7 +1299,11 @@ public final class StoryDesktopChecks {
             ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");System.out.println("Desktop A complete");
             check(new SaveStore(save.path()).hasCompletedEnding(Ending.A),"Finishing A records it across store instances");
             begin(true,null);ready();checkEndingCLocked();
-            begin(true,null);decision();choice("C3-04-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.B,"B runtime ending");System.out.println("Desktop B complete");
+            begin(true,null);decision();choice("C3-04-CHOICE01");
+            check(!screen.session().ended()&&screen.session().exploring()&&screen.session().state().room()==RoomId.GROUND_FLOOR,"B hands the walk to the gate to the player");snapshot("ending-b-walk");
+            interact("stairs.up");check(screen.session().state().room()==RoomId.GROUND_FLOOR&&screen.session().exploring(),"B walk cannot go back upstairs");
+            interact("gate");check(screen.session().ended()&&screen.session().state().ending()==Ending.B,"B runtime ending");
+            check(visualChecks.contains("b-facade")&&visualChecks.contains("b-notebook"),"B epilogue facade and notebook shown");System.out.println("Desktop B complete");
             world = SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")), manifest);
             begin(true,null);ready();choice("C6-01-CHOICE05");check(screen.dialogueUI().selectedChoiceId().equals("C-01-CHOICE02"),"C cancel selected first");choice("C-01-CHOICE02");choice("C6-01-CHOICE05");choice("C-01-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.C,"C runtime ending");System.out.println("Desktop C complete");
             Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();MenuScreen end=new MenuScreen(assets,content,new AudioSettings(),save,replaySkip::set,()->{},()->{},Ending.C);try{end.show();end.resize(800,600);end.render(0);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}

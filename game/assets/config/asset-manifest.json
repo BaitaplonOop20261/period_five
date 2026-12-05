@@ -468,7 +468,7 @@
       "id": "background.menu",
       "path": "ui/menu.png",
       "type": "texture",
-      "required": false,
+      "required": true,
       "filter": "Nearest"
     },
     {

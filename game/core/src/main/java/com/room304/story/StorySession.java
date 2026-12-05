@@ -57,7 +57,8 @@ public final class StorySession {
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
     public boolean exploring() { return !dialogue.isActive() && !director.blocksExploration() && !ended; }
-    public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE); }
+    /** The walk out in B is part of the ending, not a save boundary. */
+    public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE) && state().requestedEnding() == Ending.NONE; }
     public String saveUnavailableReason(){return canSave()?"":"Hoàn tất hội thoại, ghi chú hoặc cảnh đang chạy để lưu.";}
     public List<String> visibleNpcs() {
         List<String> ids = new ArrayList<>(world.visibleNpcs(state()));
@@ -163,8 +164,8 @@ public final class StorySession {
             case "A-01-MAIN-E08" -> { move(RoomId.GROUND_FLOOR,"outside"); action(EXIT_A); }
             case "A-02-MAIN-E08" -> action(FINISH_A);
             case "B-01-ALREADY-E02", "B-01-LOCK-E02" -> action(LOCK_FOR_B);
-            case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"gate");
-            case "B-01-EXIT-E03" -> { move(RoomId.GROUND_FLOOR,"outside"); action(EXIT_B); }
+            case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"entry");
+            case "B-01-GATE-E01" -> { move(RoomId.GUARD_ROOM,"farewell"); action(EXIT_B); }
             case "B-02-MAIN-E05" -> action(FINISH_B);
             case "C-02-MAIN-E14" -> action(FINISH_C);
             default -> { }
@@ -327,6 +328,7 @@ public final class StorySession {
     }
     public void interact(String id) {
         if(!exploring()) return; objectiveOverride=null;
+        if (StoryConditions.leavingForB(state())) { leaveSchool(id); return; }
         if (visibleNpcs().contains(id)) { interactNpc(id); return; }
         SceneCatalog.ObjectDef object=world.scene(state().room()).object(id); // Never execute a remote/unknown object.
         if(!available(object))return;
@@ -397,6 +399,12 @@ public final class StorySession {
             case "window" -> say(state().phenomenon()==Phenomenon.ACTIVE?"RE-WINDOW-HAUNT":"RE-WINDOW-NORMAL");
             default -> {if(object.dialogue!=null)play(object.dialogue);else throw new IllegalArgumentException("Unknown interaction "+id+" (configure dialogue)");}
         }
+    }
+    /** After locking the cabinet for B, the gate is the only way on; every other door keeps Linh in the lobby. */
+    private void leaveSchool(String id) {
+        if (present(id)) { say("RE-B-WAIT"); return; }
+        world.scene(state().room()).object(id); // Unknown ids still fail loudly.
+        if (id.equals("gate")) play("B-01-GATE"); else say("RE-B-BACK");
     }
     private void passage(String id) {SceneCatalog.ObjectDef o=world.scene(state().room()).object(id);move(RoomId.valueOf(o.target),o.spawn);}
     private void traceDoor(int segment) {
@@ -553,6 +561,16 @@ public final class StorySession {
         if(s.knows(Clue.CASSETTE_CONTENT)) result.add(new Note("TRANSCRIPT",content.text("TRANSCRIPT-TITLE"),document("TRANSCRIPT")));
         if(StoryConditions.fullReady(s)) result.add(new Note("READY",content.text("OBJ-16"),List.of(content.text("NOTE-READY"))));
         return List.copyOf(result);
+    }
+    /** Linh's last page in B: only what this run actually learned, then the choice she made with it. */
+    public Note leavingNote() {
+        GameState s=state(); List<String> lines=new ArrayList<>();
+        for(Clue clue:Clue.values()) if(s.knows(clue)) lines.add(content.text(switch(clue) {
+            case CLASS_PHOTO -> "NOTE-B-PHOTO"; case ALTERED_REGISTER -> "NOTE-B-REGISTER";
+            case EVACUATION_AND_REPORT -> "NOTE-B-RECORDS"; case CASSETTE_CONTENT -> "NOTE-B-TAPE"; case SIGNED_ADDENDUM -> "NOTE-B-SIGNED";
+        }));
+        lines.add(content.text(s.reached(Event.FINAL_PREPARED)?"NOTE-B-FULL":"NOTE-B-EARLY"));
+        return new Note("B",content.text("NOTE-B-TITLE"),List.copyOf(lines));
     }
     private void addNote(List<Note> out,boolean available,String id,String body,String doc) {
         if(!available) return; List<String> lines=new ArrayList<>(List.of(content.text(body))); if(doc!=null) lines.addAll(document(doc));out.add(new Note(id,content.text("NOTE-"+id+"-TITLE"),lines));

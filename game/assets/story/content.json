@@ -192,6 +192,14 @@
     "NOTE-WARNING-01": "Nội san kể một học sinh suýt đáp thay tên Nga, thấy tên mình hiện rồi mờ khi im lặng. Chưa biết ai viết; nhóm ghi nhận lời cảnh báo.",
     "NOTE-WARNING-02": "Nhóm đã tận mắt thấy tên Linh hiện mờ dưới dòng 33 khi tên Nga được gọi. Linh im lặng, tên biến mất. Không đáp thay; để Nga tự trả lời.",
     "NOTE-READY": "Bộ tư liệu đã đủ, Hùng đã ký và nhóm đã thấy cảnh báo. Có thể trở về bàn giáo viên trong 304 để chuẩn bị. Nga phải tự trả lời; không ai trả lời thay.",
+    "NOTE-B-TITLE": "Trang cuối sổ ghi chú",
+    "NOTE-B-PHOTO": "Ảnh lớp 12A3 năm học 2015–2016 có 33 học sinh.",
+    "NOTE-B-REGISTER": "Dòng 33, Nguyễn Thu Nga, bị sửa từ “có mặt” thành “vắng”.",
+    "NOTE-B-RECORDS": "Ở cổng, bà Năm đếm được 32 người; báo cáo vẫn ghi “12A3 đã đủ”.",
+    "NOTE-B-TAPE": "Băng ghi lại: khi báo động vang, Nga vẫn ở trong lớp.",
+    "NOTE-B-SIGNED": "Thầy Hùng đã ký bản bổ sung: thầy báo đủ khi chưa kiểm tra và đã sửa sổ.",
+    "NOTE-B-EARLY": "Sổ đã khóa lại. Mình vẫn chưa biết ai sửa dòng của Nga, và vì sao.",
+    "NOTE-B-FULL": "Mình đã biết đủ. Mình vẫn chọn khóa cửa. Tên Nga vẫn chưa có lời đáp.",
     "RE-TRANG-START": "Trang: Mình xem ảnh lớp rồi đối chiếu với sổ nhé.",
     "RE-TRANG-START2": "Trang: Sổ ở bàn giáo viên. Mình chụp trang tên lớp rồi về.",
     "RE-TRANG-LOOP": "Trang: Mình thử cầu thang để tìm bà Năm.",
@@ -236,6 +244,8 @@
     "RE-STAIR-LOOP": "Linh: Lối này vẫn đưa mình về 304.",
     "RE-STAIR-DOOR": "Linh: Lối xuống đã rõ rồi. Mọi người đi sát nhau nhé.",
     "RE-GATE-LOOP": "Linh bước qua cổng, nhưng lại đứng trong sảnh. Cầu thang đã thông, còn ngôi trường vẫn giữ cả nhóm lại.",
+    "RE-B-WAIT": "Trang: Đủ người rồi. Mình ra cổng thôi, Linh.",
+    "RE-B-BACK": "Linh: Không quay lại nữa. Mọi người đang chờ ở cổng.",
     "RE-HUNG-EARLY": "Linh: Thầy đang thu xếp sách. Mình chụp trang sổ rồi quay lại.",
     "RE-HUNG-LOOP": "Linh: Mình tìm bà Năm để xem đường ra trước.",
     "RE-ENDDESK-NORMAL": "Linh: Bàn cuối gần cửa sổ. Mặt bàn phủ bụi.",
@@ -559,8 +569,8 @@
     "B-02-MAIN-D02": "Bà Năm: Bà sẽ ghi lại chuyện hôm nay. Không mở cái ngăn đó một mình nữa.",
     "B-02-MAIN-SFX03": "[Chìa khóa khẽ rung trên bảng.]",
     "B-02-MAIN-D04": "Giọng điểm danh: Nguyễn Thu Nga.",
-    "B-02-MAIN-TXT06": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
-    "B-02-MAIN-TXT07": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
+    "B-02-MAIN-TXT07": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
+    "B-02-MAIN-TXT08": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
     "C-01-MAIN-TXT01": "Bạn đã thấy tên Linh xuất hiện khi có nguy cơ đáp thay. Trả lời tên Nga có thể giữ Linh lại trong buổi điểm danh.",
     "C-02-MAIN-D01": "Linh: Có.",
     "C-02-MAIN-TXT03": "33. Linh",
@@ -3823,7 +3833,7 @@
           "visual": "Bà thử tay nắm; ngăn không mở. Không có sổ trên tay Linh, không diễn đặt sổ lần nữa.",
           "audio": "Tiếng tay nắm nhỏ.",
           "wait": "0,3 giây",
-          "effect": "Giữ CABINET và cabinet_locked=true"
+          "effect": "Giữ CABINET và cabinet_locked=true; npc_stage=LEAVE_B"
         }
       ],
       "targets": [
@@ -3846,7 +3856,7 @@
           "visual": "Nếu FINAL_TABLE Linh lấy sổ từ bàn; sau đó đặt đúng ngăn dưới, đóng và xoay chìa. Giữ giấy ký/băng riêng nếu đã có.",
           "audio": "`B-01-LOCK-SFX02`: [Ổ khóa khép lại. Tiếng điểm danh ngừng.]",
           "wait": "0,8 giây; Enter giữ phụ đề",
-          "effect": "register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED"
+          "effect": "register_location=CABINET; cabinet_locked=true; book_cover_closed=true; supplement_location=LINH nếu signed; phenomenon=SUSPENDED; npc_stage=LEAVE_B"
         }
       ],
       "targets": [
@@ -3855,11 +3865,11 @@
     },
     {
       "id": "B-01-EXIT",
-      "next": "B-02",
+      "next": "EXP",
       "sourceRows": [
         {
           "id": "B-01-EXIT-E01",
-          "visual": "Nhóm đi xuống bằng cầu thang thật, tới cổng; không còn quay về 304.",
+          "visual": "Nhóm đi xuống bằng cầu thang thật. Mọi người ra trước, đứng chờ ở cổng sảnh; Linh đứng ở chân cầu thang.",
           "audio": "Bước chân thường.",
           "wait": "0,5 giây",
           "effect": "Không đổi."
@@ -3870,10 +3880,17 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
-        },
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "B-01-GATE",
+      "next": "B-02",
+      "sourceRows": [
         {
-          "id": "B-01-EXIT-E03",
-          "visual": "Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối.",
+          "id": "B-01-GATE-E01",
+          "visual": "Linh tự đi tới cổng và nhấn E. Cả năm bước qua ngưỡng ngoài. Linh giữ chìa tới khi người cuối qua; băng đã lấy vẫn theo Linh. Giấy gốc bản ghi bà Năm thu lại nếu đã mang tới bàn cuối. Cắt sang phòng bảo vệ: cả nhóm đứng giữa phòng, Linh ở giữa hàng.",
           "audio": "Cổng mở nhẹ.",
           "wait": "0,5 giây",
           "effect": "npc_stage=EXIT_B; outside_all=true; tape_location=LINH nếu tape_owned; records_location=NAM nếu trước đó FINAL_TABLE, ngược lại giữ GUARD"
@@ -3903,7 +3920,7 @@
         },
         {
           "id": "B-02-MAIN-E03",
-          "visual": "Đèn phòng bảo vệ hạ chậm; chìa rung nhẹ. Cắt về 304, tủ vẫn đóng khóa, không có người mở sổ.",
+          "visual": "Cắt ra mặt tiền trường lúc chiều tối; ô cửa sổ tầng ba còn sáng. Tiếng chìa rung vọng ra từ phòng bảo vệ.",
           "audio": "`B-02-MAIN-SFX03`: [Chìa khóa khẽ rung trên bảng.]",
           "wait": "1 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
@@ -3917,20 +3934,27 @@
         },
         {
           "id": "B-02-MAIN-E05",
-          "visual": "Giữ phòng trống, không lời đáp. Đây là cắt cảnh kết, không nối lại bản đồ chơi.",
+          "visual": "Giữ mặt tiền, không lời đáp; đèn ô cửa tầng ba tắt dần. Đây là cắt cảnh kết, không nối lại bản đồ chơi.",
           "audio": "Im lặng.",
           "wait": "1,5 giây",
           "effect": "ending=B; replay_available=true"
         },
         {
-          "id": "B-02-MAIN-TXT06",
+          "id": "B-02-MAIN-E06",
+          "visual": "Trang cuối sổ ghi chú của Linh trên nền mặt tiền tối: chỉ những manh mối lượt này đã tìm được, dòng cuối theo tiến độ.",
+          "audio": "Tiếng lật giấy nhỏ.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "B-02-MAIN-TXT07",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
         },
         {
-          "id": "B-02-MAIN-TXT07",
+          "id": "B-02-MAIN-TXT08",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
@@ -8025,15 +8049,21 @@
           "automatic": false,
           "cue": null,
           "speakerId": "trang",
-          "expression": "normal"
-        },
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "B-01-GATE",
+      "lines": [
         {
-          "id": "B-01-EXIT-E03",
+          "id": "B-01-GATE-E01",
           "speaker": "",
           "text": "",
           "duration": 0.5,
           "automatic": true,
-          "cue": "B-01-EXIT-E03",
+          "cue": "B-01-GATE-E01",
           "next": "END"
         }
       ]
@@ -8086,7 +8116,15 @@
           "cue": "B-02-MAIN-E05"
         },
         {
-          "id": "B-02-MAIN-TXT06",
+          "id": "B-02-MAIN-E06",
+          "speaker": "",
+          "text": "",
+          "duration": 1,
+          "automatic": false,
+          "cue": "B-02-MAIN-E06"
+        },
+        {
+          "id": "B-02-MAIN-TXT07",
           "speaker": "",
           "text": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
           "duration": 0,
@@ -8094,7 +8132,7 @@
           "cue": null
         },
         {
-          "id": "B-02-MAIN-TXT07",
+          "id": "B-02-MAIN-TXT08",
           "speaker": "",
           "text": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
           "duration": 0,

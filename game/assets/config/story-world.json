@@ -227,6 +227,32 @@
         "room": "ROOM_304"
       }
     ],
+    "LEAVE_B": [
+      {
+        "id": "hung",
+        "room": "GROUND_FLOOR",
+        "x": 540,
+        "y": 192
+      },
+      {
+        "id": "trang",
+        "room": "GROUND_FLOOR",
+        "x": 590,
+        "y": 212
+      },
+      {
+        "id": "duc",
+        "room": "GROUND_FLOOR",
+        "x": 775,
+        "y": 212
+      },
+      {
+        "id": "nam",
+        "room": "GROUND_FLOOR",
+        "x": 825,
+        "y": 192
+      }
+    ],
     "EXIT_A": [
       {
         "id": "trang",
@@ -257,26 +283,26 @@
       {
         "id": "trang",
         "room": "GUARD_ROOM",
-        "x": 260,
-        "y": 36
+        "x": 241,
+        "y": 200
       },
       {
         "id": "duc",
         "room": "GUARD_ROOM",
-        "x": 210,
-        "y": 36
+        "x": 171,
+        "y": 200
       },
       {
         "id": "nam",
         "room": "GUARD_ROOM",
-        "x": 460,
-        "y": 36
+        "x": 451,
+        "y": 200
       },
       {
         "id": "hung",
         "room": "GUARD_ROOM",
-        "x": 390,
-        "y": 36
+        "x": 381,
+        "y": 200
       }
     ]
   },
@@ -914,6 +940,10 @@
         "outside": {
           "x": 318,
           "y": 36
+        },
+        "farewell": {
+          "x": 311,
+          "y": 200
         }
       },
       "collisions": [
