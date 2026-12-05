@@ -24,8 +24,10 @@ import static com.room304.story.GameState.*;
 /** Asset-independent geometry and fallback presentation. TMX replaces geometry without replacing routing. */
 public final class StoryWorldView implements Disposable {
     public static final String OPEN_REGISTER_ART = "document.register_open";
-    /** Top-left source pixel in room_304.png where sprites/props/chair.png was cut (last desk, chair pulled out). */
-    private static final int CHAIR_PATCH_SOURCE_X = 392, CHAIR_PATCH_SOURCE_Y = 862;
+    /** Top-left pixel in room_304.png covered by sprites/props/chair.png (last desk, chair pulled out). */
+    private static final float CHAIR_PATCH_SOURCE_X = 173.26f, CHAIR_PATCH_SOURCE_Y = 381f;
+    /** chair.png was cut from the 1448x1086 room art; room_304.png is now 640x480. */
+    private static final float CHAIR_PATCH_TEXELS_PER_MAP_PIXEL = 1448f/640f;
     private static final float INTERACTION_MARK_HEIGHT = 18f;
     private static final float NGA_CAMERA_SECONDS = .45f;
     private static final float SHOT_MARGIN = 12f;
@@ -352,8 +354,9 @@ public final class StoryWorldView implements Disposable {
             if(chair!=null && region!=null) {
                 // The chair art is a patch of room_304.png (pulled-out chair); place it with the background's own mapping.
                 float unitX=scene.width/region.width,unitY=scene.height/region.height;
-                float x=(CHAIR_PATCH_SOURCE_X-region.x)*unitX,y=scene.height-(CHAIR_PATCH_SOURCE_Y+chair.getHeight()-region.y)*unitY;
-                float width=chair.getWidth()*unitX,height=chair.getHeight()*unitY;
+                float patchWidth=chair.getWidth()/CHAIR_PATCH_TEXELS_PER_MAP_PIXEL,patchHeight=chair.getHeight()/CHAIR_PATCH_TEXELS_PER_MAP_PIXEL;
+                float x=(CHAIR_PATCH_SOURCE_X-region.x)*unitX,y=scene.height-(CHAIR_PATCH_SOURCE_Y+patchHeight-region.y)*unitY;
+                float width=patchWidth*unitX,height=patchHeight*unitY;
                 depthDraws.add(new DepthDraw(desk.y+4,()->batch.draw(chair,x,y,width,height)));
             }
         }
