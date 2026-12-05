@@ -22,6 +22,6 @@
     { "cue": "C6-01-GATHER-E10", "asset": "sfx.paper",         "channel": "fx", "hold": true },
     { "cue": "A-01-MAIN-E03",    "asset": "sfx.paper",         "channel": "fx", "hold": true },
     { "cue": "C0-02-MAIN-E01",   "asset": "sfx.phone",         "channel": "fx", "hold": true },
-    { "cue": "C-02-MAIN-E11",    "asset": "sfx.phone",         "channel": "fx", "hold": true }
+    { "cue": "C-02-MAIN-E13",    "asset": "sfx.phone",         "channel": "fx", "hold": true }
   ]
 }

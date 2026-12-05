@@ -525,7 +525,7 @@
     "C5-06-MAIN-D06": "Đức: Để chị tớ tự trả lời. Tên chị, chị tự đáp.",
     "C5-06-MAIN-D08": "Linh: …Mờ đi rồi. Mất rồi.",
     "C5-06-MAIN-D09": "Trang: Cậu thấy chưa? Nó chỉ cần một người đáp. Ai đáp, người đó ngồi vào chỗ ấy.",
-    "C5-06-MAIN-D10": "Thầy Hùng: Năm đó thầy đã trả lời thay em ấy một lần, bằng chữ “đủ”. Lần này thầy sẽ im lặng.",
+    "C5-06-MAIN-D10": "Thầy Hùng: Năm đó thầy báo “đủ” khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy. Lần này thầy sẽ im lặng, để em ấy tự đáp.",
     "C6-01-MISS-PHOTO-D01": "Linh: Tớ còn chưa đối chiếu sĩ số. Ảnh lớp vẫn treo trên tường 304.",
     "C6-01-MISS-RECORDS-D01": "Linh: Còn thiếu bản ghi ở cổng với báo cáo hôm đó. Bà Năm giữ ở phòng bảo vệ.",
     "C6-01-MISS-TAPE-D01": "Linh: Mình chưa nghe cuộn băng ngày 11/09. Nó phải nằm đâu đó trong thùng thiết bị phòng này.",
@@ -571,21 +571,27 @@
     "B-02-MAIN-D04": "Giọng điểm danh: Nguyễn Thu Nga.",
     "B-02-MAIN-TXT07": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
     "B-02-MAIN-TXT08": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
-    "C-01-MAIN-TXT01": "Bạn đã thấy tên Linh xuất hiện khi có nguy cơ đáp thay. Trả lời tên Nga có thể giữ Linh lại trong buổi điểm danh.",
+    "C-01-MAIN-SFX01": "[Sổ khẽ lật ngược một trang.]",
+    "C-01-MAIN-D02": "Linh: Chị ấy không trả lời… Nếu lần này lại không ai đáp, chị ấy lại bị bỏ trống như năm đó.",
+    "C-01-MAIN-D03": "Trang: Linh. Cậu thấy tên cậu hiện lên rồi mà. Ai đáp thay thì người đó phải ngồi vào chỗ ấy. Đừng.",
+    "C-01-MAIN-D04": "Linh: Chỉ một tiếng “có” thôi. Như điểm danh hộ bạn ấy mà.",
+    "C-01-MAIN-TXT05": "Trả lời thay Nga, tên Linh sẽ thế vào dòng 33.",
     "C-02-MAIN-D01": "Linh: Có.",
     "C-02-MAIN-TXT03": "33. Linh",
     "C-02-MAIN-D04": "Giọng điểm danh: Đủ rồi.",
-    "C-02-MAIN-SFX05": "[Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
-    "C-02-MAIN-D06": "Trang: Linh, đi thôi!",
-    "C-02-MAIN-D07": "Linh: Tớ… không bước qua được, Trang.",
-    "C-02-MAIN-D08": "Đức: Tên Linh… nằm ở chỗ tên chị.",
-    "C-02-MAIN-SFX09": "[Không nghe được tiếng Linh.]",
-    "C-02-MAIN-D10": "Trang: Linh! Nhìn tớ này! Linh!",
-    "C-02-MAIN-SFX11": "[Điện thoại Trang nhận tin nhắn.]",
-    "C-02-MAIN-TXT12": "Linh",
-    "C-02-MAIN-TXT13": "Đừng trả lời khi nghe họ gọi tên tớ.",
-    "C-02-MAIN-TXT15": "NGƯỜI TRẢ LỜI THAY",
-    "C-02-MAIN-TXT16": "Cửa đã mở. Linh vẫn ở lại.",
+    "C-02-MAIN-D05": "Thầy Hùng: “Đủ rồi”… Năm đó thầy cũng báo “đủ” khi chưa hề thấy Nga đâu. Giờ Linh trả lời thay em ấy — đúng cái sai của thầy, lặp lại ngay trước mắt thầy.",
+    "C-02-MAIN-SFX06": "[Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
+    "C-02-MAIN-D07": "Trang: Linh, đi thôi!",
+    "C-02-MAIN-D08": "Linh: Tớ… không bước qua được, Trang.",
+    "C-02-MAIN-D09": "Bà Năm: Bà đếm rồi, con ạ. Ngoài này có bốn người, thiếu con. Năm ấy bà cũng đếm thiếu một đứa mà vẫn tin người ta bảo “đủ”.",
+    "C-02-MAIN-D10": "Đức: Tên Linh… nằm ở chỗ tên chị. Chị vẫn ngồi đó… mà không ai gọi tên chị nữa.",
+    "C-02-MAIN-SFX11": "[Không nghe được tiếng Linh.]",
+    "C-02-MAIN-D12": "Trang: Linh! Nhìn tớ này! Linh!",
+    "C-02-MAIN-SFX13": "[Điện thoại Trang nhận tin nhắn.]",
+    "C-02-MAIN-TXT14": "Linh",
+    "C-02-MAIN-TXT15": "Nếu nghe gọi tên tớ, đừng ai trả lời thay. Để tớ tự trả lời.",
+    "C-02-MAIN-TXT17": "NGƯỜI TRẢ LỜI THAY",
+    "C-02-MAIN-TXT18": "Sổ đã đủ ba mươi ba. Nga vẫn chưa tự trả lời, và Linh ở lại.",
     "OBJ-DESCEND": "Đi xuống cầu thang cùng Trang và Đức.",
     "DESCENT-SECOND": "Trang: Tầng hai… Mình xuống được rồi!\nCả ba đi sát nhau, tiếp tục xuống tầng trệt.",
     "LOBBY-CALL": "Từ phòng bảo vệ vang lên tiếng kéo chốt cổng.\nBà Năm: Đứa nào ngoài đó đấy? Nãy giờ bà nghe tiếng chân trên cầu thang mãi!",
@@ -4032,7 +4038,35 @@
       "next": "CHOICE",
       "sourceRows": [
         {
-          "id": "C-01-MAIN-TXT01",
+          "id": "C-01-MAIN-E01",
+          "visual": "Im lặng kéo dài sau tên Nga. Bóng Nga ngồi yên ở bàn cuối, không ngẩng lên. Cuốn sổ khẽ lật ngược một trang rồi dừng.",
+          "audio": "`C-01-MAIN-SFX01`: [Sổ khẽ lật ngược một trang.]",
+          "wait": "1,5 giây; Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-TXT05",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
@@ -4054,7 +4088,7 @@
         },
         {
           "id": "C-02-MAIN-E02",
-          "visual": "Chữ Linh hiện rõ tại dòng số 33 trên lớp hình của hiện tượng; trang chụp và bản ký không đổi.",
+          "visual": "Tiếng lật sổ ngừng. Trên trang sổ, tên Nga ở dòng 33 chìm xuống; chữ Linh hiện rõ trên lớp hình của hiện tượng. Trang gốc, bản chụp và bản ký không đổi.",
           "audio": "Tiếng mực sột nhẹ có thể bỏ; hình đủ rõ.",
           "wait": "0,6 giây",
           "effect": "overlay_name=CLEAR_LINH"
@@ -4074,17 +4108,17 @@
           "effect": "Không đổi."
         },
         {
-          "id": "C-02-MAIN-E05",
-          "visual": "Cửa mở rộng; Trang đi tới ngưỡng, Đức/Hùng/bà Năm đứng sau cô. Linh bước tới nhưng dừng ngay bên trong.",
-          "audio": "`C-02-MAIN-SFX05`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
-          "wait": "0,8 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D06",
+          "id": "C-02-MAIN-D05",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-E06",
+          "visual": "Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra ngưỡng; Đức, thầy Hùng, bà Năm đi theo, đứng ở ngưỡng sau lưng Trang. Linh bước theo nhưng dừng ngay bên trong.",
+          "audio": "`C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
+          "wait": "0,8 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
         },
         {
@@ -4102,10 +4136,10 @@
           "effect": "Không đổi."
         },
         {
-          "id": "C-02-MAIN-E09",
-          "visual": "Khung nhìn cắt sang phía Trang hướng vào lớp. Linh giờ ngồi bàn cuối, miệng mấp máy không có tiếng; không cho người chơi tự điều khiển Trang.",
-          "audio": "`C-02-MAIN-SFX09`: [Không nghe được tiếng Linh.]",
-          "wait": "1 giây; Enter giữ phụ đề",
+          "id": "C-02-MAIN-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
           "effect": "Không đổi."
         },
         {
@@ -4117,31 +4151,31 @@
         },
         {
           "id": "C-02-MAIN-E11",
+          "visual": "Khung nhìn từ ngưỡng cửa phía Trang hướng vào lớp. Linh tự đi về bàn cuối rồi ngồi xuống, miệng mấp máy không ra tiếng. Bóng Nga đứng cạnh bàn, không ngồi lại được chỗ cũ. Không cho người chơi điều khiển Trang.",
+          "audio": "`C-02-MAIN-SFX11`: [Không nghe được tiếng Linh.]",
+          "wait": "1 giây; Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D12",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-E13",
           "visual": "Cắt sang điện thoại Trang; một tin nhắn từ Linh xuất hiện.",
-          "audio": "`C-02-MAIN-SFX11`: [Điện thoại Trang nhận tin nhắn.]",
+          "audio": "`C-02-MAIN-SFX13`: [Điện thoại Trang nhận tin nhắn.]",
           "wait": "0,4 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
         },
         {
-          "id": "C-02-MAIN-TXT12",
+          "id": "C-02-MAIN-TXT14",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-TXT13",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E14",
-          "visual": "Giữ tin tới Enter, rồi mờ vào khung bàn cuối; không hiện báo tử hoặc cứu thoát.",
-          "audio": "Nền lặng.",
-          "wait": "1 giây",
-          "effect": "ending=C; replay_available=true"
         },
         {
           "id": "C-02-MAIN-TXT15",
@@ -4151,7 +4185,21 @@
           "effect": "Không đổi."
         },
         {
-          "id": "C-02-MAIN-TXT16",
+          "id": "C-02-MAIN-E16",
+          "visual": "Giữ tin tới Enter, rồi mờ vào khung bàn cuối: Linh ngồi, bóng Nga đứng cạnh, cửa mở phía trước. Không hiện báo tử hoặc cứu thoát.",
+          "audio": "Nền lặng.",
+          "wait": "1 giây",
+          "effect": "ending=C; replay_available=true"
+        },
+        {
+          "id": "C-02-MAIN-TXT17",
+          "visual": "Chữ giữa khung, đủ tương phản.",
+          "audio": "Giữ nền hiện tại.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-TXT18",
           "visual": "Chữ giữa khung, đủ tương phản.",
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
@@ -7626,7 +7674,7 @@
         {
           "id": "C5-06-MAIN-D10",
           "speaker": "Thầy Hùng",
-          "text": "Năm đó thầy đã trả lời thay em ấy một lần, bằng chữ “đủ”. Lần này thầy sẽ im lặng.",
+          "text": "Năm đó thầy báo “đủ” khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy. Lần này thầy sẽ im lặng, để em ấy tự đáp.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8292,9 +8340,47 @@
       "id": "C-01-MAIN",
       "lines": [
         {
-          "id": "C-01-MAIN-TXT01",
+          "id": "C-01-MAIN-E01",
           "speaker": "",
-          "text": "Bạn đã thấy tên Linh xuất hiện khi có nguy cơ đáp thay. Trả lời tên Nga có thể giữ Linh lại trong buổi điểm danh.",
+          "text": "[Sổ khẽ lật ngược một trang.]",
+          "duration": 1.5,
+          "automatic": false,
+          "cue": "C-01-MAIN-E01"
+        },
+        {
+          "id": "C-01-MAIN-D02",
+          "speaker": "Linh",
+          "text": "Chị ấy không trả lời… Nếu lần này lại không ai đáp, chị ấy lại bị bỏ trống như năm đó.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D03",
+          "speaker": "Trang",
+          "text": "Linh. Cậu thấy tên cậu hiện lên rồi mà. Ai đáp thay thì người đó phải ngồi vào chỗ ấy. Đừng.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D04",
+          "speaker": "Linh",
+          "text": "Chỉ một tiếng “có” thôi. Như điểm danh hộ bạn ấy mà.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-TXT05",
+          "speaker": "",
+          "text": "Trả lời thay Nga, tên Linh sẽ thế vào dòng 33.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8342,15 +8428,25 @@
           "expression": "normal"
         },
         {
-          "id": "C-02-MAIN-E05",
+          "id": "C-02-MAIN-D05",
+          "speaker": "Thầy Hùng",
+          "text": "“Đủ rồi”… Năm đó thầy cũng báo “đủ” khi chưa hề thấy Nga đâu. Giờ Linh trả lời thay em ấy — đúng cái sai của thầy, lặp lại ngay trước mắt thầy.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-E06",
           "speaker": "",
           "text": "[Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
           "duration": 0.8,
           "automatic": false,
-          "cue": "C-02-MAIN-E05"
+          "cue": "C-02-MAIN-E06"
         },
         {
-          "id": "C-02-MAIN-D06",
+          "id": "C-02-MAIN-D07",
           "speaker": "Trang",
           "text": "Linh, đi thôi!",
           "duration": 0,
@@ -8360,7 +8456,7 @@
           "expression": "normal"
         },
         {
-          "id": "C-02-MAIN-D07",
+          "id": "C-02-MAIN-D08",
           "speaker": "Linh",
           "text": "Tớ… không bước qua được, Trang.",
           "duration": 0,
@@ -8370,9 +8466,19 @@
           "expression": "normal"
         },
         {
-          "id": "C-02-MAIN-D08",
+          "id": "C-02-MAIN-D09",
+          "speaker": "Bà Năm",
+          "text": "Bà đếm rồi, con ạ. Ngoài này có bốn người, thiếu con. Năm ấy bà cũng đếm thiếu một đứa mà vẫn tin người ta bảo “đủ”.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D10",
           "speaker": "Đức",
-          "text": "Tên Linh… nằm ở chỗ tên chị.",
+          "text": "Tên Linh… nằm ở chỗ tên chị. Chị vẫn ngồi đó… mà không ai gọi tên chị nữa.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8380,15 +8486,15 @@
           "expression": "normal"
         },
         {
-          "id": "C-02-MAIN-E09",
+          "id": "C-02-MAIN-E11",
           "speaker": "",
           "text": "[Không nghe được tiếng Linh.]",
-          "duration": 1,
+          "duration": 1.0,
           "automatic": false,
-          "cue": "C-02-MAIN-E09"
+          "cue": "C-02-MAIN-E11"
         },
         {
-          "id": "C-02-MAIN-D10",
+          "id": "C-02-MAIN-D12",
           "speaker": "Trang",
           "text": "Linh! Nhìn tớ này! Linh!",
           "duration": 0,
@@ -8398,15 +8504,15 @@
           "expression": "normal"
         },
         {
-          "id": "C-02-MAIN-E11",
+          "id": "C-02-MAIN-E13",
           "speaker": "",
           "text": "[Điện thoại Trang nhận tin nhắn.]",
           "duration": 0.4,
           "automatic": false,
-          "cue": "C-02-MAIN-E11"
+          "cue": "C-02-MAIN-E13"
         },
         {
-          "id": "C-02-MAIN-TXT12",
+          "id": "C-02-MAIN-TXT14",
           "speaker": "",
           "text": "Linh",
           "duration": 0,
@@ -8414,23 +8520,23 @@
           "cue": null
         },
         {
-          "id": "C-02-MAIN-TXT13",
+          "id": "C-02-MAIN-TXT15",
           "speaker": "",
-          "text": "Đừng trả lời khi nghe họ gọi tên tớ.",
+          "text": "Nếu nghe gọi tên tớ, đừng ai trả lời thay. Để tớ tự trả lời.",
           "duration": 0,
           "automatic": false,
           "cue": null
         },
         {
-          "id": "C-02-MAIN-E14",
+          "id": "C-02-MAIN-E16",
           "speaker": "",
           "text": "",
-          "duration": 1,
+          "duration": 1.0,
           "automatic": true,
-          "cue": "C-02-MAIN-E14"
+          "cue": "C-02-MAIN-E16"
         },
         {
-          "id": "C-02-MAIN-TXT15",
+          "id": "C-02-MAIN-TXT17",
           "speaker": "",
           "text": "NGƯỜI TRẢ LỜI THAY",
           "duration": 0,
@@ -8438,9 +8544,9 @@
           "cue": null
         },
         {
-          "id": "C-02-MAIN-TXT16",
+          "id": "C-02-MAIN-TXT18",
           "speaker": "",
-          "text": "Cửa đã mở. Linh vẫn ở lại.",
+          "text": "Sổ đã đủ ba mươi ba. Nga vẫn chưa tự trả lời, và Linh ở lại.",
           "duration": 0,
           "automatic": false,
           "cue": null,

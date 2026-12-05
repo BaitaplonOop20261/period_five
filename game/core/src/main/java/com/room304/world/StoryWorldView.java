@@ -424,7 +424,7 @@ public final class StoryWorldView implements Disposable {
         }
         if(interactionsEnabled && session.exploring()) drawInteractionMark(session, player, hintOffsetY);
         batch.end();hudViewport.apply();batch.setProjectionMatrix(hudViewport.getCamera().combined);batch.begin();
-        if("phone".equals(effect) && ("C-02-MAIN-E11".equals(line) || "C-02-MAIN-TXT12".equals(line) || "C-02-MAIN-TXT13".equals(line))) {
+        if("phone".equals(effect) && ("C-02-MAIN-E13".equals(line) || "C-02-MAIN-TXT14".equals(line) || "C-02-MAIN-TXT15".equals(line))) {
             Texture phone=textures.get(effectAsset);
             if(phone!=null) {
                 float scale=Math.min(180f/phone.getWidth(),245f/phone.getHeight());

@@ -167,7 +167,7 @@ public final class StorySession {
             case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"entry");
             case "B-01-GATE-E01" -> { move(RoomId.GUARD_ROOM,"farewell"); action(EXIT_B); }
             case "B-02-MAIN-E05" -> action(FINISH_B);
-            case "C-02-MAIN-E14" -> action(FINISH_C);
+            case "C-02-MAIN-E16" -> action(FINISH_C);
             default -> { }
         }
     }

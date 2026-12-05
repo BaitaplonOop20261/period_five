@@ -87,7 +87,7 @@ public final class StoryDesktopChecks {
         if("C1-04-HAUNT-E08".equals(id)){check(screen.world().pose("nga").equals("pose.seated"),"Haunt seated ghost binding");visualChecks.add("haunt");}
         if("C4-05-MAIN-D06".equals(id)){check(screen.world().recording(),"Recording icon persists through tape subtitles");check("inspection.player_playing".equals(screen.dialogueUI().inspectionAsset()),"Tape close-up plays during tape dialogue");visualChecks.add("record");}
         if("A-01-MAIN-E03".equals(id)){check(screen.world().pose("nga").equals("walk.down"),"Memory departure pose");visualChecks.add("memory");}
-        if("C-02-MAIN-E09".equals(id)&&!screen.world().staging(screen.session(),screen.player())){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
+        if("C-02-MAIN-E11".equals(id)&&!screen.world().staging(screen.session(),screen.player())){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
     }
     private static void drain(){
         for(int i=0;i<5000;i++){
@@ -109,11 +109,11 @@ public final class StoryDesktopChecks {
                 checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
                 continue;
             }
-            if ("C-02-MAIN-E05".equals(lineId) && visualChecks.add("c-door-shot")) {
+            if ("C-02-MAIN-E06".equals(lineId) && visualChecks.add("c-door-shot")) {
                 checkEndingCShot(lineId, List.of("linh", "trang"), "ending-c-door");
                 continue;
             }
-            if ("C-02-MAIN-E09".equals(lineId) && visualChecks.add("c-seated-shot")) {
+            if ("C-02-MAIN-E11".equals(lineId) && visualChecks.add("c-seated-shot")) {
                 checkEndingCShot(lineId, List.of("linh"), "ending-c-seated");
                 continue;
             }
@@ -130,7 +130,7 @@ public final class StoryDesktopChecks {
                 check(screen.epilogueA().active() && !screen.epilogueA().showingCaption(),"A closing card keeps the captioned photo above the dialogue box");
                 snapshot("ending-a-final");continue;
             }
-            if ("C-02-MAIN-TXT15".equals(lineId) && visualChecks.add("c-recorded")) {
+            if ("C-02-MAIN-TXT17".equals(lineId) && visualChecks.add("c-recorded")) {
                 check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded when the story sets it, before the end page");
                 continue;
             }

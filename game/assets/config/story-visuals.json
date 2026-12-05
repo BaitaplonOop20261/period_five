@@ -350,7 +350,7 @@
       "asset": "prop.papers"
     },
     {
-      "cue": "C-02-MAIN-E05",
+      "cue": "C-02-MAIN-E06",
       "room": "ROOM_304",
       "actors": [
         {
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "cue": "C-02-MAIN-E09",
+      "cue": "C-02-MAIN-E11",
       "room": "ROOM_304",
       "actors": [
         {
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "cue": "C-02-MAIN-E11",
+      "cue": "C-02-MAIN-E13",
       "room": "ROOM_304",
       "actors": [
         {

@@ -39,8 +39,8 @@ public final class MenuScreen extends ScreenAdapter {
         back=null;
         if(ending!=GameState.Ending.NONE) {
             String prefix=ending==GameState.Ending.A?"A-02-MAIN":ending==GameState.Ending.B?"B-02-MAIN":"C-02-MAIN";
-            String title=content.text(prefix+(ending==GameState.Ending.A?"-TXT10":ending==GameState.Ending.B?"-TXT07":"-TXT15"));
-            String body=content.text(prefix+(ending==GameState.Ending.A?"-TXT11":ending==GameState.Ending.B?"-TXT08":"-TXT16"));
+            String title=content.text(prefix+(ending==GameState.Ending.A?"-TXT10":ending==GameState.Ending.B?"-TXT07":"-TXT17"));
+            String body=content.text(prefix+(ending==GameState.Ending.A?"-TXT11":ending==GameState.Ending.B?"-TXT08":"-TXT18"));
             panel.show(title,body,List.of(new UiPanel.Option(content.text("UI-REPLAY"),this::replay),new UiPanel.Option(content.text("UI-MENU"),menu),new UiPanel.Option(content.text("UI-EXIT"),()->Gdx.app.exit())));
         } else if(!message.isBlank()) {
             back=()->home("");panel.show(content.text("UI-TITLE"),message,List.of(new UiPanel.Option(content.text("UI-BACK"),back)));
