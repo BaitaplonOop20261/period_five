@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.room304.assets.GameAssets;
 import com.room304.story.*;
 import com.room304.ui.ObjectiveHud;
+import com.badlogic.gdx.utils.Align;
 import com.room304.ui.UiFont;
 import java.util.*;
 import static com.room304.story.GameState.*;
@@ -23,6 +24,8 @@ import static com.room304.story.GameState.*;
 /** Asset-independent geometry and fallback presentation. TMX replaces geometry without replacing routing. */
 public final class StoryWorldView implements Disposable {
     public static final String OPEN_REGISTER_ART = "document.register_open";
+    /** Top-left source pixel in room_304.png where sprites/props/chair.png was cut (last desk, chair pulled out). */
+    private static final int CHAIR_PATCH_SOURCE_X = 392, CHAIR_PATCH_SOURCE_Y = 862;
     private static final float INTERACTION_MARK_HEIGHT = 18f;
     private static final float NGA_CAMERA_SECONDS = .45f;
     private static final float SHOT_MARGIN = 12f;
@@ -277,12 +280,17 @@ public final class StoryWorldView implements Disposable {
             else batch.draw(bg,0,0,scene.width,scene.height,region.x,region.y,region.width,region.height,false,false);
         }
         if (session.state().room() == RoomId.SECOND_FLOOR) {
+            // The shared hallway art says 301-304: repaint each plate face (inside its border) with 201-204.
+            float[] plates={63.75f,423.75f,1024.5f,1386.75f};float plateY=435.75f,plateWidth=43.5f,plateHeight=17.25f;
             batch.end(); shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(.30f,.27f,.21f,1);
-            for (int x : new int[]{59,389,979,1319}) shapes.rect(x,424,48,26);
-            shapes.end(); batch.begin(); font.setColor(Color.LIGHT_GRAY);
-            int number=201;
-            for (int x : new int[]{62,392,982,1322}) font.draw(batch,Integer.toString(number++),x,445);
+            shapes.setColor(.56f,.52f,.44f,1);
+            for (float x : plates) shapes.rect(x,plateY,plateWidth,plateHeight);
+            shapes.end(); batch.begin();
+            float scaleX=font.getData().scaleX,scaleY=font.getData().scaleY;
+            UiFont.scale(font,1);UiFont.scale(font,11/font.getCapHeight());font.setColor(.09f,.07f,.07f,1);
+            float textY=plateY+(plateHeight+font.getCapHeight())/2;
+            for (int i=0;i<plates.length;i++) font.draw(batch,Integer.toString(201+i),plates[i],textY,plateWidth,Align.center,false);
+            font.getData().setScale(scaleX,scaleY);
         }
         // Keep placeholders for missing items, without covering furniture painted into the map.
         if(renderer==null && bg!=null){
@@ -333,9 +341,13 @@ public final class StoryWorldView implements Disposable {
         if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
             var desk=scene.object("lastdesk");
             Texture chair=textures.get(chairAsset==null?"prop.chair":chairAsset);
-            if(chair!=null) {
-                float x=desk.x+(desk.width-chair.getWidth())/2f,y=desk.y+4;
-                depthDraws.add(new DepthDraw(y,()->batch.draw(chair,x,y)));
+            var region=scene.backgroundRegion;
+            if(chair!=null && region!=null) {
+                // The chair art is a patch of room_304.png (pulled-out chair); place it with the background's own mapping.
+                float unitX=scene.width/region.width,unitY=scene.height/region.height;
+                float x=(CHAIR_PATCH_SOURCE_X-region.x)*unitX,y=scene.height-(CHAIR_PATCH_SOURCE_Y+chair.getHeight()-region.y)*unitY;
+                float width=chair.getWidth()*unitX,height=chair.getHeight()*unitY;
+                depthDraws.add(new DepthDraw(desk.y+4,()->batch.draw(chair,x,y,width,height)));
             }
         }
         for(String actor:actors) {

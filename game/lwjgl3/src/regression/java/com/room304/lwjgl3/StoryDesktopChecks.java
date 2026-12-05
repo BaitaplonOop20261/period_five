@@ -243,7 +243,7 @@ public final class StoryDesktopChecks {
         interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();downstairs();interact("guard.door");interact("cabinet");
     }
     // Once the guard door is revealed, the hallway stairs lead to the second floor, whose stairway reaches the lobby.
-    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR)interact("second.down");}
+    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR){if(visualChecks.add("second-floor"))snapshot("second-floor");interact("second.down");}}
     private static void investigate() throws ReflectiveOperationException {
         decision();
         byte[] lockedCabinet = cabinetPixels();
