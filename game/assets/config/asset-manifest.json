@@ -121,6 +121,30 @@
       "required": false
     },
     {
+      "id": "sfx.button.press",
+      "path": "audio/sfx/sfx_button_press.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.page.turn",
+      "path": "audio/sfx/sfx_page_turn.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.writing",
+      "path": "audio/sfx/sfx_writing.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.gate.open",
+      "path": "audio/sfx/sfx_gate_open.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.chair",
       "path": "audio/sfx/sfx_chair.mp3",
       "type": "sound",
