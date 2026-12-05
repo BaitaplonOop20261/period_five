@@ -20,3 +20,16 @@ Không dùng nhạc, tiếng điểm danh, tiếng khóc, tiếng ghế kéo ho�
 `sfx/` dành cho các hiệu ứng đơn lẻ ở các cảnh sau. C0-01 chưa sử dụng thư mục này. Chỉ thêm asset và nối mã phát khi triển khai cảnh tương ứng; không tự phát tiếng click hoặc hiệu ứng kinh dị ở đoạn mở màn.
 
 Khi bổ sung asset từ bên ngoài, ghi nguồn, giấy phép và credit ở đây. Không cần sửa `game/assets/assets.txt` bằng tay: Gradle sinh lại danh sách khi build.
+
+## Added SFX
+
+These files were supplied from the user's local Downloads folder. The original
+download pages and licenses were not included; confirm permission and attribution
+before redistributing the game.
+
+| Asset | Supplied filename | License |
+| --- | --- | --- |
+| `sfx_school_bell_normal.mp3` | `tieng_chuong_truong_hoc_ngan-www_tiengdong_com.mp3` | Not provided |
+| `sfx_footsteps_distant.mp3` | `dragon-studio-footsteps-on-wood-397989.mp3` | Not provided |
+| `sfx_lock_double.mp3` | `tieng_khoa_cua-www_tiengdong_com.mp3` | Not provided |
+| `sfx_running.mp3` | `tieng_chay_cham-www_tiengdong_com.mp3` | Not provided |
