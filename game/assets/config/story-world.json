@@ -371,7 +371,7 @@
           "height": 28
         },
         {
-          "x": 480,
+          "x": 398,
           "y": 355,
           "width": 54,
           "height": 10
@@ -605,7 +605,7 @@
           "id": "crate",
           "type": "PROP",
           "label": "UI-CRATE",
-          "x": 480,
+          "x": 398,
           "y": 355,
           "width": 54,
           "height": 28,
