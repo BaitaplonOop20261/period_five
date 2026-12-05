@@ -286,7 +286,7 @@
           "id": "nga",
           "pose": "pose.seated",
           "anchor": "lastdesk",
-          "dy": 18,
+          "dy": 55,
           "alpha": 0.6
         }
       ]
@@ -299,7 +299,7 @@
           "id": "nga",
           "pose": "walk.down",
           "anchor": "lastdesk",
-          "dy": 18,
+          "dy": 55,
           "to": "door.hall",
           "seconds": 2,
           "alpha": 0.45
@@ -355,15 +355,23 @@
       "actors": [
         {
           "id": "trang",
-          "pose": "idle.up",
-          "anchor": "door.hall",
-          "dy": 30
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 22,
+          "toDy": 20,
+          "speed": 120,
+          "endPose": "idle.left",
+          "waitArrival": true
         },
         {
           "id": "linh",
-          "pose": "idle.down",
-          "anchor": "door.hall",
-          "dy": 80
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": -22,
+          "toDy": 20,
+          "speed": 120,
+          "endPose": "idle.right",
+          "waitArrival": true
         }
       ]
     },
@@ -373,9 +381,12 @@
       "actors": [
         {
           "id": "linh",
-          "pose": "pose.seated",
-          "anchor": "lastdesk",
-          "dy": 18
+          "pose": "walk.auto",
+          "to": "lastdesk",
+          "toDy": 55,
+          "speed": 120,
+          "endPose": "pose.seated",
+          "waitArrival": true
         }
       ]
     },

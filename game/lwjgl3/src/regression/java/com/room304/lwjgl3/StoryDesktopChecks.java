@@ -51,7 +51,19 @@ public final class StoryDesktopChecks {
     private static void frame(int...held){keys=new HashSet<>();for(int key:held)keys.add(key);screen.render(1f/60);frames++;observeVisuals();}
     private static void press(int key){frame(key);frame();}
     private static void tick(){screen.render(.25f);frames++;observeVisuals();}
+    private static final Set<String> walkingLines = new HashSet<>();
+    private record WalkSample(String line,String id,float x,float y,boolean standable) {}
+    private static final List<WalkSample> walkSamples = new ArrayList<>();
     private static void observeVisuals(){
+        if(screen.session().dialogue().isActive() && screen.world().staging(screen.session(),screen.player())) {
+            String walking=screen.session().dialogue().getLine().getId();
+            check(!screen.dialogueUI().isTextComplete(),"A line must stay hidden while actors walk: "+walking);
+            walkingLines.add(walking);
+            if("C-02-MAIN".equals(screen.session().block()))for(String id:List.of("linh","trang")){
+                var q=screen.world().actorPosition(id,screen.session(),screen.player());
+                walkSamples.add(new WalkSample(walking,id,q.x,q.y,screen.world().canStand(q.x,q.y)));
+            }
+        }
         if(screen.session().registerTiltActive()) reachedRegisterTilt=true;
         if(!screen.session().dialogue().isActive()) {
             if(screen.session().exploring() && "GUARD_ROOM".equals(screen.world().scene().id)
@@ -75,7 +87,7 @@ public final class StoryDesktopChecks {
         if("C1-04-HAUNT-E08".equals(id)){check(screen.world().pose("nga").equals("pose.seated"),"Haunt seated ghost binding");visualChecks.add("haunt");}
         if("C4-05-MAIN-D06".equals(id)){check(screen.world().recording(),"Recording icon persists through tape subtitles");check("inspection.player_playing".equals(screen.dialogueUI().inspectionAsset()),"Tape close-up plays during tape dialogue");visualChecks.add("record");}
         if("A-01-MAIN-E03".equals(id)){check(screen.world().pose("nga").equals("walk.down"),"Memory departure pose");visualChecks.add("memory");}
-        if("C-02-MAIN-E09".equals(id)){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
+        if("C-02-MAIN-E09".equals(id)&&!screen.world().staging(screen.session(),screen.player())){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
     }
     private static void drain(){
         for(int i=0;i<5000;i++){
@@ -95,6 +107,14 @@ public final class StoryDesktopChecks {
             }
             if ("C6-01-GATHER-E10".equals(lineId) && visualChecks.add("final-camera")) {
                 checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
+                continue;
+            }
+            if ("C-02-MAIN-E05".equals(lineId) && visualChecks.add("c-door-shot")) {
+                checkEndingCShot(lineId, List.of("linh", "trang"), "ending-c-door");
+                continue;
+            }
+            if ("C-02-MAIN-E09".equals(lineId) && visualChecks.add("c-seated-shot")) {
+                checkEndingCShot(lineId, List.of("linh"), "ending-c-seated");
                 continue;
             }
             if ("B-02-MAIN-D02".equals(lineId) && visualChecks.add("b-farewell")) {
@@ -185,6 +205,33 @@ public final class StoryDesktopChecks {
         for(int i=0;i<frames;i++) frame(key);
         frame();
     }
+    // Ending C stages Linh at the 304 door and at the last desk; the camera must lift both above the dialogue frame.
+    private static void checkEndingCShot(String line, List<String> staged, String name) {
+        var view = screen.world();
+        var session = screen.session();
+        check(walkingLines.contains(line), "Ending C actors walk to their marks before the line shows: " + line);
+        int walked = 0;
+        while (view.staging(session, screen.player()) && walked++ < 900) frame();
+        check(!view.staging(session, screen.player()), "Ending C walk never arrived: " + line);
+        // Every walked frame stays on free floor, except the last step from the aisle into a seat.
+        for (WalkSample sample : walkSamples) {
+            if (!sample.line().equals(line)) continue;
+            var arrived = view.actorPosition(sample.id(), session, screen.player());
+            check(sample.standable() || Vector2.dst(sample.x(), sample.y(), arrived.x, arrived.y) <= 48,
+                sample.id() + " walked through furniture at " + sample.x() + "," + sample.y() + ": " + line);
+        }
+        for (int i = 0; i < 40; i++) frame();
+        check(session.dialogue().getLine().getId().equals(line), "Ending C shot must wait for Enter: " + line);
+        check(view.focusCameraActive(), "Camera frames the ending C beat: " + line);
+        var shot = new Rectangle();
+        view.cameraBounds(shot);
+        float dialogueTop = shot.y + shot.height * screen.dialogueUI().worldClearance();
+        for (String id : staged) {
+            var actor = view.actorPosition(id, session, screen.player());
+            check(actor.y > dialogueTop && shot.contains(actor.x, actor.y), id + " must stand above the dialogue frame: " + line);
+        }
+        snapshot(name);
+    }
     private static void checkNgaCamera(String reveal, String nextLine, boolean finale) {
         var view = screen.world();
         var session = screen.session();
@@ -203,7 +250,7 @@ public final class StoryDesktopChecks {
         for (int i = 0; i < 100; i++) frame(Input.Keys.D);
         view.cameraBounds(focus);
         check(session.dialogue().getLine().getId().equals(reveal), "Nga reveal must wait for Enter: " + reveal);
-        check(view.ngaCameraActive() && Math.abs(focus.y - initial.y) > 16, "Camera must pan toward Nga: " + reveal);
+        check(view.focusCameraActive() && Math.abs(focus.y - initial.y) > 16, "Camera must pan toward Nga: " + reveal);
         check(player.getX() == x && player.getY() == y, "Movement locked during Nga reveal: " + reveal);
         check(screen.dialogueUI().inspectionAsset() == null, "The desk close-up must clear for Nga: " + reveal);
         var nga = view.actorPosition("nga", session, player);
@@ -226,10 +273,10 @@ public final class StoryDesktopChecks {
         check(session.dialogue().getLine().getId().equals(nextLine), "Enter advances Nga reveal: " + reveal);
         if (finale) {
             for (int i = 0; i < 75; i++) frame(Input.Keys.D);
-            check(view.ngaCameraActive() && screen.dialogueUI().isTextComplete(), "Dialogue continues in the focused shot");
+            check(view.focusCameraActive() && screen.dialogueUI().isTextComplete(), "Dialogue continues in the focused shot");
             press(Input.Keys.ENTER);
         }
-        check(view.ngaCameraActive(), "Camera starts a gradual return: " + reveal);
+        check(view.focusCameraActive(), "Camera starts a gradual return: " + reveal);
         for (int i = 0; i < 35; i++) frame(Input.Keys.D);
         view.cameraBounds(focus);
         float aspect = (float)Gdx.graphics.getWidth() / Gdx.graphics.getHeight();
@@ -237,7 +284,7 @@ public final class StoryDesktopChecks {
         float normalHeight = normalWidth / aspect;
         float normalX = Math.clamp(x + player.getBounds().width / 2 - normalWidth / 2, 0, view.scene().width - normalWidth);
         float normalY = Math.clamp(y + player.getSpriteHeight() / 2 - normalHeight / 2, 0, view.scene().height - normalHeight);
-        check(!view.ngaCameraActive() && Math.abs(focus.x-normalX)<.01f && Math.abs(focus.y-normalY)<.01f
+        check(!view.focusCameraActive() && Math.abs(focus.x-normalX)<.01f && Math.abs(focus.y-normalY)<.01f
                 && Math.abs(focus.width-normalWidth)<.01f && Math.abs(focus.height-normalHeight)<.01f,
             "Camera returns to Linh: " + reveal);
         check(player.getX() == x && player.getY() == y, "Movement locked while camera returns: " + reveal);

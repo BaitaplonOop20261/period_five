@@ -9,7 +9,14 @@ import java.util.*;
 
 /** Presentation bindings only. No conditions, actions, ownership or save state. */
 public final class StoryVisuals {
-    public record Actor(String id,String pose,String anchor,float dx,float dy,float alpha,String to,float seconds,boolean hidden) {}
+    /** A staged actor. With {@code to} and no {@code anchor} the walk starts where the actor currently stands;
+     *  {@code toDx/toDy} offset the destination and {@code endPose} replaces {@code pose} on arrival.
+     *  {@code waitArrival} holds the line's text until the walk ends. {@code speed} (world units/s) derives the
+     *  duration from the actual distance instead of {@code seconds}; pose {@code walk.auto} faces the walk direction. */
+    public record Actor(String id,String pose,String anchor,float dx,float dy,float alpha,String to,float toDx,float toDy,String endPose,boolean waitArrival,float speed,float seconds,boolean hidden) {
+        public boolean walks() { return to != null; }
+    }
+    private static final String POSE_PATTERN="(idle|walk)\\.(down|up|left|right)|pose\\.[a-z0-9_-]+";
     public record Cue(List<Actor> actors,String effect,String asset,boolean clear) {}
     private final Map<String,Cue> cues=new HashMap<>();
     private final Map<String,String> blockImages=new HashMap<>();
@@ -35,11 +42,15 @@ public final class StoryVisuals {
                 List<Actor> actors=new ArrayList<>();Set<String> ids=new HashSet<>();
                 for(JsonValue a:v.get("actors")){
                     String id=a.getString("id"),pose=a.getString("pose","idle.down"),anchor=a.getString("anchor",null),to=a.getString("to",null);
-                    if(!ids.add(id)||(!id.equals("linh")&&!world.npcIds().contains(id))||!pose.matches("(idle|walk)\\.(down|up|left|right)|pose\\.[a-z0-9_-]+"))throw new IllegalArgumentException("Invalid visual actor "+cue+"/"+id);
+                    if(!ids.add(id)||(!id.equals("linh")&&!world.npcIds().contains(id))||!(pose.matches(POSE_PATTERN)||(to!=null&&pose.equals("walk.auto"))))throw new IllegalArgumentException("Invalid visual actor "+cue+"/"+id);
                     if(anchor!=null)validateAnchor(scene,anchor);if(to!=null)validateAnchor(scene,to);
                     float dx=a.getFloat("dx",0),dy=a.getFloat("dy",0),alpha=a.getFloat("alpha",1),seconds=a.getFloat("seconds",0);
-                    if(!Float.isFinite(dx)||!Float.isFinite(dy)||!Float.isFinite(alpha)||alpha<0||alpha>1||!Float.isFinite(seconds)||seconds<0||(to!=null&&seconds<=0))throw new IllegalArgumentException("Invalid visual geometry "+cue+"/"+id);
-                    actors.add(new Actor(id,pose,anchor,dx,dy,alpha,to,seconds,a.getBoolean("hidden",false)));
+                    float toDx=a.getFloat("toDx",0),toDy=a.getFloat("toDy",0);String endPose=a.getString("endPose",null);
+                    boolean waitArrival=a.getBoolean("waitArrival",false);float speed=a.getFloat("speed",0);
+                    if((to==null&&(toDx!=0||toDy!=0||endPose!=null||waitArrival||speed!=0))||!Float.isFinite(toDx)||!Float.isFinite(toDy)
+                        ||!Float.isFinite(speed)||speed<0||(endPose!=null&&!endPose.matches(POSE_PATTERN)))throw new IllegalArgumentException("Invalid visual walk "+cue+"/"+id);
+                    if(!Float.isFinite(dx)||!Float.isFinite(dy)||!Float.isFinite(alpha)||alpha<0||alpha>1||!Float.isFinite(seconds)||seconds<0||(to!=null&&seconds<=0&&speed<=0))throw new IllegalArgumentException("Invalid visual geometry "+cue+"/"+id);
+                    actors.add(new Actor(id,pose,anchor,dx,dy,alpha,to,toDx,toDy,endPose,waitArrival,speed,seconds,a.getBoolean("hidden",false)));
                 }
                 if(result.cues.putIfAbsent(cue,new Cue(List.copyOf(actors),effect,asset,v.getBoolean("clear",false)))!=null)throw new IllegalArgumentException("Duplicate visual cue "+cue);
             }

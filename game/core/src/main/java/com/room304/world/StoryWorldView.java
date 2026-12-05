@@ -29,7 +29,7 @@ public final class StoryWorldView implements Disposable {
     /** chair.png was cut from the 1448x1086 room art; room_304.png is now 640x480. */
     private static final float CHAIR_PATCH_TEXELS_PER_MAP_PIXEL = 1448f/640f;
     private static final float INTERACTION_MARK_HEIGHT = 18f;
-    private static final float NGA_CAMERA_SECONDS = .45f;
+    private static final float FOCUS_CAMERA_SECONDS = .45f;
     private static final float SHOT_MARGIN = 12f;
     private static final float SILENT_SHOT_CLEARANCE = .1f;
     // A-02 hand-off: key and papers travel between hands, then settle and fade (seconds / world pixels).
@@ -53,7 +53,7 @@ public final class StoryWorldView implements Disposable {
     private final Rectangle shotBounds = new Rectangle();
     private final Rectangle actorBounds = new Rectangle();
     private final float dialogueClearance;
-    private float ngaFocus, shotX, shotY, shotZoom, shotClearance;
+    private float focus, shotX, shotY, shotZoom, shotClearance;
     private Animation<TextureRegion> interactionMarkAnimation;
     private final Map<String,Animation<TextureRegion>> animations=new HashMap<>();
     private final Map<String,Texture> textures=new HashMap<>();
@@ -66,6 +66,10 @@ public final class StoryWorldView implements Disposable {
     private final StoryVisuals visuals;
     private final Map<String,StoryVisuals.Actor> poses=new HashMap<>();
     private final Map<String,Float> poseTimes=new HashMap<>();
+    private final Map<String,SceneCatalog.Point> poseStarts=new HashMap<>();
+    private final Map<String,Float> poseDurations=new HashMap<>();
+    private final Map<String,String> poseFacings=new HashMap<>();
+    private final Map<String,List<Vector2>> posePaths=new HashMap<>();
     private String visualBlock,lastVisualLine,effect,effectAsset,recordAsset,chairAsset;
     private boolean recording,chairShift;
     public StoryWorldView(GameAssets assets,SceneCatalog catalog,StoryContent content,BitmapFont font,float dialogueClearance) {
@@ -85,8 +89,25 @@ public final class StoryWorldView implements Disposable {
     public boolean recording(){return recording;}
     /** Current cue effect (camera, memory, handoff, ...) or null; presentation state for checks. */
     public String effect(){return effect;}
-    public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":a.pose();}
-    public boolean ngaCameraActive() { return ngaFocus > 0; }
+    public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":currentPose(id,a);}
+    private String currentPose(String id,StoryVisuals.Actor a){
+        if(a.endPose()!=null&&walkProgress(id,a)>=1)return a.endPose();
+        if(!a.pose().equals("walk.auto"))return a.pose();
+        List<Vector2> path=posePaths.get(id);
+        if(path==null)return poseFacings.getOrDefault(id,"walk.down");
+        Vector2 dir=new Vector2();StagePath.at(path,walkProgress(id,a)*StagePath.length(path),dir);return facing(dir);
+    }
+    private float walkProgress(String id,StoryVisuals.Actor a){
+        if(!a.walks())return 1;float duration=poseDurations.getOrDefault(id,a.seconds());
+        return duration<=0?1:Math.min(1,(time-poseTimes.get(id))/duration);
+    }
+    /** True while a staged actor of the current line is still walking; the line waits until everyone arrives. */
+    public boolean staging(StorySession session,Player player){
+        updateVisuals(session,player);
+        for(var e:poses.entrySet())if(e.getValue().waitArrival()&&walkProgress(e.getKey(),e.getValue())<1)return true;
+        return false;
+    }
+    public boolean focusCameraActive() { return focus > 0; }
     public void cameraBounds(Rectangle result) { camera.visibleBounds(result); }
     public void enter(RoomId id) {
         SceneCatalog.Scene candidate=catalog.scene(id);TiledMap nextMap=null;OrthogonalTiledMapRenderer nextRenderer=null;
@@ -115,7 +136,7 @@ public final class StoryWorldView implements Disposable {
         if(renderer!=null) renderer.dispose();if(nextMap!=null)mapCache.put(id,nextMap);
         scene=candidate;catalog.useGeometry(candidate);map=nextMap;renderer=nextRenderer;
         walls=scene.collisions.stream().map(b->new Wall(b.x,b.y,b.width,b.height)).toList();
-        ngaFocus=0;camera.zoom=1;
+        focus=0;camera.zoom=1;
         viewport.setWorldSize(scene.width,scene.height);camera.position.set(scene.width/2,scene.height/2,0);camera.update();
     }
     private SceneCatalog.Scene importGeometry(SceneCatalog.Scene original,TiledMap map) {
@@ -161,10 +182,11 @@ public final class StoryWorldView implements Disposable {
     private boolean canStand(SceneCatalog.Scene s,float x,float y) {return catalog.canStand(s,x,y);}
     public boolean canStand(float x,float y) {return canStand(scene,x,y);}
     public void update(float delta,StorySession session,Player player) {
-        time+=delta;updateVisuals(session);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
+        time+=delta;updateVisuals(session,player);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
         boolean reveal = session.ngaRevealActive() && poses.containsKey("nga");
-        if (reveal) frameNga(session, player);
-        ngaFocus = MathUtils.clamp(ngaFocus + (reveal ? delta : -delta) / NGA_CAMERA_SECONDS, 0f, 1f);
+        boolean shot = reveal || endingCShot(session);
+        if (shot) frameShot(session, player, reveal);
+        focus = MathUtils.clamp(focus + (shot ? delta : -delta) / FOCUS_CAMERA_SECONDS, 0f, 1f);
         for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
         for(String id:session.visibleNpcs()) if(!id.equals("nga") && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
             SceneCatalog.Point p=catalog.npcPosition(session.state(),id);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
@@ -183,12 +205,26 @@ public final class StoryWorldView implements Disposable {
         for(String id:session.visibleNpcs()) if(!id.equals("nga")) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}
         return result;
     }
-    private void frameNga(StorySession session, Player player) {
-        spriteBounds("nga", session, player, ngaBounds);
+    // Ending C stages Linh at the 304 door and then at the last desk, both under the dialogue frame.
+    private boolean endingCShot(StorySession session) {
+        return session.state().room() == RoomId.ROOM_304 && "C-02-MAIN".equals(session.block()) && session.dialogue().isActive();
+    }
+
+    private void frameShot(StorySession session, Player player, boolean includeNga) {
         spriteBounds("linh", session, player, shotBounds);
-        shotBounds.merge(ngaBounds);
+        if (includeNga) {
+            spriteBounds("nga", session, player, ngaBounds);
+            shotBounds.merge(ngaBounds);
+        }
         for (String id : session.visibleNpcs()) {
             if (!id.equals("nga")) {
+                spriteBounds(id, session, player, actorBounds);
+                shotBounds.merge(actorBounds);
+            }
+        }
+        for (var entry : poses.entrySet()) {
+            String id = entry.getKey();
+            if (!id.equals("linh") && !id.equals("nga") && !entry.getValue().hidden()) {
                 spriteBounds(id, session, player, actorBounds);
                 shotBounds.merge(actorBounds);
             }
@@ -201,7 +237,8 @@ public final class StoryWorldView implements Disposable {
             (shotBounds.height + 2 * SHOT_MARGIN) / (viewHeight * (1f - shotClearance))));
         float halfWidth = viewWidth * shotZoom / 2f;
         float height = viewHeight * shotZoom;
-        float preferredX = (ngaBounds.x + ngaBounds.width / 2 + shotBounds.x + shotBounds.width / 2) / 2;
+        float groupCenter = shotBounds.x + shotBounds.width / 2;
+        float preferredX = includeNga ? (ngaBounds.x + ngaBounds.width / 2 + groupCenter) / 2 : groupCenter;
         float groupX = MathUtils.clamp(preferredX,
             shotBounds.x + shotBounds.width + SHOT_MARGIN - halfWidth, shotBounds.x - SHOT_MARGIN + halfWidth);
         shotX = halfWidth * 2 >= scene.width ? scene.width / 2 : MathUtils.clamp(groupX, halfWidth, scene.width - halfWidth);
@@ -249,8 +286,8 @@ public final class StoryWorldView implements Disposable {
             camera.position.set(scene.width / 2f, scene.height - viewHeight / 2f, 0);
             camera.update();
         }
-        if (ngaCameraActive()) {
-            float blend = Interpolation.smooth.apply(ngaFocus);
+        if (focusCameraActive()) {
+            float blend = Interpolation.smooth.apply(focus);
             camera.zoom = MathUtils.lerp(1f, shotZoom, blend);
             camera.position.x = MathUtils.lerp(camera.position.x, shotX, blend);
             camera.position.y = MathUtils.lerp(camera.position.y, shotY, blend);
@@ -401,7 +438,7 @@ public final class StoryWorldView implements Disposable {
             UiFont.scale(font, .72f);
             font.draw(batch, "Enter · Tiếp tục", 478, 28);
         }
-        if(session.exploring() && !ngaCameraActive()) {
+        if(session.exploring() && !focusCameraActive()) {
             if (interactionsEnabled) {
                 objectiveHud.draw(batch, font, hudViewport.getWorldHeight(), scene.name, session.objective());
             }
@@ -441,13 +478,28 @@ public final class StoryWorldView implements Disposable {
         float y=MathUtils.clamp(bottom + hintOffsetY,visibleBounds.y+4,visibleBounds.y+visibleBounds.height-height-4);
         batch.setColor(Color.WHITE);batch.draw(frame,x,y,width,height);
     }
-    private void updateVisuals(StorySession session){
-        if(!Objects.equals(visualBlock,session.block())){poses.clear();poseTimes.clear();recording=false;effect=effectAsset=recordAsset=null;lastVisualLine=null;visualBlock=session.block();}
+    private void updateVisuals(StorySession session,Player player){
+        if(!Objects.equals(visualBlock,session.block())){poses.clear();poseTimes.clear();poseStarts.clear();poseDurations.clear();poseFacings.clear();posePaths.clear();recording=false;effect=effectAsset=recordAsset=null;lastVisualLine=null;visualBlock=session.block();}
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
         if(Objects.equals(line,lastVisualLine))return;lastVisualLine=line;
         StoryVisuals.Cue cue=visuals.cue(line);if(cue==null)return;
-        if(cue.clear()){poses.clear();poseTimes.clear();recording=false;effect=effectAsset=null;}
-        for(StoryVisuals.Actor actor:cue.actors()){poses.put(actor.id(),actor);poseTimes.put(actor.id(),time);}
+        if(cue.clear()){poses.clear();poseTimes.clear();poseStarts.clear();poseDurations.clear();poseFacings.clear();posePaths.clear();recording=false;effect=effectAsset=null;}
+        Set<String> walkers=new HashSet<>();for(StoryVisuals.Actor actor:cue.actors())if(actor.walks())walkers.add(actor.id());
+        for(StoryVisuals.Actor actor:cue.actors()){
+            // A walk without an anchor continues from wherever the actor is shown now, so the beat never teleports.
+            String id=actor.id();SceneCatalog.Point shown=actorPosition(id,session,player);
+            poseDurations.remove(id);poseFacings.remove(id);posePaths.remove(id);
+            if(actor.walks()&&actor.anchor()==null)poseStarts.put(id,shown);else poseStarts.remove(id);
+            poses.put(id,actor);poseTimes.put(id,time);
+            if(actor.walks()){
+                SceneCatalog.Point start=walkStart(id,actor,shown),end=walkEnd(id,actor);
+                if(actor.speed()>0){
+                    // Paced walks route around furniture and the people standing still in the scene.
+                    List<Vector2> path=StagePath.plan(standable(id,walkers,session,player),scene.width,scene.height,new Vector2(start.x,start.y),new Vector2(end.x,end.y));
+                    posePaths.put(id,path);poseDurations.put(id,StagePath.length(path)/actor.speed());
+                } else poseFacings.put(id,facing(new Vector2(end.x-start.x,end.y-start.y)));
+            }
+        }
         if(cue.effect()!=null){effect=cue.effect();effectAsset=cue.asset();effectTime=time;if(effect.equals("record")){recording=true;recordAsset=cue.asset();}if(effect.equals("chair")){chairShift=true;chairAsset=cue.asset();}}
         // Borrow optional art during update, never allocate textures in draw.
         if(cue.asset()!=null)texture(cue.asset());
@@ -492,6 +544,29 @@ public final class StoryWorldView implements Disposable {
     public static String inspectionAsset(SceneCatalog.ObjectDef object,GameState state,String line) {
         return object.inspectionVariants.getOrDefault(propState(object.id,state,line),object.inspection);
     }
+    private static String facing(Vector2 d){return Math.abs(d.x)>Math.abs(d.y)?(d.x<0?"walk.left":"walk.right"):(d.y<0?"walk.down":"walk.up");}
+    private StagePath.Standable standable(String id,Set<String> walkers,StorySession session,Player player){
+        float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth,fh=id.equals("linh")?catalog.player().footHeight:catalog.npc(id).footHeight;
+        List<Rectangle> people=new ArrayList<>();
+        for(String other:session.visibleNpcs())if(!other.equals(id)&&!other.equals("nga")&&!walkers.contains(other)){
+            SceneCatalog.Point q=actorPosition(other,session,player);people.add(new Rectangle(q.x,q.y,catalog.npc(other).footWidth,catalog.npc(other).footHeight));
+        }
+        SceneCatalog.Scene room=scene;Rectangle feet=new Rectangle();
+        // Plan with feet 2 units wider on every side so sampled segments never clip a desk corner.
+        float m=2;
+        return (x,y)->{if(!catalog.canStand(room,x-m,y-m,fw+2*m,fh+2*m))return false;feet.set(x-m,y-m,fw+2*m,fh+2*m);for(Rectangle r:people)if(r.overlaps(feet))return false;return true;};
+    }
+    /** Where a pose begins: the captured on-screen position, else its anchor (or the base position) plus dx/dy. */
+    private SceneCatalog.Point walkStart(String id,StoryVisuals.Actor a,SceneCatalog.Point base){
+        SceneCatalog.Point from=poseStarts.get(id),p=new SceneCatalog.Point();
+        if(from!=null){p.x=from.x;p.y=from.y;return p;}
+        float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
+        SceneCatalog.Point start=a.anchor()!=null?anchor(a.anchor(),fw):base;p.x=start.x+a.dx();p.y=start.y+a.dy();return p;
+    }
+    private SceneCatalog.Point walkEnd(String id,StoryVisuals.Actor a){
+        float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
+        SceneCatalog.Point end=anchor(a.to(),fw),p=new SceneCatalog.Point();p.x=end.x+a.toDx();p.y=end.y+a.toDy();return p;
+    }
     private SceneCatalog.Point anchor(String id,float footWidth){
         if(id.startsWith("npc:"))return scene.npcSlots.get(id.substring(4));
         SceneCatalog.ObjectDef o=scene.object(id);SceneCatalog.Point p=new SceneCatalog.Point();p.x=o.x+(o.width-footWidth)/2;p.y=o.y-12;return p;
@@ -499,8 +574,10 @@ public final class StoryWorldView implements Disposable {
     public SceneCatalog.Point actorPosition(String id,StorySession session,Player player){
         SceneCatalog.Point p=new SceneCatalog.Point();if(id.equals("linh")){p.x=player.getX();p.y=player.getY();}else{SceneCatalog.Point slot=catalog.npcPosition(session.state(),id);p.x=slot.x;p.y=slot.y;}
         StoryVisuals.Actor a=poses.get(id);if(a==null)return p;float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
-        if(a.anchor()!=null){SceneCatalog.Point start=anchor(a.anchor(),fw);p.x=start.x;p.y=start.y;}p.x+=a.dx();p.y+=a.dy();
-        if(a.to()!=null){SceneCatalog.Point end=anchor(a.to(),fw);float t=Math.min(1,(time-poseTimes.get(id))/a.seconds());p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
+        p=walkStart(id,a,p);
+        List<Vector2> path=posePaths.get(id);
+        if(path!=null){Vector2 q=StagePath.at(path,walkProgress(id,a)*StagePath.length(path),new Vector2());p.x=q.x;p.y=q.y;}
+        else if(a.walks()){SceneCatalog.Point end=walkEnd(id,a);float t=walkProgress(id,a);p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
         return p;
     }
     private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("SECOND_FLOOR") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
@@ -508,7 +585,7 @@ public final class StoryWorldView implements Disposable {
         boolean bookPose=id.equals("linh")&&!poses.containsKey(id)&&!player.isMoving()&&session.state().book()==BookLocation.CARRIED&&animations.containsKey("linh/pose.book");
         if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}
         SceneCatalog.Point p=actorPosition(id,session,player);StoryVisuals.Actor a=poses.get(id);
-        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():"idle."+npcFacing(id,session,player)):a.pose();
+        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():"idle."+npcFacing(id,session,player)):currentPose(id,a);
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
         width*=actorScale(); height*=actorScale();
         float alpha=a==null?(id.equals("nga")?.5f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);

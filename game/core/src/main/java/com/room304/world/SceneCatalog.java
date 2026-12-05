@@ -116,7 +116,7 @@ public final class SceneCatalog {
         return canStand(s,x,y,data.player.footWidth,data.player.footHeight);
     }
     private boolean npcCanStand(Scene s,String id,float x,float y){CharacterDef n=npc(id);return canStand(s,x,y,n.footWidth,n.footHeight);}
-    private boolean canStand(Scene s,float x,float y,float width,float height){
+    public boolean canStand(Scene s,float x,float y,float width,float height){
         if (!Float.isFinite(x) || !Float.isFinite(y)||!positive(width)||!positive(height)) return false;
         Rectangle feet = new Rectangle(x,y,width,height);
         return x >= 8 && y >= 8 && x+feet.width <= s.width-8 && y+feet.height <= s.height-8 && s.collisions.stream().noneMatch(b -> b.bounds().overlaps(feet));

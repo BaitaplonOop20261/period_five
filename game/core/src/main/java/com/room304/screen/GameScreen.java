@@ -132,7 +132,7 @@ public final class GameScreen extends ScreenAdapter {
         if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
         if(!paused && fadeRemaining==0 && !skipped) update(delta);
         sound.update(session,paused,delta,walkDistance);
-        world.render(session,player,!paused && fadeRemaining==0 && !world.ngaCameraActive());
+        world.render(session,player,!paused && fadeRemaining==0 && !world.focusCameraActive());
         if ("DESCENT-SECOND".equals(session.block())) {
             fadeViewport.apply();
             fade.setProjectionMatrix(fadeViewport.getCamera().combined);
@@ -156,7 +156,7 @@ public final class GameScreen extends ScreenAdapter {
         } else if (session.registerTiltActive()) {
             registerView.draw(paused ? 0 : delta, session.registerTilt(), session.registerInkVisibility(),
                 session.canPhotographRegister());
-        } else {
+        } else if (!world.staging(session,player)) {
             dialogueUI.draw();
         }
         if(paused) {
@@ -205,12 +205,15 @@ public final class GameScreen extends ScreenAdapter {
             sync();
             return;
         }
-        boolean exploration=session.exploring() && !world.ngaCameraActive();long revision=session.dialogue().getRevision();
-        session.update(delta);sync();dialogueUI.update(delta);
+        boolean exploration=session.exploring() && !world.focusCameraActive();long revision=session.dialogue().getRevision();
+        session.update(delta);sync();
+        // Staged actors walk to their marks first; the line is shown and accepts Enter only after they arrive.
+        boolean staging=world.staging(session,player);
+        if(staging)dialogueUI.getHud().consumeContinueRequest();else dialogueUI.update(delta);
         boolean automaticChanged=revision!=session.dialogue().getRevision();
         if(!automaticChanged) {
-            if(input.pressed(Input.Keys.N) && !world.ngaCameraActive()){session.toggleNotes();input.modeChanged();}
-            else if(session.dialogue().isActive()) {
+            if(input.pressed(Input.Keys.N) && !world.focusCameraActive()){session.toggleNotes();input.modeChanged();}
+            else if(session.dialogue().isActive() && !staging) {
                 dialogueUI.moveChoice(input.choiceDirection());String choice=dialogueUI.consumeChoiceRequest();
                 boolean confirm=input.pressed(Input.Keys.ENTER)||dialogueUI.getHud().consumeContinueRequest();
                 if(choice==null && confirm && dialogueUI.isChoosing()) choice=dialogueUI.selectedChoiceId();

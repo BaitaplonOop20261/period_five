@@ -830,26 +830,6 @@
           }
         },
         {
-          "id": "board",
-          "type": "PROP",
-          "label": "UI-BOARD",
-          "x": 369,
-          "y": 285,
-          "width": 24,
-          "height": 32,
-          "range": 44,
-          "name": "Bảng tin",
-          "inspection": "inspection.board",
-          "inBackground": false,
-          "interactionArea": {
-            "x": 364,
-            "y": 232,
-            "width": 30,
-            "height": 16
-          },
-          "asset": "prop.board"
-        },
-        {
           "id": "chalk.left",
           "type": "PROP",
           "name": "Vệt phấn",
@@ -1317,6 +1297,26 @@
           "inspection": "inspection.gate_closed",
           "inspectionVariants": {
             "open": "inspection.gate_open"
+          }
+        }
+     ,
+        {
+          "id": "board",
+          "type": "PROP",
+          "label": "UI-BOARD",
+          "x": 1145,
+          "y": 315,
+          "width": 68,
+          "height": 74,
+          "range": 44,
+          "name": "Bảng tin",
+          "inspection": "inspection.board",
+          "inBackground": true,
+          "interactionArea": {
+            "x": 1148,
+            "y": 222,
+            "width": 62,
+            "height": 16
           }
         }
       ],

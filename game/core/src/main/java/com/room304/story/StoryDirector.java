@@ -116,7 +116,7 @@ public final class StoryDirector {
             case READ_RECORDS -> state.reached(Event.INVESTIGATION_STARTED) && !state.knows(Clue.EVACUATION_AND_REPORT)
                 && state.room == RoomId.GUARD_ROOM;
             case FAMILY_PHOTO -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
-            case READ_NEWSLETTER -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.HALLWAY;
+            case READ_NEWSLETTER -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.GROUND_FLOOR;
             case TAKE_TAPE -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
             case CHECK_POWER -> state.has(Item.CASSETTE) && state.room == RoomId.ROOM_304;
             case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && !state.has(Item.BATTERY_PACK)
