@@ -20,7 +20,7 @@ public final class StoryRuntimeChecks {
         checkRegisterTilt(true);
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
         checkRetreatDuringInvestigation();
-        StorySession a=ready(false);a.interact("desk");drain(a);choice(a,"C6-01-CHOICE03");drain(a);assert a.ended() && a.state().ending()==Ending.A;
+        StorySession a=ready(false);a.interact("desk");drain(a);finishA(a);
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
@@ -348,7 +348,9 @@ public final class StoryRuntimeChecks {
     static void traceWall(StorySession s) {
         s.interact("rail.trace");drain(s);choice(s,"TRACE-DOWN");
         assert !s.state().reached(Event.GUARD_DOOR_REVEALED);
-        choice(s,"TRACE-UP");choice(s,"TRACE-ACROSS");choice(s,"TRACE-DOWN");
+        choice(s,"TRACE-UP");choice(s,"TRACE-ACROSS");choice(s,"TRACE-DOWN");drain(s);
+        assert s.state().reached(Event.GUARD_DOOR_REVEALED) && !s.available(world.scene(RoomId.HALLWAY).object("rail.trace"))
+            : "Solved rail trace must stop offering an interaction";
     }
     public static void drain(StorySession s) {
         for(int i=0;i<3000 && s.dialogue().isActive();i++) {
@@ -364,6 +366,23 @@ public final class StoryRuntimeChecks {
         if(s.dialogue().isActive() && s.dialogue().getLine().getChoices().isEmpty()) throw new AssertionError("Sequence stuck " + s.block());
     }
     public static void choice(StorySession s,String id) { s.choose(id);drain(s); }
+    /** A-02 plays in the guard room with the whole group beside Linh, then the photo beats close the run. */
+    static void finishA(StorySession s) {
+        s.choose("C6-01-CHOICE03");
+        for(int i=0;i<200 && s.dialogue().isActive() && !"A-02-MAIN".equals(s.block());i++){visited.add(s.block());s.update(5);if(!"A-02-MAIN".equals(s.block()))s.advance();}
+        assert "A-02-MAIN".equals(s.block()) && "A-02-MAIN-D01".equals(s.dialogue().getLine().getId()) : s.block();
+        assert s.state().room()==RoomId.GUARD_ROOM && s.state().npcStage()==NpcStage.EXIT_A : s.state().room()+" "+s.state().npcStage();
+        assert s.visibleNpcs().containsAll(List.of("trang","duc","nam","hung")) && !s.present("nga") : s.visibleNpcs();
+        assert !s.canSave() && s.state().ending()==Ending.NONE && "OBJ-18".equals(s.objectiveId());
+        var lines=content.dialogue("A-02-MAIN");List<String> ids=new ArrayList<>();for(int i=0;i<lines.getLineCount();i++)ids.add(lines.getLine(i).getId());
+        int photo=ids.indexOf("A-02-MAIN-T09");
+        assert photo>0 && ids.get(photo-1).equals("A-02-MAIN-E08") && ids.get(photo+1).equals("A-02-MAIN-TXT10") && ids.get(photo+2).equals("A-02-MAIN-TXT11") : ids;
+        var caption=lines.getLine(photo);
+        assert caption.getText().isEmpty() && caption.getDuration()>=1 && !caption.isAutomatic() && "A-02-MAIN-T09".equals(caption.getCue()) : "Photo beat waits for the drawn caption";
+        assert !content.text("DOC-PHOTO-FINAL").isBlank();
+        drain(s);
+        assert s.ended() && s.state().ending()==Ending.A && !s.state().has(Item.CABINET_KEY) && s.state().recordsLocation()==RecordsLocation.CARRIED && s.state().book()==BookLocation.CARRIED;
+    }
     /** After the B lock Linh walks to the lobby gate herself; only the gate goes on and nothing is saved mid-ending. */
     static void walkOutB(StorySession s,boolean full) {
         assert s.exploring() && !s.ended() && s.state().room()==RoomId.GROUND_FLOOR && s.state().npcStage()==NpcStage.LEAVE_B : s.block()+" "+s.state().room();

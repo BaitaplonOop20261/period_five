@@ -29,6 +29,7 @@ public final class GameScreen extends ScreenAdapter {
     private DialogueUI dialogueUI;
     private RegisterTiltView registerView;
     private EndingBEpilogueView epilogue;
+    private EndingAEpilogueView photoEpilogue;
     private AchievementView achievements;
     private StoryWorldView world;
     private Player player;
@@ -37,7 +38,7 @@ public final class GameScreen extends ScreenAdapter {
     private final StoryInput input=new StoryInput();
     private final ShapeRenderer fade=new ShapeRenderer();
     private final ExtendViewport fadeViewport=new ExtendViewport(640,480);
-    private boolean paused,finished,skipFrame,showingAchievements;
+    private boolean paused,finished,endingRecorded,skipFrame,showingAchievements;
     private float fadeRemaining,walkDistance;
     private Mode mode;
     private final ChalkPuzzle chalk = new ChalkPuzzle();
@@ -49,6 +50,7 @@ public final class GameScreen extends ScreenAdapter {
         registerView=new RegisterTiltView(assets,panel.font());
         world=new StoryWorldView(assets,catalog,content,panel.font(),dialogueUI.worldClearance());
         epilogue=new EndingBEpilogueView(assets,content);
+        photoEpilogue=new EndingAEpilogueView(assets,content,dialogueUI.worldClearance());
         GameState state=saved==null?new GameState():saved.state();world.enter(state.room());
         SceneCatalog.Point initial=world.scene().spawn("entry");player=new Player(assets,initial.x,initial.y,catalog.player());
         session=new StorySession(content,catalog,state,this::movePlayer,id -> {},saves::hasCompletedRequiredEndings);
@@ -72,6 +74,7 @@ public final class GameScreen extends ScreenAdapter {
     public StoryWorldView world(){return world;}
     public DialogueUI dialogueUI(){return dialogueUI;}
     public EndingBEpilogueView epilogue(){return epilogue;}
+    public EndingAEpilogueView epilogueA(){return photoEpilogue;}
     public boolean isPaused(){return paused;}
     private Mode currentMode() {
         if (paused) return Mode.PAUSE;
@@ -146,6 +149,8 @@ public final class GameScreen extends ScreenAdapter {
         }
         epilogue.update(session,paused?0:delta);
         epilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
+        photoEpilogue.update(session,paused?0:delta);
+        photoEpilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         if (ChalkPuzzle.active(session.block())) {
             chalk.draw(assets.texture("map.story.hallway"),fadeViewport,fade,panel.stage().getBatch(),panel.font());
         } else if (session.registerTiltActive()) {
@@ -169,15 +174,20 @@ public final class GameScreen extends ScreenAdapter {
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
         sync();
-        if (session.ended() && !finished) {
-            finished = true;
-            Ending ending = session.state().ending();
+        // Record as soon as the story sets the ending (A-02-E08, B-02-E05, C-02-E14), so leaving through the
+        // pause menu during the closing images still counts. Only the history file is written here.
+        Ending reached = session.state().ending();
+        if (reached != Ending.NONE && !endingRecorded) {
+            endingRecorded = true;
             try {
-                saves.recordCompletedEnding(ending);
+                saves.recordCompletedEnding(reached);
             } catch (IllegalStateException e) {
                 Gdx.app.error("Room304", "Không thể ghi lại kết thúc đã hoàn thành.", e);
             }
-            finish.accept(ending);
+        }
+        if (session.ended() && !finished) {
+            finished = true;
+            finish.accept(session.state().ending());
         }
     }
     private void update(float delta) {

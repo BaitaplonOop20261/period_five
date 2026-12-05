@@ -51,8 +51,7 @@
     "C5-05-FULL-T08__3": "DOC-SIGNED",
     "C5-05-FULL-T08__4": "DOC-SIGNED",
     "C5-05-FULL-T08__5": "DOC-SIGNED",
-    "C5-05-FULL-T08__6": "DOC-SIGNED",
-    "A-02-MAIN-T09": "DOC-PHOTO"
+    "C5-05-FULL-T08__6": "DOC-SIGNED"
   },
   "menus": {
     "MENU": "background.menu",
@@ -332,6 +331,23 @@
         }
       ],
       "clear": true
+    },
+    {
+      "cue": "A-02-MAIN-D01",
+      "room": "GUARD_ROOM",
+      "actors": [
+        {
+          "id": "linh",
+          "pose": "idle.down"
+        }
+      ]
+    },
+    {
+      "cue": "A-02-MAIN-E08",
+      "room": "GUARD_ROOM",
+      "actors": [],
+      "effect": "handoff",
+      "asset": "prop.papers"
     },
     {
       "cue": "C-02-MAIN-E05",

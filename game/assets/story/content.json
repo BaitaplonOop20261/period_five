@@ -7874,7 +7874,9 @@
         {
           "id": "A-02-MAIN-T09",
           "speaker": "",
-          "text": "Nguyễn Thu Nga — Lớp 12A3, năm học 2015–2016.",
+          "text": "",
+          "duration": 1,
+          "automatic": false,
           "cue": "A-02-MAIN-T09"
         },
         {

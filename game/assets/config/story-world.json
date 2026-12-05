@@ -257,26 +257,26 @@
       {
         "id": "trang",
         "room": "GUARD_ROOM",
-        "x": 260,
-        "y": 36
+        "x": 245,
+        "y": 204
       },
       {
         "id": "duc",
         "room": "GUARD_ROOM",
-        "x": 210,
-        "y": 36
+        "x": 168,
+        "y": 214
       },
       {
         "id": "nam",
         "room": "GUARD_ROOM",
-        "x": 460,
-        "y": 36
+        "x": 377,
+        "y": 204
       },
       {
         "id": "hung",
         "room": "GUARD_ROOM",
-        "x": 390,
-        "y": 36
+        "x": 454,
+        "y": 214
       }
     ],
     "EXIT_B": [
