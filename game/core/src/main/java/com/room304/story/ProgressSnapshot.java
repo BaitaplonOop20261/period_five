@@ -99,6 +99,7 @@ public final class ProgressSnapshot {
         require(!s.reached(Event.FINAL_PREPARED)||(StoryConditions.evidenceComplete(s)&&s.reached(Event.FINAL_WARNING_DONE)&&s.reached(Event.INVESTIGATION_STARTED)),"Prepared without all gates");
         require(s.has(Item.CABINET_KEY)==(s.reached(Event.NAM_MET)&&(s.ending==Ending.NONE||s.ending==Ending.C)),"Key ownership conflicts with progress");
         NpcStage expected=s.reached(Event.OUTSIDE_ALL)?s.requestedEnding==Ending.A?NpcStage.EXIT_A:NpcStage.EXIT_B:
+            s.requestedEnding==Ending.B&&s.completed.contains(StoryDirector.Action.LOCK_FOR_B.contentId())?NpcStage.LEAVE_B:
             s.reached(Event.FINAL_PREPARED)||s.requestedEnding==Ending.B?NpcStage.FINAL:s.reached(Event.FINAL_WARNING_DONE)?NpcStage.READY:
             s.reached(Event.HUNG_CONFESSION_DONE)?NpcStage.CONFRONT:s.reached(Event.INVESTIGATION_STARTED)?NpcStage.INVESTIGATE:
             s.reached(Event.HUNG_INTRO_DONE)?NpcStage.DECISION:s.reached(Event.DUC_MET)?NpcStage.GROUP:

@@ -19,7 +19,7 @@ public final class GameState {
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }
-    public enum NpcStage { INTRO, INITIAL, LOOP, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, EXIT_A, EXIT_B }
+    public enum NpcStage { INTRO, INITIAL, LOOP, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, LEAVE_B, EXIT_A, EXIT_B }
     public enum TapeLocation { CRATE, CARRIED, PLAYER, FINAL_TABLE }
     public enum BatteryLocation { GUARD_ROOM, CARRIED, PLAYER }
     public enum RecordsLocation { GUARD_ROOM, FINAL_TABLE, NAM, CARRIED }

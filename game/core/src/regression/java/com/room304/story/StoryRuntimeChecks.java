@@ -15,13 +15,13 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==93;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==94;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
-        StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");assert immediate.ended() && immediate.state().ending()==Ending.B;
+        StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
         checkRetreatDuringInvestigation();
         StorySession a=ready(false);a.interact("desk");drain(a);choice(a,"C6-01-CHOICE03");drain(a);assert a.ended() && a.state().ending()==Ending.A;
-        StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
+        StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
         StorySession cancel=toDecision();choice(cancel,"C3-04-CHOICE02");drain(cancel);choice(cancel,"C3-04-CHOICE04");assert !cancel.state().reached(Event.INVESTIGATION_STARTED) && cancel.state().book()==BookLocation.LOCKED_CABINET;
@@ -275,7 +275,7 @@ public final class StoryRuntimeChecks {
             if(!recordsFirst){s.interact("hung");drain(s);assert s.exploring() && !s.director().canBegin(StoryDirector.Action.SIGN);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);}
             s.interact("hung");drain(s);choice(s,"C5-01-CHOICE04");assert s.state().reached(Event.FINAL_WARNING_DONE)&&s.exploring();
             ProgressSnapshot.validateForResume(s.state());GameState restored=ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()),"permutation "+variant);assert restored.completedSteps().equals(s.state().completedSteps());
-            s.interact("hung");drain(s);assert s.exploring();go(s,RoomId.ROOM_304);s.interact("desk");drain(s);choice(s,exitB?"C6-01-CHOICE04":"C6-01-CHOICE03");assert s.ended()&&s.state().ending()==(exitB?Ending.B:Ending.A);
+            s.interact("hung");drain(s);assert s.exploring();go(s,RoomId.ROOM_304);s.interact("desk");drain(s);choice(s,exitB?"C6-01-CHOICE04":"C6-01-CHOICE03");if(exitB)walkOutB(s,true);assert s.ended()&&s.state().ending()==(exitB?Ending.B:Ending.A);
         }
     }
     private static void checkRemainingBlocks(Path fixtures,Path assets,AssetCatalog assetsCatalog) throws Exception {
@@ -364,6 +364,27 @@ public final class StoryRuntimeChecks {
         if(s.dialogue().isActive() && s.dialogue().getLine().getChoices().isEmpty()) throw new AssertionError("Sequence stuck " + s.block());
     }
     public static void choice(StorySession s,String id) { s.choose(id);drain(s); }
+    /** After the B lock Linh walks to the lobby gate herself; only the gate goes on and nothing is saved mid-ending. */
+    static void walkOutB(StorySession s,boolean full) {
+        assert s.exploring() && !s.ended() && s.state().room()==RoomId.GROUND_FLOOR && s.state().npcStage()==NpcStage.LEAVE_B : s.block()+" "+s.state().room();
+        assert !s.canSave() && "OBJ-18".equals(s.objectiveId()) && s.state().ending()==Ending.NONE;
+        assert s.visibleNpcs().containsAll(List.of("trang","duc","nam","hung")) && !s.present("nga") : s.visibleNpcs();
+        try { ProgressSnapshot.validateForResume(s.state()); throw new AssertionError("Mid-ending walk must not be resumable"); }
+        catch (IllegalArgumentException expected) { }
+        for(String door:List.of("stairs.up","door.hung","guard.door")) {
+            s.interact(door);assert "RE-B-BACK".equals(s.block()) : door;drain(s);
+            assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR && s.state().npcStage()==NpcStage.LEAVE_B : door;
+        }
+        s.interact("nam");assert "RE-B-WAIT".equals(s.block());drain(s);assert s.exploring();
+        s.interact("gate");assert "B-01-GATE".equals(s.block());drain(s);
+        assert s.ended() && s.state().ending()==Ending.B && s.state().room()==RoomId.GUARD_ROOM && s.state().npcStage()==NpcStage.EXIT_B && s.present("nam");
+        var lines=content.dialogue("B-02-MAIN");List<String> ids=new ArrayList<>();for(int i=0;i<lines.getLineCount();i++)ids.add(lines.getLine(i).getId());
+        assert ids.indexOf("B-02-MAIN-E05")+1==ids.indexOf("B-02-MAIN-E06") && ids.indexOf("B-02-MAIN-E06")+1==ids.indexOf("B-02-MAIN-TXT07") : ids;
+        List<String> page=s.leavingNote().text();
+        assert page.size()==s.state().clues().size()+1 && page.contains(content.text("NOTE-B-REGISTER")) : page;
+        assert page.getLast().equals(content.text(full?"NOTE-B-FULL":"NOTE-B-EARLY")) : page;
+        assert full==page.contains(content.text("NOTE-B-SIGNED")) : page;
+    }
     // The arrival line and the lobby call play once, on the first descent after the loop breaks.
     static void repeatDescentIsSilent(StorySession s) {
         assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR && s.state().reached(Event.SECOND_FLOOR_REACHED) && s.state().reached(Event.LOBBY_REACHED);

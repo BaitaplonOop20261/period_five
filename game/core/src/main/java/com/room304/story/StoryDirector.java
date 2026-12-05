@@ -33,7 +33,11 @@ public final class StoryDirector {
     }
     public GameState state() { return state; }
     public Step activeStep() { return active; }
-    public boolean blocksExploration() { return active != null || state.book == BookLocation.DESK_HUNG || state.requestedEnding != Ending.NONE || state.ending != Ending.NONE; }
+    /** A requested ending locks the map, except B's walk from the stairs to the gate after the cabinet is locked. */
+    public boolean blocksExploration() {
+        return active != null || state.book == BookLocation.DESK_HUNG || state.ending != Ending.NONE
+            || (state.requestedEnding != Ending.NONE && !StoryConditions.leavingForB(state));
+    }
     public boolean canBegin(Action action) { return active == null && allowed(Objects.requireNonNull(action)); }
     public Step begin(Action action) {
         Objects.requireNonNull(action);
@@ -147,7 +151,9 @@ public final class StoryDirector {
             case MEET_DUC -> { state.events.add(Event.DUC_MET); state.npcStage = NpcStage.GROUP; }
             case REVEAL_GUARD_DOOR -> state.events.add(Event.GUARD_DOOR_REVEALED);
             case RECEIVE_KEY -> { state.items.add(Item.CABINET_KEY); state.events.add(Event.NAM_MET); }
-            case LOCK_REGISTER, LOCK_FOR_B -> { state.book = BookLocation.LOCKED_CABINET; state.cabinetLocked = true; state.bookCoverClosed = true; }
+            case LOCK_REGISTER -> { state.book = BookLocation.LOCKED_CABINET; state.cabinetLocked = true; state.bookCoverClosed = true; }
+            // Everyone else goes ahead and waits at the lobby gate; Linh walks there herself.
+            case LOCK_FOR_B -> { state.book = BookLocation.LOCKED_CABINET; state.cabinetLocked = true; state.bookCoverClosed = true; state.npcStage = NpcStage.LEAVE_B; }
             case VERIFY_EXIT -> state.events.add(Event.RETREAT_TRIAL_DONE);
             case MEET_HUNG -> { state.events.add(Event.HUNG_INTRO_DONE); state.npcStage = NpcStage.DECISION; }
             case REOPEN_REGISTER -> { state.book = BookLocation.CARRIED; state.cabinetLocked = false; state.bookCoverClosed = false; state.events.add(Event.INVESTIGATION_STARTED); state.npcStage = NpcStage.INVESTIGATE; }

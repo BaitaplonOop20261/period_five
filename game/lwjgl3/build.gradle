@@ -241,13 +241,3 @@ tasks.register('storyDesktopTest', JavaExec) {
   workingDir = rootProject.file('assets')
   jvmArgs tasks.named('run').get().jvmArgs
 }
-
-tasks.register('endingBOutroTest', JavaExec) {
-  group = 'verification'
-  description = 'Checks the Ending B epilogue: walking, pause, notebook and one-shot completion.'
-  dependsOn tasks.named('regressionClasses')
-  classpath = sourceSets.regression.runtimeClasspath
-  mainClass = 'com.room304.lwjgl3.EndingBOutroChecks'
-  workingDir = rootProject.file('assets')
-  jvmArgs tasks.named('run').get().jvmArgs
-}
