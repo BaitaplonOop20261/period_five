@@ -359,10 +359,10 @@
           "height": 480
         },
         {
-          "x": 70,
-          "y": 338,
-          "width": 104,
-          "height": 24
+          "x": 74,
+          "y": 340,
+          "width": 90,
+          "height": 54
         },
         {
           "x": 602,
@@ -534,15 +534,15 @@
           "id": "photo",
           "type": "PROP",
           "label": "UI-PHOTO",
-          "x": 100,
-          "y": 422,
+          "x": 483,
+          "y": 414,
           "width": 44,
           "height": 38,
           "range": 44,
           "asset": "prop.photo",
           "name": "Ảnh lớp",
           "interactionArea": {
-            "x": 100,
+            "x": 483,
             "y": 398,
             "width": 44,
             "height": 16
@@ -553,19 +553,19 @@
           "id": "desk",
           "type": "PROP",
           "label": "UI-REGISTER",
-          "x": 70,
-          "y": 338,
-          "width": 104,
-          "height": 42,
+          "x": 76,
+          "y": 343,
+          "width": 86,
+          "height": 54,
           "range": 44,
           "asset": "prop.register",
           "name": "Bàn giáo viên",
-          "inBackground": false,
+          "inBackground": true,
           "usableFrom": {
             "x": 70,
-            "y": 330,
+            "y": 310,
             "width": 388,
-            "height": 64
+            "height": 84
           },
           "depthSortY": 362,
           "inspection": "inspection.register",
@@ -573,11 +573,6 @@
             "empty": "inspection.desk_empty",
             "final": "inspection.desk_final",
             "open": "document.register_open"
-          },
-          "variants": {
-            "open": "prop.desk_empty",
-            "empty": "prop.desk_empty",
-            "final": "prop.desk_final"
           }
         },
         {
@@ -718,10 +713,10 @@
         }
       },
       "backgroundRegion": {
-        "x": 192,
-        "y": 106,
-        "width": 1070,
-        "height": 871
+        "x": 85,
+        "y": 47,
+        "width": 473,
+        "height": 385
       }
     },
     {
