@@ -97,6 +97,30 @@
       "required": false
     },
     {
+      "id": "sfx.school.bell.normal",
+      "path": "audio/sfx/sfx_school_bell_normal.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.footstep.distant",
+      "path": "audio/sfx/sfx_footsteps_distant.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.lock.double",
+      "path": "audio/sfx/sfx_lock_double.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.running",
+      "path": "audio/sfx/sfx_running.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.chair",
       "path": "audio/sfx/sfx_chair.mp3",
       "type": "sound",
