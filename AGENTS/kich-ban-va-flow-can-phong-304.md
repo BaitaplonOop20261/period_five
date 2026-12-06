@@ -1141,7 +1141,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Mục tiêu trước:** OBJ-11: “Hỏi bà Năm lấy bộ 4 pin AA 1,5 V.”
 
-**Mục tiêu sau:** OBJ-12: “Lắp pin và nghe băng tại phòng 304.”
+**Mục tiêu sau:** OBJ-12: “Lắp pin và thử băng tại phòng 304.”
 
 **Khối C4-04-MAIN** — Nhận bộ đầu tiên
 
@@ -1174,29 +1174,41 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Kích hoạt:** E máy đủ đồ.
 
-**Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
+**Quyền điều khiển:** Khóa di chuyển trong cảnh. Người chơi bấm **Phát thử**, **Lấy băng** và **Phát băng** trên ảnh máy. Esc tạm dừng và trở lại đúng nhịp. Khung hình lộ đoạn cháy giữ đến khi người chơi tiếp tục sang màn sửa.
 
-**Mục tiêu trước:** OBJ-12: “Lắp pin và nghe băng tại phòng 304.”
+**Mục tiêu trước:** OBJ-12: “Lắp pin và thử băng tại phòng 304.”
 
-**Mục tiêu sau:** OBJ-13: “Đối chiếu tư liệu với thầy Hùng.”
+**Mục tiêu sau khi nghe trọn bản thu:** OBJ-13: “Đối chiếu tư liệu với thầy Hùng.”
 
-**Khối C4-05-MAIN** — Lần phát đầu
+**Khối C4-05-TRIAL** — Phát thử. Linh lắp pin, người chơi bấm phát thử, nghe băng rè rồi kẹt và bấm lấy băng. Sau ảnh cận dây băng cháy, người chơi đặt hai vạch cắt, bỏ đoạn cháy, kéo hai đầu sạch lại gần và dán mối nối. Linh lắp lại băng, sau đó người chơi bấm **Phát băng** để nghe bản thu. Tiến độ cấp `CASSETTE_CONTENT` khi kết thúc cảnh nghe băng.
+
+**Khối C4-05-MAIN** — Lắp lại băng và chờ người chơi bấm Play
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C4-05-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Lắp bốn pin theo ký hiệu; lắp băng; đèn máy sáng. Đức tới cạnh Linh. | Nắp khép, máy chạy nhẹ. | 0,5 giây | tape_location=PLAYER; battery_location=PLAYER | C4-05-MAIN-D02 |
-| C4-05-MAIN-D02 | Thoại | Linh: Lên nguồn rồi. Tớ ghi âm lại bằng điện thoại, lỡ băng cũ quá mà đứt. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D03 |
-| C4-05-MAIN-D03 | Thoại | Đức: Cứ để nó chạy. Tớ muốn nghe. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-TXT04 |
-| C4-05-MAIN-TXT04 | Chữ màn hình | Băng cassette — bản thu ngày 11/09/2015 | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C4-05-MAIN-E05 |
-| C4-05-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Biểu tượng ghi âm trên điện thoại; vạch âm di chuyển khi băng chạy. | Rè băng nhỏ. | 0,3 giây | Không đổi. | C4-05-MAIN-D06 |
-| C4-05-MAIN-D06 | Thoại | Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé. Xong rồi em xuống. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D07 |
-| C4-05-MAIN-D07 | Thoại | Nga (trên băng): Dạ. Em cất máy ghi âm luôn phải không thầy? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D08 |
-| C4-05-MAIN-D08 | Thoại | Thầy Hùng (trên băng): Ừ. Để băng chạy hết rồi cất giúp thầy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-E09 |
-| C4-05-MAIN-E09 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Giữ máy trong khung; không hiện cảnh Nga ra khỏi lớp. | `C4-05-MAIN-SFX09`: [Tiếng cửa khép. Tiếng giấy được xếp.] | Âm 1 giây; Enter giữ phụ đề | Không đổi. | C4-05-MAIN-E10 |
-| C4-05-MAIN-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Dải âm ghi trên màn hình dày lên; ánh sáng không che chữ. | `C4-05-MAIN-SFX10`: [Còi báo động; tiếng người chạy ngoài hành lang.] | Âm 2 giây; Enter giữ phụ đề | Không đổi. | C4-05-MAIN-D11 |
-| C4-05-MAIN-D11 | Thoại | Nga (trên băng): Có ai ngoài đó không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D12 |
-| C4-05-MAIN-D12 | Thoại | Nga (trên băng): Em vẫn ở trong lớp! Có ai nghe không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-E13 |
-| C4-05-MAIN-E13 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Vạch âm nhiễu rồi dừng; không tiếng chết hoặc hình tử vong. | `C4-05-MAIN-SFX13`: [Băng nhiễu rồi dừng.] | Âm 1 giây; Enter giữ phụ đề | Không đổi. | C4-05-MAIN-E14 |
+| C4-05-MAIN-E01 | Dàn cảnh | [Linh lắp lại cuộn cassette.] | Linh lắp lại cuộn băng đã nối. Đức tới cạnh máy. | Giữ nền hiện tại. | 1,6 giây | tape_location=PLAYER | C4-05-MAIN-D02 |
+| C4-05-MAIN-D02 | Thoại | Linh: Máy lên nguồn rồi. Tớ ghi lại đoạn phát bằng điện thoại, để còn đối chiếu. | Giữ cận cảnh máy cassette. | Nền giảm theo MIX-01; chữ luôn hiển thị. | 3 giây | Không đổi. | C4-05-MAIN-D03 |
+| C4-05-MAIN-D03 | Thoại | Đức: Cứ để nó chạy. Tớ muốn nghe. | Nút Phát băng trên ảnh cận cảnh máy cassette. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Bấm Phát băng | Không đổi. | C4-05-MAIN-E05 |
+
+**Khối C4-05-RECORDING** — Bản thu và phụ đề chạy tự động theo mốc WAV. Sau lần nghe đầu, menu máy cassette có **Phát lại** và **Đọc bản chép**.
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C4-05-MAIN-TXT04 | Chữ màn hình | Băng cassette — bản thu ngày 11/09/2015 | Tiêu đề trên ảnh cận cảnh máy khi phát băng. | Bản thu cassette. | Hiện trong lúc phát | Không đổi. | C4-05-MAIN-E05 |
+| C4-05-MAIN-E05 | Dàn cảnh | [Tiếng rè.] | Máy chạy; biểu tượng ghi âm ở lần nghe đầu. | Bản thu cassette. | 0–5,00 giây | Không đổi. | C4-05-MAIN-ROOM05 |
+| C4-05-MAIN-ROOM05 | Dàn cảnh | [Âm thanh lớp học.] | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 5,00–7,90 giây | Không đổi. | C4-05-MAIN-D06 |
+| C4-05-MAIN-D06 | Thoại | Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé, xong rồi em xuống. | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 7,90–11,90 giây | Không đổi. | C4-05-MAIN-D07 |
+| C4-05-MAIN-D07 | Thoại | Nga (trên băng): Dạ, em cất máy ghi âm luôn phải không thầy? | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 11,90–14,70 giây | Không đổi. | C4-05-MAIN-D08 |
+| C4-05-MAIN-D08 | Thoại | Thầy Hùng (trên băng): Ừ, để băng chạy hết rồi cất giúp thầy. | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 14,70–17,10 giây | Không đổi. | C4-05-MAIN-E09 |
+| C4-05-MAIN-E09 | Dàn cảnh | [Tiếng xếp tài liệu.] | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 17,10–20,70 giây | Không đổi. | C4-05-MAIN-E10 |
+| C4-05-MAIN-E10 | Dàn cảnh | [Còi báo động, hỗn loạn.] | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 20,70–23,00 giây | Không đổi. | C4-05-MAIN-D11 |
+| C4-05-MAIN-D11 | Thoại | Nga (trên băng): Có ai ngoài đó không, em vẫn ở trong lớp. | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 23,00–26,70 giây | Không đổi. | C4-05-MAIN-D12 |
+| C4-05-MAIN-D12 | Thoại | Nga (trên băng): Có ai nghe... không... | Giữ cận cảnh máy và hiện phụ đề. | Bản thu cassette. | 26,70 giây đến hết băng | Không đổi. | C4-05-MAIN-E14 hoặc EXP khi phát lại |
+
+**Khối C4-05-REACTIONS** — Linh và Đức đối chiếu điều vừa nghe
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | C4-05-MAIN-E14 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Ghế cuối dịch; bóng Nga đứng sau kính cửa, không chặn lối. | `C4-05-MAIN-SFX14`: [Tiếng ghế kéo — bàn cuối.] | 0,7 giây; Enter giữ phụ đề | Không đổi. | C4-05-MAIN-D15 |
 | C4-05-MAIN-D15 | Thoại | Đức: Chị gọi… Chị gọi mà không ai nghe thấy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D16 |
 | C4-05-MAIN-D16 | Thoại | Linh: Lúc còi hú, chị ấy vẫn ở đây. Đang làm đúng việc thầy Hùng giao. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C4-05-MAIN-D17 |
@@ -1999,7 +2011,7 @@ Các con số phần trăm trong màn âm là giá trị của thanh, hiển th�
 | OBJ-09 | Tìm bằng chứng về vị trí của Nga lúc báo động. | Đã records_read, chưa băng |
 | OBJ-10 | Thử cuộn băng trên máy cassette trong 304. | Có băng, chưa power_known |
 | OBJ-11 | Hỏi bà Năm lấy bộ 4 pin AA 1,5 V. | power_known, chưa batteries_owned |
-| OBJ-12 | Lắp pin và nghe băng tại phòng 304. | Có pin, chưa tape_heard |
+| OBJ-12 | Lắp pin và thử băng tại phòng 304. | Có pin, chưa tape_heard |
 | OBJ-13 | Đối chiếu tư liệu với thầy Hùng. | tape_heard, chưa confessed |
 | OBJ-14 | Chụp ảnh lớp trong phòng 304 để đối chiếu. | confessed và thiếu ảnh; hoặc nhắc thiếu ở C6 |
 | OBJ-15 | Nhờ thầy Hùng viết và ký bản bổ sung. | Đủ chứng cứ và confessed, chưa signed |
