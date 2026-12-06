@@ -28,11 +28,16 @@ final class FireExtinguishView implements Disposable {
     private static final Color ERROR = Color.valueOf("ec8979");
     private static final Color SUCCESS = Color.valueOf("c2d19e");
     private static final Color HOSE = Color.valueOf("2a2624");
+    private static final Color PANEL = Color.valueOf("231b17"), BRASS_DIM = Color.valueOf("6b5a40");
     /** The stairs opening in hallway.png (source pixels, top-left origin). */
     private static final int STAIRS_X = 900, STAIRS_Y = 39, STAIRS_WIDTH = 480, STAIRS_HEIGHT = 361;
-    private static final float SCENE_X = 80, SCENE_Y = 70, SCENE_WIDTH = 480, SCENE_HEIGHT = 330;
+    /** The close-up keeps the source aspect and fills the space between the top bar and the hint line. */
+    private static final float SCENE_HEIGHT = 384, SCENE_WIDTH = SCENE_HEIGHT * STAIRS_WIDTH / STAIRS_HEIGHT;
+    private static final float SCENE_X = (640 - SCENE_WIDTH) / 2, SCENE_Y = 44, ZOOM = SCENE_HEIGHT / 330f;
+    /** Top bar over the close-up: title left, breath in the middle (OxygenHud), flames left on the right. */
+    static final float BAR_Y = SCENE_Y + SCENE_HEIGHT + 6, BAR_HEIGHT = 30;
     /** Flame base line and the height the aim covers, inside the close-up. */
-    private static final float BASE_Y = SCENE_Y + 28, AIM_HEIGHT = 220;
+    private static final float BASE_Y = SCENE_Y + 28 * ZOOM, AIM_HEIGHT = 220 * ZOOM;
     private static final float FINISH_HOLD_SECONDS = .9f;
 
     private final FireExtinguish drill;
@@ -40,8 +45,10 @@ final class FireExtinguishView implements Disposable {
     private final Stage stage = new Stage(new ExtendViewport(640, 480));
     private final Texture pixel, hallway, extinguisher;
     private final Animation<TextureRegion> flame;
+    private final TextureRegion[] smoke;
     private final Label hint, progress;
     private float time, doneTime = -1;
+    private final Color ember = new Color();
     private boolean finishRequested;
 
     FireExtinguishView(GameAssets assets, BitmapFont font, StoryContent content, FireExtinguish drill) {
@@ -50,8 +57,10 @@ final class FireExtinguishView implements Disposable {
         hallway = assets.texture("map.story.hallway");
         extinguisher = assets.texture("prop.extinguisher");
         flame = assets.animation("fx.fire.large");
-        if (hallway == null || extinguisher == null || flame == null)
-            throw new IllegalArgumentException("Thiếu asset minigame dập lửa: map.story.hallway / prop.extinguisher / fx.fire.large");
+        Animation<TextureRegion> puffs = assets.animation("fx.smoke");
+        if (hallway == null || extinguisher == null || flame == null || puffs == null)
+            throw new IllegalArgumentException("Thiếu asset minigame dập lửa: map.story.hallway / prop.extinguisher / fx.fire.large / fx.smoke");
+        smoke = puffs.getKeyFrames();
         Pixmap white = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         white.setColor(Color.WHITE);
         white.fill();
@@ -64,10 +73,10 @@ final class FireExtinguishView implements Disposable {
         board.setName("fire-extinguish-board");
         board.setTouchable(Touchable.disabled);
         stage.addActor(board);
-        label(font, content.text("FIRE-UI-TITLE"), 28, 425, 400, 44, 1.2f, CREAM, Align.left);
-        label(font, "Esc · Tạm dừng", 450, 427, 160, 40, .8f, BRASS, Align.right);
-        hint = label(font, "", 34, 14, 572, 30, .85f, CREAM, Align.center);
-        progress = label(font, "", 420, 400, 190, 28, .8f, BRASS, Align.right);
+        label(font, content.text("FIRE-UI-TITLE"), SCENE_X + 10, BAR_Y, 170, BAR_HEIGHT, .95f, CREAM, Align.left);
+        progress = label(font, "", SCENE_X + SCENE_WIDTH - 150, BAR_Y, 140, BAR_HEIGHT, .8f, BRASS, Align.right);
+        hint = label(font, "", SCENE_X, 8, SCENE_WIDTH - 110, 30, .85f, CREAM, Align.center);
+        label(font, "Esc · Tạm dừng", SCENE_X + SCENE_WIDTH - 110, 8, 110, 30, .75f, BRASS, Align.right);
     }
 
     private Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
@@ -82,6 +91,13 @@ final class FireExtinguishView implements Disposable {
 
     private void drawBoard(Batch batch) {
         fill(batch, -stage.getRoot().getX(), -stage.getRoot().getY(), stage.getWidth(), stage.getHeight(), DARK);
+        // Frame and top bar in the dialogue box style: dark panel, brass rule.
+        fill(batch, SCENE_X - 4, SCENE_Y - 4, SCENE_WIDTH + 8, BAR_Y + BAR_HEIGHT - SCENE_Y + 8, PANEL);
+        fill(batch, SCENE_X - 4, SCENE_Y - 4, SCENE_WIDTH + 8, 1, BRASS);
+        fill(batch, SCENE_X - 4, BAR_Y + BAR_HEIGHT + 3, SCENE_WIDTH + 8, 1, BRASS);
+        fill(batch, SCENE_X - 4, SCENE_Y - 4, 1, BAR_Y + BAR_HEIGHT - SCENE_Y + 8, BRASS);
+        fill(batch, SCENE_X + SCENE_WIDTH + 3, SCENE_Y - 4, 1, BAR_Y + BAR_HEIGHT - SCENE_Y + 8, BRASS);
+        fill(batch, SCENE_X, BAR_Y - 3, SCENE_WIDTH, 1, BRASS_DIM);
         batch.setColor(Color.WHITE);
         batch.draw(hallway, SCENE_X, SCENE_Y, SCENE_WIDTH, SCENE_HEIGHT, STAIRS_X, STAIRS_Y, STAIRS_WIDTH, STAIRS_HEIGHT, false, false);
         // Warm cast over the stairs while anything still burns.
@@ -93,15 +109,16 @@ final class FireExtinguishView implements Disposable {
             float strength = drill.intensity(i);
             if (strength <= 0) continue;
             TextureRegion frame = flame.getKeyFrame(time + i * .23f, true);
-            float width = 150 * (.35f + .65f * strength), height = width * frame.getRegionHeight() / frame.getRegionWidth() * 1.3f;
+            float width = 190 * ZOOM * (.35f + .65f * strength), height = width * frame.getRegionHeight() / frame.getRegionWidth() * 1.35f;
             batch.setColor(Color.WHITE);
             batch.draw(frame, sceneX(drill.center(i)) - width / 2, BASE_Y - 6, width, height);
         }
-        // Extinguisher beside the close-up (clear of the hint line), hose towards the aim.
-        float bodyX = SCENE_X + SCENE_WIDTH + 12, bodyY = SCENE_Y - 50;
+        drawSmokeAndEmbers(batch);
+        // Extinguisher just outside the frame's lower right (clear of the hint line), hose from its valve towards the aim.
+        float bodyX = SCENE_X + SCENE_WIDTH + 8, bodyY = SCENE_Y;
         batch.setColor(Color.WHITE);
-        batch.draw(extinguisher, bodyX, bodyY, 30, 60);
-        float hoseX = bodyX + 6, hoseY = bodyY + 54;
+        batch.draw(extinguisher, bodyX, bodyY, extinguisher.getWidth(), extinguisher.getHeight());
+        float hoseX = bodyX + 5, hoseY = bodyY + extinguisher.getHeight() - 16;
         float aimX = sceneX(drill.nozzleX()), aimY = BASE_Y + drill.nozzleY() * AIM_HEIGHT;
         float nozzleX = MathUtils.lerp(hoseX, aimX, .35f), nozzleY = MathUtils.lerp(hoseY, aimY, .35f);
         line(batch, hoseX, hoseY, nozzleX, nozzleY, 3, HOSE);
@@ -123,6 +140,36 @@ final class FireExtinguishView implements Disposable {
         fill(batch, aimX - 1, aimY + 2, 2, 7, mark);
         batch.setColor(Color.WHITE);
     }
+
+    /**
+     * Smoke rolls up from every flame that still burns (and lingers a little as it dies), embers float above it.
+     * Positions come from time alone, so nothing is stored or allocated per frame.
+     */
+    private void drawSmokeAndEmbers(Batch batch) {
+        for (int i = 0; i < FireExtinguish.FLAMES; i++) {
+            float strength = drill.intensity(i);
+            float smokeLeft = Math.max(strength, .35f * (1 - Math.min(1, time - doneTimeOr(time))));
+            if (smokeLeft <= 0) continue;
+            float baseX = sceneX(drill.center(i)), top = BASE_Y + 120 * ZOOM * (.4f + .6f * strength);
+            for (int k = 0; k < 5; k++) {
+                float t = (time * .25f + k / 5f + i * .31f) % 1f;
+                float size = 46 * ZOOM * (.7f + 1.4f * t);
+                float x = baseX + MathUtils.sin(i * 2.3f + k * 1.9f) * 26 * ZOOM + 18 * t, y = top + 150 * ZOOM * t;
+                batch.setColor(.24f, .2f, .19f, .5f * MathUtils.sin(MathUtils.PI * t) * smokeLeft);
+                batch.draw(smoke[(k + i) % smoke.length], x - size / 2, y - size / 2, size, size);
+            }
+            if (strength <= 0) continue;
+            for (int k = 0; k < 8; k++) {
+                float t = (time * (.45f + .08f * (k % 3)) + k / 8f + i * .17f) % 1f;
+                float x = baseX + MathUtils.sin(i * 3.1f + k * 1.3f) * 60 * strength + MathUtils.sin(time * 3 + k) * 5;
+                float y = BASE_Y + 30 + 230 * ZOOM * t;
+                fill(batch, x, y, 3, 3, ember.set(1, .55f + .35f * (1 - t), .18f, (1 - t) * .9f * strength));
+            }
+        }
+        batch.setColor(Color.WHITE);
+    }
+
+    private float doneTimeOr(float fallback) { return doneTime < 0 ? fallback : doneTime; }
 
     private static float sceneX(float fraction) { return SCENE_X + fraction * SCENE_WIDTH; }
 

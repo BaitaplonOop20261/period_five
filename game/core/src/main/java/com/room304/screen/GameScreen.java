@@ -16,7 +16,7 @@ import static com.room304.story.GameState.*;
 
 /** Playable story runtime. Presentation borrows assets; all progress belongs to StorySession. */
 public final class GameScreen extends ScreenAdapter {
-    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, TAPE_REPAIR, FIRE_EXTINGUISH, FADE, PAUSE }
+    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, TAPE_REPAIR, FIRE_EXTINGUISH, FADE, PAUSE, GAME_OVER }
 
     private final GameAssets assets;
     private final StoryContent content;
@@ -41,7 +41,9 @@ public final class GameScreen extends ScreenAdapter {
     private final StoryInput input=new StoryInput();
     private final ShapeRenderer fade=new ShapeRenderer();
     private final ExtendViewport fadeViewport=new ExtendViewport(640,480);
-    private boolean paused,finished,endingRecorded,skipFrame,showingAchievements;
+    private boolean paused,finished,endingRecorded,skipFrame,showingAchievements,gameOverShown;
+    private float gameOverTime;
+    private final OxygenHud oxygenHud=new OxygenHud();
     private float fadeRemaining,walkDistance;
     private Mode mode;
     private SceneCatalog.ObjectDef inspectedObject;
@@ -82,6 +84,7 @@ public final class GameScreen extends ScreenAdapter {
     public RegisterNameView registerName(){return registerName;}
     public boolean isPaused(){return paused;}
     private Mode currentMode() {
+        if (session.suffocated()) return Mode.GAME_OVER;
         if (paused) return Mode.PAUSE;
         if (fadeRemaining > 0) return Mode.FADE;
         if (session.registerTiltActive()) return Mode.REGISTER_TILT;
@@ -117,6 +120,7 @@ public final class GameScreen extends ScreenAdapter {
         }
         InputProcessor processor = switch (mode) {
             case PAUSE -> showingAchievements ? achievements.stage() : panel.stage();
+            case GAME_OVER -> panel.stage();
             case REGISTER_TILT -> registerView.stage();
             case TAPE_REPAIR -> repairView.stage();
             case DIALOGUE -> dialogueUI.getStage();
@@ -169,8 +173,9 @@ public final class GameScreen extends ScreenAdapter {
         float frameDelta = Math.max(0, delta);
         ScreenUtils.clear(.025f,.03f,.04f,1);delta=Math.min(Math.max(0,delta),.25f);input.capture(Gdx.input);
         walkDistance=0;boolean skipped=skipFrame;skipFrame=false;
-        if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
-        if(!paused && fadeRemaining==0 && !skipped) update(delta, frameDelta);
+        boolean menuRequest=input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest();
+        if(!showingAchievements && !session.suffocated() && menuRequest){if(paused) resumePlay();else pausePlay();skipped=true;}
+        if(!paused && !session.suffocated() && fadeRemaining==0 && !skipped) update(delta, frameDelta);
         sound.update(session,paused,delta,walkDistance);
         world.render(session,player,!paused && fadeRemaining==0 && !world.focusCameraActive());
         epilogue.update(session,paused?0:delta);
@@ -189,7 +194,17 @@ public final class GameScreen extends ScreenAdapter {
         } else if (!world.staging(session,player)) {
             dialogueUI.draw();
         }
-        if(paused) {
+        if (session.fireActive() && session.state().room() == RoomId.HALLWAY || session.suffocated())
+            oxygenHud.draw(fadeViewport, fade, panel.stage().getBatch(), panel.font(), content.text("UI-OXYGEN"), session.oxygen(), StorySession.OXYGEN_SECONDS);
+        if (session.suffocated()) {
+            gameOverTime += delta;
+            oxygenHud.drawGameOver(fadeViewport, fade, gameOverTime);
+            if (!gameOverShown) showGameOver();
+            panel.key(input.choiceDirection(), input.pressed(Input.Keys.ENTER));
+            panel.draw(delta);
+            panel.executeCommand();
+        }
+        else if(paused) {
             if (!showingAchievements) {
                 panel.key(input.choiceDirection(),input.pressed(Input.Keys.ENTER));
                 panel.adjustAudio((input.pressed(Input.Keys.RIGHT)?1:0)-(input.pressed(Input.Keys.LEFT)?1:0));
@@ -240,6 +255,8 @@ public final class GameScreen extends ScreenAdapter {
             return;
         }
         if (mode == Mode.FIRE_EXTINGUISH) {
+            session.breathe(delta);
+            if (session.suffocated()) { sync(); return; }
             FireExtinguish drill = session.fireExtinguish();
             if (input.pressed(Input.Keys.E) || input.pressed(Input.Keys.ENTER)) drill.pullPin();
             drill.aim(input.horizontal(), input.vertical(), delta);
@@ -288,7 +305,28 @@ public final class GameScreen extends ScreenAdapter {
         player.setMovementSpeedMultiplier(session.state().room() == RoomId.HALLWAY ? 1.15f : 1f);
         player.update(delta,move?input.horizontal():0,move?input.vertical():0,move&&input.sprinting(),world.walls(session),null,List.of(),world.scene().width,world.scene().height);
         if(move)walkDistance=com.badlogic.gdx.math.Vector2.dst(beforeX,beforeY,player.getX(),player.getY());
+        session.breathe(delta); // full rate while walking, a third while talking or reading
         world.update(delta,session,player);sync();
+    }
+    /** Out of breath: a game over over the frozen scene; retry keeps everything done in the fire so far. */
+    private void showGameOver() {
+        gameOverShown = true;
+        gameOverTime = 0;
+        input.modeChanged();
+        dialogueUI.clearCommands();
+        panel.showWithoutEscape(content.text("UI-SUFFOCATE-TITLE"), content.text("UI-SUFFOCATE-BODY"), List.of(
+            new UiPanel.Option(content.text("UI-RETRY"), this::retryAfterSuffocation),
+            new UiPanel.Option(content.text("UI-MENU"), menu)));
+        sync();
+    }
+    private void retryAfterSuffocation() {
+        session.retryAfterSuffocation();
+        gameOverShown = false;
+        skipFrame = true;
+        input.modeChanged();
+        panel.clearCommands();
+        world.update(0, session, player);
+        sync();
     }
     private void pausePlay(){paused=true;input.modeChanged();dialogueUI.clearCommands();pauseMenu("");sync();}
     private void resumePlay(){paused=false;skipFrame=true;input.modeChanged();panel.clearCommands();sync();}

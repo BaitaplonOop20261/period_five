@@ -27,7 +27,8 @@ public final class SceneCatalog {
     public static final class Placement { public String id, room, event, pose; public Float x,y; }
     public static final String SEATED = "pose.seated";
     /** An animated flame of the C2 hallucination, drawn only while the fire is active; (x,y) is its base centre. */
-    public static final class Fire { public float x, y, scale = 1; public String asset; }
+    /** A drawn flame; stairs flames block the stairs and are the ones the C2-02 drill puts out. */
+    public static final class Fire { public float x, y, scale = 1; public String asset; public boolean stairs; }
     /** Source pixels measured from the top-left of a background image. */
     public static final class ImageRegion { public int x,y,width,height; }
     public static final class Scene {

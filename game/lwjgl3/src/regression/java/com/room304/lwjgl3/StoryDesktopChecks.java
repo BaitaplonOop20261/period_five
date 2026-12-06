@@ -55,7 +55,18 @@ public final class StoryDesktopChecks {
     private static final Set<String> walkingLines = new HashSet<>();
     private record WalkSample(String line,String id,float x,float y,boolean standable) {}
     private static final List<WalkSample> walkSamples = new ArrayList<>();
+    /** Where the group stood on the last line of C3-01; the next exploring frame must start them from there. */
+    private static Map<String,Vector2> talkEnd;
     private static void observeVisuals(){
+        var s=screen.session();
+        if(talkEnd!=null&&!s.followers().isEmpty()){
+            for(String id:s.followers()){var p=screen.world().actorPosition(id,s,screen.player());var q=talkEnd.get(id);
+                check(q.dst(p.x,p.y)<=42f /* one 0.25 s drain tick at 160 px/s; a teleport was 100+ px */,id+" must not teleport when the talk ends: "+p.x+","+p.y+" vs "+q);}
+            talkEnd=null;
+        }
+        if(s.dialogue().isActive()&&"C3-01-MAIN-D14".equals(s.dialogue().getLine().getId())){
+            talkEnd=new HashMap<>();for(String id:List.of("trang","duc","nam")){var p=screen.world().actorPosition(id,s,screen.player());talkEnd.put(id,new Vector2(p.x,p.y));}
+        }
         if(screen.session().dialogue().isActive() && screen.world().staging(screen.session(),screen.player())) {
             String walking=screen.session().dialogue().getLine().getId();
             check(!screen.dialogueUI().isTextComplete(),"A line must stay hidden while actors walk: "+walking);
@@ -74,6 +85,21 @@ public final class StoryDesktopChecks {
             return;
         }
         String id=screen.session().dialogue().getLine().getId();
+        if ("C3-02-MAIN-D07".equals(id) && !screen.world().staging(screen.session(),screen.player()) && visualChecks.add("gate-test")) {
+            var gate=screen.world().scene().object("gate");var p=screen.world().actorPosition("nam",screen.session(),screen.player());
+            check(Math.abs(p.x+9-gate.x-gate.width/2)<12 && gate.y-p.y<24,"Bà Năm walks up to the gate before trying it: "+p.x+","+p.y);
+            for(String who:List.of("linh","trang","duc")){var q=screen.world().actorPosition(who,screen.session(),screen.player());check(q.y<p.y-20 && screen.world().canStand(q.x,q.y),who+" stays back behind bà Năm");}
+            snapshot("gate-test");
+        }
+        if ("C3-01-HALL-D03".equals(id) && visualChecks.add("hall-calm")) {
+            check(!screen.session().fireVisible(),"No fire on the calm hallway");snapshot("hall-calm");
+        }
+        if ("C3-01-HALL-D07".equals(id) && visualChecks.add("hall-calm-cabinet")) {
+            var cabinet=screen.world().scene().object("fire.cabinet");var p=screen.world().actorPosition("linh",screen.session(),screen.player());
+            float gap=cabinet.x-(p.x+world.player().footWidth);check(gap>0&&gap<40,"Linh stops beside the cabinet, leaving it in view: "+gap);
+            check("normal".equals(StoryWorldView.propState("fire.cabinet",screen.session().state(),null)),"The cabinet still holds its extinguisher");
+            snapshot("hall-calm-cabinet");
+        }
         if ("C2-01-MAIN-D04".equals(screen.session().dialogue().getLine().getId())
             && visualChecks.add("fire-wake")) snapshot("fire-wake");
         if(!reachedRegisterTilt && "C1-04-READ".equals(screen.session().block())) {
@@ -281,19 +307,42 @@ public final class StoryDesktopChecks {
         check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk during the drill");
         for(int k=0;k<90 && session.fireExtinguish()!=null;k++) frame();
         check(session.fireExtinguish()==null && "C2-02-MAIN".equals(session.block()),"Drill returns to C2-02-MAIN: "+session.block());
+        for(int k=0;k<40;k++)frame();if(visualChecks.add("fire-going-out"))snapshot("fire-going-out");
+        for(int k=0;k<120;k++)frame();if(visualChecks.add("fire-out"))snapshot("fire-out");
     }
     /** C1-04 ends in the burning hallway; Trang's cabinet gives the extinguisher, then the stairs open. */
     private static void escapeFire() {
         var session=screen.session();
         check(session.state().room()==RoomId.HALLWAY && session.fireActive() && session.exploring(),"Linh wakes in the burning hallway");
         if(visualChecks.add("hallway-fire")) snapshot("hallway-fire");
+        check(session.oxygenActive(),"Breath runs in the burning hallway");
+        float before=session.oxygen();for(int k=0;k<30;k++)frame();
+        check(session.oxygen()<before,"Breath falls while exploring the fire: "+before+" -> "+session.oxygen());
+        if(visualChecks.add("suffocate")) suffocateAndRetry();
         interact("stairs");
         check(session.state().room()==RoomId.HALLWAY && session.fireActive(),"The fire blocks the stairs without the extinguisher");
         interact("fire.cabinet");
         check(session.state().reached(Event.EXTINGUISHER_TAKEN),"Cabinet gives the extinguisher");
         interact("stairs");
         check(session.state().reached(Event.FIRE_OUT) && !session.fireActive() && session.state().room()==RoomId.HALLWAY,"Fire out at the stairs");
+        check(session.fireVisible() && session.stairsFireOut(),"The rest of the hallway keeps burning after the stairs are cleared");
         if(visualChecks.add("hallway-after-fire")) snapshot("hallway-after-fire");
+    }
+    /** Running out of breath shows the smoke game over; Enter on "Thử lại" wakes Linh again with full breath. */
+    private static void suffocateAndRetry() {
+        var session=screen.session();
+        for(int k=0;k<10;k++)frame();
+        session.breathe(session.oxygen());
+        check(session.suffocated(),"Breath ran out");
+        float x=screen.player().getX();
+        for(int k=0;k<90;k++)frame(Input.Keys.LEFT);
+        check(screen.player().getX()==x,"Linh cannot walk once out of breath");
+        press(Input.Keys.ESCAPE);check(!screen.isPaused(),"Esc does not open the pause menu over the game over");
+        snapshot("suffocate");
+        press(Input.Keys.ENTER);
+        for(int k=0;k<40;k++)frame();
+        check(!session.suffocated() && session.exploring() && session.oxygen()>StorySession.OXYGEN_SECONDS-2,"Retry gives full breath and control back");
+        check(session.state().room()==RoomId.HALLWAY && session.fireActive(),"Retry wakes Linh in the burning hallway");
     }
     /** After the gathering Nga stays the shadow seated at the last desk, with Đức standing beside it. */
     private static void checkLastDeskSeat(String moment) {
@@ -443,12 +492,61 @@ public final class StoryDesktopChecks {
             "First reading must require one successful photograph and complete the altered-register clue");
         escapeFire();
         if(priorPhotos==0){
+            // Room 304 is still on fire until bà Năm: the door turns Linh back instead of replaying the register.
             interact("door.304");
-            interact("desk");
-            check(registerPhotos==1,"Reading the same desk again must not replay the tilt challenge");
-            interact("door.hall");
+            check(screen.session().state().room()==RoomId.HALLWAY && registerPhotos==1,"Burning 304 stays closed after the stairs fire");
         }
-        downstairs();interact("guard.door");interact("cabinet");
+        downstairs();interact("guard.door");escort();interact("cabinet");
+    }
+    private static void followersStandFree(String where){
+        var session=screen.session();
+        for(String id:session.followers()){var p=screen.world().actorPosition(id,session,screen.player());
+            check(screen.world().followerArriving(id)||screen.world().canStand(p.x,p.y),id+" stands inside furniture in "+where+": "+p.x+","+p.y);}
+    }
+    /** Linh leads Trang, Đức and bà Năm from the guard room up to 304; they walk her trail and never block her. */
+    private static void escort(){
+        var session=screen.session();
+        check(session.exploring() && session.state().room()==RoomId.GUARD_ROOM && session.followers().size()==3,"The guard room talk hands control back with the group: "+session.followers());
+        check(talkEnd==null,"The first frame after the guard room talk was checked for teleports");
+        interact("door.hall");
+        check(session.state().room()==RoomId.GROUND_FLOOR && session.followers().size()==3,"The group follows into the lobby");
+        check(screen.world().followerArriving("nam"),"Bà Năm comes through the door only after Linh walks in");
+        walk("stairs.up");
+        for(int k=0;k<60;k++)frame();
+        var linh=screen.player();var walls=screen.world().walls(session);
+        for(String id:session.followers()){
+            var p=screen.world().actorPosition(id,session,linh);
+            float d=(float)Math.hypot(p.x-linh.getX(),p.y-linh.getY());
+            check(!screen.world().followerArriving(id) && d>20 && d<240,id+" walks close behind Linh: "+d);
+            check(walls.stream().noneMatch(w->w.getBounds().contains(p.x+1,p.y+1)),id+" must not block Linh while following");
+        }
+        followersStandFree("lobby");
+        if(visualChecks.add("escort-lobby"))snapshot("escort-lobby");
+        press(Input.Keys.E);interactions++;drain();
+        check(session.exploring() && session.state().room()==RoomId.HALLWAY && session.state().reached(GameState.Event.FIRE_DISPROVED) && !session.fireVisible(),"The calm hallway disproves the fire");
+        check(visualChecks.contains("hall-calm") && visualChecks.contains("hall-calm-cabinet"),"The calm-hallway cutscene was shown");
+        var cabinet=screen.world().scene().object("fire.cabinet");
+        float gap=cabinet.x-(linh.getX()+world.player().footWidth);check(gap>0&&gap<40 && linh.getY()<cabinet.y,"Linh ends beside the cabinet: "+gap);
+        interact("door.304");
+        check(session.state().room()==RoomId.ROOM_304 && session.followers().size()==3,"The group follows Linh into 304");
+        check(screen.world().followerArriving("nam"),"Bà Năm waits at the 304 door until Linh walks in");
+        // Coming in through the door, every frame: nobody crosses a desk between the doorway and Linh.
+        for(int k=0;k<45;k++){frame(Input.Keys.D);followersStandFree("304 doorway");}
+        for(int k=0;k<60;k++){frame();followersStandFree("304 doorway");}
+        frame();
+        check(!screen.world().followerArriving(session.followers().get(0)),"The first follower steps in once Linh walks ahead");
+        if(visualChecks.add("escort-304"))snapshot("escort-304");
+        // Between the desks the group keeps to Linh's path: nobody stands on a desk, a chair or a wall.
+        walk("cabinet");for(int k=0;k<90;k++)frame();followersStandFree("304");
+        // Looking at something mid-escort leaves everyone where they stood, during the close-up and after it.
+        walk("crate");Map<String,Vector2> before=new HashMap<>();
+        for(String id:session.followers()){var p=screen.world().actorPosition(id,session,screen.player());before.put(id,new Vector2(p.x,p.y));}
+        press(Input.Keys.E);interactions++;
+        check(session.dialogue().isActive(),"The crate opens a remark during the escort");
+        for(int k=0;k<20;k++){frame();for(String id:session.followers()){var p=screen.world().actorPosition(id,session,screen.player());check(before.get(id).dst(p.x,p.y)<1,id+" moved while Linh looked at the crate");}}
+        drain();
+        for(int k=0;k<30;k++){frame();followersStandFree("304 after a close-up");for(String id:session.followers()){var p=screen.world().actorPosition(id,session,screen.player());check(before.get(id).dst(p.x,p.y)<1,id+" moved after the close-up");}}
+        if(visualChecks.add("escort-304-desks"))snapshot("escort-304-desks");
     }
     // After the fire, the hallway stairs lead straight down to the lobby.
     private static void downstairs(){interact("stairs");check(screen.session().state().room()==RoomId.GROUND_FLOOR,"Stairs reach the lobby");}
@@ -460,6 +558,22 @@ public final class StoryDesktopChecks {
         var state = screen.session().state();
         check(!state.cabinetLocked() && state.book() == BookLocation.CARRIED, "Continuing the investigation reopens the cabinet");
         check(Arrays.equals(lockedCabinet, cabinetPixels()), "The reopened cabinet must use the cabinet painted into the map");
+        if (visualChecks.add("cabinet-after-fire")) cabinetAfterFire();
+    }
+    /** Later visits: the extinguisher still hangs untouched, and Linh only remarks on it. */
+    private static void cabinetAfterFire() {
+        interact("door.hall");
+        var session = screen.session();
+        check(session.state().room() == RoomId.HALLWAY && !session.fireVisible(), "Quiet hallway after the fire");
+        check("normal".equals(StoryWorldView.propState("fire.cabinet", session.state(), null)), "The cabinet shows its extinguisher again");
+        walk("fire.cabinet");
+        press(Input.Keys.E);
+        check("RE-FIRE-CABINET".equals(session.block()), "Cabinet remark after the fire: " + session.block());
+        for (int k = 0; k < 20; k++) frame();
+        snapshot("cabinet-after-fire");
+        drain();
+        check(session.exploring(), "Reflection returns to exploring");
+        interact("door.304");
     }
     private static void guard(){interact("door.hall");downstairs();interact("guard.door");}
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}

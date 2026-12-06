@@ -14,7 +14,9 @@ public final class GameState {
         HUNG_CONFESSION_DONE, FINAL_WARNING_DONE, DUC_PHOTO_SEEN, NGA_IDENTIFIED,
         NEWSLETTER_READ, FINAL_PREPARED, OUTSIDE_ALL, RESOLVED,
         INITIAL_SCENE_DONE, PLAYER_EXAMINED,
-        STAY_EXPLAINED, HUNG_MENU_OPENED, ASKED_REGISTER, ASKED_REGISTER_PHOTO, ASKED_COUNT
+        STAY_EXPLAINED, HUNG_MENU_OPENED, ASKED_REGISTER, ASKED_REGISTER_PHOTO, ASKED_COUNT,
+        /** C3-01-HALL: back on the third floor with the group, the hallway was never burnt. */
+        FIRE_DISPROVED
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }
@@ -62,6 +64,10 @@ public final class GameState {
     public void enteredRoom(RoomId room) { this.room = Objects.requireNonNull(room); }
     /** The hallway fire is a shared hallucination: from waking in the hallway until the stairs fire is out. */
     public boolean fireActive() { return reached(Event.FIRE_WOKE) && !reached(Event.FIRE_OUT); }
+    /** The rest of the hallway keeps burning after the stairs are cleared, until bà Năm disproves the fire. */
+    public boolean hallwayBurning() { return reached(Event.FIRE_WOKE) && !reached(Event.DUC_MET); }
+    /** From bà Năm's key to the lock trial, Trang, Đức and bà Năm walk behind Linh up to room 304. */
+    public boolean escorting() { return reached(Event.NAM_MET) && !reached(Event.RETREAT_TRIAL_DONE); }
     public Phenomenon phenomenon() {
         if (reached(Event.RESOLVED)) return Phenomenon.RESOLVED;
         if (!knows(Clue.ALTERED_REGISTER)) return Phenomenon.NORMAL;

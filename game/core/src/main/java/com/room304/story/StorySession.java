@@ -36,6 +36,10 @@ public final class StorySession {
     private float registerTilt;
     private TapeRepair tapeRepair;
     private FireExtinguish fireExtinguish;
+    /** Seconds of breath left in the burning hallway; runtime only, a loaded save starts with full breath. */
+    public static final float OXYGEN_SECONDS = 25f;
+    private float oxygen = OXYGEN_SECONDS;
+    private boolean suffocated;
     private boolean ended, notes, gathered, ngaVisible;
     private String overlay="NONE";
     private String playthroughId=UUID.randomUUID().toString();
@@ -68,11 +72,49 @@ public final class StorySession {
     }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
-    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && !director.blocksExploration() && !ended; }
+    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && !suffocated && !director.blocksExploration() && !ended; }
+    /** Talking, reading a close-up or the notes in the smoke still costs breath, at a third of the walking rate. */
+    public static final float OXYGEN_TALK_RATE = 1f / 3;
+    /** A talk never ends the run mid-line: breath stops here and runs out only once Linh can move again. */
+    static final float OXYGEN_TALK_FLOOR = 1;
+    /** Breath runs out from waking in the fire until the stairs are clear; the drill counts until its last flame is out. */
+    public boolean oxygenActive() { return oxygenRate() > 0; }
+    /** Seconds of breath used per second played: 1 while walking or in the drill, a third while talking or reading. */
+    public float oxygenRate() {
+        if (suffocated || !fireActive() || state().room() != RoomId.HALLWAY) return 0;
+        if (fireExtinguish != null) return fireExtinguish.complete() ? 0 : 1;
+        return exploring() && !notes ? 1 : OXYGEN_TALK_RATE;
+    }
+    public float oxygen() { return oxygen; }
+    public boolean suffocated() { return suffocated; }
+    /** The screen calls this each played frame (never while paused or fading between rooms). */
+    public void breathe(float delta) {
+        float rate = oxygenRate();
+        if (rate <= 0 || delta <= 0) return;
+        float floor = rate < 1 ? Math.min(oxygen, OXYGEN_TALK_FLOOR) : 0;
+        oxygen = Math.max(floor, oxygen - delta * rate);
+        if (oxygen == 0) suffocated = true;
+    }
+    /**
+     * Game over in the smoke, then "Thử lại": nothing in the burning hallway is lost (a taken extinguisher stays
+     * taken). Death in the drill restarts the drill; death while walking wakes Linh again where she first woke.
+     */
+    public void retryAfterSuffocation() {
+        if (!suffocated) return;
+        suffocated = false;
+        oxygen = OXYGEN_SECONDS;
+        if (fireExtinguish != null) fireExtinguish = new FireExtinguish();
+        else move(RoomId.HALLWAY, "fire_wake");
+    }
     /** Shared hallucination on the third floor; presentation reads this, never the event set directly. */
     public boolean fireActive() { return state().fireActive(); }
-    /** Presentation only: the hallway already burns while Linh wakes (C2-01-MAIN), before fire_woke is recorded. */
-    public boolean fireVisible() { return fireActive() || "C2-01-MAIN".equals(block); }
+    /**
+     * Presentation only: the hallway already burns while Linh wakes (C2-01-MAIN), before fire_woke is recorded,
+     * and keeps burning (except the stairs) until bà Năm disproves the fire.
+     */
+    public boolean fireVisible() { return state().hallwayBurning() || "C2-01-MAIN".equals(block); }
+    /** Presentation only: the stairs fire is out from the end of the drill (C2-02-MAIN), before fire_out is recorded. */
+    public boolean stairsFireOut() { return state().reached(Event.FIRE_OUT) || "C2-02-MAIN".equals(block); }
     /** The walk out in B is part of the ending, not a save boundary. */
     public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE) && state().requestedEnding() == Ending.NONE; }
     public String saveUnavailableReason(){return canSave()?"":"Hoàn tất hội thoại, ghi chú hoặc cảnh đang chạy để lưu.";}
@@ -204,8 +246,9 @@ public final class StorySession {
             case "C2-01-MAIN-E06" -> action(WAKE_IN_FIRE);
             case "C2-02-MAIN-E04" -> action(PUT_OUT_FIRE);
             case "C2-03-DOC-E02" -> action(READ_NEWSLETTER);
-            case "C2-04-MAIN-E13" -> action(MEET_DUC);
-            case "C3-01-MAIN-E13" -> { action(RECEIVE_KEY); move(RoomId.ROOM_304,"cabinet"); }
+            case "C2-04-MAIN-E14" -> action(MEET_DUC);
+            case "C3-01-MAIN-E15" -> action(RECEIVE_KEY); // control returns in the guard room; the group follows Linh
+            case "C3-01-HALL-E10" -> move(RoomId.HALLWAY,"fire_cabinet"); // Linh ends the cutscene in front of the cabinet
             case "C3-02-MAIN-E02" -> action(LOCK_REGISTER);
             case "C3-02-MAIN-E05" -> move(RoomId.GROUND_FLOOR,"gate");
             case "C3-02-MAIN-E08" -> action(VERIFY_EXIT);
@@ -410,8 +453,10 @@ public final class StorySession {
         }));
     }
     public boolean available(SceneCatalog.ObjectDef object) {
-        // The cabinet only matters while the hallucinated fire burns and the extinguisher is still inside.
-        if (object.id.equals("fire.cabinet")) return fireActive() && !state().reached(Event.EXTINGUISHER_TAKEN);
+        // While the fire burns: take the extinguisher. Once bà Năm has disproved the fire, the untouched
+        // extinguisher is back on its hook and Linh can look at it again; in between the cabinet is empty.
+        if (object.id.equals("fire.cabinet"))
+            return state().reached(Event.DUC_MET) || fireActive() && !state().reached(Event.EXTINGUISHER_TAKEN);
         return object.requiredEvent == null || state().reached(Event.valueOf(object.requiredEvent));
     }
     public void interact(String id) {
@@ -420,7 +465,7 @@ public final class StorySession {
         if (visibleNpcs().contains(id)) { interactNpc(id); return; }
         SceneCatalog.ObjectDef object=world.scene(state().room()).object(id); // Never execute a remote/unknown object.
         if(!available(object))return;
-        if(state().reached(Event.NAM_MET) && !state().reached(Event.RETREAT_TRIAL_DONE) && !id.equals("cabinet") && !id.equals("cabinet.upper")) { say("RE-TEST-FIRST"); return; }
+        if(state().escorting() && !onWayTo304(id)) { say("RE-TEST-FIRST"); return; }
         switch(id) {
             case "photo" -> { if(state().knows(Clue.CLASS_PHOTO)) objectRead("RE-PHOTO",document("DOC-PHOTO")); else play(present("trang")?"C1-02-WITH":"C1-02-ALONE"); }
             case "desk" -> {
@@ -449,10 +494,14 @@ public final class StorySession {
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
-            case "door.304" -> { if(fireActive()) say("RE-FIRE-304"); else passage(id); }
-            case "fire.cabinet" -> play("C2-01-TAKE");
+            case "door.304" -> { if(state().hallwayBurning()) say("RE-FIRE-304"); else passage(id); }
+            case "fire.cabinet" -> { if (state().reached(Event.DUC_MET)) say("RE-FIRE-CABINET"); else play("C2-01-TAKE"); }
             case "stairs" -> stairs();
-            case "stairs.up" -> passage(id);
+            case "stairs.up" -> {
+                passage(id);
+                // Back upstairs with the group: the hallway is calm, and Linh checks the cabinet for herself.
+                if (state().escorting() && !state().reached(Event.FIRE_DISPROVED)) play("C3-01-HALL");
+            }
             case "guard.door" -> {
                 passage(id);
                 if (!state().reached(Event.DUC_MET)) play("C2-04-MAIN");
@@ -477,6 +526,24 @@ public final class StorySession {
         if (present(id)) { say("RE-B-WAIT"); return; }
         world.scene(state().room()).object(id); // Unknown ids still fail loudly.
         if (id.equals("gate")) play("B-01-GATE"); else say("RE-B-BACK");
+    }
+    /** While leading the group to the lock trial, only the way up to 304 and the cabinets stay open. */
+    private boolean onWayTo304(String id) {
+        return switch (id) {
+            case "door.hall" -> state().room() == RoomId.GUARD_ROOM;
+            case "stairs.up", "door.304", "fire.cabinet", "cabinet", "cabinet.upper" -> true;
+            default -> false;
+        };
+    }
+    /**
+     * Trang, Đức and bà Năm walk behind Linh while she leads them to the lock trial (presentation reads this).
+     * They stay in the group through talks and close-ups too, so opening one never moves them.
+     */
+    public List<String> followers() {
+        if (!state().escorting()) return List.of();
+        List<String> ids = new ArrayList<>(visibleNpcs());
+        ids.retainAll(List.of("trang", "duc", "nam"));
+        return List.copyOf(ids);
     }
     private void passage(String id) {SceneCatalog.ObjectDef o=world.scene(state().room()).object(id);move(RoomId.valueOf(o.target),o.spawn);}
     private void stairs() {
@@ -559,7 +626,7 @@ public final class StorySession {
         }
         if(s.reached(Event.HUNG_INTRO_DONE)) return "OBJ-07";
         if(s.reached(Event.RETREAT_TRIAL_DONE)) return "OBJ-06";
-        if(s.reached(Event.NAM_MET)) return "OBJ-05";
+        if(s.reached(Event.NAM_MET)) return s.reached(Event.FIRE_DISPROVED) || s.room() == RoomId.ROOM_304 ? "OBJ-05" : "OBJ-05A";
         if(s.reached(Event.FIRE_OUT)) return "OBJ-04";
         if(s.reached(Event.EXTINGUISHER_TAKEN)) return "OBJ-03";
         if(s.reached(Event.FIRE_WOKE)) return "OBJ-02";

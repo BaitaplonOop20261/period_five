@@ -257,11 +257,11 @@ Sau đó thêm dòng:
 
 **Trang:** Tớ cũng vừa tỉnh. Lửa chặn kín cầu thang rồi, không xuống được đâu!
 
-**Trang:** Tủ điện cạnh tớ có bình cứu hỏa. Lại đây, nhanh lên!
+**Trang:** Tủ bình cứu hỏa ngay cạnh tớ đây. Lại đây, nhanh lên!
 
 **Khi tới tủ cạnh Trang:**
 
-**Trang:** Tớ ngắt cầu dao rồi. Cậu cầm đi, tay tớ run quá.
+**Trang:** Tớ mở tủ rồi. Cậu cầm bình đi, tay tớ run quá.
 
 **Linh:** Rút chốt, nhắm vào gốc lửa… phải không?
 
@@ -273,11 +273,11 @@ Sau đó thêm dòng:
 
 *[Minigame ngắn: rút chốt, hạ vòi xuống gốc lửa, giữ để xịt và quét qua ba cụm lửa. Không hẹn giờ, không thua; xịt vào ngọn lửa thì không tắt.]*
 
-*[Tiếng xịt tắt dần. Lửa im bặt.]*
+*[Tiếng xịt tắt dần. Đám lửa ở cầu thang lụi xuống.]*
 
-**Trang:** Tắt… tắt rồi.
+**Trang:** Cầu thang… thông rồi!
 
-**Linh:** Xuống phòng bảo vệ đi. Phải báo bà Năm, trong trường còn người.
+**Linh:** Lửa vẫn lan khắp hành lang. Xuống báo bà Năm, phải cho mọi người sơ tán!
 
 **Kết quả:** cầu thang dẫn thẳng xuống sảnh tầng trệt. Cổng vẫn giữ cả nhóm lại khi hiện tượng còn hoạt động.
 
@@ -307,85 +307,121 @@ Sau đó thêm dòng:
 
 **Kích hoạt:** lần đầu vào phòng bảo vệ sau khi dập lửa. Không bắt buộc đọc nội san.
 
-*[Cửa phòng bảo vệ bật mở. Linh và Trang chạy vào; Đức đang đứng trước bàn bà Năm.]*
+*[Cửa phòng bảo vệ bật mở.]*
 
-**Đức:** …Một tấm thôi ạ. Ảnh lớp nào có chị cháu cũng được.
+**Đức:** …Bà tìm giúp cháu một tấm thôi ạ. Trường sắp phá rồi, ảnh lớp nào có chị cháu cũng được.
 
-**Linh:** Bà Năm! Tầng ba cháy… cả hành lang cháy hết rồi!
+**Linh:** Bà Năm ơi! Tầng ba cháy lớn lắm, lửa lan khắp hành lang rồi. Bà gọi mọi người sơ tán ngay đi ạ!
 
-**Bà Năm:** Cháy? Bảng báo cháy vẫn xanh hết đây con. Không còi, không khói gì cả.
+**Bà Năm:** Cháy ở đâu? Con nhìn bảng báo cháy đây này: đèn vẫn xanh hết, còi không kêu, bà cũng chẳng ngửi thấy mùi khét nào.
 
-**Trang:** Nhưng tụi con vừa dập xong mà… cả bình cứu hỏa…
+**Trang:** Không thể nào… Tụi con phải dập lửa ở cầu thang mới xuống được đây. Trên đó khói đen kín cả trần!
 
-**Bà Năm:** Bà ngồi đây từ chiều, không ngửi thấy mùi khét nào.
+**Bà Năm:** Bà ngồi trực ở đây từ chiều. Tầng ba mà cháy thật thì đứng dưới sân cũng phải thấy khói rồi con ạ.
 
-**Linh:** …Tay tớ chẳng dính tí muội nào. Vậy là tụi mình thấy cái không có thật.
+**Linh:** Không thể nào… lửa còn bén lên tận cửa lớp, tụi con nhìn thấy tận mắt mà.
 
-**Đức:** Hai cậu từ phòng nào xuống?
+**Đức:** Khoan đã. Hai cậu vừa từ tầng ba xuống à? Ở phòng nào?
 
-**Linh:** 304. Tớ mở cuốn sổ điểm danh cũ thì nghe có người điểm danh, rồi thấy một cái bóng ngồi ở bàn cuối. Sau đó là cháy.
+**Linh:** Phòng 304. Tớ vừa mở cuốn sổ điểm danh lớp 12A3 thì có giọng ai đó đọc tên, rồi một cái bóng hiện ở bàn cuối. Tớ ngất đi, tỉnh dậy đã thấy lửa.
 
-**Đức:** …Chị tớ học 304. Chị mất đúng đợt cháy năm đó.
+**Đức:** Phòng 304, lớp 12A3… À, tớ nhớ ra rồi, chị tớ ngày trước học đúng lớp đó. Nhưng chị đã mất trong vụ cháy mười năm trước.
 
-**Trang:** Giọng điểm danh… gọi Nguyễn Thu Nga.
+**Trang:** Lúc nãy trong lớp học, sau khi chúng tớ mở sổ điểm danh đã xuất hiện một giọng điểm danh cứ gọi đi gọi lại một cái tên… Nguyễn Thu Nga.
 
-**Đức:** Là tên chị tớ. Tớ đi cùng các cậu.
+**Đức:** …Đó là tên chị tớ. Tớ chỉ đến xin một tấm ảnh của chị trước khi trường bị phá. Cho tớ đi cùng các cậu được không?
 
-**Kết quả:** biết quan hệ Nga–Đức; Đức đi cùng nhóm. Nối thẳng sang cảnh 3 trong phòng bảo vệ.
+**Linh:** Được chứ. Có thêm cậu, tụi tớ cũng đỡ sợ hơn.
+
+**Kết quả:** biết quan hệ Nga–Đức; Đức đi cùng nhóm. Linh và Trang vẫn chưa tin là không có cháy. Nối thẳng sang cảnh 3 trong phòng bảo vệ.
 
 ## Cảnh 3 — Chìa khoá và lối rút lui
 
 ### C3-01 — Bà Năm nhận ra cuốn sổ
 
-**Kích hoạt:** gặp bà Năm lần đầu. Bà đứng cạnh bảng chìa khoá trong phòng bảo vệ.
+**Kích hoạt:** ngay sau C2-04, trong phòng bảo vệ.
 
-**Bà Năm:** Bà thử mở cổng ba lần rồi. Cứ mở ra là lại thấy hành lang tầng ba.
+**Bà Năm:** Thôi, đứa nào cũng tái mét cả rồi. Ngồi xuống đây đã.
 
-**Trang:** Tụi con đi cầu thang cũng vậy.
+**Trang:** Tụi con cứ tưởng… lần này chết thật.
 
-**Bà Năm:** Cái sổ trên tay con… lấy ở phòng 304 phải không?
+**Bà Năm:** Cuốn sổ con đang cầm… sổ ở phòng 304 phải không?
 
-**Linh:** Dạ. Con mở trang này thì nghe tiếng điểm danh.
+**Linh:** Dạ. Từ lúc con mở nó ra, mọi chuyện mới bắt đầu.
 
-**Bà Năm:** Trước đây bà cũng nghe. Mấy lần dọn kho, ai để sổ ngoài tủ là tối đó có tiếng gọi.
+**Bà Năm:** Cháy thì bà không thấy. Nhưng tiếng gọi ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm.
 
-**Đức:** Lần này bà có nghe tên chị Nga không?
+**Đức:** Bà có nghe tên chị Nga không ạ?
 
-**Bà Năm:** Có. Bà còn tưởng có người mở máy ghi âm.
+**Bà Năm:** Có. Lần đầu bà còn tưởng đứa nào nghịch, mở máy ghi âm.
 
-**Linh:** Bà làm gì để tiếng đó ngừng?
+**Linh:** Thế bà làm sao cho nó im đi ạ?
 
-**Bà Năm:** Cất sổ đúng ngăn dưới, rồi khoá lại. Bà chỉ biết làm vậy thì yên. Chưa lần nào cả khu bị giữ như hôm nay.
+**Bà Năm:** Cất sổ về đúng ngăn dưới, khóa lại. Bà không biết vì sao, chỉ biết làm thế thì yên.
 
-**Linh:** Mình thử được không bà?
+**Bà Năm:** Còn cái cổng… chiều nay bà ra khóa cổng, bước qua rồi lại thấy mình đứng trong sảnh. Ba lần liền. Bà sợ nói ra người ta cười, nên cứ ngồi im đây.
 
-**Bà Năm:** Được. Bà có chìa đây. Đi cùng bà, đừng tách nhau ra.
+**Linh:** Bà cho tụi con thử cách đó được không ạ?
 
-**Kết quả:** nhận chìa khoá; nhóm chuyển về 304 để thử. Chìa khoá dùng nhiều lần, không mất sau khi khoá tủ.
+**Bà Năm:** Được. Chìa bà giữ đây. Cả bọn đi cùng nhau, đừng đứa nào tách ra.
+
+**Đức:** Vậy mình lên 304 cất sổ luôn đi, càng sớm càng tốt.
+
+**Linh:** Ừ, đi thôi. Mọi người theo sát tớ nhé.
+
+**Kết quả:** nhận chìa khoá (dùng nhiều lần, không mất sau khi khoá tủ). Người chơi điều khiển Linh ngay trong phòng bảo vệ; Trang, Đức và bà Năm đi theo sau Linh qua sảnh, lên cầu thang. Trong lúc dẫn nhóm chỉ mở đường lên 304, các tương tác khác nhắc "Lên 304 cất sổ cùng mọi người trước đã."
+
+### C3-01-HALL — Hành lang không hề cháy
+
+**Kích hoạt:** cả nhóm lên tới tầng ba lần đầu sau C3-01.
+
+*[Hành lang nắng chiều, không lửa, không khói. Trang, Đức và bà Năm đứng cạnh cầu thang.]*
+
+*[Tiếng sân trường vọng lên, bình thường như mọi chiều.]*
+
+*[Tiếng bước chân Linh dọc hành lang, dừng trước tủ bình cứu hỏa.]*
+
+**Trang:** Linh… nhìn kìa. Hành lang vẫn y nguyên, không có lấy một vết cháy.
+
+**Linh:** Không thể nào. Lúc nãy lửa bén lên tận cửa lớp, khói đen kín cả trần nhà cơ mà.
+
+**Trang:** Tường không ám khói, sàn cũng chẳng có tí bột chữa cháy nào… Vậy là bà Năm nói đúng.
+
+**Linh:** Khoan, để tớ xem cái tủ bình cứu hỏa đã.
+
+**Linh:** Bình vẫn nằm nguyên trên giá, chốt niêm phong còn chưa đứt. Lúc nãy chính tay tớ rút chốt, xịt gần hết cả bình mà…
+
+**Linh:** Vậy là đúng rồi. Lúc nãy tụi mình thực sự bị ảo giác.
+
+**Đức:** Vậy càng phải cất cuốn sổ đi sớm. Vào 304 thôi.
+
+**Kết quả:** Linh tự xác nhận đám cháy là ảo giác (`fire_disproved`) và đứng cạnh tủ bình cứu hỏa. Người chơi dẫn nhóm vào 304. Từ đây nhấn E vào tủ chỉ còn câu: "Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa."
 
 ### C3-02 — Thử cất sổ
 
-**Kích hoạt:** tương tác đúng ngăn tủ cùng bà Năm. Nếu chỉ đóng bìa sổ, dùng câu nhắc ở mục cuối.
+**Kích hoạt:** tương tác đúng ngăn tủ trong 304 khi đã có chìa. Nếu chỉ đóng bìa sổ, dùng câu nhắc ở mục cuối.
 
-**Bà Năm:** Ngăn này. Để sổ nằm phẳng rồi khoá cửa lại.
+**Bà Năm:** Ngăn dưới cùng đây con. Đặt sổ nằm phẳng vào trong rồi khóa cửa lại cho bà.
 
-*[Linh đặt sổ vào ngăn dưới và xoay chìa. Tiếng kéo ghế ngừng. Ánh sáng ngoài cửa trở lại màu chiều.]*
+*[Ổ khóa khép lại. Tiếng ghế kéo ngừng.]*
 
-**Trang:** Cậu nghe thấy không?
+**Trang:** …Linh, cậu còn nghe thấy gì không? Tiếng điểm danh ấy.
 
-**Linh:** Không còn tiếng gọi nữa.
+**Linh:** Không. Im hẳn rồi, cả tiếng ghế kéo ở bàn cuối cũng ngừng.
 
-**Đức:** Cầu thang cũng đổi rồi. Tớ nhìn thấy tầng dưới.
+**Đức:** Nếu lần này cổng chịu mở thì đúng là cuốn sổ đã giữ tụi mình lại trong trường.
 
-**Bà Năm:** Khoan, để bà xem cổng.
+**Bà Năm:** Để bà ra mở thử xem. Mấy đứa đứng lùi lại sau bà.
 
-*[Cảnh ngắn: cổng hiện trên lối ra trong bản đồ phòng bảo vệ và mở được.]*
+*[Cổng mở ra phía ngoài trường.]*
 
-**Bà Năm:** Ra ngoài được rồi.
+**Bà Năm:** Mở rồi… Ra được thật rồi các con ạ.
 
-**Trang:** Vậy cách này có tác dụng thật.
+**Trang:** Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng.
 
-**Linh:** Mình giữ chìa. Nếu cần, vẫn có thể khoá lại lần nữa.
+**Linh:** Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được.
+
+**Trang:** Về thôi, Linh. Về ngay lúc còn về được.
 
 **Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Đi qua lớp học hiện tại để gặp Hùng trước lựa chọn tiếp tục/rút lui.
 

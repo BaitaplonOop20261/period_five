@@ -104,7 +104,7 @@ Các điều kiện truyện phải lấy từ SDD, đặc biệt:
 - Lần thử cất sổ vào tủ tạo mốc `RETREAT_TRIAL_DONE`; đó chưa phải kết thúc B. Chỉ có chìa khoá cũng chưa đủ để chọn B.
 - A cần đủ năm manh mối, lời thú nhận, cảnh cảnh báo và các mốc bắt buộc. Sổ phải được đặt lên bàn cuối trong phòng 304 rồi người chơi chọn chờ; hàm hoàn tất A kiểm tra vị trí `FINAL_TABLE`.
 - B theo điều kiện đã chốt trong SDD; chỉ chốt kết thúc sau khi chọn rút lui và xác nhận sổ ở `LOCKED_CABINET`. B vẫn có thể được chọn khi người chơi đã biết đủ sự thật.
-- Vị trí NPC thay đổi theo mốc truyện. Chỉ phát lời của người thực sự có mặt trong cảnh; không thêm AI đi theo để dựng các cảnh này.
+- Vị trí NPC thay đổi theo mốc truyện. Chỉ phát lời của người thực sự có mặt trong cảnh; không thêm AI đi theo để dựng các cảnh này. Ngoại lệ duy nhất (người dùng yêu cầu 07/12/2026): đoạn dẫn nhóm từ C3-01 tới C3-02, Trang, Đức và bà Năm bám vệt chân Linh (`world/FollowerTrail`), không tìm đường, không va chạm, chỉ phục vụ phần vẽ.
 
 ## 7. Tài nguyên và giao diện
 

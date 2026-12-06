@@ -54,7 +54,7 @@ Trạng thái baseline ngày 06/12/2026 (`main` sau PR #13 và #14, commit `d3e5
 - Không dùng `reset --hard`, `git clean` hoặc xóa thay đổi chưa xác định để làm cây sạch.
 - Không ghi đè hai map đang modified, file ending đang staged/modified hoặc file regression staged nếu chưa xác nhận quyền sở hữu thay đổi.
 - Không đưa API key, token, mật khẩu, giá trị secret hoặc đường dẫn máy riêng vào code, commit hay tài liệu.
-- Không mở rộng phạm vi sang chiến đấu, AI đi theo, mạng, Box2D hoặc scripting framework riêng nếu chưa có yêu cầu mới.
+- Không mở rộng phạm vi sang chiến đấu, AI đi theo, mạng, Box2D hoặc scripting framework riêng nếu chưa có yêu cầu mới. Ngoại lệ đã được duyệt: nhóm bám vệt chân Linh trong đoạn dẫn nhóm C3-01 → C3-02 (`world/FollowerTrail`); không mở rộng cơ chế này sang đoạn khác.
 - Không coi `DemoGameScreen` là màn chơi launcher. Đây là source regression cho demo lịch sử.
 - Không dùng fallback để che lỗi asset bắt buộc. Lỗi validate phải nêu rõ file/ID để sửa được.
 

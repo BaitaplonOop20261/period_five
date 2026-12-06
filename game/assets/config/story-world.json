@@ -761,6 +761,10 @@
         "fire_wake": {
           "x": 1180,
           "y": 140
+        },
+        "fire_cabinet": {
+          "x": 1054,
+          "y": 226
         }
       },
       "collisions": [
@@ -832,7 +836,7 @@
           "x": 1094,
           "y": 262,
           "width": 30,
-          "height": 42,
+          "height": 50,
           "range": 44,
           "asset": "prop.fire_cabinet",
           "variants": {
@@ -851,16 +855,39 @@
         }
       ],
       "fires": [
-        { "x": 850, "y": 230, "scale": 2.8, "asset": "fx.fire.large" },
-        { "x": 120, "y": 238, "scale": 2, "asset": "fx.fire.small" },
-        { "x": 300, "y": 236, "scale": 1.6, "asset": "fx.fire.small" },
-        { "x": 560, "y": 240, "scale": 2, "asset": "fx.fire.small" },
-        { "x": 200, "y": 24, "scale": 1.8, "asset": "fx.fire.small" },
-        { "x": 640, "y": 26, "scale": 2.2, "asset": "fx.fire.small" },
-        { "x": 930, "y": 22, "scale": 1.6, "asset": "fx.fire.small" },
-        { "x": 1250, "y": 238, "scale": 2, "asset": "fx.fire.small" },
-        { "x": 1330, "y": 24, "scale": 2, "asset": "fx.fire.small" },
-        { "x": 1470, "y": 240, "scale": 1.8, "asset": "fx.fire.small" }
+        { "x": 850, "y": 230, "stairs": true, "scale": 3.5, "asset": "fx.fire.large" },
+        { "x": 768, "y": 234, "stairs": true, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 936, "y": 232, "stairs": true, "scale": 3, "asset": "fx.fire.small" },
+        { "x": 70, "y": 252, "scale": 3.4, "asset": "fx.fire.small" },
+        { "x": 102, "y": 252, "scale": 3, "asset": "fx.fire.small" },
+        { "x": 432, "y": 252, "scale": 3.6, "asset": "fx.fire.small" },
+        { "x": 466, "y": 252, "scale": 3, "asset": "fx.fire.small" },
+        { "x": 1030, "y": 252, "scale": 3.4, "asset": "fx.fire.small" },
+        { "x": 1058, "y": 252, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 1392, "y": 252, "scale": 3.8, "asset": "fx.fire.small" },
+        { "x": 1426, "y": 252, "scale": 3.2, "asset": "fx.fire.small" },
+        { "x": 230, "y": 300, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 300, "y": 300, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 580, "y": 302, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 650, "y": 300, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 1180, "y": 300, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 1270, "y": 300, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 1510, "y": 300, "scale": 2.2, "asset": "fx.fire.small" },
+        { "x": 160, "y": 246, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 360, "y": 246, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 520, "y": 246, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 700, "y": 246, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 980, "y": 246, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 1160, "y": 246, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 1330, "y": 246, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 1480, "y": 246, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 200, "y": 24, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 420, "y": 30, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 640, "y": 26, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 930, "y": 22, "scale": 2.2, "asset": "fx.fire.small" },
+        { "x": 1330, "y": 24, "scale": 2.6, "asset": "fx.fire.small" },
+        { "x": 560, "y": 120, "scale": 2.2, "asset": "fx.fire.small" },
+        { "x": 1450, "y": 110, "scale": 2.4, "asset": "fx.fire.small" }
       ],
       "npcSlots": {
         "trang": {

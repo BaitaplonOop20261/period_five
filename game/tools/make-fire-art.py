@@ -1,7 +1,8 @@
 """Placeholder art and sound for the C2 hallucinated fire (PROPOSED in ASSET_SPEC; replace with final art).
 
 Run from the repository root:  python game/tools/make-fire-art.py
-Writes only the files listed in OUTPUTS below. Deterministic (fixed seeds), so re-running gives identical files.
+Writes only the files listed in OUTPUTS below. The fire cabinet and extinguisher come from
+team-supplied art instead: see import-fire-props.py. Deterministic (fixed seeds), so re-running gives identical files.
 Needs Pillow. Sounds use only the standard library.
 """
 import math
@@ -10,17 +11,13 @@ import random
 import struct
 import wave
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 OUTPUTS = {
     "fire_small": "effects/fire_small.png",
     "fire_large": "effects/fire_large.png",
-    "cabinet": "sprites/props/fire_cabinet.png",
-    "cabinet_empty": "sprites/props/fire_cabinet_empty.png",
-    "inspection": "ui/inspection/fire_cabinet.png",
-    "inspection_empty": "ui/inspection/fire_cabinet_empty.png",
-    "extinguisher": "sprites/props/extinguisher.png",
+    "smoke": "effects/smoke.png",
     "sfx_fire": "audio/sfx/sfx_fire_crackle.wav",
     "sfx_spray": "audio/sfx/sfx_extinguisher_spray.wav",
 }
@@ -69,45 +66,26 @@ def fire_sheet(width, height, frames, seed):
     return sheet
 
 
-def cabinet(empty):
-    """Wall fire cabinet seen from the front: red box, glass door, extinguisher (or empty hook) inside."""
-    img = Image.new("RGBA", (24, 34), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 23, 33], fill=(96, 18, 16, 255))
-    d.rectangle([1, 1, 22, 32], fill=(176, 34, 28, 255))
-    d.rectangle([3, 4, 20, 29], fill=(48, 40, 38, 255))
-    if empty:
-        d.rectangle([10, 7, 13, 8], fill=(150, 150, 150, 255))
-    else:
-        d.rectangle([8, 9, 15, 27], fill=(200, 30, 26, 255))
-        d.rectangle([9, 6, 13, 8], fill=(30, 30, 30, 255))
-        d.rectangle([10, 13, 13, 17], fill=(236, 220, 180, 255))
-        d.line([(15, 9), (17, 13), (17, 22)], fill=(30, 30, 30, 255))
-    d.line([(4, 5), (8, 5)], fill=(200, 220, 230, 160))
-    d.rectangle([7, 30, 16, 31], fill=(240, 232, 210, 255))
-    return img
-
-
-def inspection(empty):
-    small = cabinet(empty)
-    big = Image.new("RGBA", (480, 320), (40, 34, 30, 255))
-    d = ImageDraw.Draw(big)
-    d.rectangle([0, 230, 480, 320], fill=(58, 70, 62, 255))
-    for x in range(0, 480, 24):
-        d.line([(x, 230), (x, 320)], fill=(46, 56, 50, 255))
-    big.alpha_composite(small.resize((24 * 8, 34 * 8), Image.NEAREST), (144, 22))
-    return big
-
-
-def extinguisher():
-    img = Image.new("RGBA", (20, 40), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([3, 10, 16, 39], radius=4, fill=(196, 32, 26, 255))
-    d.rectangle([5, 16, 14, 25], fill=(236, 220, 180, 255))
-    d.rectangle([7, 5, 12, 9], fill=(30, 30, 30, 255))
-    d.rectangle([6, 2, 15, 4], fill=(60, 60, 60, 255))
-    d.rectangle([12, 5, 13, 6], fill=(220, 200, 40, 255))
-    return img
+def smoke_sheet(size, frames, seed):
+    """Soft grey puffs (one per frame) built from overlapping dithered blobs; drawn tinted and faded in game."""
+    rng = random.Random(seed)
+    sheet = Image.new("RGBA", (size * frames, size), (0, 0, 0, 0))
+    for f in range(frames):
+        blobs = [(size / 2 + rng.uniform(-5, 5), size / 2 + rng.uniform(-4, 4), rng.uniform(6, size / 2.6)) for _ in range(6)]
+        for y in range(size):
+            for x in range(size):
+                density = 0.0
+                for bx, by, r in blobs:
+                    dist = math.hypot(x + 0.5 - bx, y + 0.5 - by) / r
+                    density = max(density, 1 - dist)
+                if density <= 0:
+                    continue
+                # Ordered 2x2 dither on the thin edge keeps the puff pixel-crisp.
+                if density < 0.25 and (x + y) % 2:
+                    continue
+                shade = int(150 + 60 * density)
+                sheet.putpixel((f * size + x, y), (shade, shade - 4, shade - 8, int(min(1, density * 1.8) * 200)))
+    return sheet
 
 
 def write_wav(key, samples):
@@ -148,11 +126,7 @@ def spray(seconds=1.2, seed=11):
 if __name__ == "__main__":
     fire_sheet(24, 36, 6, 304).save(out("fire_small"))
     fire_sheet(80, 72, 6, 2015).save(out("fire_large"))
-    cabinet(False).save(out("cabinet"))
-    cabinet(True).save(out("cabinet_empty"))
-    inspection(False).save(out("inspection"))
-    inspection(True).save(out("inspection_empty"))
-    extinguisher().save(out("extinguisher"))
+    smoke_sheet(32, 4, 91).save(out("smoke"))
     write_wav("sfx_fire", crackle())
     write_wav("sfx_spray", spray())
     for path in OUTPUTS.values():

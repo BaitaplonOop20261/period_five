@@ -61,6 +61,39 @@
   },
   "cues": [
     {
+      "cue": "C3-02-MAIN-D06",
+      "room": "GROUND_FLOOR",
+      "actors": [
+        {"id": "linh", "pose": "idle.down", "anchor": "gate", "dx": -30, "dy": -80},
+        {"id": "trang", "pose": "idle.down", "anchor": "gate", "dx": -95, "dy": -80},
+        {"id": "duc", "pose": "idle.down", "anchor": "gate", "dx": 35, "dy": -80},
+        {"id": "nam", "pose": "idle.down", "anchor": "gate", "dx": 110, "dy": -60}
+      ]
+    },
+    {
+      "cue": "C3-02-MAIN-D07",
+      "room": "GROUND_FLOOR",
+      "actors": [
+        {"id": "nam", "pose": "walk.auto", "to": "gate", "toDy": -4, "speed": 90, "endPose": "idle.down", "waitArrival": true}
+      ]
+    },
+    {
+      "cue": "C3-01-HALL-E01",
+      "room": "HALLWAY",
+      "actors": [
+        {"id": "trang", "pose": "idle.down", "anchor": "stairs", "dx": 30, "dy": -22},
+        {"id": "duc", "pose": "idle.down", "anchor": "stairs", "dx": -35, "dy": -12},
+        {"id": "nam", "pose": "idle.down", "anchor": "stairs", "dx": -100, "dy": -12}
+      ]
+    },
+    {
+      "cue": "C3-01-HALL-E06",
+      "room": "HALLWAY",
+      "actors": [
+        {"id": "linh", "pose": "walk.auto", "to": "fire.cabinet", "toDx": -46, "toDy": -24, "speed": 120, "endPose": "idle.down", "waitArrival": true}
+      ]
+    },
+    {
       "cue": "C1-02-SAVE-E01",
       "room": null,
       "actors": [
@@ -183,6 +216,12 @@
       "room": "HALLWAY",
       "actors": [],
       "effect": "wake"
+    },
+    {
+      "cue": "C2-02-MAIN-E01",
+      "room": "HALLWAY",
+      "actors": [],
+      "effect": "fireout"
     },
     {
       "cue": "C4-01-PLACE-E03",

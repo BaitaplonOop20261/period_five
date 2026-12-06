@@ -44,6 +44,17 @@ public final class StoryWorldView implements Disposable {
     private static final Set<String> ENDING_C_BLOCKS = Set.of("C-01-MAIN", "CONFIRM-C", "C-02-MAIN");
     private static final int VIGNETTE_STEPS = 8;
     private static final float FAINT_SECONDS = 1f, WAKE_SECONDS = 1.6f;
+    /**
+     * C2-02 fire-out: only the stairs flames go out; each sinks and fades over FLAME_OUT_SECONDS, one after
+     * another FLAME_OUT_STAGGER apart, and their smoke clears over SMOKE_OUT_SECONDS. The rest keeps burning.
+     */
+    private static final float FLAME_OUT_SECONDS = .9f, FLAME_OUT_STAGGER = .15f, SMOKE_OUT_SECONDS = 2.6f;
+    /** The black smoke layer under the ceiling: its lower edge, full-density height and the rolling puffs along it. */
+    private static final float CEILING_SMOKE_BOTTOM = 320, CEILING_SMOKE_DENSE = 410;
+    private static final int CEILING_PUFFS = 60;
+    /** Smoke puffs and embers per flame; a flame drawn at least BIG_FIRE_WIDTH wide (the stairs fire) gets more. */
+    private static final int SMOKE_PUFFS = 3, EMBERS = 4;
+    private static final float BIG_FIRE_WIDTH = 150;
     private static final float VIGNETTE_STEP = 11f, VIGNETTE_ALPHA = .07f;
     private static final Color COLD_TINT = new Color(.05f, .09f, .16f, .28f);
     private final GameAssets assets;
@@ -67,6 +78,11 @@ public final class StoryWorldView implements Disposable {
     private final Map<String,Animation<TextureRegion>> animations=new HashMap<>();
     /** Flame sheets per asset id, borrowed once from GameAssets so nothing is created while drawing. */
     private final Map<String,Animation<TextureRegion>> fireAnimations=new HashMap<>();
+    /** Puff shapes for the hallucinated fire's smoke (fx.smoke), borrowed from GameAssets. */
+    private TextureRegion[] smokePuffs;
+    /** Read once per frame from the session: the stairs flames are out. */
+    private boolean stairsFireOut;
+    private final Color smokeClear=new Color(),smokeMid=new Color(),smokeTop=new Color();
     private final Map<String,Texture> textures=new HashMap<>();
     private SceneCatalog.Scene scene;
     private TiledMap map;
@@ -78,6 +94,9 @@ public final class StoryWorldView implements Disposable {
     private final Map<String,StoryVisuals.Actor> poses=new HashMap<>();
     private final Map<String,Float> poseTimes=new HashMap<>();
     private final Map<String,SceneCatalog.Point> poseStarts=new HashMap<>();
+    private final FollowerTrail trail=new FollowerTrail();
+    /** True from entering a room with the group until they stop following: only then do they come in through the door behind Linh. */
+    private boolean followersEnter;
     private final Map<String,Float> poseDurations=new HashMap<>();
     private final Map<String,String> poseFacings=new HashMap<>();
     private final Map<String,List<Vector2>> posePaths=new HashMap<>();
@@ -95,6 +114,11 @@ public final class StoryWorldView implements Disposable {
                 Animation<TextureRegion> flame=assets.animation(f.asset);
                 if(flame==null) throw new IllegalArgumentException("Thiếu animation lửa "+f.asset+" (scene "+room+")");
                 fireAnimations.put(f.asset,flame);
+                if(smokePuffs==null) {
+                    Animation<TextureRegion> smoke=assets.animation("fx.smoke");
+                    if(smoke==null) throw new IllegalArgumentException("Thiếu animation khói fx.smoke (scene "+room+")");
+                    smokePuffs=smoke.getKeyFrames();
+                }
             }
         for(String npc:catalog.npcIds()) for(var a:catalog.npc(npc).animations.entrySet()) {
             Animation<TextureRegion> animation=assets.animation(a.getValue());if(animation!=null) animations.put(npc+"/"+a.getKey(),animation);
@@ -152,6 +176,7 @@ public final class StoryWorldView implements Disposable {
         } catch(RuntimeException e) { if(nextRenderer!=null) nextRenderer.dispose();if(nextMap!=null && !mapCache.containsValue(nextMap)) nextMap.dispose();throw new IllegalArgumentException("Invalid scene asset " + id + " / " + path + ": " + e.getMessage(),e); }
         if(renderer!=null) renderer.dispose();if(nextMap!=null)mapCache.put(id,nextMap);
         scene=candidate;catalog.useGeometry(candidate);map=nextMap;renderer=nextRenderer;
+        trail.reset();followersEnter=true;
         walls=scene.collisions.stream().map(b->new Wall(b.x,b.y,b.width,b.height)).toList();
         focus=0;camera.zoom=1;
         viewport.setWorldSize(scene.width,scene.height);camera.position.set(scene.width/2,scene.height/2,0);camera.update();
@@ -199,14 +224,16 @@ public final class StoryWorldView implements Disposable {
     private boolean canStand(SceneCatalog.Scene s,float x,float y) {return catalog.canStand(s,x,y);}
     public boolean canStand(float x,float y) {return canStand(scene,x,y);}
     public void update(float delta,StorySession session,Player player) {
-        time+=delta;updateVisuals(session,player);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
+        time+=delta;updateVisuals(session,player);updateFollowers(delta,session,player);List<RoomInteractionSystem.Target> targets=new ArrayList<>();
         boolean reveal = session.ngaRevealActive() && poses.containsKey("nga");
         boolean shot = reveal || endingCShot(session);
         if (shot) frameShot(session, player, reveal);
         focus = MathUtils.clamp(focus + (shot ? delta : -delta) / FOCUS_CAMERA_SECONDS, 0f, 1f);
         for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
-        for(String id:session.visibleNpcs()) if(!id.equals("nga") && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
-            SceneCatalog.Point p=catalog.npcPosition(session.state(),id);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
+        // The group walking behind Linh never takes E away from the door she is heading for.
+        List<String> followers=session.followers();
+        for(String id:session.visibleNpcs()) if(!id.equals("nga") && !followers.contains(id) && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
+            SceneCatalog.Point p=npcPoint(id,session);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
             targets.add(RoomInteractionSystem.Target.logical(id,RoomInteractionSystem.Kind.NPC,feet,b->inRange(b,feet,42,player.facing())));
         }
         selector.replaceTargets(targets);selector.update(player.getBounds());
@@ -219,7 +246,9 @@ public final class StoryWorldView implements Disposable {
     public String target() {return selector.getActiveTarget()==null?null:selector.getActiveTarget().getId();}
     public List<Wall> walls(StorySession session) {
         List<Wall> result=new ArrayList<>(walls);
-        for(String id:session.visibleNpcs()) if(!id.equals("nga")) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}
+        // People walking behind Linh never block her, so she can turn back through the group.
+        List<String> followers=session.followers();
+        for(String id:session.visibleNpcs()) if(!id.equals("nga")&&!followers.contains(id)) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}
         return result;
     }
     // Ending C, from the confirmation on: everyone in 304 and Nga's last desk stay above the dialogue frame.
@@ -379,15 +408,19 @@ public final class StoryWorldView implements Disposable {
             if(o.depthSortY==null) draw.run();
             else depthDraws.add(new DepthDraw(o.depthSortY,draw));
         }
-        if(fireShown(session)) for(SceneCatalog.Fire f:scene.fires) {
+        stairsFireOut=session.stairsFireOut();
+        if(fireShown(session)) for(int i=0;i<scene.fires.size();i++) {
+            SceneCatalog.Fire f=scene.fires.get(i);
             Animation<TextureRegion> anim=fireAnimations.get(f.asset);
-            if(anim==null) continue;
+            float strength=flameStrength(i);
+            if(anim==null || strength<=0) continue;
             // Base-centred, sorted with actors by its base line; offset phases so flames never pulse together.
             TextureRegion frame=anim.getKeyFrame(time+(f.x*.013f)%1,true);
-            float width=frame.getRegionWidth()*f.scale,height=frame.getRegionHeight()*f.scale;
-            depthDraws.add(new DepthDraw(f.y,()->batch.draw(frame,f.x-width/2,f.y,width,height)));
+            // Going out, a flame keeps its base and width, sinks towards the floor and fades.
+            float width=frame.getRegionWidth()*f.scale*(.7f+.3f*strength),height=frame.getRegionHeight()*f.scale*strength;
+            depthDraws.add(new DepthDraw(f.y,()->{batch.setColor(1,1,1,Math.min(1,strength*1.6f));batch.draw(frame,f.x-width/2,f.y,width,height);batch.setColor(Color.WHITE);}));
         }
-        List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)&&poses.get(id).hidden());actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
+        List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)?poses.get(id).hidden():trail.waiting(id));actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
         if (session.ngaRevealActive() && !ngaClearOfDialogue()) actors.remove("nga");
         if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
             var desk=scene.object("lastdesk");
@@ -407,6 +440,7 @@ public final class StoryWorldView implements Disposable {
         }
         depthDraws.sort(Comparator.comparingDouble(draw->-draw.y()));
         for(DepthDraw draw:depthDraws)draw.draw().run();
+        if(fireShown(session)) drawFireSmoke();
         drawEffects(session,player);
         if(fireShown(session)) drawFireGlow();
         font.setColor(Color.LIGHT_GRAY);
@@ -487,7 +521,10 @@ public final class StoryWorldView implements Disposable {
         batch.setColor(Color.WHITE);batch.draw(frame,x,y,width,height);
     }
     private void updateVisuals(StorySession session,Player player){
-        if(!Objects.equals(visualBlock,session.block())){poses.clear();poseTimes.clear();poseStarts.clear();poseDurations.clear();poseFacings.clear();posePaths.clear();recording=false;effect=effectAsset=recordAsset=null;lastVisualLine=null;visualBlock=session.block();}
+        if(!Objects.equals(visualBlock,session.block())){
+            // A cutscene that hands control back mid-escort leaves the group where it was staged.
+            for(String id:session.followers())if(poses.containsKey(id)){SceneCatalog.Point p=actorPosition(id,session,player);trail.place(id,p.x,p.y);}
+            poses.clear();poseTimes.clear();poseStarts.clear();poseDurations.clear();poseFacings.clear();posePaths.clear();recording=false;effect=effectAsset=recordAsset=null;lastVisualLine=null;visualBlock=session.block();}
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
         if(Objects.equals(line,lastVisualLine))return;lastVisualLine=line;
         StoryVisuals.Cue cue=visuals.cue(line);if(cue==null)return;
@@ -533,7 +570,8 @@ public final class StoryWorldView implements Disposable {
             }
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
-            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)?"empty":"normal";
+            // Empty only inside the hallucination; after bà Năm the real cabinet was never touched.
+            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)&&!state.reached(Event.DUC_MET)?"empty":"normal";
             default->"normal";
         };
     }
@@ -585,7 +623,7 @@ public final class StoryWorldView implements Disposable {
         SceneCatalog.ObjectDef o=scene.object(id);SceneCatalog.Point p=new SceneCatalog.Point();p.x=o.x+(o.width-footWidth)/2;p.y=o.y-12;return p;
     }
     public SceneCatalog.Point actorPosition(String id,StorySession session,Player player){
-        SceneCatalog.Point p=new SceneCatalog.Point();if(id.equals("linh")){p.x=player.getX();p.y=player.getY();}else{SceneCatalog.Point slot=catalog.npcPosition(session.state(),id);p.x=slot.x;p.y=slot.y;}
+        SceneCatalog.Point p=new SceneCatalog.Point();if(id.equals("linh")){p.x=player.getX();p.y=player.getY();}else{SceneCatalog.Point slot=npcPoint(id,session);p.x=slot.x;p.y=slot.y;}
         StoryVisuals.Actor a=poses.get(id);if(a==null)return p;float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
         p=walkStart(id,a,p);
         List<Vector2> path=posePaths.get(id);
@@ -610,7 +648,57 @@ public final class StoryWorldView implements Disposable {
     }
     private String npcFacing(String id,StorySession session,Player player){
         if(!session.dialogue().isActive()||!id.equals(session.dialogue().getLine().getSpeakerId()))return "down";
-        SceneCatalog.Point p=catalog.npcPosition(session.state(),id);float dx=player.getX()-p.x,dy=player.getY()-p.y;return Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"up":"down";
+        SceneCatalog.Point p=npcPoint(id,session);float dx=player.getX()-p.x,dy=player.getY()-p.y;return Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"up":"down";
+    }
+    /** True while a follower has not yet come through the door behind Linh (not drawn). */
+    public boolean followerArriving(String id){return trail.waiting(id);}
+    /**
+     * The group comes in through the door nearest Linh's spawn: their path starts on a free spot of its threshold
+     * and goes around the furniture to where Linh appeared, so nobody crosses a desk on the way in.
+     */
+    private void seedDoorway(Player player){
+        float fw=catalog.player().footWidth,fh=catalog.player().footHeight,px=player.getX(),py=player.getY(),best=Float.MAX_VALUE;
+        SceneCatalog.ObjectDef door=null;
+        for(SceneCatalog.ObjectDef o:scene.objects){
+            if(!o.type.equals("DOOR"))continue;
+            float d=Vector2.dst(o.x+o.width/2,o.y+o.height/2,px,py);
+            if(d<best){best=d;door=o;}
+        }
+        List<float[]> route=new ArrayList<>();
+        // A door far from the spawn is not the one Linh used; then the group simply starts where she did.
+        Vector2 start=door==null||best>200?null:threshold(door,px,py,fw,fh);
+        if(start!=null){
+            StagePath.Standable free=(x,y)->catalog.canStand(scene,x,y,fw,fh);
+            for(Vector2 v:StagePath.plan(free,scene.width,scene.height,start,new Vector2(px,py)))route.add(new float[]{v.x,v.y});
+        }
+        if(route.isEmpty())route.add(new float[]{px,py});
+        trail.seed(route);
+    }
+    /** The free spot inside the doorway closest to its middle, stepping into the room until one is found. */
+    private Vector2 threshold(SceneCatalog.ObjectDef door,float px,float py,float fw,float fh){
+        boolean below=door.y<py;float centre=door.x+(door.width-fw)/2;
+        for(float step=0;step<=60;step+=4){
+            float y=below?door.y+door.height-fh+step:door.y-step;
+            for(float dx=0;dx<=door.width/2;dx+=3)for(float x:new float[]{centre-dx,centre+dx})
+                if(catalog.canStand(scene,x,y,fw,fh))return new Vector2(x,y);
+        }
+        return null;
+    }
+    /** An NPC's feet: on the escort trail while following Linh, else the placement slot. */
+    private SceneCatalog.Point npcPoint(String id,StorySession session){
+        if(!trail.has(id)||!session.followers().contains(id))return catalog.npcPosition(session.state(),id);
+        SceneCatalog.Point p=new SceneCatalog.Point();p.x=trail.x(id);p.y=trail.y(id);return p;
+    }
+    private void updateFollowers(float delta,StorySession session,Player player){
+        List<String> followers=session.followers();
+        // Once the group is not following (a talk, a cutscene), they start from where they stand, never beside Linh.
+        if(followers.isEmpty()){trail.reset();followersEnter=false;return;}
+        for(String id:followers){
+            if(trail.has(id))continue;
+            if(followersEnter){if(!trail.seeded())seedDoorway(player);trail.enterBehind(id);}
+            else{SceneCatalog.Point p=catalog.npcPosition(session.state(),id);trail.place(id,p.x,p.y);}
+        }
+        trail.update(player.getX(),player.getY(),followers,delta);
     }
     private void drawEffects(StorySession session,Player player){
         float elapsed=time-effectTime;
@@ -637,7 +725,69 @@ public final class StoryWorldView implements Disposable {
      * under a cold tint with darkened edges that stay until the ending card.
      */
     private boolean fireShown(StorySession session) {
-        return session.fireVisible() && scene.id.equals("HALLWAY") && !scene.fires.isEmpty();
+        if(!scene.id.equals("HALLWAY") || scene.fires.isEmpty()) return false;
+        return session.fireVisible();
+    }
+    private boolean fireGoingOut() { return "fireout".equals(effect); }
+    /** The flame's remaining height and opacity: 1 while burning, falling during the fire-out cue, 0 once out. */
+    private float flameStrength(int index) {
+        SceneCatalog.Fire f=scene.fires.get(index);
+        if(!f.stairs) return 1;
+        if(!fireGoingOut()) return stairsFireOut?0:1;
+        float elapsed=time-effectTime-index*FLAME_OUT_STAGGER;
+        return 1-Interpolation.pow2In.apply(MathUtils.clamp(elapsed/FLAME_OUT_SECONDS,0,1));
+    }
+    /** How much of a flame's own smoke is left; a put-out stairs flame's smoke outlasts it, then clears. */
+    private float smokeLeft(SceneCatalog.Fire f) {
+        if(!f.stairs) return 1;
+        if(!fireGoingOut()) return stairsFireOut?0:1;
+        return 1-MathUtils.clamp((time-effectTime)/SMOKE_OUT_SECONDS,0,1);
+    }
+    private boolean bigFire(SceneCatalog.Fire f) { return fireAnimations.get(f.asset).getKeyFrames()[0].getRegionWidth()*f.scale>=BIG_FIRE_WIDTH; }
+    /**
+     * Dark puffs rise and drift from every flame, over actors like real smoke. Each puff's place comes from
+     * time alone (a looping phase), so nothing is allocated or stored per frame.
+     */
+    private void drawFireSmoke() {
+        for(int i=0;i<scene.fires.size();i++) {
+            SceneCatalog.Fire f=scene.fires.get(i);
+            float left=smokeLeft(f);
+            if(left<=0) continue;
+            boolean big=bigFire(f);
+            int puffs=big?SMOKE_PUFFS*3:SMOKE_PUFFS;
+            float flameHeight=fireAnimations.get(f.asset).getKeyFrames()[0].getRegionHeight()*f.scale;
+            // Puffs leave from the upper half of the flame, so they stay inside a 480-high frame.
+            float flameTop=f.y+flameHeight*.45f*Math.max(.35f,flameStrength(i));
+            float rise=big?180:90,seed=f.x*.37f;
+            for(int k=0;k<puffs;k++) {
+                float t=(time*(big?.16f:.22f)+k/(float)puffs+seed)%1f;
+                float x=f.x+MathUtils.sin(seed+k*2.1f)*(big?60:10)+MathUtils.sin(time*.8f+k+seed)*10*t+26*t;
+                float y=flameTop-14+rise*t;
+                float size=(big?58:26)*(.7f+1.5f*t);
+                float alpha=.55f*MathUtils.sin(MathUtils.PI*t)*left;
+                if(alpha<=.01f) continue;
+                batch.setColor(.2f,.17f,.16f,alpha);
+                batch.draw(smokePuffs[(k+i)%smokePuffs.length],x-size/2,y-size/2,size,size);
+            }
+        }
+        drawCeilingSmoke();
+        batch.setColor(Color.WHITE);
+    }
+    /**
+     * Thick black smoke rolling slowly under the ceiling: three overlapping rows of large dark puffs drift
+     * sideways; the solid part of the layer is the gradient drawn in drawFireGlow.
+     */
+    private void drawCeilingSmoke() {
+        float span=scene.width+240;
+        for(int k=0;k<CEILING_PUFFS;k++) {
+            int row=k%3;
+            float t=(time*(.010f+.004f*row)+k/(float)CEILING_PUFFS)%1f;
+            float x=t*span-120;
+            float y=CEILING_SMOKE_BOTTOM+40+row*34+MathUtils.sin(time*.45f+k*1.3f)*8;
+            float size=110+36*MathUtils.sin(k*2.7f);
+            batch.setColor(.07f,.06f,.06f,.62f+.12f*row);
+            batch.draw(smokePuffs[k%smokePuffs.length],x-size/2,y-size/2,size,size);
+        }
     }
     /** A warm cast over the burning hallway; the pulse is slow (several seconds), never a flicker. */
     private void drawFireGlow() {
@@ -645,9 +795,27 @@ public final class StoryWorldView implements Disposable {
         Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFuncSeparate(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA,GL20.GL_ONE,GL20.GL_ONE_MINUS_SRC_ALPHA);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         float pulse=.5f+.5f*MathUtils.sin(time*1.1f);
-        shapes.setColor(.95f,.38f,.08f,.13f+.04f*pulse);shapes.rect(0,0,scene.width,scene.height);
-        // Smoke gathers under the ceiling.
-        shapes.setColor(.12f,.08f,.07f,.22f);shapes.rect(0,scene.height*.72f,scene.width,scene.height*.28f);
+        shapes.setColor(.95f,.38f,.08f,.15f+.05f*pulse);shapes.rect(0,0,scene.width,scene.height);
+        // Dense black smoke fills the top of the hallway and thins towards the doors.
+        smokeClear.set(.05f,.04f,.04f,0);smokeMid.set(.05f,.04f,.04f,.7f);smokeTop.set(.04f,.03f,.03f,.93f);
+        shapes.rect(0,CEILING_SMOKE_BOTTOM,scene.width,CEILING_SMOKE_DENSE-CEILING_SMOKE_BOTTOM,smokeClear,smokeClear,smokeMid,smokeMid);
+        shapes.rect(0,CEILING_SMOKE_DENSE,scene.width,scene.height-CEILING_SMOKE_DENSE,smokeMid,smokeMid,smokeTop,smokeTop);
+        // Embers float up from each flame and die out on the way; they stop with the flames.
+        for(int i=0;i<scene.fires.size();i++) {
+            SceneCatalog.Fire f=scene.fires.get(i);
+            float strength=flameStrength(i);
+            if(strength<=0) continue;
+            boolean big=bigFire(f);
+            int embers=big?EMBERS*4:EMBERS;
+            float seed=f.x*.53f,spread=big?110:18,rise=big?260:110;
+            for(int k=0;k<embers;k++) {
+                float t=(time*(.35f+.07f*(k%3))+k/(float)embers+seed)%1f;
+                float x=f.x+MathUtils.sin(seed+k*1.7f)*spread+MathUtils.sin(time*3+k)*5;
+                float y=f.y+20+rise*t;
+                shapes.setColor(1,.55f+.35f*(1-t),.18f,(1-t)*.85f*strength);
+                shapes.rect(x,y,2,2);
+            }
+        }
         shapes.end();
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA);
         batch.begin();

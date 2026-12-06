@@ -1097,6 +1097,17 @@
       "frameDuration": 0.12
     },
     {
+      "id": "fx.smoke",
+      "path": "effects/smoke.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "frameDuration": 0.2
+    },
+    {
       "id": "prop.fire_cabinet",
       "path": "sprites/props/fire_cabinet.png",
       "type": "texture",

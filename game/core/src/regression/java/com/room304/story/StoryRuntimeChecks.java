@@ -15,7 +15,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==97;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==98;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
@@ -29,6 +29,8 @@ public final class StoryRuntimeChecks {
         StorySession notes=investigate(false,false);notes.toggleNotes();choice(notes,"BOOK");drain(notes);choice(notes,"CHO-REG-CLOSE");drain(notes);assert notes.state().phenomenon()==Phenomenon.ACTIVE && notes.state().bookCoverClosed();
         checkNamTopics();
         checkOptionalRoutes();
+        checkCabinetAfterFire();
+        checkOxygen();
         checkMissingAndPermutations();
         checkRemainingBlocks(fixtures,assets,catalog);
         checkInvalidSnapshots();
@@ -227,7 +229,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkOptionalRoutes() {
-        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);escapeFire(s);s.interact("board");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
+        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);escapeFire(s);s.interact("board");drain(s);s.interact("guard.door");drain(s);leadGroupUp(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
         go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
         assertChoices(s, "C5-01-CHOICE01", "C5-01-CHOICE02", "C5-01-CHOICE06");
@@ -364,13 +366,53 @@ public final class StoryRuntimeChecks {
         s.interact("stairs");assert "C2-02-AIM".equals(s.block()) : s.block();drain(s);
         assert s.exploring() && s.state().reached(Event.FIRE_OUT) && !s.fireActive() && s.state().room()==RoomId.HALLWAY;
         assert "OBJ-04".equals(s.objectiveId()) && !s.available(cabinet);
+        // Only the stairs are clear: the rest of the hallway (and room 304) still burns until bà Năm.
+        assert s.fireVisible() && s.stairsFireOut();
+        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
         trangSays(s,"RE-TRANG-DOWN");
         s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Stairs lead straight to the lobby: "+s.block();
         s.interact("gate");assert "RE-GATE-LOOP".equals(s.block()) : s.block();drain(s);
         assert s.state().room()==RoomId.GROUND_FLOOR && s.exploring();
-        // Going back up is quiet: no wake scene, no fire.
-        s.interact("stairs.up");drain(s);assert s.exploring() && s.state().room()==RoomId.HALLWAY && !s.fireActive();
+        // Going back up replays nothing; the stairs stay open while the rest still burns.
+        s.interact("stairs.up");drain(s);assert s.exploring() && s.state().room()==RoomId.HALLWAY && !s.fireActive() && s.fireVisible();
         s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : s.block();
+    }
+    /** After the calm hallway disproves the fire the extinguisher is back in its cabinet; looking at it changes nothing. */
+    static void checkCabinetAfterFire() {
+        var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
+        StorySession s=investigate(false,false);
+        assert s.exploring() && s.state().room()==RoomId.ROOM_304 : s.block();
+        s.interact("door.hall");assert s.exploring() && s.state().room()==RoomId.HALLWAY : s.block();
+        assert s.available(cabinet) && !s.fireVisible();
+        var events=Set.copyOf(s.state().events());var clues=Set.copyOf(s.state().clues());
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : s.block();drain(s);
+        assert s.exploring() && events.equals(s.state().events()) && clues.equals(s.state().clues());
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : "Reopens on a new press: "+s.block();drain(s);
+    }
+    /** Breath runs only while exploring the burning hallway or in the drill; out of breath is a game over with retry. */
+    static void checkOxygen() {
+        StorySession s=newGame();s.interact("desk");drain(s);
+        float full=StorySession.OXYGEN_SECONDS;
+        assert s.exploring() && s.fireActive() && s.oxygenActive() && s.oxygen()==full;
+        s.breathe(10);assert s.oxygen()==full-10 : s.oxygen();
+        s.toggleNotes();assert s.oxygenRate()==StorySession.OXYGEN_TALK_RATE;s.breathe(3);assert Math.abs(s.oxygen()-(full-11))<1e-3 : "Notes cost a third: "+s.oxygen();s.toggleNotes();
+        s.interact("fire.cabinet");assert "C2-01-TAKE".equals(s.block()) && s.oxygenRate()==StorySession.OXYGEN_TALK_RATE;s.breathe(3);assert Math.abs(s.oxygen()-(full-12))<1e-3 : "Dialogue costs a third: "+s.oxygen();
+        s.breathe(full*10);assert !s.suffocated() && s.oxygen()==1 : "A talk never ends the run mid-line: "+s.oxygen();
+        drain(s);assert s.exploring() && s.oxygenRate()==1;s.breathe(.5f);assert s.oxygen()==.5f;
+        s.breathe(full);
+        assert s.suffocated() && s.oxygen()==0 && !s.exploring() && !s.canSave() && !s.oxygenActive();
+        s.interact("stairs");assert s.suffocated() && !s.dialogue().isActive() : "No interaction after suffocating";
+        s.retryAfterSuffocation();
+        assert !s.suffocated() && s.oxygen()==full && s.exploring() && s.state().room()==RoomId.HALLWAY && s.state().reached(Event.EXTINGUISHER_TAKEN);
+        // Out of breath in the drill: retry restarts the drill, not the hallway.
+        s.interact("stairs");assert "C2-02-AIM".equals(s.block()) : s.block();
+        while(s.dialogue().isActive()){s.update(5);s.advance();}
+        FireExtinguish drill=s.fireExtinguish();assert drill!=null && s.oxygenActive();
+        drill.pullPin();s.breathe(full+1);assert s.suffocated();
+        s.retryAfterSuffocation();
+        assert s.fireExtinguish()!=null && s.fireExtinguish()!=drill && s.fireExtinguish().step()==FireExtinguish.Step.PULL_PIN && s.oxygen()==full;
+        drain(s);
+        assert s.state().reached(Event.FIRE_OUT) && !s.oxygenActive();s.breathe(full);assert !s.suffocated() : "The cleared stairs end the breath timer";
     }
     public static void drain(StorySession s) {
         for(int i=0;i<3000;i++) {
@@ -442,7 +484,34 @@ public final class StoryRuntimeChecks {
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
     public static StorySession toDecision() {
-        StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);assert s.present("duc")==false;s.interact("guard.door");assert "C2-04-MAIN".equals(s.block()) : s.block();assert s.present("duc") && s.present("nam");drain(s);assert s.state().reached(Event.DUC_MET) && s.state().reached(Event.NAM_MET);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+        StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);assert s.present("duc")==false;s.interact("guard.door");assert "C2-04-MAIN".equals(s.block()) : s.block();assert s.present("duc") && s.present("nam");drain(s);assert s.state().reached(Event.DUC_MET) && s.state().reached(Event.NAM_MET);
+        leadGroupUp(s);s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+    }
+    /** After C3-01 Linh leads the group from the guard room; only the way up to 304 stays open. */
+    public static StorySession toEscortLobby() {
+        StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);s.interact("guard.door");drain(s);
+        assert s.exploring() && s.state().room()==RoomId.GUARD_ROOM : s.block();
+        assert s.followers().containsAll(List.of("trang","duc","nam")) : s.followers();
+        assert "OBJ-05A".equals(s.objectiveId()) : s.objectiveId();
+        s.interact("door.hall");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : s.block();
+        assert s.followers().size()==3 : s.followers();
+        s.interact("board");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        return s;
+    }
+    static void leadGroupUp(StorySession s) {
+        assert s.exploring() && s.state().room()==RoomId.GUARD_ROOM && s.followers().size()==3 : s.block()+" "+s.state().room()+" "+s.followers();
+        s.interact("door.hall");assert s.state().room()==RoomId.GROUND_FLOOR;
+        s.interact("board");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        finishEscort(s);
+    }
+    static void finishEscort(StorySession s) {
+        s.interact("stairs.up");assert "C3-01-HALL".equals(s.block()) : s.block();assert s.followers().size()==3 : "The group stays together through the scene";drain(s);
+        assert s.exploring() && s.state().room()==RoomId.HALLWAY && s.state().reached(Event.FIRE_DISPROVED) && !s.fireVisible();
+        assert s.followers().size()==3 && "OBJ-05".equals(s.objectiveId()) : s.followers()+" "+s.objectiveId();
+        s.interact("stairs");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert s.exploring() && s.state().room()==RoomId.ROOM_304 : s.block();
+        s.interact("door.hall");assert "RE-TEST-FIRST".equals(s.block()) : "Stay in 304 for the lock trial: "+s.block();drain(s);
     }
     public static StorySession investigate(boolean photo,boolean family) {
         StorySession s=toDecision();choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");assert s.canSave();
@@ -487,6 +556,7 @@ public final class StoryRuntimeChecks {
         assert drill.complete() && !drill.spraying() && !session.state().reached(Event.FIRE_OUT);
         if (!session.finishFireExtinguish()) throw new AssertionError("Extinguished fire did not continue the scene");
         assert "C2-02-MAIN".equals(session.block()) && session.fireExtinguish() == null;
+        assert session.stairsFireOut() && session.fireVisible() : "The drill clears the stairs only; the hallway keeps burning";
     }
 
     static void solveCassetteRepair(StorySession session) {

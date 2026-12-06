@@ -13,6 +13,7 @@ final class SaveChecks {
     static void run(Path fixtures)throws Exception{
         var world=StoryRuntimeChecks.world;
         checkLoopSnapshotMigration();
+        checkEscortSnapshots();
         Path dir=Files.createTempDirectory(fixtures,"save-v2-");
         SaveStore store=new SaveStore(dir.resolve("room304.json"));
         try{
@@ -104,6 +105,21 @@ final class SaveChecks {
         d.completed=Arrays.stream(d.completed).map(id->completed.getOrDefault(id,id)).toArray(String[]::new);
         d.version=1;if(room!=null)d.room=room;if(stage!=null)d.npcStage=stage;
         return json.toJson(d);
+    }
+    /** Saving while leading the group resumes the escort; a save already in 304 skips the calm-hallway scene. */
+    private static void checkEscortSnapshots() {
+        StorySession lobby=StoryRuntimeChecks.toEscortLobby();assert lobby.canSave();
+        GameState restored=ProgressSnapshot.decode(ProgressSnapshot.encode(lobby.state()),"escort lobby");ProgressSnapshot.validateForResume(restored);
+        StorySession resumed=new StorySession(StoryRuntimeChecks.content,StoryRuntimeChecks.world,restored,(room,spawn)->StoryRuntimeChecks.world.scene(room).spawn(spawn));
+        resumed.resume();assert resumed.exploring() && resumed.followers().size()==3 : resumed.followers();
+        StoryRuntimeChecks.finishEscort(resumed);resumed.interact("cabinet");StoryRuntimeChecks.drain(resumed);assert "DECIDE".equals(resumed.block()) : resumed.block();
+        // Saves made in 304 before this scene existed: no fire_disproved, and the lock trial still opens.
+        StorySession old=StoryRuntimeChecks.toEscortLobby();old.state().enteredRoom(RoomId.ROOM_304);
+        GameState inRoom=ProgressSnapshot.decode(ProgressSnapshot.encode(old.state()),"escort 304");ProgressSnapshot.validateForResume(inRoom);
+        StorySession later=new StorySession(StoryRuntimeChecks.content,StoryRuntimeChecks.world,inRoom,(room,spawn)->StoryRuntimeChecks.world.scene(room).spawn(spawn));
+        later.resume();assert later.exploring() && !later.state().reached(Event.FIRE_DISPROVED) && "OBJ-05".equals(later.objectiveId());
+        later.interact("cabinet");StoryRuntimeChecks.drain(later);assert "DECIDE".equals(later.block()) : later.block();
+        System.out.println("Escort saves passed: the lobby resumes behind Linh, 304 saves still reach the lock trial.");
     }
     private static void checkLoopSnapshotMigration() {
         // Still inside the old loop (on the second floor): back to the hallway, where resume replays the wake-up.

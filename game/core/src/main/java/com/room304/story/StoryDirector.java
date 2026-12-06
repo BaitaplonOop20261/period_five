@@ -81,6 +81,7 @@ public final class StoryDirector {
     public void stageBeat(String id) {
         switch (id) {
             case "C2-01-TAKE-E03" -> state.events.add(Event.EXTINGUISHER_TAKEN);
+            case "C3-01-HALL-E10" -> state.events.add(Event.FIRE_DISPROVED);
             case "C4-03-MAIN-E01", "C4-05-MAIN-E01" -> state.tape = TapeLocation.PLAYER;
             case "C4-03-END-E01", "C4-05-END-E01" -> state.tape = TapeLocation.CARRIED;
             case "C4-05-TRIAL-INSTALL" -> {

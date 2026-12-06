@@ -121,6 +121,7 @@ public final class ProgressSnapshot {
         require(!s.reached(Event.FIRE_OUT)||s.reached(Event.EXTINGUISHER_TAKEN),"Fire out without extinguisher");
         require(!s.reached(Event.DUC_MET)||s.reached(Event.FIRE_OUT),"Duc before fire out");
         require(!s.reached(Event.NAM_MET)||s.reached(Event.DUC_MET),"Key meeting before Duc");
+        require(!s.reached(Event.FIRE_DISPROVED)||s.reached(Event.NAM_MET),"Calm hallway before the key meeting");
         require(!s.has(Item.CASSETTE)||s.reached(Event.INVESTIGATION_STARTED),"Tape before investigation");
         require(!s.reached(Event.RECORDER_CHECKED)||s.has(Item.CASSETTE),"Power check without tape");
         require(!s.has(Item.BATTERY_PACK)||s.reached(Event.RECORDER_CHECKED),"Batteries before power check");
