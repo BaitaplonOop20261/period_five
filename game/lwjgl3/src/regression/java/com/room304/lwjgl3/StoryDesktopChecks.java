@@ -29,8 +29,9 @@ public final class StoryDesktopChecks {
     private static Throwable failure;
     private static GameScreen screen;
     private static Input original,scripted;
+    private static AudioSettings storyAudio;
     private static Set<Integer> keys=Set.of();
-    private static Vector2 achievementPointer;
+    private static Vector2 pointerOverride;
     private static int frames,interactions,registerPhotos;
     private static boolean reachedRegisterTilt;
     private static final Set<String> visualChecks=new HashSet<>();
@@ -73,7 +74,14 @@ public final class StoryDesktopChecks {
         }
         if("C1-04-READ-T02".equals(id)){check(StoryWorldView.OPEN_REGISTER_ART.equals(screen.dialogueUI().inspectionAsset()),"Reading the register must show open pages");if(visualChecks.add("open-register"))snapshot("register-open");}
         if("C1-04-HAUNT-E08".equals(id)){check(screen.world().pose("nga").equals("pose.seated"),"Haunt seated ghost binding");visualChecks.add("haunt");}
-        if("C4-05-MAIN-D06".equals(id)){check(screen.world().recording(),"Recording icon persists through tape subtitles");check("inspection.player_playing".equals(screen.dialogueUI().inspectionAsset()),"Tape close-up plays during tape dialogue");visualChecks.add("record");}
+        if ("C4-05-MAIN-D06".equals(id)) {
+            check("inspection.player_playing".equals(screen.dialogueUI().inspectionAsset())
+                && screen.world().recording() != screen.session().state().knows(Clue.CASSETTE_CONTENT),
+                "The machine plays on the first listen and on replay, with a recording indicator on the first listen");
+            visualChecks.add("cassette-recording");
+        }
+        if ("C4-05-END-E01".equals(id)) check(!screen.session().state().knows(Clue.CASSETTE_CONTENT),
+            "The cassette clue is still pending until the final beat completes");
         if("A-01-MAIN-E03".equals(id)){check(screen.world().pose("nga").equals("walk.down"),"Memory departure pose");visualChecks.add("memory");}
         if("C-02-MAIN-E09".equals(id)){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
     }
@@ -218,7 +226,7 @@ public final class StoryDesktopChecks {
         frame(approachFromLeft?Input.Keys.D:approachFromRight?Input.Keys.A:approachFromAbove?Input.Keys.S:Input.Keys.W);frame();check(id.equals(screen.world().target()),"Wrong E target "+id+" / "+screen.world().target());
     }
     private static void interact(String id){check(screen.session().exploring(),"Interaction outside exploration "+id);walk(id);press(interactions%2==0?Input.Keys.ENTER:Input.Keys.E);interactions++;drain();}
-    private static void begin(boolean skip,SaveStore.Loaded saved){if(screen!=null)screen.dispose();reachedRegisterTilt=false;screen=new GameScreen(assets,content,world,save,new AudioSettings(),skip,saved,()->{},e->{});screen.resize(960,540);screen.show();drain();}
+    private static void begin(boolean skip,SaveStore.Loaded saved){if(screen!=null)screen.dispose();reachedRegisterTilt=false;storyAudio=new AudioSettings();screen=new GameScreen(assets,content,world,save,storyAudio,skip,saved,()->{},e->{});screen.resize(960,540);screen.show();drain();}
     private static void traceRail() {
         interact("rail.trace");
         for (int[] step : new int[][]{
@@ -255,7 +263,216 @@ public final class StoryDesktopChecks {
     }
     private static void guard(){interact("door.hall");downstairs();interact("guard.door");}
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
-    private static void ready() throws ReflectiveOperationException {investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");guard();interact("nam");choice("CHO-NAM-BAT");room();walk("player");press(Input.Keys.E);interactions++;String tapeLine=screen.session().dialogue().getLine().getId();press(Input.Keys.ESCAPE);for(int i=0;i<12;i++)tick();check(tapeLine.equals(screen.session().dialogue().getLine().getId())&&!screen.session().state().knows(Clue.CASSETTE_CONTENT),"Pause must freeze tape and not commit heard");press(Input.Keys.ESCAPE);drain();interact("door.hall");downstairs();interact("door.hung");interact("hung");choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");}
+    private static void ready() throws ReflectiveOperationException {
+        investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");
+        guard();interact("nam");choice("CHO-NAM-BAT");room();
+        checkCassetteTrial(visualChecks.contains("cassette-sound") && !visualChecks.contains("cassette-muted"));
+        interact("door.hall");downstairs();interact("door.hung");interact("hung");
+        choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");
+    }
+
+    private static void checkCassetteTrial(boolean muted) {
+        storyAudio.muted = muted;
+        String suffix = muted ? "muted" : "sound";
+        var session = screen.session();
+        walk("player");press(Input.Keys.E);interactions++;
+        check("inspection.player_open".equals(screen.dialogueUI().inspectionAsset()), "Installing batteries shows the open tray");
+        for (int i = 0; i < 4; i++) tick();
+        press(Input.Keys.ENTER);
+        check(StorySession.CASSETTE_PLAY.equals(session.dialogue().getLine().getId())
+            && "inspection.player_powered".equals(screen.dialogueUI().inspectionAsset()), "Powered cassette waits for a click");
+        Stage stage = screen.dialogueUI().getStage();
+        if (visualChecks.add("cassette-play-" + suffix)) snapshot("cassette-play-" + suffix);
+        click(stage, "inspection-action");frame();
+        check(StorySession.CASSETTE_NOISE.equals(session.dialogue().getLine().getId())
+            && "inspection.player_playing".equals(screen.dialogueUI().inspectionAsset())
+            && session.dialogue().getLine().getText().contains("rè"), "Playback shows the running machine and the noise subtitle");
+        press(Input.Keys.ESCAPE);
+        for (int i = 0; i < 24; i++) tick();
+        check(StorySession.CASSETTE_NOISE.equals(session.dialogue().getLine().getId()), "Pause freezes the cassette trial");
+        press(Input.Keys.ESCAPE);
+        for (int i = 0; i < 20; i++) tick();
+        check(StorySession.CASSETTE_EJECT.equals(session.dialogue().getLine().getId())
+            && session.dialogue().getLine().getText().contains("kẹt"), "Jam subtitle appears at the end of playback");
+        check("inspection.player_powered".equals(screen.dialogueUI().inspectionAsset()), "Jammed machine stops playing");
+        click(stage, "inspection-action");frame();
+        check(StorySession.CASSETTE_PULL.equals(session.dialogue().getLine().getId()), "Eject starts the tape pull");
+        for (int i = 0; i < 10; i++) tick();
+        check(StorySession.CASSETTE_REVEAL.equals(session.dialogue().getLine().getId())
+            && "inspection.cassette_burnt".equals(screen.dialogueUI().inspectionAsset()), "Burnt tape image stays on the reveal");
+        check(session.state().tapeLocation() == TapeLocation.CARRIED && !session.state().knows(Clue.CASSETTE_CONTENT),
+            "Failed trial returns the tape without granting its contents");
+        for (int i = 0; i < 4; i++) tick();
+        check(StorySession.CASSETTE_REVEAL.equals(session.dialogue().getLine().getId())
+            && screen.dialogueUI().isTextComplete(), "The completed reveal stays on screen until dismissed");
+        if (visualChecks.add("cassette-" + suffix)) snapshot("cassette-burnt-" + suffix);
+        press(Input.Keys.ENTER);
+        checkTapeRepair(suffix);
+        checkTimedCassette(suffix);
+        drain();
+        check(session.state().knows(Clue.CASSETTE_CONTENT), "The full C4-05 recording awards its clue after the closing beat");
+        ProgressSnapshot.validateForResume(session.state());
+        checkCassetteReplay(suffix);
+        storyAudio.muted = false;
+    }
+
+    private static void checkTapeRepair(String suffix) {
+        var session = screen.session();
+        TapeRepair repair = session.tapeRepair();
+        check(repair != null && !session.exploring() && !session.canSave(), "The burnt tape opens a modal repair board");
+        Stage stage = (Stage) Gdx.input.getInputProcessor();
+        float x = screen.player().getX(), y = screen.player().getY();
+        frame(Input.Keys.W, Input.Keys.E, Input.Keys.N);frame();
+        check(screen.player().getX() == x && screen.player().getY() == y && session.tapeRepair() == repair,
+            "Movement, room interactions and notes are blocked behind the repair board");
+
+        pointOnTape(stage, .21f, .21f, .12f);
+        frame();
+        check(repair.cut(TapeRepair.End.LEFT) < 0, "A dashed guide that covers only part of the tape cannot mark a cut");
+        pointerOverride = stage.stageToScreenCoordinates(tapePoint(stage, .21f, .5f));
+        frame();
+        check(tapeRedAt(stage, .21f, .5f) < 36, "The black cut guide appears at the scissors pointer before clicking");
+        if (visualChecks.add("cassette-cut-guide-" + suffix)) snapshot("cassette-cut-guide-" + suffix);
+        pointerOverride = null;
+        pointOnTape(stage, .37f, .37f);
+        pointOnTape(stage, .78f, .78f);
+        click(stage, "tape-repair-action"); frame();
+        check(repair.step() == TapeRepair.Step.CUT && repair.cutError(TapeRepair.End.LEFT)
+            && !repair.cutError(TapeRepair.End.RIGHT), "A cut into the burn is marked at the wrong line while the valid cut stays");
+        if (visualChecks.add("cassette-repair-error-" + suffix)) snapshot("cassette-repair-error-" + suffix);
+        press(Input.Keys.ESCAPE);
+        for (int i = 0; i < 4; i++) tick();
+        check(screen.isPaused() && Gdx.input.getInputProcessor() != stage, "Pause takes input away from the repair board");
+        press(Input.Keys.ESCAPE);
+        check(Gdx.input.getInputProcessor() == stage && repair.cutError(TapeRepair.End.LEFT), "Resume keeps the cut and its feedback");
+
+        pointOnTape(stage, .21f, .21f);
+        check(Math.abs(repair.cut(TapeRepair.End.LEFT) - .21f) < .003f,
+            "A guide spanning the tape marks its exact horizontal cut position");
+        click(stage, "tape-repair-action"); frame();
+        check(repair.step() == TapeRepair.Step.REMOVE, "Moving only the wrong cut allows the retry to succeed");
+        click(stage, "tape-repair-action"); frame();
+        check(repair.step() == TapeRepair.Step.ALIGN, "Discarding the damaged strip exposes both clean ends");
+        pointOnTape(stage, .12f, .35f);
+        pointOnTape(stage, .06f, .18f);
+        frame();
+        check(repair.edge(TapeRepair.End.LEFT) == TapeRepair.CENTER, "The visible outer tape can pull its cut end inward");
+        check(tapeVisibleAt(stage, .06f) && tapeVisibleAt(stage, .94f) && !tapeVisibleAt(stage, .65f),
+            "The strip reaches both sides of the tray, with a gap only between the cut ends");
+        if (visualChecks.add("cassette-align-" + suffix)) snapshot("cassette-align-" + suffix);
+        var splice = (com.badlogic.gdx.scenes.scene2d.ui.TextButton) stage.getRoot().findActor("tape-repair-action");
+        check(splice.isDisabled() && !repair.canSplice(), "Splicing stays disabled with a visible gap");
+        click(stage, "tape-repair-action"); frame();
+        check(repair.step() == TapeRepair.Step.ALIGN && !session.state().knows(Clue.CASSETTE_CONTENT), "Premature splice leaves the tape unchanged");
+        float left = repair.edge(TapeRepair.End.LEFT), right = repair.edge(TapeRepair.End.RIGHT);
+        press(Input.Keys.ESCAPE); press(Input.Keys.ESCAPE);
+        check(repair.step() == TapeRepair.Step.ALIGN && repair.edge(TapeRepair.End.LEFT) == left
+            && repair.edge(TapeRepair.End.RIGHT) == right, "Pausing during alignment preserves both tape positions");
+        pointOnTape(stage, .88f, .60f);
+        frame();
+        check(repair.canSplice() && !splice.isDisabled(), "Dragging the second end close enough snaps the tape together");
+        check(tapeVisibleAt(stage, .06f) && tapeVisibleAt(stage, .65f) && tapeVisibleAt(stage, .94f),
+            "Both visible lengths are continuous once the cut ends meet");
+        click(stage, "tape-repair-action"); frame();
+        check(repair.step() == TapeRepair.Step.COMPLETE && !session.state().knows(Clue.CASSETTE_CONTENT),
+            "The splice is visible without awarding the recording clue");
+        check(tapeVisibleAt(stage, .06f) && tapeVisibleAt(stage, .94f), "The repaired asset still spans the tray after splicing");
+        if (visualChecks.add("cassette-spliced-" + suffix)) snapshot("cassette-spliced-" + suffix);
+        click(stage, "tape-repair-action"); frame();
+        check(session.tapeRepair() == null && "C4-05-MAIN-E01".equals(session.dialogue().getLine().getId())
+            && !session.state().knows(Clue.CASSETTE_CONTENT), "The repaired tape returns to the recorder without granting the clue");
+        for (int i = 0; i < 24; i++) tick();
+        press(Input.Keys.ENTER);
+        check(StorySession.CASSETTE_PLAY_RECORDING.equals(session.dialogue().getLine().getId())
+            && "inspection.player_powered".equals(screen.dialogueUI().inspectionAsset()) && !screen.world().recording()
+            && !session.state().knows(Clue.CASSETTE_CONTENT), "The powered recorder waits for a click after inserting the tape");
+        Stage dialogueStage = screen.dialogueUI().getStage();
+        var play = (com.badlogic.gdx.scenes.scene2d.ui.TextButton) dialogueStage.getRoot().findActor("inspection-action");
+        check(play.isVisible() && play.getText().toString().equals("Phát băng"), "The cassette close-up offers a Play button");
+        if (visualChecks.add("cassette-replay-button-" + suffix)) snapshot("cassette-replay-button-" + suffix);
+        click(dialogueStage, "inspection-action"); frame();
+        check(session.cassetteRecordingActive() && "C4-05-MAIN-E05".equals(session.dialogue().getLine().getId())
+            && "inspection.player_playing".equals(screen.dialogueUI().inspectionAsset())
+            && !session.state().knows(Clue.CASSETTE_CONTENT), "Clicking Play starts full playback without repeating the jam or granting the clue");
+    }
+
+    private static void checkTimedCassette(String suffix) {
+        var session = screen.session();
+        for (int i = 0; i < 8; i++) press(Input.Keys.ENTER);
+        check("C4-05-MAIN-E05".equals(session.dialogue().getLine().getId())
+            && !screen.dialogueUI().getStage().getRoot().findActor("dialogue-next").isVisible(), "Rapid Enter and the Next button cannot skip the recording");
+        float[] starts = {5f, 7.9f, 11.9f, 14.7f, 17.1f, 20.7f, 23f, 26.7f};
+        String[] captions = {"ROOM05", "D06", "D07", "D08", "E09", "E10", "D11", "D12"};
+        for (int i = 0; i < starts.length; i++) {
+            // Supply audio positions so the hidden-window test does not wait for real-time playback.
+            session.updateCassettePosition(starts[i]);
+            frame();
+            check(("C4-05-MAIN-" + captions[i]).equals(session.dialogue().getLine().getId()) && screen.dialogueUI().isTextComplete(),
+                "The full subtitle appears at " + starts[i] + " seconds");
+            if (i == 1) {
+                long revision = session.dialogue().getRevision();
+                press(Input.Keys.ESCAPE);
+                for (int j = 0; j < 50; j++) tick();
+                check(screen.isPaused() && session.dialogue().getRevision() == revision, "Pause freezes the same recording subtitle");
+                press(Input.Keys.ESCAPE);
+            }
+        }
+        if (visualChecks.add("cassette-timed-" + suffix)) snapshot("cassette-timed-" + suffix);
+        session.updateCassettePosition(30.9f);
+        frame();
+        check("C4-05-MAIN-D12".equals(session.dialogue().getLine().getId()) && !session.state().knows(Clue.CASSETTE_CONTENT),
+            "The last words stay on screen until the end of the WAV");
+        session.updateCassettePosition(Float.POSITIVE_INFINITY);
+        frame();
+        check("C4-05-MAIN-E14".equals(session.dialogue().getLine().getId()) && !session.state().knows(Clue.CASSETTE_CONTENT),
+            "The first listen continues to the original reactions after the recording");
+    }
+
+    private static void checkCassetteReplay(String suffix) {
+        var session = screen.session();
+        interact("player");
+        Stage stage = screen.dialogueUI().getStage();
+        if (visualChecks.add("cassette-replay-menu-" + suffix)) snapshot("cassette-replay-menu-" + suffix);
+        click(stage, "CHO-PLAYER-REPLAY"); frame();
+        check(session.cassetteRecordingActive() && "C4-05-MAIN-E05".equals(session.dialogue().getLine().getId())
+            && !screen.world().recording(), "The replay button restarts the same recording from the beginning");
+        session.updateCassettePosition(7.9f); frame();
+        session.updateCassettePosition(Float.POSITIVE_INFINITY); frame();
+        check(session.exploring() && session.state().knows(Clue.CASSETTE_CONTENT), "Replay returns directly to exploration");
+        interact("player");
+        click(stage, "CHO-PLAYER-TRANSCRIPT"); frame();
+        check(session.cassetteRecordingTitle().equals(session.dialogue().getCurrentLine()), "The transcript is still available on the machine");
+        drain();
+    }
+
+    private static void pointOnTape(Stage stage, float from, float to) {
+        pointOnTape(stage, from, to, .5f);
+    }
+
+    private static void pointOnTape(Stage stage, float from, float to, float height) {
+        Vector2 start = stage.stageToScreenCoordinates(tapePoint(stage, from, height));
+        Vector2 end = stage.stageToScreenCoordinates(tapePoint(stage, to, height));
+        stage.touchDown(Math.round(start.x), Math.round(start.y), 0, Input.Buttons.LEFT);
+        if (from != to) stage.touchDragged(Math.round(end.x), Math.round(end.y), 0);
+        stage.touchUp(Math.round(end.x), Math.round(end.y), 0, Input.Buttons.LEFT);
+    }
+
+    private static Vector2 tapePoint(Stage stage, float along, float height) {
+        Actor track = stage.getRoot().findActor("tape-repair-track");
+        check(track != null, "The tape track is visible");
+        return track.localToStageCoordinates(new Vector2(along * track.getWidth(), height * track.getHeight()));
+    }
+
+    private static boolean tapeVisibleAt(Stage stage, float along) {
+        return tapeRedAt(stage, along, .5f) > tapeRedAt(stage, along, .7f) + 8;
+    }
+
+    private static int tapeRedAt(Stage stage, float along, float height) {
+        Vector2 point = stage.getViewport().project(tapePoint(stage, along, height));
+        int x = (int) (point.x * Gdx.graphics.getBackBufferWidth() / Gdx.graphics.getWidth());
+        int y = (int) (point.y * Gdx.graphics.getBackBufferHeight() / Gdx.graphics.getHeight());
+        return Byte.toUnsignedInt(com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(x, y, 1, 1, false)[0]);
+    }
     private static void snapshot(String name){int width=Gdx.graphics.getBackBufferWidth(),height=Gdx.graphics.getBackBufferHeight();byte[] pixels=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(0,0,width,height,true);Pixmap pix=new Pixmap(width,height,Pixmap.Format.RGBA8888);pix.getPixels().put(pixels);try{PixmapIO.writePNG(Gdx.files.local("../lwjgl3/build/story-"+name+".png"),pix);}finally{pix.dispose();}}
     private static void checkTmx(Path folder) throws Exception {
         SceneCatalog.Scene original=world.scene(RoomId.ROOM_304);StringBuilder xml=new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?><map version=\"1.10\" orientation=\"orthogonal\" renderorder=\"right-down\" width=\"20\" height=\"15\" tilewidth=\"32\" tileheight=\"32\" infinite=\"0\">");
@@ -638,7 +855,7 @@ public final class StoryDesktopChecks {
     }
 
     private static void checkFixedAchievementGraph(Stage stage) {
-        achievementPointer=new Vector2();
+        pointerOverride=new Vector2();
         frame();
         var initial=achievementNode(stage,"initial");
         var initialBounds=actorBounds(initial);
@@ -652,7 +869,7 @@ public final class StoryDesktopChecks {
         var neutral=border.getDrawable();
         checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
         check(border.getDrawable()!=neutral && beginBorder.getDrawable()==beginNeutral,"Only the hovered tile is highlighted");
-        int x=Math.round(achievementPointer.x),y=Math.round(achievementPointer.y);
+        int x=Math.round(pointerOverride.x),y=Math.round(pointerOverride.y);
         var tree=stage.getRoot().findActor("achievement-tree");
         var detail=stage.getRoot().findActor("achievement-detail");
         stage.touchDown(x,y,0,Input.Buttons.LEFT);
@@ -668,7 +885,7 @@ public final class StoryDesktopChecks {
         int gx=Math.round(center.x),gy=Math.round(center.y);
         for (int button:new int[]{Input.Buttons.LEFT,Input.Buttons.MIDDLE}) {
             stage.touchDown(gx,gy,0,button);
-            achievementPointer.set(gx+40,gy+30);
+            pointerOverride.set(gx+40,gy+30);
             stage.touchDragged(gx+40,gy+30,0);
             frame();
             check(tree.getX()>0&&tree.getY()<0,"Dragging pans the achievement tree with the pointer");
@@ -679,7 +896,7 @@ public final class StoryDesktopChecks {
             stage.touchUp(gx,gy,0,button);
             check(tree.getX()==0&&tree.getY()==0,"Dragging back returns the tree to its start");
         }
-        achievementPointer.set(0,0);
+        pointerOverride.set(0,0);
         frame();
         check(!detail.isVisible()&&border.getDrawable()==neutral,"Leaving the tile hides the tooltip and clears its highlight");
         check(!stage.scrolled(0,-1) && !stage.scrolled(0,1),"Mouse wheel has no zoom action");
@@ -760,7 +977,7 @@ public final class StoryDesktopChecks {
     }
 
     private static void hoverAchievementNode(Stage stage,String id) {
-        achievementPointer=actorScreenCenter(stage,"achievement-node-"+id);
+        pointerOverride=actorScreenCenter(stage,"achievement-node-"+id);
     }
 
     private static void checkAchievementNote(Stage stage,String id,String title,String body,Runnable render) {
@@ -806,7 +1023,7 @@ public final class StoryDesktopChecks {
         Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);frame();
         press(Input.Keys.ESCAPE);
         check(!screen.isPaused(),"Resume still works after closing achievements");
-        achievementPointer=null;
+        pointerOverride=null;
     }
 
     private static void checkAchievementHistory(MenuScreen main,SaveStore profile,Set<Ending> completed,String snapshotName) {
@@ -857,7 +1074,7 @@ public final class StoryDesktopChecks {
                 check(achievementStage()==stage,"Resizing keeps the achievement graph open and fitted");
                 checkAchievementNote(stage,"c","Người trả lời thay","Mãi mãi bị lời nguyền giam cầm",render);
             }
-            achievementPointer.set(0,0);
+            pointerOverride.set(0,0);
             render.run();
             check(!stage.getRoot().findActor("achievement-detail").isVisible(),"Moving away from a tile hides its tooltip");
         }
@@ -867,7 +1084,7 @@ public final class StoryDesktopChecks {
         check(appStage()==lobby && lobby.getRoot().findActor("lobby-actions")!=null,"Escape returns to the main menu");
         lobby.keyUp(Input.Keys.ESCAPE);
         keys=Set.of();
-        achievementPointer=null;
+        pointerOverride=null;
         render.run();
     }
 
@@ -1009,9 +1226,9 @@ public final class StoryDesktopChecks {
         scripted=(Input)Proxy.newProxyInstance(Input.class.getClassLoader(),new Class<?>[]{Input.class},(proxy,method,args)->{
             String name=method.getName();
             if(name.equals("isKeyPressed") || name.equals("isKeyJustPressed")) return keys.contains((Integer)args[0]);
-            if(achievementPointer!=null && args==null) {
-                if(name.equals("getX")) return Math.round(achievementPointer.x);
-                if(name.equals("getY")) return Math.round(achievementPointer.y);
+            if(pointerOverride!=null && args==null) {
+                if(name.equals("getX")) return Math.round(pointerOverride.x);
+                if(name.equals("getY")) return Math.round(pointerOverride.y);
             }
             return method.invoke(original,args);
         });
@@ -1311,7 +1528,7 @@ public final class StoryDesktopChecks {
             checkSaveRouting();
             check(new SaveStore(save.path()).hasCompletedRequiredEndings() && save.hasCompletedEnding(Ending.C),
                 "Ending history survives save management and records C after completion");
-            check(visualChecks.containsAll(Set.of("open-register","haunt","record","memory","seated")),"Missing runtime visual coverage: "+visualChecks);System.out.println("Runtime visual bindings passed: open register, playback, real animation profiles, haunt/memory/C seated, unchanged physics.");
+            check(visualChecks.containsAll(Set.of("open-register","haunt","cassette-spliced-sound","cassette-spliced-muted","cassette-recording","memory","seated")),"Missing runtime visual coverage: "+visualChecks);System.out.println("Runtime visual bindings passed: open register, cassette repair with sound and muted, full recording, real animation profiles, haunt/memory/C seated, unchanged physics.");
         }finally{if(screen!=null)screen.dispose();assets.dispose();Gdx.input=original;Files.deleteIfExists(save.path());Files.deleteIfExists(save.backupPath());Files.deleteIfExists(folder.resolve("c-world.json"));Files.deleteIfExists(folder.resolve("geometry.tmx"));
             // OneDrive can mark a newly created fixture directory read-only on Windows.
             var dos=Files.getFileAttributeView(folder,java.nio.file.attribute.DosFileAttributeView.class);if(dos!=null)dos.setReadOnly(false);

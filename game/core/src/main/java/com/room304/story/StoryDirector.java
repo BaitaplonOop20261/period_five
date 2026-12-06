@@ -85,7 +85,11 @@ public final class StoryDirector {
             case "C2-01-MAIN-E05" -> state.events.add(Event.CHALK_MARK);
             case "C4-03-MAIN-E01", "C4-05-MAIN-E01" -> state.tape = TapeLocation.PLAYER;
             case "C4-03-END-E01", "C4-05-END-E01" -> state.tape = TapeLocation.CARRIED;
-            case "C4-05-MAIN-E01-PINS" -> state.battery = BatteryLocation.PLAYER;
+            case "C4-05-TRIAL-INSTALL" -> {
+                state.tape = TapeLocation.PLAYER;
+                state.battery = BatteryLocation.PLAYER;
+            }
+            case "C4-05-TRIAL-EJECT" -> state.tape = TapeLocation.CARRIED;
             case "C5-05-FULL-E01" -> state.book = BookLocation.DESK_HUNG;
             case "C5-04-MAIN-E02" -> state.npcStage = NpcStage.CONFRONT;
             default -> { }

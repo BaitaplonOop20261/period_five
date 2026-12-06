@@ -24,10 +24,13 @@ public final class StoryAudio implements Disposable {
     private final List<Playing> clips=new ArrayList<>();
     /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
     private final List<Playing> held=new ArrayList<>();
+    private final String cassetteAsset;
     private String currentLine,currentAmbience,stepAsset;
     private float stepDistance,travel,duck=1;
     private Sound step;private long stepId=-1;
     private Music music;private boolean wasPaused;
+    private Music cassette;
+    private boolean cassetteActive, cassetteComplete;
     public StoryAudio(GameAssets assets,AudioSettings settings,StoryContent content){
         this(Gdx.files.internal(assets.catalog().path("story.audio")),assets.catalog(),assets::sound,assets::music,settings,content);
     }
@@ -36,6 +39,8 @@ public final class StoryAudio implements Disposable {
         this.settings=settings;this.sounds=sounds;this.musicAssets=musicAssets;
         try{
             JsonValue data=new JsonReader().parse(config);if(data.getInt("version")!=1)throw new IllegalArgumentException("Unsupported audio config");
+            cassetteAsset = data.getString("cassetteRecording", null);
+            if (cassetteAsset != null) type(assets, cassetteAsset, "music");
             for(JsonValue v:data.get("ambience")){String[] key=v.name.split("/",-1);if(key.length!=2)throw new IllegalArgumentException("Invalid ambience key "+v.name);GameState.RoomId.valueOf(key[0]);GameState.Phenomenon.valueOf(key[1]);type(assets,v.asString(),"music");ambience.put(v.name,v.asString());}
             for(JsonValue v:data.get("bindings")){
                 String cue=v.getString("cue"),asset=v.getString("asset"),channel=v.getString("channel");type(assets,asset,"sound");
@@ -50,6 +55,38 @@ public final class StoryAudio implements Disposable {
     private static void type(AssetCatalog assets,String id,String expected){if(!assets.entry(id).type().equals(expected))throw new IllegalArgumentException("Expected "+expected+": "+id);}
     private float volume(Binding b){return settings.level(b.channel())*(b.decorative()? .4f+(duck-.25f)*.8f:1);}
     public void update(StorySession session,boolean paused,float delta){update(session,paused,delta,0);}
+
+    /** A muted recording still has an audio clock. NaN lets the scene run if playback is unavailable. */
+    public float cassettePosition() {
+        if (cassetteComplete) return Float.POSITIVE_INFINITY;
+        return cassette != null && cassette.isPlaying() ? cassette.getPosition() : Float.NaN;
+    }
+
+    private void updateCassette(boolean active, boolean paused) {
+        boolean starting = active && !cassetteActive;
+        if (!active && cassetteActive) stopCassette();
+        cassetteActive = active;
+        if (starting && cassetteAsset != null) {
+            cassette = musicAssets.apply(cassetteAsset);
+            if (cassette != null) {
+                cassette.setLooping(false);
+                cassette.setOnCompletionListener(ended -> cassetteComplete = true);
+            }
+        }
+        if (cassette == null) return;
+        cassette.setVolume(settings.level("voice"));
+        if (paused && !wasPaused) cassette.pause();
+        else if (!paused && (starting || wasPaused) && !cassetteComplete) cassette.play();
+    }
+
+    private void stopCassette() {
+        if (cassette != null) {
+            cassette.setOnCompletionListener(null);
+            cassette.stop();
+            cassette = null;
+        }
+        cassetteComplete = false;
+    }
     /** Short gameplay effects share the normal pause, mute and screen disposal lifecycle. */
     public void playEffect(String asset) {
         Sound sound=sounds.apply(asset);
@@ -77,6 +114,7 @@ public final class StoryAudio implements Disposable {
                 if(b.hold())stopHeld();
                 long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
+        updateCassette(session.cassetteRecordingActive(), paused);
         for(List<Playing> list:List.of(clips,held))for(Playing p:list){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
         if(stepAsset!=null){
             if(!paused&&session.exploring()&&distance>0){travel+=distance;if(travel>=stepDistance){travel%=stepDistance;if(step!=null&&stepId>=0)step.stop(stepId);step=sounds.apply(stepAsset);stepId=step==null?-1:step.play(settings.level("fx")*(.4f+(duck-.25f)*.8f));}}
@@ -87,5 +125,5 @@ public final class StoryAudio implements Disposable {
     }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(music!=null)music.stop();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    @Override public void dispose(){if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
 }

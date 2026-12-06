@@ -15,7 +15,8 @@ import static com.room304.story.GameState.*;
 /** Binding, mixing and ownership checks against the actual runtime adapters. */
 final class PresentationChecks {
     private static final class Backend {
-        int plays,pauses,resumes,stops,disposes;boolean playing;float volume;
+        int plays,pauses,resumes,stops,disposes;boolean playing;float volume,position;
+        Music.OnCompletionListener completion;
         Object proxy(Class<?> type){return Proxy.newProxyInstance(type.getClassLoader(),new Class<?>[]{type},(p,m,a)->{
             switch(m.getName()){
                 case "play","loop" -> {plays++;playing=true;if(a!=null&&a.length>0&&a[0] instanceof Float)volume=(Float)a[0];if(m.getReturnType()==long.class)return (long)plays;}
@@ -26,13 +27,17 @@ final class PresentationChecks {
                 case "dispose" -> disposes++;
                 case "isPlaying" -> {return playing;}
                 case "isLooping" -> {return true;}
-                case "getVolume","getPosition" -> {return volume;}
+                case "getVolume" -> {return volume;}
+                case "getPosition" -> {return position;}
+                case "setOnCompletionListener" -> completion=(Music.OnCompletionListener)a[0];
             }return null;
         });}
     }
     static void run(Path fixtures,Path assetRoot,AssetCatalog assets,StoryContent content,SceneCatalog world)throws Exception{
         checkInspections(assetRoot,assets,world);
         checkRegisterShutter(assetRoot,assets,content,world);
+        checkCassetteAudio(assetRoot, assets, content, world, false);
+        checkCassetteAudio(assetRoot, assets, content, world, true);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
         assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E09").actors().get(0).pose().equals("pose.seated");assert v.document("UNKNOWN")==null;
         String raw=Files.readString(visualFile);Path bad=fixtures.resolve("visual-invalid.json");
@@ -76,7 +81,71 @@ final class PresentationChecks {
             Files.writeString(audioConfig,config.replace(cue,"NO-SUCH-CUE"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
             Files.writeString(audioConfig,config.replace("\"distance\":10","\"distance\":0"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
         }finally{Files.deleteIfExists(fakeManifest);Files.deleteIfExists(audioConfig);}
-        System.out.println("Presentation checks passed: document/pose refs, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+        System.out.println("Presentation checks passed: document/pose refs, cassette audio with sound and muted, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+    }
+    private static void checkCassetteAudio(Path root, AssetCatalog assets, StoryContent content, SceneCatalog world, boolean muted) {
+        GameState state = new GameState();
+        state.enteredRoom(RoomId.ROOM_304);
+        state.items.addAll(Set.of(Item.CASSETTE, Item.BATTERY_PACK));
+        state.tape = TapeLocation.CARRIED;
+        state.battery = BatteryLocation.CARRIED;
+        StorySession session = new StorySession(content, world, state, (room, spawn) -> {});
+        Backend jam = new Backend();
+        Sound clip = (Sound)jam.proxy(Sound.class);
+        AudioSettings settings = new AudioSettings();
+        settings.muted = muted;
+        Backend recording = new Backend();
+        Music track = (Music) recording.proxy(Music.class);
+        StoryAudio audio = new StoryAudio(new FileHandle(root.resolve(assets.path("story.audio")).toFile()),
+            assets, id -> id.equals("sfx.cassette.jam") ? clip : null,
+            id -> id.equals("audio.cassette.recording") ? track : null, settings, content);
+        try {
+            session.interact("player");
+            session.update(1);
+            session.advance();
+            assert session.cassetteControlActive() && state.batteryLocation() == BatteryLocation.PLAYER;
+            audio.update(session, false, 0);
+            assert jam.plays == 0;
+            session.clickCassetteControl();
+            audio.update(session, false, 0);
+            assert jam.plays == 1 && jam.volume == settings.level("fx");
+            session.update(4);
+            session.advance();
+            audio.update(session, false, 0);
+            assert jam.plays == 1 && jam.stops == 0;
+            session.update(1);
+            audio.update(session, false, 0);
+            assert jam.stops == 1 && StorySession.CASSETTE_EJECT.equals(session.dialogue().getLine().getId());
+            session.clickCassetteControl();
+            session.update(3);
+            assert StorySession.CASSETTE_REVEAL.equals(session.dialogue().getLine().getId());
+            assert state.tapeLocation() == TapeLocation.CARRIED && !state.knows(Clue.CASSETTE_CONTENT);
+            session.advance();
+            StoryRuntimeChecks.solveCassetteRepair(session);
+            session.update(1.6f);
+            session.update(3f);
+            audio.update(session, false, 0);
+            assert recording.plays == 0 && StorySession.CASSETTE_PLAY_RECORDING.equals(session.dialogue().getLine().getId());
+            session.clickCassetteControl();
+            audio.update(session, false, 0);
+            assert recording.plays == 1 && recording.volume == settings.level("voice");
+            recording.position = 7.9f;
+            session.updateCassettePosition(audio.cassettePosition());
+            audio.update(session, false, 0);
+            assert "C4-05-MAIN-D06".equals(session.dialogue().getLine().getId()) && recording.plays == 1;
+            audio.update(session, true, 0);
+            assert recording.pauses == 1;
+            audio.update(session, false, 0);
+            assert recording.plays == 2 && audio.cassettePosition() == 7.9f;
+            recording.completion.onCompletion(track);
+            session.updateCassettePosition(audio.cassettePosition());
+            audio.update(session, false, 0);
+            assert recording.stops == 1 && recording.completion == null && recording.disposes == 0;
+            assert "C4-05-MAIN-E14".equals(session.dialogue().getLine().getId()) && !state.knows(Clue.CASSETTE_CONTENT);
+        } finally {
+            audio.dispose();
+            session.close();
+        }
     }
     private static void checkRegisterShutter(Path root,AssetCatalog assets,StoryContent content,SceneCatalog world) {
         Backend shutter=new Backend();
@@ -115,7 +184,7 @@ final class PresentationChecks {
             assert entry.required()&&image!=null&&image.getColorModel().hasAlpha() : "Invalid packaged close-up "+entry.id();
             images++;
         }
-        assert images==24;
+        assert images==25;
         GameState state=new GameState();state.enteredRoom(RoomId.ROOM_304);
         var room=world.scene(RoomId.ROOM_304);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.register");
@@ -132,8 +201,11 @@ final class PresentationChecks {
         assert StoryWorldView.inspectionAsset(room.object("player"),state).equals("inspection.player_powered");
         state.tape=TapeLocation.PLAYER;
         assert StoryWorldView.inspectionAsset(room.object("player"),state,"C4-05-MAIN-D06").equals("inspection.player_playing");
-        assert StoryWorldView.inspectionAsset(room.object("player"),state,"C4-05-MAIN-SFX13").equals("inspection.player_powered");
+        assert StoryWorldView.inspectionAsset(room.object("player"),state,"C4-05-MAIN-E14").equals("inspection.player_powered");
         assert StoryWorldView.inspectionAsset(room.object("player"),state).equals("inspection.player_powered");
+        state.tape=TapeLocation.CARRIED;
+        assert StoryWorldView.inspectionAsset(room.object("player"),state,StorySession.CASSETTE_REVEAL)
+            .equals("inspection.cassette_burnt");
         state.items.add(Item.CASSETTE);
         assert StoryWorldView.inspectionAsset(room.object("crate"),state).equals("inspection.crate_open");
         state.book=BookLocation.FINAL_TABLE;state.clues.add(Clue.SIGNED_ADDENDUM);
@@ -147,7 +219,7 @@ final class PresentationChecks {
         state.book=BookLocation.LOCKED_CABINET;state.cabinetLocked=true;
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_open");
         assert StoryWorldView.inspectionAsset(room.object("cabinet"),state).equals("inspection.cabinet_locked");
-        System.out.println("Inspection bindings passed: all props, 24 real RGBA close-ups, book/cabinet/tape/power/signature/door states.");
+        System.out.println("Inspection bindings passed: all props, " + images + " RGBA close-ups, book/cabinet/tape/power/signature/door states.");
     }
     private static void reject(Runnable run){try{run.run();throw new AssertionError("Invalid presentation binding accepted");}catch(IllegalArgumentException expected){assert expected.getMessage()!=null;}}
 }
