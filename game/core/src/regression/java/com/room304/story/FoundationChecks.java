@@ -24,8 +24,11 @@ public final class FoundationChecks {
     private static StoryDirector investigation() {
         GameState s = new GameState(); StoryDirector d = new StoryDirector(s);
         done(d, OPENING); s.enteredRoom(RoomId.ROOM_304); done(d, OPEN_REGISTER);
-        s.enteredRoom(RoomId.HALLWAY); done(d, VERIFY_LOOP); done(d, MEET_DUC); done(d, REVEAL_GUARD_DOOR);
-        s.enteredRoom(RoomId.GUARD_ROOM); done(d, RECEIVE_KEY);
+        s.enteredRoom(RoomId.HALLWAY); done(d, WAKE_IN_FIRE);
+        rejects(() -> d.begin(PUT_OUT_FIRE)); // the fire needs the extinguisher first
+        s.events.add(Event.EXTINGUISHER_TAKEN); done(d, PUT_OUT_FIRE);
+        assert !s.fireActive();
+        s.enteredRoom(RoomId.GUARD_ROOM); done(d, MEET_DUC); done(d, RECEIVE_KEY);
         assert !StoryConditions.canRetreat(s) : "Key alone is not B";
         s.enteredRoom(RoomId.ROOM_304); done(d, LOCK_REGISTER);
         assert !s.reached(Event.RETREAT_TRIAL_DONE) : "Locking alone is not verification";
@@ -140,7 +143,7 @@ public final class FoundationChecks {
         GameState restored = ProgressSnapshot.decode(encoded, "roundtrip");
         assert encoded.equals(ProgressSnapshot.encode(restored)); assert StoryConditions.canPrepareFinal(restored);
         restored.enteredRoom(RoomId.HALLWAY); assert s.room() == RoomId.ROOM_304;
-        rejects(() -> ProgressSnapshot.decode(encoded.replace("\"version\":1", "\"version\":99"), "bad-version"));
+        rejects(() -> ProgressSnapshot.decode(encoded.replace("\"version\":2", "\"version\":99"), "bad-version"));
         rejects(() -> ProgressSnapshot.decode("{}", "missing-fields"));
         rejects(() -> ProgressSnapshot.decode(encoded.replace("CASSETTE_CONTENT", "UNKNOWN_CLUE"), "bad-enum"));
         GameState unknown = new GameState(); unknown.completed.add("UNKNOWN_STEP");

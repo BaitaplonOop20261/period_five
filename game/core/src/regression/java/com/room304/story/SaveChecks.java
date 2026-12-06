@@ -12,6 +12,7 @@ final class SaveChecks {
     }
     static void run(Path fixtures)throws Exception{
         var world=StoryRuntimeChecks.world;
+        checkLoopSnapshotMigration();
         Path dir=Files.createTempDirectory(fixtures,"save-v2-");
         SaveStore store=new SaveStore(dir.resolve("room304.json"));
         try{
@@ -70,9 +71,7 @@ final class SaveChecks {
 
             // Reproduce the formerly accepted completed LOCK_REGISTER, before the actual trial.
             StorySession key=StoryRuntimeChecks.newGame();key.interact("desk");StoryRuntimeChecks.drain(key);
-            key.interact("door.hall");StoryRuntimeChecks.verifyLoop(key);
-            key.interact("duc");StoryRuntimeChecks.drain(key);StoryRuntimeChecks.choice(key,"C2-02-CHOICE03");StoryRuntimeChecks.traceWall(key);
-            key.interact("stairs");StoryRuntimeChecks.drain(key);key.interact("second.down");StoryRuntimeChecks.drain(key);key.interact("guard.door");StoryRuntimeChecks.drain(key);assert key.canSave();
+            StoryRuntimeChecks.escapeFire(key);key.interact("guard.door");StoryRuntimeChecks.drain(key);assert key.canSave();
             ProgressSnapshot.validateForResume(key.state());
             key.state().completed.add(StoryDirector.Action.LOCK_REGISTER.contentId());
             reject(()->ProgressSnapshot.validateForResume(key.state()));
@@ -93,5 +92,50 @@ final class SaveChecks {
         }finally{
             try(var paths=Files.walk(dir)){for(Path path:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(path);}
         }
+    }
+
+    /** Rewrites a current snapshot the way the stairs-loop build (version 1) stored it. */
+    private static String asVersionOne(GameState state, List<String> dropEvents, List<String> addEvents,
+                                       Map<String,String> completed, String room, String stage) {
+        Json json=new Json();json.setUsePrototypes(false);json.setOutputType(com.badlogic.gdx.utils.JsonWriter.OutputType.json);
+        ProgressSnapshot.Data d=json.fromJson(ProgressSnapshot.Data.class,ProgressSnapshot.encode(state));
+        List<String> events=new ArrayList<>(Arrays.asList(d.events));events.removeAll(dropEvents);events.addAll(addEvents);
+        d.events=events.toArray(String[]::new);
+        d.completed=Arrays.stream(d.completed).map(id->completed.getOrDefault(id,id)).toArray(String[]::new);
+        d.version=1;if(room!=null)d.room=room;if(stage!=null)d.npcStage=stage;
+        return json.toJson(d);
+    }
+    private static void checkLoopSnapshotMigration() {
+        // Still inside the old loop (on the second floor): back to the hallway, where resume replays the wake-up.
+        StorySession fire=StoryRuntimeChecks.newGame();fire.interact("desk");StoryRuntimeChecks.drain(fire);
+        assert fire.state().reached(Event.FIRE_WOKE);
+        String loop=asVersionOne(fire.state(),List.of("FIRE_WOKE"),List.of("STAIRS_ONCE","CHALK_MARK","MARK_RIGHT"),Map.of("C2-01","C2-01"),"SECOND_FLOOR","LOOP");
+        GameState midLoop=ProgressSnapshot.decode(loop,"v1 loop");
+        assert midLoop.room()==RoomId.HALLWAY && midLoop.npcStage()==NpcStage.FIRE && midLoop.knows(Clue.ALTERED_REGISTER);
+        assert !midLoop.reached(Event.FIRE_WOKE) && !midLoop.completed.contains("C2-01") : midLoop.events();
+        ProgressSnapshot.validateForResume(midLoop);
+        StorySession resumed=new StorySession(StoryRuntimeChecks.content,StoryRuntimeChecks.world,midLoop,(room,spawn)->StoryRuntimeChecks.world.scene(room).spawn(spawn));
+        resumed.resume();
+        assert "C2-01-MAIN".equals(resumed.block()) : resumed.block();
+        StoryRuntimeChecks.drain(resumed);
+        assert resumed.exploring() && resumed.fireActive() && resumed.state().reached(Event.FIRE_WOKE);
+        resumed.resume();assert resumed.exploring() : "Resume replays the wake-up only once";
+
+        // Past the old opening (Đức met upstairs, before bà Năm): the fire counts as already put out.
+        StorySession met=StoryRuntimeChecks.newGame();met.interact("desk");StoryRuntimeChecks.drain(met);StoryRuntimeChecks.escapeFire(met);
+        met.state().enteredRoom(RoomId.GUARD_ROOM);
+        var step=met.director().begin(StoryDirector.Action.MEET_DUC);assert met.director().complete(step,null);
+        met.state().enteredRoom(RoomId.HALLWAY);
+        String old=asVersionOne(met.state(),List.of("FIRE_WOKE","EXTINGUISHER_TAKEN","FIRE_OUT"),List.of("LOOP_CONFIRMED","GUARD_DOOR_REVEALED","CHALK_MARK"),
+            Map.of("C2-02","C2-02-MAIN"),null,null);
+        GameState upgraded=ProgressSnapshot.decode(old,"v1 met");
+        assert upgraded.reached(Event.DUC_MET) && upgraded.reached(Event.FIRE_OUT) && upgraded.reached(Event.EXTINGUISHER_TAKEN) && !upgraded.fireActive();
+        assert upgraded.completed.containsAll(List.of("C2-01","C2-02","C2-04")) && !upgraded.completed.contains("C2-02-MAIN");
+        ProgressSnapshot.validateForResume(upgraded);
+        StorySession later=new StorySession(StoryRuntimeChecks.content,StoryRuntimeChecks.world,upgraded,(room,spawn)->StoryRuntimeChecks.world.scene(room).spawn(spawn));
+        later.resume();assert later.exploring();
+        later.state().enteredRoom(RoomId.GROUND_FLOOR);later.interact("guard.door");
+        assert "C3-01-MAIN".equals(later.block()) : "Migrated run meets bà Năm next: "+later.block();
+        System.out.println("Save migration passed: stairs-loop snapshots resume in the fire hallway or after it.");
     }
 }

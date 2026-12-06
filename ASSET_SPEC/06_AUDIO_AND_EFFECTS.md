@@ -17,14 +17,14 @@ Nền OGG Vorbis stereo44,1kHz, loop20–40s; clip WAV PCM16 mono44,1kHz, peak�
 | audio.fx.bell_strange | audio/sfx/bell_strange.wav | Chuông trường sai giờ, một lần C1. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C1-04-HAUNT-E02 |
 | audio.fx.bell_normal | audio/sfx/bell_normal.wav | Chuông bình thường của A. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | A-02-MAIN-E08 |
 | audio.fx.chair | audio/sfx/chair.wav | Ghế bàn cuối kéo; ngắn, không lặp vô hạn. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C1-04-HAUNT-E03, C4-05-MAIN-E14 |
-| audio.fx.knock_three | audio/sfx/knock_three.wav | Ba tiếng gõ liên tiếp từ cuối hành lang. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C2-04-MAIN-E01 |
+| audio.fx.knock_three | audio/sfx/knock_three.wav | Ba tiếng gõ liên tiếp từ cuối hành lang. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | Không còn dùng từ 06/12/2026 (C2-04 mở bằng tiếng cửa phòng bảo vệ) |
 | audio.fx.knock_one | audio/sfx/knock_one.wav | Một tiếng trong tủ khóa. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C3-04-MAIN-E01 |
 | audio.fx.lock | audio/sfx/lock.wav | Ổ khóa khép lại. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C3-02-MAIN-E02, B-01-LOCK-E02 |
 | audio.fx.unlock | audio/sfx/unlock.wav | Mở khóa ngăn dưới. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C3-04-CONFIRM-E01 |
 | audio.fx.key | audio/sfx/key.wav | Chìa chạm tay/móc; bản ngắn. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C3-01-MAIN-E13, B-02-MAIN-E01 |
 | audio.fx.key_rattle | audio/sfx/key_rattle.wav | Chìa rung nhẹ, không jump scare. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | B-02-MAIN-E03 |
 | audio.fx.gate | audio/sfx/gate.wav | Cổng mở về bên ngoài. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C3-02-MAIN-E08, B-01-EXIT-E03 |
-| audio.fx.chalk | audio/sfx/chalk.wav | Phấn kẻ một vạch nhỏ. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C2-01-MAIN-E05 |
+| audio.fx.chalk | audio/sfx/chalk.wav | Phấn kẻ một vạch nhỏ. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | Không còn dùng từ 06/12/2026 (bỏ vòng lặp cầu thang) |
 | audio.fx.button | audio/sfx/button.wav | Nút cassette cơ/stop. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C4-03-MAIN-E01, C4-05-END-E01, C5-04-MAIN-E06 |
 | audio.fx.lid | audio/sfx/lid.wav | Nắp khay pin khép. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C4-03-END-E01, C4-05-MAIN-E01 |
 | audio.fx.paper | audio/sfx/paper.wav | Xếp giấy/trao túi pin. WAV PCM16 mono 44,1 kHz; cắt riêng từng cue | Không | C4-04-MAIN-E03, C4-05-MAIN-E09, C5-05-FULL-E01 |

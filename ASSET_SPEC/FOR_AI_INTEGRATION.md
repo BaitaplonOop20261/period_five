@@ -8,7 +8,7 @@ Snapshot ngày11/10/2026, tài liệu-only. **Không có asset/config/code nào 
 
 Đọc CODEX trước khi thực hiện. Cốt truyện lấy `AGENTS/kich-ban-va-flow-can-phong-304.md` bản1.0; sơ đồ PDF5trang khớp nguồn này. SDD là thiết kế cũ: không sao chép lớp/API dự kiến sang runtime. Hai file root DEVELOPMENT_PROGRESS.md và ASSET_INTEGRATION_GUIDE.md là báo cáo, không mạnh hơn source. Tài liệu này đối chiếu trực tiếp source; tên field portrait và cách vẽ phone có hiệu chỉnh ở dưới.
 
-Bốn phòng ROOM_304/HALLWAY/GUARD_ROOM/CLASSROOM; sáu nhân vật linh/trang/duc/nam/hung/nga. Không thêm sân/map cháy/32 nạn nhân. C đã có kịch bản và đường runtime nhưng mặc định `enableC=false`; kiểm tra C bằng fixture/lượt riêng, trả lại cấu hình phát hành sau test. Không đổi cờ này chỉ vì nhận ảnh C.
+Bốn phòng ROOM_304/HALLWAY/GUARD_ROOM/CLASSROOM; sáu nhân vật linh/trang/duc/nam/hung/nga. Không thêm sân/map cháy/32 nạn nhân (lửa ảo giác C2-01/C2-02 là lớp vẽ trên HALLWAY, xem `16_FIRE_HALLUCINATION_2026-12-06.md`). C đã có kịch bản và đường runtime nhưng mặc định `enableC=false`; kiểm tra C bằng fixture/lượt riêng, trả lại cấu hình phát hành sau test. Không đổi cờ này chỉ vì nhận ảnh C.
 
 ## 2. Kiến trúc, load và ownership
 

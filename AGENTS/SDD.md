@@ -123,7 +123,7 @@ Cửa chuyển phòng khi nhấn E. Điểm xuất hiện ở ngoài vùng cửa
 | `bookLocation` | `TABLE_304`, `CARRIED`, `LOCKED_CABINET`, `FINAL_TABLE`. |
 | `items` | `CABINET_KEY`, `CASSETTE`, `BATTERY_PACK`: đồ đã nhận và còn sử dụng được. |
 | `clues` | `CLASS_PHOTO`, `ALTERED_REGISTER`, `EVACUATION_AND_REPORT`, `CASSETTE_CONTENT`, `SIGNED_ADDENDUM`. |
-| `events` | `OPENING_DONE`, `LOOP_CONFIRMED`, `DUC_MET`, `RETREAT_TRIAL_DONE`, `HUNG_INTRO_DONE`, `RECORDER_CHECKED`, `HUNG_CONFESSION_DONE`, `FINAL_WARNING_DONE`; thêm `DUC_PHOTO_SEEN` cho thoại tuỳ chọn. |
+| `events` | `OPENING_DONE`, `FIRE_WOKE`, `EXTINGUISHER_TAKEN`, `FIRE_OUT`, `DUC_MET`, `RETREAT_TRIAL_DONE`, `HUNG_INTRO_DONE`, `RECORDER_CHECKED`, `HUNG_CONFESSION_DONE`, `FINAL_WARNING_DONE`; thêm `DUC_PHOTO_SEEN` cho thoại tuỳ chọn. |
 | `ending` | `NONE`, `A`, `B`. Chưa có C trong bản bắt buộc. |
 
 Lượt mới: sổ `TABLE_304`, các tập rỗng, ending `NONE`. Nếu chạy mở màn, bắt đầu ở `HALLWAY` trong chế độ dàn cảnh rồi chuyển vào `ROOM_304`; nếu bỏ qua, bắt đầu tại `ROOM_304`, chỉ ghi `OPENING_DONE` và tới thoại vào phòng. Điểm xuất hiện lấy từ bản đồ; Linh chỉ được điều khiển sau đoạn vào phòng.
@@ -142,8 +142,9 @@ Sổ là vật đặc biệt quản lý bằng `bookLocation`, không đồng th
 | Vào phòng `C1-01` | Chỉ nối từ luồng bắt đầu lượt/mở màn; xong mới trả quyền di chuyển. `enterRoom` quay lại 304 không mở lại đoạn này. |
 | Xem ảnh `C1-02` / cùng Đức `C4-01` | Nhận `CLASS_PHOTO`; ảnh chỉ xác nhận sĩ số lớp, chưa chứng minh đi học hôm cháy. |
 | Mở đúng sổ `C1-04` | Lần đầu, người chơi nghiêng sổ về phía ánh sáng để đọc nét mực bị viết đè, rồi chụp cả trang. Cảnh chuông, ghế và bóng tiếp diễn. Khi cảnh hoàn tất, Linh nhận `ALTERED_REGISTER` và mang sổ theo (`TABLE_304 → CARRIED`). Khi xem lại, Linh đọc trực tiếp trang đã chụp. |
-| Cầu thang `C2-01` | Trước khi mở sổ: nhắc hoàn thành việc chụp ảnh. Sau mở: vòng lặp có dàn cảnh một lần → `LOOP_CONFIRMED`. |
-| Gặp Đức `C2-02` | Sau vòng lặp → `DUC_MET`. Cửa bảo vệ hiện khi có cả hai mốc; đọc nội san là tuỳ chọn. |
+| Hành lang cháy `C2-01` | Trước khi mở sổ, cầu thang chỉ nhắc hoàn thành việc chụp ảnh. Sau `C1-04`, Linh ngất rồi tỉnh giữa hành lang đang cháy (ảo giác) → `FIRE_WOKE`; lấy bình ở tủ cạnh Trang → `EXTINGUISHER_TAKEN`. |
+| Dập lửa `C2-02` | Minigame ở cầu thang (rút chốt, nhắm gốc, xịt) → `FIRE_OUT`; cầu thang xuống thẳng sảnh. Đọc nội san là tuỳ chọn. |
+| Gặp Đức `C2-04` | Lần đầu vào phòng bảo vệ sau `FIRE_OUT` → `DUC_MET`, nối thẳng `C3-01`. |
 | Nhận chìa `C3-01` | Nhận `CABINET_KEY` một lần. Chưa tự mở kết thúc B. |
 | Thử khoá `C3-02` | Có chìa, sổ đang mang → `LOCKED_CABINET`, `RETREAT_TRIAL_DONE`. Hiện tượng tạm ngừng; chưa phải ending. |
 | Gặp Hùng `C3-03` | Sau `RETREAT_TRIAL_DONE`, hoàn tất đoạn gặp → `HUNG_INTRO_DONE`; chưa thú nhận. Trước mốc này Hùng chỉ nhắc việc chụp tư liệu, không nói về lần thử khoá chưa xảy ra. |

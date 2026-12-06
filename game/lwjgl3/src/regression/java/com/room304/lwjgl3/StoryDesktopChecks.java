@@ -74,8 +74,8 @@ public final class StoryDesktopChecks {
             return;
         }
         String id=screen.session().dialogue().getLine().getId();
-        if ("TRACE-2".equals(screen.session().block())
-            && visualChecks.add("chalk-door")) snapshot("chalk-door");
+        if ("C2-01-MAIN-D04".equals(screen.session().dialogue().getLine().getId())
+            && visualChecks.add("fire-wake")) snapshot("fire-wake");
         if(!reachedRegisterTilt && "C1-04-READ".equals(screen.session().block())) {
             String text=screen.session().dialogue().getLine().getText();
             check(!text.toLowerCase(Locale.ROOT).contains("có mặt"),"The register revealed the original marking before tilting: "+id);
@@ -104,13 +104,17 @@ public final class StoryDesktopChecks {
                 photographRegister();
                 continue;
             }
+            if(session.fireExtinguish()!=null){
+                extinguishFire();
+                continue;
+            }
             if(!session.dialogue().isActive()){
                 for(int k=0;k<25;k++)frame();
                 return;
             }
             var lineId = session.dialogue().getLine().getId();
             if ("C1-04-HAUNT-E08".equals(lineId) && visualChecks.add("haunt-camera")) {
-                checkNgaCamera(lineId, "C1-04-HAUNT-D09", false);
+                checkNgaCamera(lineId, "C1-04-HAUNT-E09", false);
                 continue;
             }
             if ("C6-01-GATHER-E10".equals(lineId) && visualChecks.add("final-camera")) {
@@ -243,9 +247,53 @@ public final class StoryDesktopChecks {
         check(new SaveStore(save.path()).hasCompletedEnding(Ending.B),"B is recorded once the window has gone dark, before the end page");
         snapshot("ending-b-notebook");
     }
-    private static void chalkKeys(int key,int frames) {
-        for(int i=0;i<frames;i++) frame(key);
+    private static void hold(int frames,int...held) {
+        for(int i=0;i<frames;i++) frame(held);
         frame();
+    }
+    /**
+     * Plays the C2-02 drill with keys only: E pulls the pin, S lowers the nozzle to the flames' base, A/D move
+     * between the three clusters and holding Space sprays. Spraying the tips first must do nothing.
+     */
+    private static void extinguishFire() {
+        var session=screen.session();var drill=session.fireExtinguish();
+        float x=screen.player().getX(),y=screen.player().getY();
+        check(!session.exploring() && drill.step()==FireExtinguish.Step.PULL_PIN,"Drill starts at the pin");
+        hold(20,Input.Keys.SPACE);
+        check(drill.burning()==FireExtinguish.FLAMES && drill.step()==FireExtinguish.Step.PULL_PIN,"No spray before the pin");
+        press(Input.Keys.E);
+        check(drill.step()==FireExtinguish.Step.SPRAY,"E pulls the pin");
+        hold(20,Input.Keys.SPACE);
+        check(drill.intensity(1)==1,"Spraying the tips does not put the fire out");
+        hold(70,Input.Keys.S);
+        check(drill.nozzleY()==0,"S lowers the nozzle to the base");
+        float[] order={0,1,2};
+        for(float f:order){
+            int i=(int)f;
+            int frames=Math.round(Math.abs(drill.center(i)-drill.nozzleX())/.8f*60);
+            if(frames>0) hold(frames,drill.center(i)<drill.nozzleX()?Input.Keys.A:Input.Keys.D);
+            check(drill.target()==i,"Aim reaches flame "+i+" at "+drill.nozzleX());
+            if(i==1){for(int k=0;k<30;k++)frame(Input.Keys.SPACE);check(drill.spraying(),"Space sprays");if(visualChecks.add("fire-drill"))snapshot("fire-drill");}
+            hold(85,Input.Keys.SPACE);
+            check(drill.intensity(i)==0,"Holding Space puts out flame "+i);
+        }
+        check(drill.complete(),"All three clusters are out");
+        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk during the drill");
+        for(int k=0;k<90 && session.fireExtinguish()!=null;k++) frame();
+        check(session.fireExtinguish()==null && "C2-02-MAIN".equals(session.block()),"Drill returns to C2-02-MAIN: "+session.block());
+    }
+    /** C1-04 ends in the burning hallway; Trang's cabinet gives the extinguisher, then the stairs open. */
+    private static void escapeFire() {
+        var session=screen.session();
+        check(session.state().room()==RoomId.HALLWAY && session.fireActive() && session.exploring(),"Linh wakes in the burning hallway");
+        if(visualChecks.add("hallway-fire")) snapshot("hallway-fire");
+        interact("stairs");
+        check(session.state().room()==RoomId.HALLWAY && session.fireActive(),"The fire blocks the stairs without the extinguisher");
+        interact("fire.cabinet");
+        check(session.state().reached(Event.EXTINGUISHER_TAKEN),"Cabinet gives the extinguisher");
+        interact("stairs");
+        check(session.state().reached(Event.FIRE_OUT) && !session.fireActive() && session.state().room()==RoomId.HALLWAY,"Fire out at the stairs");
+        if(visualChecks.add("hallway-after-fire")) snapshot("hallway-after-fire");
     }
     /** After the gathering Nga stays the shadow seated at the last desk, with Đức standing beside it. */
     private static void checkLastDeskSeat(String moment) {
@@ -388,31 +436,22 @@ public final class StoryDesktopChecks {
     }
     private static void interact(String id){check(screen.session().exploring(),"Interaction outside exploration "+id);walk(id);press(interactions%2==0?Input.Keys.ENTER:Input.Keys.E);interactions++;drain();}
     private static void begin(boolean skip,SaveStore.Loaded saved){if(screen!=null)screen.dispose();reachedRegisterTilt=false;storyAudio=new AudioSettings();screen=new GameScreen(assets,content,world,save,storyAudio,skip,saved,()->{},e->{});screen.resize(960,540);screen.show();drain();}
-    private static void traceRail() {
-        interact("rail.trace");
-        for (int[] step : new int[][]{
-            {Input.Keys.RIGHT,15},{Input.Keys.DOWN,15},{Input.Keys.RIGHT,15},
-            {Input.Keys.RIGHT,11},{Input.Keys.DOWN,15},{Input.Keys.RIGHT,11},
-            {Input.Keys.RIGHT,11},{Input.Keys.DOWN,15},{Input.Keys.RIGHT,11}}) {
-            chalkKeys(step[0],step[1]);
-        }
-        drain();
-        check(screen.session().state().reached(Event.GUARD_DOOR_REVEALED),"Handrail tracing releases stairs");
-    }
-
     private static void decision(){
         int priorPhotos=registerPhotos;
         interact("desk");
         check(registerPhotos==priorPhotos+1 && screen.session().state().knows(Clue.ALTERED_REGISTER),
             "First reading must require one successful photograph and complete the altered-register clue");
+        escapeFire();
         if(priorPhotos==0){
+            interact("door.304");
             interact("desk");
             check(registerPhotos==1,"Reading the same desk again must not replay the tilt challenge");
+            interact("door.hall");
         }
-        interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();downstairs();interact("guard.door");interact("cabinet");
+        downstairs();interact("guard.door");interact("cabinet");
     }
-    // Once the guard door is revealed, the hallway stairs lead to the second floor, whose stairway reaches the lobby.
-    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR){if(visualChecks.add("second-floor"))snapshot("second-floor");interact("second.down");}}
+    // After the fire, the hallway stairs lead straight down to the lobby.
+    private static void downstairs(){interact("stairs");check(screen.session().state().room()==RoomId.GROUND_FLOOR,"Stairs reach the lobby");}
     private static void investigate() throws ReflectiveOperationException {
         decision();
         byte[] lockedCabinet = cabinetPixels();
@@ -1528,26 +1567,11 @@ public final class StoryDesktopChecks {
             if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {
                 begin(false,null);
                 interact("desk");
-                interact("door.hall");
-                walk("door.304");
-                interact("duc");
-                interact("stairs");
-                check(screen.session().state().room()==RoomId.HALLWAY, "First descent returns to hallway");
-                check(Math.abs(screen.player().getX()-world.scene(RoomId.HALLWAY).spawn("chalk").x)<1, "Return at upper flight");
-                interact("stairs");
-                chalkKeys(Input.Keys.LEFT,40);
-                press(Input.Keys.E);
-                drain();
-                interact("stairs");
-                interact("chalk.left");
-                check(screen.session().state().reached(Event.LOOP_CONFIRMED), "Verify chalk at the landing");
+                escapeFire();
                 var field=StoryWorldView.class.getDeclaredField("camera");
                 field.setAccessible(true);
                 checkHallwayCamera((FollowCamera)field.get(screen.world()),RoomId.HALLWAY);
-                interact("duc");
-                choice("C2-02-CHOICE03");
-                traceRail();
-                check(screen.session().state().room()==RoomId.HALLWAY, "Puzzle ends at stairs");
+                check(screen.session().state().room()==RoomId.HALLWAY, "Drill ends at stairs");
                 interact("stairs");
                 check(screen.session().state().room()==RoomId.GROUND_FLOOR, "Descend into lobby");
                 check(!screen.session().state().reached(Event.NAM_MET), "Meeting requires entering office");
@@ -1602,9 +1626,9 @@ public final class StoryDesktopChecks {
             for(RoomId roomId:world.rooms()) {
                 screen.world().enter(roomId);screen.session().state().enteredRoom(roomId);
                 screen.player().setPosition(300,200);frame();snapshot("room-"+roomId.name().toLowerCase());float cameraStart=follow.position.x;
-                // StoryWorldView frames the guard and teacher rooms like room 304 and pans the second floor like the hallway.
+                // StoryWorldView frames the guard and teacher rooms like room 304 and pans the lobby like the hallway.
                 if (roomId == RoomId.ROOM_304 || roomId == RoomId.GUARD_ROOM || roomId == RoomId.CLASSROOM) {checkRoomFraming(follow,roomId);continue;}
-                if (roomId == RoomId.HALLWAY || roomId == RoomId.SECOND_FLOOR) {
+                if (roomId == RoomId.HALLWAY) {
                     checkHallwayCamera(follow,roomId);
                     continue;
                 }

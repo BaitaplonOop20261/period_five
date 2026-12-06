@@ -64,6 +64,10 @@ public final class StoryFuzzChecks {
                     StoryRuntimeChecks.solveCassetteRepair(s);
                     continue;
                 }
+                if (s.fireExtinguish() != null) {
+                    StoryRuntimeChecks.solveFireExtinguish(s);
+                    continue;
+                }
                 if (s.dialogue().isActive()) {
                     long revision = s.dialogue().getRevision();
                     var line = s.dialogue().getLine();

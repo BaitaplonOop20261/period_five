@@ -43,6 +43,7 @@ public final class StoryWorldView implements Disposable {
     private static final float LAST_DESK_DARK_SECONDS = .5f, LAST_DESK_LIGHT_SECONDS = .5f, LAST_DESK_ZOOM = .72f;
     private static final Set<String> ENDING_C_BLOCKS = Set.of("C-01-MAIN", "CONFIRM-C", "C-02-MAIN");
     private static final int VIGNETTE_STEPS = 8;
+    private static final float FAINT_SECONDS = 1f, WAKE_SECONDS = 1.6f;
     private static final float VIGNETTE_STEP = 11f, VIGNETTE_ALPHA = .07f;
     private static final Color COLD_TINT = new Color(.05f, .09f, .16f, .28f);
     private final GameAssets assets;
@@ -64,6 +65,8 @@ public final class StoryWorldView implements Disposable {
     private float focus, shotX, shotY, shotZoom, shotClearance;
     private Animation<TextureRegion> interactionMarkAnimation;
     private final Map<String,Animation<TextureRegion>> animations=new HashMap<>();
+    /** Flame sheets per asset id, borrowed once from GameAssets so nothing is created while drawing. */
+    private final Map<String,Animation<TextureRegion>> fireAnimations=new HashMap<>();
     private final Map<String,Texture> textures=new HashMap<>();
     private SceneCatalog.Scene scene;
     private TiledMap map;
@@ -87,6 +90,12 @@ public final class StoryWorldView implements Disposable {
         visuals=StoryVisuals.load(Gdx.files.internal(assets.catalog().path("story.visuals")),assets.catalog(),content,catalog);
         interactionMarkAnimation=assets.animation("ui.interaction");
         for(var a:catalog.player().animations.entrySet()){Animation<TextureRegion> animation=assets.animation(a.getValue(),catalog.player().mirrorWalkLeft && a.getKey().equals("walk.left"));if(animation!=null)animations.put("linh/"+a.getKey(),animation);}
+        for(RoomId room:RoomId.values()) for(SceneCatalog.Fire f:catalog.scene(room).fires)
+            if(!fireAnimations.containsKey(f.asset)) {
+                Animation<TextureRegion> flame=assets.animation(f.asset);
+                if(flame==null) throw new IllegalArgumentException("Thiếu animation lửa "+f.asset+" (scene "+room+")");
+                fireAnimations.put(f.asset,flame);
+            }
         for(String npc:catalog.npcIds()) for(var a:catalog.npc(npc).animations.entrySet()) {
             Animation<TextureRegion> animation=assets.animation(a.getValue());if(animation!=null) animations.put(npc+"/"+a.getKey(),animation);
         }}catch(RuntimeException e){dispose();throw e;}
@@ -280,7 +289,7 @@ public final class StoryWorldView implements Disposable {
 
     private void positionCamera(StorySession session, Player player) {
         camera.zoom = 1f;
-        boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
+        boolean hallway = session.state().room() == RoomId.HALLWAY;
         float viewWidth = scene.followCamera ? 480 : scene.width;
         float viewHeight = scene.followCamera ? 360 : scene.height;
         if (session.state().room() == RoomId.ROOM_304 || session.state().room() == RoomId.GUARD_ROOM
@@ -343,41 +352,10 @@ public final class StoryWorldView implements Disposable {
             else if(region==null)batch.draw(bg,0,0,scene.width,scene.height);
             else batch.draw(bg,0,0,scene.width,scene.height,region.x,region.y,region.width,region.height,false,false);
         }
-        if (session.state().room() == RoomId.SECOND_FLOOR) {
-            // The shared hallway art says 301-304: repaint each plate face (inside its border) with 201-204.
-            float[] plates={63.75f,423.75f,1024.5f,1386.75f};float plateY=435.75f,plateWidth=43.5f,plateHeight=17.25f;
-            batch.end(); shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(.56f,.52f,.44f,1);
-            for (float x : plates) shapes.rect(x,plateY,plateWidth,plateHeight);
-            shapes.end(); batch.begin();
-            float scaleX=font.getData().scaleX,scaleY=font.getData().scaleY;
-            UiFont.scale(font,1);UiFont.scale(font,11/font.getCapHeight());font.setColor(.09f,.07f,.07f,1);
-            float textY=plateY+(plateHeight+font.getCapHeight())/2;
-            for (int i=0;i<plates.length;i++) font.draw(batch,Integer.toString(201+i),plates[i],textY,plateWidth,Align.center,false);
-            font.getData().setScale(scaleX,scaleY);
-        }
         // Keep placeholders for missing items, without covering furniture painted into the map.
         if(renderer==null && bg!=null){
             batch.end();shapes.begin(ShapeRenderer.ShapeType.Filled);
             for(SceneCatalog.ObjectDef o:scene.objects)if(!o.inBackground && propTexture(o,session.state(),line)==null){shapes.setColor(o.type.equals("DOOR")?.28f:.30f,.28f,.22f,1);shapes.rect(o.x,o.y,o.width,o.height);}
-            shapes.end();batch.begin();
-        }
-        if (session.state().room() == RoomId.HALLWAY && session.state().reached(Event.CHALK_MARK)) {
-            batch.end();
-            shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(.94f, .91f, .78f, 1);
-            float x = scene.object(session.state().reached(Event.MARK_RIGHT) ? "chalk.right" : "chalk.left").x + 5;
-            shapes.rectLine(x, 316, x+8, 321, 2);
-            shapes.rectLine(x, 311, x+3, 313, 2);
-            shapes.rectLine(x+5, 314, x+8, 316, 2);
-            // The solved trace stays as confirmation until Linh has followed it down to the lobby.
-            if (session.state().reached(Event.DUC_MET) && !session.state().reached(Event.LOBBY_REACHED)) {
-                var rail = scene.object("rail.trace");
-                shapes.setColor(session.state().reached(Event.GUARD_DOOR_REVEALED) ? Color.WHITE : Color.LIGHT_GRAY);
-                shapes.rectLine(rail.x, rail.y+35, rail.x+12, rail.y+22, 1.5f);
-                if (session.state().reached(Event.GUARD_DOOR_REVEALED))
-                    shapes.rectLine(rail.x+12, rail.y+22, rail.x+28, rail.y+4, 1.5f);
-            }
             shapes.end();batch.begin();
         }
         record DepthDraw(float y,Runnable draw) {}
@@ -401,6 +379,14 @@ public final class StoryWorldView implements Disposable {
             if(o.depthSortY==null) draw.run();
             else depthDraws.add(new DepthDraw(o.depthSortY,draw));
         }
+        if(fireShown(session)) for(SceneCatalog.Fire f:scene.fires) {
+            Animation<TextureRegion> anim=fireAnimations.get(f.asset);
+            if(anim==null) continue;
+            // Base-centred, sorted with actors by its base line; offset phases so flames never pulse together.
+            TextureRegion frame=anim.getKeyFrame(time+(f.x*.013f)%1,true);
+            float width=frame.getRegionWidth()*f.scale,height=frame.getRegionHeight()*f.scale;
+            depthDraws.add(new DepthDraw(f.y,()->batch.draw(frame,f.x-width/2,f.y,width,height)));
+        }
         List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)&&poses.get(id).hidden());actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
         if (session.ngaRevealActive() && !ngaClearOfDialogue()) actors.remove("nga");
         if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
@@ -422,6 +408,7 @@ public final class StoryWorldView implements Disposable {
         depthDraws.sort(Comparator.comparingDouble(draw->-draw.y()));
         for(DepthDraw draw:depthDraws)draw.draw().run();
         drawEffects(session,player);
+        if(fireShown(session)) drawFireGlow();
         font.setColor(Color.LIGHT_GRAY);
         UiFont.scale(font, .74f);
         String selected=target();
@@ -444,6 +431,7 @@ public final class StoryWorldView implements Disposable {
         if(interactionsEnabled && session.exploring()) drawInteractionMark(session, player, hintOffsetY);
         batch.end();hudViewport.apply();
         if("lastdesk".equals(effect) && endingCShot(session)) drawLastDeskFade();
+        if("faint".equals(effect) || "wake".equals(effect)) drawFaint("wake".equals(effect));
         batch.setProjectionMatrix(hudViewport.getCamera().combined);batch.begin();
         if("phone".equals(effect) && ("C-02-MAIN-E13".equals(line) || "C-02-MAIN-TXT14".equals(line) || "C-02-MAIN-TXT15".equals(line))) {
             Texture phone=textures.get(effectAsset);
@@ -545,6 +533,7 @@ public final class StoryWorldView implements Disposable {
             }
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
+            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)?"empty":"normal";
             default->"normal";
         };
     }
@@ -604,7 +593,7 @@ public final class StoryWorldView implements Disposable {
         else if(a.walks()){SceneCatalog.Point end=walkEnd(id,a);float t=walkProgress(id,a);p.x=MathUtils.lerp(p.x,end.x,t);p.y=MathUtils.lerp(p.y,end.y,t);}
         return p;
     }
-    private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("SECOND_FLOOR") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
+    private float actorScale() { return scene.id.equals("HALLWAY") || scene.id.equals("GROUND_FLOOR") ? 1.5f : 1f; }
     private void drawActor(String id,StorySession session,Player player){
         boolean bookPose=id.equals("linh")&&!poses.containsKey(id)&&!player.isMoving()&&session.state().book()==BookLocation.CARRIED&&animations.containsKey("linh/pose.book");
         if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}
@@ -647,6 +636,45 @@ public final class StoryWorldView implements Disposable {
      * Ending C close: the screen dips to black while the shot cuts to the last desk, then opens on it again
      * under a cold tint with darkened edges that stay until the ending card.
      */
+    private boolean fireShown(StorySession session) {
+        return session.fireVisible() && scene.id.equals("HALLWAY") && !scene.fires.isEmpty();
+    }
+    /** A warm cast over the burning hallway; the pulse is slow (several seconds), never a flicker. */
+    private void drawFireGlow() {
+        batch.end();
+        Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFuncSeparate(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA,GL20.GL_ONE,GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapes.begin(ShapeRenderer.ShapeType.Filled);
+        float pulse=.5f+.5f*MathUtils.sin(time*1.1f);
+        shapes.setColor(.95f,.38f,.08f,.13f+.04f*pulse);shapes.rect(0,0,scene.width,scene.height);
+        // Smoke gathers under the ceiling.
+        shapes.setColor(.12f,.08f,.07f,.22f);shapes.rect(0,scene.height*.72f,scene.width,scene.height*.28f);
+        shapes.end();
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA);
+        batch.begin();
+    }
+    /**
+     * C1-04 faint: the frame darkens to black and stays black through the move to the hallway.
+     * C2-01 wake: black opens slowly, leaving darkened edges for the rest of the scene.
+     */
+    private void drawFaint(boolean waking){
+        float elapsed=time-effectTime;
+        float dark=waking?1-MathUtils.clamp(elapsed/WAKE_SECONDS,0,1):MathUtils.clamp(elapsed/FAINT_SECONDS,0,1);
+        float edge=waking?1-.5f*MathUtils.clamp(elapsed/WAKE_SECONDS,0,1):dark;
+        float w=hudViewport.getWorldWidth(),h=hudViewport.getWorldHeight();
+        Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFuncSeparate(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA,GL20.GL_ONE,GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+        shapes.begin(ShapeRenderer.ShapeType.Filled);
+        shapes.setColor(0,0,0,VIGNETTE_ALPHA*edge*1.6f);
+        for(int i=1;i<=VIGNETTE_STEPS;i++){
+            float band=VIGNETTE_STEP*i;
+            shapes.rect(0,0,w,band);shapes.rect(0,h-band,w,band);
+            shapes.rect(0,band,band,h-2*band);shapes.rect(w-band,band,band,h-2*band);
+        }
+        if(dark>0){shapes.setColor(0,0,0,dark);shapes.rect(0,0,w,h);}
+        shapes.end();
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapes.setProjectionMatrix(camera.combined);
+    }
     private void drawLastDeskFade(){
         float elapsed=time-effectTime;
         float dark=elapsed<LAST_DESK_DARK_SECONDS?elapsed/LAST_DESK_DARK_SECONDS

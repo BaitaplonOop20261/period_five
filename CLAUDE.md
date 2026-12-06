@@ -21,7 +21,7 @@ node game/tools/check-story-source.mjs
 
 `build` đã nối core regression vào `check`. Hai task `lwjgl3:*` cần OpenGL. Parity checker cần Node.js. Không có task lint riêng được xác nhận trong build file.
 
-Trạng thái baseline ngày 06/12/2026 (`main` sau PR #13 và #14, commit `d3e55b3`): build, core regression, hai desktop regression và parity checker đều pass. Hiện trạng chi tiết và các phần còn thiếu nằm ở đầu `DEVELOPMENT_PROGRESS.md`. `game/build.gradle` dừng build nếu Gradle không chạy bằng Oracle JDK 21.0.11. Nguồn và giấy phép của các file âm thanh chưa được xác nhận (xem `game/assets/audio/README.md`). Phần mô tả văn xuôi của C2-04 trong kịch bản vẫn tả cửa ở cuối hành lang.
+Trạng thái baseline ngày 06/12/2026 (`main` sau PR #13 và #14, commit `d3e55b3`): build, core regression, hai desktop regression và parity checker đều pass. Hiện trạng chi tiết và các phần còn thiếu nằm ở đầu `DEVELOPMENT_PROGRESS.md`. `game/build.gradle` dừng build nếu Gradle không chạy bằng Oracle JDK 21.0.11. Nguồn và giấy phép của các file âm thanh chưa được xác nhận (xem `game/assets/audio/README.md`).
 
 ## Quy ước code
 

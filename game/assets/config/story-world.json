@@ -103,17 +103,21 @@
       },
       {
         "id": "duc",
-        "room": "HALLWAY"
+        "room": "GUARD_ROOM"
       }
     ],
-    "LOOP": [
+    "FIRE": [
       {
         "id": "trang",
         "room": "CURRENT"
       },
       {
         "id": "duc",
-        "room": "HALLWAY"
+        "room": "GUARD_ROOM"
+      },
+      {
+        "id": "nam",
+        "room": "GUARD_ROOM"
       }
     ],
     "GROUP": [
@@ -750,9 +754,13 @@
           "x": 1472,
           "y": 212
         },
-        "chalk": {
+        "stairs": {
           "x": 890,
           "y": 215
+        },
+        "fire_wake": {
+          "x": 1180,
+          "y": 140
         }
       },
       "collisions": [
@@ -805,7 +813,7 @@
           "width": 86,
           "height": 22,
           "range": 44,
-          "target": "GUARD_ROOM",
+          "target": "GROUND_FLOOR",
           "spawn": "entry",
           "name": "Cầu thang",
           "inBackground": true,
@@ -817,60 +825,42 @@
           }
         },
         {
-          "id": "rail.trace",
+          "id": "fire.cabinet",
           "type": "PROP",
-          "label": "OBJ-KNOCK",
-          "name": "Nét phấn cạnh tay vịn",
-          "x": 738,
-          "y": 270,
+          "label": "WORLD-SIGN-EXTINGUISHER",
+          "name": "Tủ bình cứu hỏa",
+          "x": 1094,
+          "y": 262,
           "width": 30,
-          "height": 50,
+          "height": 42,
           "range": 44,
-          "requiredEvent": "DUC_MET",
-          "inBackground": true,
+          "asset": "prop.fire_cabinet",
+          "variants": {
+            "empty": "prop.fire_cabinet_empty"
+          },
+          "inspection": "inspection.fire_cabinet",
+          "inspectionVariants": {
+            "empty": "inspection.fire_cabinet_empty"
+          },
           "interactionArea": {
-            "x": 733,
+            "x": 1088,
             "y": 232,
-            "width": 32,
-            "height": 16
-          }
-        },
-        {
-          "id": "chalk.left",
-          "type": "PROP",
-          "name": "Vệt phấn",
-          "label": "OBJ-MARK",
-          "x": 710,
-          "y": 307,
-          "width": 18,
-          "height": 18,
-          "range": 44,
-          "inBackground": true,
-          "interactionArea": {
-            "x": 708,
-            "y": 232,
-            "width": 22,
-            "height": 16
-          }
-        },
-        {
-          "id": "chalk.right",
-          "type": "PROP",
-          "name": "Vệt phấn",
-          "label": "OBJ-MARK",
-          "x": 972,
-          "y": 307,
-          "width": 18,
-          "height": 18,
-          "range": 44,
-          "inBackground": true,
-          "interactionArea": {
-            "x": 970,
-            "y": 232,
-            "width": 22,
+            "width": 42,
             "height": 16
           }
         }
+      ],
+      "fires": [
+        { "x": 850, "y": 230, "scale": 2.8, "asset": "fx.fire.large" },
+        { "x": 120, "y": 238, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 300, "y": 236, "scale": 1.6, "asset": "fx.fire.small" },
+        { "x": 560, "y": 240, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 200, "y": 24, "scale": 1.8, "asset": "fx.fire.small" },
+        { "x": 640, "y": 26, "scale": 2.2, "asset": "fx.fire.small" },
+        { "x": 930, "y": 22, "scale": 1.6, "asset": "fx.fire.small" },
+        { "x": 1250, "y": 238, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 1330, "y": 24, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 1470, "y": 240, "scale": 1.8, "asset": "fx.fire.small" }
       ],
       "npcSlots": {
         "trang": {
@@ -1271,7 +1261,7 @@
           "height": 22.1,
           "range": 44,
           "target": "HALLWAY",
-          "spawn": "chalk",
+          "spawn": "stairs",
           "inBackground": true
         },
         {
@@ -1348,76 +1338,6 @@
           "y": 169.75
         }
       }
-    },
-    {
-      "id": "SECOND_FLOOR",
-      "tmx": "map.tmx.hallway",
-      "followCamera": true,
-      "name": "Hành lang tầng hai",
-      "width": 1536,
-      "height": 480,
-      "background": "map.story.hallway",
-      "spawns": {
-        "entry": { "x": 890, "y": 215 }
-      },
-      "collisions": [
-        { "x": 0, "y": 0, "width": 1536, "height": 18 },
-        { "x": 0, "y": 248, "width": 1536, "height": 232 },
-        { "x": 0, "y": 0, "width": 12, "height": 480 },
-        { "x": 1524, "y": 0, "width": 12, "height": 480 }
-      ],
-      "objects": [
-        {
-          "id": "stairs.up",
-          "type": "DOOR",
-          "name": "Lên tầng ba",
-          "x": 866,
-          "y": 244,
-          "width": 65,
-          "height": 22,
-          "range": 44,
-          "target": "HALLWAY",
-          "spawn": "chalk",
-          "inBackground": true,
-          "label": "WORLD-SIGN-STAIR"
-        },
-        {
-          "id": "second.down",
-          "type": "DOOR",
-          "name": "Xuống tầng trệt",
-          "x": 734,
-          "y": 244,
-          "width": 65,
-          "height": 22,
-          "range": 44,
-          "target": "GROUND_FLOOR",
-          "spawn": "entry",
-          "inBackground": true,
-          "label": "WORLD-SIGN-STAIR"
-        },
-        {
-          "id": "second.notice",
-          "type": "PROP",
-          "name": "Bảng ảnh cũ",
-          "x": 369,
-          "y": 285,
-          "width": 24,
-          "height": 32,
-          "range": 60,
-          "inspection": "inspection.board",
-          "interactionArea": { "x": 362, "y": 232, "width": 40, "height": 16 },
-          "label": "SECOND-NOTICE",
-          "asset": "prop.board"
-        }
-      ],
-      "npcSlots": {
-        "trang": { "x": 974, "y": 195 },
-        "duc": { "x": 1044, "y": 200 },
-        "nam": { "x": 914, "y": 145 },
-        "hung": { "x": 404, "y": 170 },
-        "nga": { "x": 509, "y": 180 }
-      },
-      "backgroundRegion": { "x": 0, "y": 39, "width": 2048, "height": 640 }
     }
   ]
 }

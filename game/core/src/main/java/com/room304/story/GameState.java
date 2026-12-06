@@ -4,22 +4,21 @@ import java.util.*;
 
 /** Progress of ONE playthrough. No textures, UI, timers or duplicated player coordinates. */
 public final class GameState {
-    public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR, SECOND_FLOOR }
+    public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR }
     public enum BookLocation { TABLE_304, CARRIED, LOCKED_CABINET, DESK_HUNG, FINAL_TABLE }
     public enum Item { CABINET_KEY, CASSETTE, BATTERY_PACK }
     public enum Clue { CLASS_PHOTO, ALTERED_REGISTER, EVACUATION_AND_REPORT, CASSETTE_CONTENT, SIGNED_ADDENDUM }
     public enum Event {
-        STAIRS_ONCE, MARK_RIGHT, RETURNED_TO_MARK, OPENING_DONE, LOOP_CONFIRMED, DUC_MET, GUARD_DOOR_REVEALED, NAM_MET,
+        OPENING_DONE, FIRE_WOKE, EXTINGUISHER_TAKEN, FIRE_OUT, DUC_MET, NAM_MET,
         RETREAT_TRIAL_DONE, HUNG_INTRO_DONE, INVESTIGATION_STARTED, RECORDER_CHECKED,
         HUNG_CONFESSION_DONE, FINAL_WARNING_DONE, DUC_PHOTO_SEEN, NGA_IDENTIFIED,
         NEWSLETTER_READ, FINAL_PREPARED, OUTSIDE_ALL, RESOLVED,
-        INITIAL_SCENE_DONE, PLAYER_EXAMINED, CHALK_MARK, DUC_ASKED_PHOTO, DUC_ASKED_NAM,
-        STAY_EXPLAINED, HUNG_MENU_OPENED, ASKED_REGISTER, ASKED_REGISTER_PHOTO, ASKED_COUNT,
-        SECOND_FLOOR_REACHED, LOBBY_REACHED
+        INITIAL_SCENE_DONE, PLAYER_EXAMINED,
+        STAY_EXPLAINED, HUNG_MENU_OPENED, ASKED_REGISTER, ASKED_REGISTER_PHOTO, ASKED_COUNT
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }
-    public enum NpcStage { INTRO, INITIAL, LOOP, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, LEAVE_B, EXIT_A, EXIT_B }
+    public enum NpcStage { INTRO, INITIAL, FIRE, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, LEAVE_B, EXIT_A, EXIT_B }
     public enum TapeLocation { CRATE, CARRIED, PLAYER, FINAL_TABLE }
     public enum BatteryLocation { GUARD_ROOM, CARRIED, PLAYER }
     public enum RecordsLocation { GUARD_ROOM, FINAL_TABLE, NAM, CARRIED }
@@ -61,6 +60,8 @@ public final class GameState {
     public Set<String> completedSteps() { return Collections.unmodifiableSet(completed); }
     /** Called only AFTER the screen validates map/spawn and successfully places the player. */
     public void enteredRoom(RoomId room) { this.room = Objects.requireNonNull(room); }
+    /** The hallway fire is a shared hallucination: from waking in the hallway until the stairs fire is out. */
+    public boolean fireActive() { return reached(Event.FIRE_WOKE) && !reached(Event.FIRE_OUT); }
     public Phenomenon phenomenon() {
         if (reached(Event.RESOLVED)) return Phenomenon.RESOLVED;
         if (!knows(Clue.ALTERED_REGISTER)) return Phenomenon.NORMAL;

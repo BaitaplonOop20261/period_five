@@ -25,6 +25,9 @@ public final class StoryAudio implements Disposable {
     /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
     private final List<Playing> held=new ArrayList<>();
     private final String cassetteAsset;
+    /** Optional loops tied to story state rather than one line: the hallucinated fire and the extinguisher. */
+    private final String fireAsset, sprayAsset;
+    private Sound fireSound, spraySound; private long fireId = -1, sprayId = -1;
     private String currentLine,currentAmbience,stepAsset;
     private float stepDistance,travel,duck=1;
     private Sound step;private long stepId=-1;
@@ -41,6 +44,10 @@ public final class StoryAudio implements Disposable {
             JsonValue data=new JsonReader().parse(config);if(data.getInt("version")!=1)throw new IllegalArgumentException("Unsupported audio config");
             cassetteAsset = data.getString("cassetteRecording", null);
             if (cassetteAsset != null) type(assets, cassetteAsset, "music");
+            fireAsset = data.getString("fireLoop", null);
+            if (fireAsset != null) type(assets, fireAsset, "sound");
+            sprayAsset = data.getString("sprayLoop", null);
+            if (sprayAsset != null) type(assets, sprayAsset, "sound");
             for(JsonValue v:data.get("ambience")){String[] key=v.name.split("/",-1);if(key.length!=2)throw new IllegalArgumentException("Invalid ambience key "+v.name);GameState.RoomId.valueOf(key[0]);GameState.Phenomenon.valueOf(key[1]);type(assets,v.asString(),"music");ambience.put(v.name,v.asString());}
             for(JsonValue v:data.get("bindings")){
                 String cue=v.getString("cue"),asset=v.getString("asset"),channel=v.getString("channel");type(assets,asset,"sound");
@@ -115,6 +122,11 @@ public final class StoryAudio implements Disposable {
                 long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
         updateCassette(session.cassetteRecordingActive(), paused);
+        boolean burning = session.fireVisible() && session.state().room() == GameState.RoomId.HALLWAY;
+        FireExtinguish drill = session.fireExtinguish();
+        boolean sprayingNow = drill != null && drill.spraying();
+        if (fireAsset != null) { if (fireSound == null && burning) fireSound = sounds.apply(fireAsset); fireId = loopWhile(burning || drill != null, fireSound, fireId, paused); }
+        if (sprayAsset != null) { if (spraySound == null && sprayingNow) spraySound = sounds.apply(sprayAsset); sprayId = loopWhile(sprayingNow, spraySound, sprayId, paused); }
         for(List<Playing> list:List.of(clips,held))for(Playing p:list){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
         if(stepAsset!=null){
             if(!paused&&session.exploring()&&distance>0){travel+=distance;if(travel>=stepDistance){travel%=stepDistance;if(step!=null&&stepId>=0)step.stop(stepId);step=sounds.apply(stepAsset);stepId=step==null?-1:step.play(settings.level("fx")*(.4f+(duck-.25f)*.8f));}}
@@ -123,7 +135,19 @@ public final class StoryAudio implements Disposable {
         }
         wasPaused=paused;
     }
+    /** Starts, keeps or stops one looping handle; returns the handle (or -1). */
+    private long loopWhile(boolean wanted, Sound sound, long id, boolean paused) {
+        if (sound == null) return -1;
+        if (!wanted) { if (id >= 0) sound.stop(id); return -1; }
+        if (id < 0 && !paused) id = sound.loop(settings.level("fx") * .7f);
+        if (id >= 0) {
+            sound.setVolume(id, settings.level("fx") * .7f);
+            if (paused && !wasPaused) sound.pause(id);
+            else if (!paused && wasPaused) sound.resume(id);
+        }
+        return id;
+    }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
 }
