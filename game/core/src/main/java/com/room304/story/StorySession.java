@@ -161,7 +161,7 @@ public final class StorySession {
             case "C5-06-MAIN-E11" -> action(WARNING);
             case "C6-01-GATHER-E12" -> action(PREPARE_FINAL);
             case "A-01-MAIN-E03" -> action(RESOLVE_A);
-            case "A-01-MAIN-E08" -> { move(RoomId.GROUND_FLOOR,"outside"); action(EXIT_A); }
+            case "A-01-MAIN-E08" -> { move(RoomId.GUARD_ROOM,"farewell"); action(EXIT_A); }
             case "A-02-MAIN-E08" -> action(FINISH_A);
             case "B-01-ALREADY-E02", "B-01-LOCK-E02" -> action(LOCK_FOR_B);
             case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"entry");
@@ -324,6 +324,8 @@ public final class StorySession {
             return state().reached(Event.RETURNED_TO_MARK) && !state().reached(Event.LOOP_CONFIRMED)
                 && object.id.equals(state().reached(Event.MARK_RIGHT) ? "chalk.right" : "chalk.left");
         }
+        // Once traced, the chalk on the rail has nothing more to offer; the stairs carry the story on.
+        if (object.id.equals("rail.trace") && state().reached(Event.GUARD_DOOR_REVEALED)) return false;
         return object.requiredEvent == null || state().reached(Event.valueOf(object.requiredEvent));
     }
     public void interact(String id) {
@@ -364,10 +366,7 @@ public final class StorySession {
             case "door.304" -> passage(id);
             case "chalk.left", "chalk.right" -> play("C2-01-MAIN");
             case "stairs" -> stairs();
-            case "rail.trace" -> {
-                if (!state().reached(Event.GUARD_DOOR_REVEALED)) traceDoor(0);
-                else say("RE-STAIR-DOOR");
-            }
+            case "rail.trace" -> traceDoor(0);
             case "stairs.up" -> passage(id);
             case "second.notice" -> say("SECOND-NOTICE");
             case "second.down" -> {
