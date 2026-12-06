@@ -91,6 +91,12 @@
       "required": false
     },
     {
+      "id": "audio.wind",
+      "path": "audio/ambience/wind.ogg",
+      "type": "music",
+      "required": false
+    },
+    {
       "id": "sfx.rollcall.bell",
       "path": "audio/sfx/roll_call_bell.mp3",
       "type": "sound",
