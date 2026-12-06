@@ -4,7 +4,9 @@
 
 Đánh giá trên `main` sau PR #13 (minigame sửa băng) và #14 (âm thanh), commit `d3e55b3`, chạy bằng Oracle JDK 21.0.11. `build` (gồm core regression), `:lwjgl3:desktopRegressionTest`, `:lwjgl3:storyDesktopTest` và `node game/tools/check-story-source.mjs` đều trả mã 0.
 
-- **Chơi được trọn vẹn:** story C0–C6 và ba kết thúc A/B/C (outro Ending A ở phòng bảo vệ, outro Ending C "Bàn cuối"), điều tra, minigame (nghiêng sổ, phấn, khay pin, sửa băng cassette), lưu một slot kèm backup, lobby, pause, ghi chú, thành tựu, ảnh cận cảnh đồ vật.
+**Cập nhật 06/12/2026, nhánh `codex/ao-giac-chay` (chưa merge):** đoạn đầu thay vòng lặp cầu thang bằng ảo giác cháy. Ở C1-04, Linh ngất khi thấy bóng Nga, tỉnh giữa hành lang đang cháy (C2-01), lấy bình ở tủ cạnh Trang, dập lửa ở cầu thang bằng minigame (C2-02), xuống thẳng sảnh và gặp Đức cùng bà Năm trong phòng bảo vệ (C2-04 → C3-01). Đã bỏ tầng hai, minigame phấn/tay vịn và các event vòng lặp. Save lên snapshot v2; save v1 cũ tự chuyển (đang giữa vòng lặp thì về hành lang và phát lại cảnh tỉnh dậy, đã gặp Đức thì coi như đã dập lửa). Trên nhánh này cả năm lệnh kiểm tra đều trả mã 0: parity 539 chuỗi, 383 nhịp, 97 khối; core regression 97/97 khối, fuzz 200 lượt (A 85, B 101, C 14, 1.589 lần lưu/tải); story desktop 122 tương tác, 38.519 frame, có chơi minigame bằng phím thật. Đã xem ảnh `game/lwjgl3/build/story-hallway-fire.png`, `story-fire-wake.png`, `story-fire-drill.png`.
+
+- **Chơi được trọn vẹn:** story C0–C6 và ba kết thúc A/B/C (outro Ending A ở phòng bảo vệ, outro Ending C "Bàn cuối"), điều tra, minigame (nghiêng sổ, dập lửa, khay pin, sửa băng cassette), lưu một slot kèm backup, lobby, pause, ghi chú, thành tựu, ảnh cận cảnh đồ vật.
 - **Kiểm thử tự động:** core regression đi qua mọi khối truyện; 200 lượt chơi ngẫu nhiên có seed cố định ra A 81, B 103, C 16, không lượt nào kẹt, 2.449 lần lưu/tải lại. Story desktop đi bộ thật tới 149 điểm tương tác, 39.677 frame, đủ A/B/C, lưu/tải, 16:9 và 4:3. Parity kịch bản: 552 chuỗi, 388 nhịp, 367 đơn vị thoại, 97 khối.
 - **Nghe nhìn đã có:** 8 nền bản đồ PNG, Linh đi bốn hướng, idle một hướng cho Đức/Trang/Hùng/bà Năm/Nga, 24 ảnh cận cảnh và ảnh minigame sửa băng. Âm thanh: nhạc lobby, âm nền theo phòng (chim/trường và gió khi có hiện tượng), bản ghi băng C4-05 và 22 hiệu ứng đang được phát.
 - **Kiểm tra JDK:** `game/build.gradle` dừng build nếu Gradle không chạy bằng Oracle JDK 21.0.11. `gradle/gradle-daemon-jvm.properties` để Gradle tự chọn JDK 21 trên máy, không theo `JAVA_HOME`.
@@ -12,11 +14,13 @@
 
 Còn thiếu hoặc chưa nghiệm thu:
 
-1. Chưa file âm thanh nào được xác nhận giấy phép (35 file); xem bảng trong `game/assets/audio/README.md`. 8 file đang không được phát ở đâu.
+1. Chưa file âm thanh nào được xác nhận giấy phép (35 file, trừ hai file lửa/xịt tự tạo ngày 06/12); xem bảng trong `game/assets/audio/README.md`. Sau khi bỏ vòng lặp, 10 file đang không được phát ở đâu (thêm `sfx_chalk`, `sfx_footsteps_distant`).
 2. Sprite cho `pose.seated`, `pose.phone`, `pose.book`, `pose.point` chưa có; runtime dùng hình thay thế. NPC chưa có animation đi hoặc idle theo hướng. Portrait học sinh vẫn là `student_placeholder.png`.
 3. `OpeningScreen`/`OpeningAmbience` không được runtime dùng, nên `school_distant_voices.ogg` chưa phát.
 4. Gói Windows (`:lwjgl3:packageWinX64`) chưa thử trên máy thứ hai.
 5. Chưa có người chơi tay trọn A/B/C, chơi khi tắt tiếng, hay nghe duyệt âm lượng; chưa đo thời lượng một lượt A.
+6. Hình lửa, tủ/bình cứu hỏa, hai ảnh cận cảnh và hai tiếng lửa/xịt là bản tạm do `game/tools/make-fire-art.py` sinh (PROPOSED, xem `ASSET_SPEC/16_FIRE_HALLUCINATION_2026-12-06.md`). Chưa ai chơi tay đoạn ngất → cháy → dập lửa → phòng bảo vệ.
+7. Khối `C2-03-DUC` (Đức đọc nội san cùng nhóm) không còn đường chơi thường: Đức chỉ gặp nhóm trong phòng bảo vệ, rồi C3-01 khóa các tương tác khác tới lần thử. Regression chạy khối này bằng trạng thái dựng sẵn.
 
 Các mục ngày tháng bên dưới là lịch sử. Bảng **Trạng thái** đã được chỉnh các hàng lệch với hiện trạng ngày 06/12/2026; những hàng còn lại giữ như lần đánh giá 13/10/2026.
 

@@ -35,6 +35,7 @@ public final class StorySession {
     private float recordingPosition;
     private float registerTilt;
     private TapeRepair tapeRepair;
+    private FireExtinguish fireExtinguish;
     private boolean ended, notes, gathered, ngaVisible;
     private String overlay="NONE";
     private String playthroughId=UUID.randomUUID().toString();
@@ -67,14 +68,18 @@ public final class StorySession {
     }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
-    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && !director.blocksExploration() && !ended; }
+    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && !director.blocksExploration() && !ended; }
+    /** Shared hallucination on the third floor; presentation reads this, never the event set directly. */
+    public boolean fireActive() { return state().fireActive(); }
+    /** Presentation only: the hallway already burns while Linh wakes (C2-01-MAIN), before fire_woke is recorded. */
+    public boolean fireVisible() { return fireActive() || "C2-01-MAIN".equals(block); }
     /** The walk out in B is part of the ending, not a save boundary. */
     public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE) && state().requestedEnding() == Ending.NONE; }
     public String saveUnavailableReason(){return canSave()?"":"Hoàn tất hội thoại, ghi chú hoặc cảnh đang chạy để lưu.";}
     public List<String> visibleNpcs() {
         List<String> ids = new ArrayList<>(world.visibleNpcs(state()));
         if (block != null && block.startsWith("C4-01") && state().room() == RoomId.ROOM_304 && !ids.contains("duc")) ids.add("duc");
-        if (block != null && block.startsWith("C3-01") && !ids.contains("nam")) ids.add("nam");
+        if (block != null && (block.startsWith("C3-01") || block.equals("C2-04-MAIN")) && !ids.contains("nam")) ids.add("nam");
         if (block != null && block.equals("C3-03-MAIN") && !ids.contains("hung")) ids.add("hung");
         if (block != null && block.equals("C6-01-GATHER") && gathered) {ids = new ArrayList<>(List.of("trang","duc","nam","hung"));if(ngaVisible)ids.add("nga");}
         if(state().requestedEnding()==Ending.B) ids.remove("nga");
@@ -84,6 +89,10 @@ public final class StorySession {
     public void start(boolean skipOpening) {
         if (skipOpening) { action(OPENING); move(RoomId.ROOM_304,"entry"); play("C1-01-MAIN"); }
         else play("C0-01-MAIN");
+    }
+    /** A loaded save resumes in exploration, except a migrated stairs-loop save, which wakes in the fire again. */
+    public void resume() {
+        if (state().knows(Clue.ALTERED_REGISTER) && !state().reached(Event.FIRE_WOKE) && state().room() == RoomId.HALLWAY) play("C2-01-MAIN");
     }
     private void move(RoomId room,String spawn) {
         world.scene(room).spawn(spawn); movePlayer.accept(room,spawn); state().enteredRoom(room);
@@ -153,6 +162,13 @@ public final class StorySession {
         play("C4-05-MAIN");
         return true;
     }
+    public FireExtinguish fireExtinguish() { return fireExtinguish; }
+    public boolean finishFireExtinguish() {
+        if (fireExtinguish == null || !fireExtinguish.complete()) return false;
+        fireExtinguish = null;
+        play("C2-02-MAIN");
+        return true;
+    }
     private void finishLine() {
         String finished=dialogue.getLine().getCue();
         if (finished != null) afterBeat(finished);
@@ -177,19 +193,18 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; cue=null; }
+    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; cue=null; }
     private void explore() { block=null; cue=null; notes=false; dialogue.close(); }
     private void afterBeat(String id) {
         director.stageBeat(id);
         switch (id) {
             case "C0-03-MAIN-E10" -> { action(OPENING); move(RoomId.ROOM_304,"entry"); }
             case "C1-02-SAVE-E01", "C4-01-COUNT-E04" -> action(PHOTO);
-            case "C1-04-HAUNT-E11" -> action(OPEN_REGISTER);
-            case "C2-01-MAIN-E01", "C2-01-MAIN-E07" -> move(RoomId.HALLWAY,"chalk");
-            case "C2-01-MAIN-E11" -> action(VERIFY_LOOP);
-            case "C2-02-MAIN-E10" -> action(MEET_DUC);
+            case "C1-04-HAUNT-E11" -> { action(OPEN_REGISTER); move(RoomId.HALLWAY,"fire_wake"); }
+            case "C2-01-MAIN-E06" -> action(WAKE_IN_FIRE);
+            case "C2-02-MAIN-E04" -> action(PUT_OUT_FIRE);
             case "C2-03-DOC-E02" -> action(READ_NEWSLETTER);
-            case "C2-04-MAIN-E01" -> action(REVEAL_GUARD_DOOR);
+            case "C2-04-MAIN-E13" -> action(MEET_DUC);
             case "C3-01-MAIN-E13" -> { action(RECEIVE_KEY); move(RoomId.ROOM_304,"cabinet"); }
             case "C3-02-MAIN-E02" -> action(LOCK_REGISTER);
             case "C3-02-MAIN-E05" -> move(RoomId.GROUND_FLOOR,"gate");
@@ -226,7 +241,6 @@ public final class StorySession {
             case "C1-02-WITH" -> play(state().knows(Clue.ALTERED_REGISTER)?"C1-02-WITHREAD":"C1-02-SAVE");
             case "C1-02-ALONE" -> play(state().knows(Clue.ALTERED_REGISTER)?"C1-02-ALONEREAD":"C1-02-SAVE");
             case "C1-04-READ" -> play(state().knows(Clue.CLASS_PHOTO)?"C1-04-PHOTO":"C1-04-HAUNT");
-            case "C2-02-MAIN", "C2-02-PHOTO", "C2-02-NAM" -> ducQuestions();
             case "C2-03-DOC" -> play(present("trang")?"C2-03-WITH":"C2-03-ALONE");
             case "C2-03-WITH" -> { if (present("duc") && state().reached(Event.DUC_MET)) play("C2-03-DUC"); else explore(); }
             case "C3-01-MAIN" -> explore(); // The test begins only when E targets the lower cabinet.
@@ -264,6 +278,11 @@ public final class StorySession {
                         cue = null;
                         tapeRepair = new TapeRepair();
                     }
+                    case "FIRE-EXTINGUISH" -> {
+                        block = target;
+                        cue = null;
+                        fireExtinguish = new FireExtinguish();
+                    }
                     case "RETURN-HUNG" -> hungMenu();
                     case "UI-END" -> { dialogue.close(); block=null; cue=null; ended=true; }
                     case "C5-06" -> play("C5-06-MAIN");
@@ -282,16 +301,6 @@ public final class StorySession {
     private void menu(String id,String heading,List<String> ids,java.util.function.Consumer<String> chosen) {
         block=id; elapsed=0; cue=null;
         dialogue.start(content.menu(id,heading,ids.stream().map(this::option).toList()),chosen);
-    }
-    private void ducQuestions() {
-        List<String> ids=new ArrayList<>();
-        if (!state().reached(Event.DUC_ASKED_PHOTO)) ids.add("C2-02-CHOICE01");
-        if (!state().reached(Event.DUC_ASKED_NAM)) ids.add("C2-02-CHOICE02");
-        ids.add("C2-02-CHOICE03");
-        menu("DUC-QUESTIONS","",ids,c -> {
-            if (c.equals("C2-02-CHOICE03")) say("LOOP-KNOCK");
-            else play(c.equals("C2-02-CHOICE01") ? "C2-02-PHOTO" : "C2-02-NAM");
-        });
     }
     private void decision() {
         menu("DECIDE","",List.of("C3-04-CHOICE01","C3-04-CHOICE02"),c -> {
@@ -401,12 +410,8 @@ public final class StorySession {
         }));
     }
     public boolean available(SceneCatalog.ObjectDef object) {
-        if (object.id.startsWith("chalk.")) {
-            return state().reached(Event.RETURNED_TO_MARK) && !state().reached(Event.LOOP_CONFIRMED)
-                && object.id.equals(state().reached(Event.MARK_RIGHT) ? "chalk.right" : "chalk.left");
-        }
-        // Once traced, the chalk on the rail has nothing more to offer; the stairs carry the story on.
-        if (object.id.equals("rail.trace") && state().reached(Event.GUARD_DOOR_REVEALED)) return false;
+        // The cabinet only matters while the hallucinated fire burns and the extinguisher is still inside.
+        if (object.id.equals("fire.cabinet")) return fireActive() && !state().reached(Event.EXTINGUISHER_TAKEN);
         return object.requiredEvent == null || state().reached(Event.valueOf(object.requiredEvent));
     }
     public void interact(String id) {
@@ -444,27 +449,14 @@ public final class StorySession {
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
-            case "door.304" -> passage(id);
-            case "chalk.left", "chalk.right" -> play("C2-01-MAIN");
+            case "door.304" -> { if(fireActive()) say("RE-FIRE-304"); else passage(id); }
+            case "fire.cabinet" -> play("C2-01-TAKE");
             case "stairs" -> stairs();
-            case "rail.trace" -> traceDoor(0);
             case "stairs.up" -> passage(id);
-            case "second.notice" -> say("SECOND-NOTICE");
-            case "second.down" -> {
-                // The sweeping sound and Nam's call belong to the first descent after the loop breaks.
-                if (state().reached(Event.LOBBY_REACHED)) { passage(id); explore(); }
-                else {
-                    Runnable done = () -> { state().events.add(Event.LOBBY_REACHED); explore(); };
-                    say("SECOND-SOUND", () -> {
-                        passage(id);
-                        if (state().reached(Event.NAM_MET)) done.run();
-                        else say("LOBBY-CALL", () -> say("LOBBY-DUC", done));
-                    });
-                }
-            }
             case "guard.door" -> {
                 passage(id);
-                if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN");
+                if (!state().reached(Event.DUC_MET)) play("C2-04-MAIN");
+                else if (!state().reached(Event.NAM_MET)) play("C3-01-MAIN"); // migrated saves met Đức upstairs
             }
             case "gate" -> { if(state().phenomenon()==Phenomenon.ACTIVE) { move(RoomId.GROUND_FLOOR,"gate"); say("RE-GATE-LOOP"); } else if(StoryConditions.canRequestB(state())) decision(); else say("RE-TEST-FIRST"); }
             case "door.hung" -> {
@@ -487,47 +479,17 @@ public final class StorySession {
         if (id.equals("gate")) play("B-01-GATE"); else say("RE-B-BACK");
     }
     private void passage(String id) {SceneCatalog.ObjectDef o=world.scene(state().room()).object(id);move(RoomId.valueOf(o.target),o.spawn);}
-    private void traceDoor(int segment) {
-        List<String> directions = List.of("TRACE-UP", "TRACE-ACROSS", "TRACE-DOWN");
-        menu("TRACE-" + segment,content.text("TRACE-HINT-" + segment),directions,choice -> {
-            if (!choice.equals(directions.get(segment))) say("TRACE-RETRY", () -> traceDoor(segment));
-            else if (segment == 2) play("C2-04-MAIN");
-            else traceDoor(segment + 1);
-        });
-    }
     private void stairs() {
         if(!state().knows(Clue.ALTERED_REGISTER)) play("C1-01-EXIT");
-        else if (state().reached(Event.GUARD_DOOR_REVEALED)) {
-            move(RoomId.SECOND_FLOOR,"entry");
-            if (state().reached(Event.SECOND_FLOOR_REACHED)) explore();
-            else say("SECOND-ARRIVAL", () -> { state().events.add(Event.SECOND_FLOOR_REACHED); explore(); });
-        }
-        else if(state().phenomenon()==Phenomenon.ACTIVE) {
-            if (!state().reached(Event.LOOP_CONFIRMED)) {
-                move(RoomId.HALLWAY,"chalk");
-                if (!state().reached(Event.STAIRS_ONCE)) {
-                    state().events.add(Event.STAIRS_ONCE);
-                    say("LOOP-FIRST");
-                } else if (!state().reached(Event.CHALK_MARK)) {
-                    say("LOOP-SUSPECT", () -> menu("MARK",content.text("MARK-PROMPT"),List.of("MARK-LEFT","MARK-RIGHT"),side -> {
-                        state().events.add(Event.CHALK_MARK);
-                        if (side.equals("MARK-RIGHT")) state().events.add(Event.MARK_RIGHT);
-                        say("LOOP-TRY");
-                    }));
-                } else {
-                    state().events.add(Event.RETURNED_TO_MARK);
-                    explore();
-                }
-            }
-            else { move(RoomId.HALLWAY,"chalk"); say(state().reached(Event.GUARD_DOOR_REVEALED)?"RE-STAIR-DOOR":"RE-STAIR-LOOP"); }
-        } else passage("stairs");
+        else if(fireActive()) { if(state().reached(Event.EXTINGUISHER_TAKEN)) play("C2-02-AIM"); else say("RE-FIRE-STAIRS"); }
+        else passage("stairs");
     }
     private void interactNpc(String id) {
         if(!present(id)) throw new IllegalArgumentException("NPC absent " + id);
         SceneCatalog.CharacterDef definition=world.npc(id);if(definition.requiredEvent!=null&&!state().reached(Event.valueOf(definition.requiredEvent)))return;
         switch(id) {
             case "trang" -> say(trangReminder());
-            case "duc" -> { if(!state().reached(Event.LOOP_CONFIRMED)) say("DUC-WAITING"); else if(!state().reached(Event.DUC_MET)) play("C2-02-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
+            case "duc" -> { if(!state().reached(Event.DUC_MET)) play("C2-04-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
             case "nam" -> say(state().reached(Event.FINAL_WARNING_DONE)?"RE-NAM-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-NAM-HEARD":state().has(Item.BATTERY_PACK)?"RE-NAM-BAT":state().knows(Clue.EVACUATION_AND_REPORT)?"RE-NAM-RECORDS":"RE-NAM-KEY",this::namMenu);
             case "hung" -> {
                 if (state().knows(Clue.SIGNED_ADDENDUM)) play("C5-01-SIGNED");
@@ -577,16 +539,15 @@ public final class StorySession {
         if(s.has(Item.CASSETTE)) return "RE-TRANG-UNHEARD";
         if(s.reached(Event.INVESTIGATION_STARTED)) return s.knows(Clue.EVACUATION_AND_REPORT)?"RE-TRANG-TAPE":"RE-TRANG-RECORDS";
         if(s.reached(Event.NAM_MET)) return "RE-TRANG-LOCK";
-        if(s.reached(Event.DUC_MET)) return s.reached(Event.GUARD_DOOR_REVEALED)?"RE-TRANG-DOOR":"RE-TRANG-TRACE";
-        if(s.reached(Event.LOOP_CONFIRMED)) return "RE-TRANG-DUC";
-        if(s.knows(Clue.ALTERED_REGISTER)) return "RE-TRANG-LOOP";
+        if(s.reached(Event.FIRE_OUT)) return "RE-TRANG-DOWN";
+        if(s.reached(Event.EXTINGUISHER_TAKEN)) return "RE-TRANG-SPRAY";
+        if(s.knows(Clue.ALTERED_REGISTER)) return "RE-TRANG-FIRE";
         return s.knows(Clue.CLASS_PHOTO)?"RE-TRANG-START2":"RE-TRANG-START";
     }
     private String tapeObjective() { return state().has(Item.BATTERY_PACK)?"OBJ-12":state().reached(Event.RECORDER_CHECKED)?"OBJ-11":state().has(Item.CASSETTE)?"OBJ-10":"OBJ-09"; }
     public String objectiveId() {
         GameState s=state(); if(s.ending()!=Ending.NONE) return null;
         if(s.requestedEnding()!=Ending.NONE) return "OBJ-18";
-        if(s.room()==RoomId.SECOND_FLOOR) return "OBJ-SECOND";
         if(s.reached(Event.FINAL_PREPARED)) return "OBJ-17";
         if(objectiveOverride!=null) return objectiveOverride;
         if(s.reached(Event.INVESTIGATION_STARTED)) {
@@ -599,14 +560,10 @@ public final class StorySession {
         if(s.reached(Event.HUNG_INTRO_DONE)) return "OBJ-07";
         if(s.reached(Event.RETREAT_TRIAL_DONE)) return "OBJ-06";
         if(s.reached(Event.NAM_MET)) return "OBJ-05";
-        if(s.reached(Event.DUC_MET) && !s.reached(Event.GUARD_DOOR_REVEALED)) return "OBJ-KNOCK";
-        if(!s.reached(Event.LOOP_CONFIRMED)) {
-            if(s.reached(Event.RETURNED_TO_MARK)) return "OBJ-MARK";
-            if(s.reached(Event.STAIRS_ONCE)) return "OBJ-STAIRS";
-        }
-        if(s.reached(Event.DUC_MET)) return s.room()==RoomId.HALLWAY ? "OBJ-DESCEND" : "OBJ-04";
-        if(s.reached(Event.LOOP_CONFIRMED)) return "OBJ-03";
-        if(s.knows(Clue.ALTERED_REGISTER)) return "OBJ-02";
+        if(s.reached(Event.FIRE_OUT)) return "OBJ-04";
+        if(s.reached(Event.EXTINGUISHER_TAKEN)) return "OBJ-03";
+        if(s.reached(Event.FIRE_WOKE)) return "OBJ-02";
+        if(s.knows(Clue.ALTERED_REGISTER)) return null;
         return s.reached(Event.INITIAL_SCENE_DONE)?"OBJ-01":null;
     }
     public String objective() { String id=objectiveId();return id==null?"":content.text(id); }
@@ -615,7 +572,7 @@ public final class StorySession {
         result.add(new Note("NOTE-MESSAGE",content.text("NOTE-MESSAGE"),document("DOC-MSG")));
         addNote(result,s.knows(Clue.CLASS_PHOTO),"PHOTO",s.knows(Clue.SIGNED_ADDENDUM)?"NOTE-PHOTO-02":"NOTE-PHOTO-01","DOC-PHOTO");
         addNote(result,s.knows(Clue.ALTERED_REGISTER),"REGISTER",s.reached(Event.HUNG_CONFESSION_DONE)?"NOTE-REGISTER-02":"NOTE-REGISTER-01","DOC-REGISTER");
-        addNote(result,s.reached(Event.LOOP_CONFIRMED),"LOOP","NOTE-LOOP-01",null);
+        addNote(result,s.reached(Event.FIRE_OUT),"FIRE","NOTE-FIRE-01",null);
         if(s.reached(Event.DUC_MET)) {
             List<String> text=new ArrayList<>(List.of(content.text("NOTE-DUC-01")));
             if(s.knows(Clue.CASSETTE_CONTENT)) { String first=content.text("NOTE-DUC-01"); text=new ArrayList<>(List.of(first.substring(0,first.indexOf("Gia đình")),content.text("NOTE-DUC-02"))); }

@@ -163,14 +163,10 @@
       ]
     },
     {
-      "cue": "C1-04-HAUNT-D09",
+      "cue": "C1-04-HAUNT-E09",
       "room": "ROOM_304",
-      "actors": [
-        {
-          "id": "nga",
-          "hidden": true
-        }
-      ]
+      "actors": [],
+      "effect": "faint"
     },
     {
       "cue": "C1-04-HAUNT-E11",
@@ -181,6 +177,12 @@
           "pose": "pose.book"
         }
       ]
+    },
+    {
+      "cue": "C2-01-MAIN-E01",
+      "room": "HALLWAY",
+      "actors": [],
+      "effect": "wake"
     },
     {
       "cue": "C4-01-PLACE-E03",
