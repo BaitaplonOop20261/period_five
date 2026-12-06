@@ -91,8 +91,68 @@
       "required": false
     },
     {
+      "id": "audio.wind",
+      "path": "audio/ambience/wind.ogg",
+      "type": "music",
+      "required": false
+    },
+    {
       "id": "sfx.rollcall.bell",
       "path": "audio/sfx/roll_call_bell.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.school.bell.normal",
+      "path": "audio/sfx/sfx_school_bell_normal.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.footstep.distant",
+      "path": "audio/sfx/sfx_footsteps_distant.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.lock.double",
+      "path": "audio/sfx/sfx_lock_double.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key.insert.turn",
+      "path": "audio/sfx/sfx_key_insert_turn.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.running",
+      "path": "audio/sfx/sfx_running.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.button.press",
+      "path": "audio/sfx/sfx_button_press.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.page.turn",
+      "path": "audio/sfx/sfx_page_turn.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.writing",
+      "path": "audio/sfx/sfx_writing.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.gate.open",
+      "path": "audio/sfx/sfx_gate_open.mp3",
       "type": "sound",
       "required": false
     },
@@ -159,6 +219,48 @@
     {
       "id": "sfx.tape.noise",
       "path": "audio/sfx/sfx_tape_noise.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.message",
+      "path": "audio/sfx/sfx_message.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.open",
+      "path": "audio/sfx/sfx_door_open.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.close",
+      "path": "audio/sfx/sfx_door_close.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.unlock",
+      "path": "audio/sfx/sfx_unlock.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key",
+      "path": "audio/sfx/sfx_key.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key.rattle",
+      "path": "audio/sfx/sfx_key_rattle.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.stop",
+      "path": "audio/sfx/sfx_tape_stop.wav",
       "type": "sound",
       "required": false
     },
