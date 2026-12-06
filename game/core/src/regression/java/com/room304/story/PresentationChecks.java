@@ -30,11 +30,30 @@ final class PresentationChecks {
             }return null;
         });}
     }
+    /** A staged walk must route around a desk, never through it, and snap a blocked mark to free floor. */
+    private static void checkStagePath(){
+        com.badlogic.gdx.math.Rectangle desk=new com.badlogic.gdx.math.Rectangle(80,40,40,120);
+        com.room304.world.StagePath.Standable free=(x,y)->x>=0&&y>=0&&x<=200&&y<=200&&!desk.contains(x,y);
+        var path=com.room304.world.StagePath.plan(free,200,200,new com.badlogic.gdx.math.Vector2(40,100),new com.badlogic.gdx.math.Vector2(160,100));
+        for(float d=0,total=com.room304.world.StagePath.length(path);d<=total;d+=1){
+            var q=com.room304.world.StagePath.at(path,d,new com.badlogic.gdx.math.Vector2());
+            assert free.at(q.x,q.y):"Staged walk crossed the desk at "+q;
+        }
+        assert path.get(path.size()-1).dst(160,100)<1:"Free mark must be reached exactly";
+        var snapped=com.room304.world.StagePath.plan(free,200,200,new com.badlogic.gdx.math.Vector2(40,100),new com.badlogic.gdx.math.Vector2(100,100));
+        var seat=snapped.get(snapped.size()-1);var approach=snapped.get(snapped.size()-2);
+        assert seat.dst(100,100)<.01f&&free.at(approach.x,approach.y)&&approach.dst(seat)<=30:"A blocked seat is entered by one short step from nearby floor";
+        for(int i=1;i<snapped.size()-1;i++){var a=snapped.get(i-1);var b=snapped.get(i);for(float t=0;t<=1;t+=.01f)assert free.at(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t):"Route to a seat crossed the desk";}
+    }
     static void run(Path fixtures,Path assetRoot,AssetCatalog assets,StoryContent content,SceneCatalog world)throws Exception{
+        checkStagePath();
         checkInspections(assetRoot,assets,world);
         checkRegisterShutter(assetRoot,assets,content,world);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
-        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E09").actors().get(0).pose().equals("pose.seated");assert v.document("UNKNOWN")==null;
+        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E11").actors().get(0).endPose().equals("pose.seated")&&v.cue("C-02-MAIN-E11").actors().get(0).waitArrival();assert v.document("UNKNOWN")==null;
+        assert v.cue("C-02-MAIN-E02").effect()==null:"Answering for Nga is not a photo beat";
+        assert v.cue("C-02-MAIN-E06").actors().stream().map(StoryVisuals.Actor::id).collect(java.util.stream.Collectors.toSet()).equals(Set.of("nga","trang","linh","nam","duc","hung")):"Everyone goes to the door in C-02-E06";
+        assert "lastdesk".equals(v.cue("C-02-MAIN-E16").effect()):"C closes on the last desk";
         // Ending A: the photo beat is drawn by EndingAEpilogueView (caption below the untouched photo), the
         // hand-off is a world effect, and the haunting roll-call bell no longer rings over the ordinary ending.
         assert v.document("A-02-MAIN-T09")==null : "A photo must not fall back to the full-screen document";
@@ -43,7 +62,7 @@ final class PresentationChecks {
         var audioBindings=new com.badlogic.gdx.utils.JsonReader().parse(Files.readString(assetRoot.resolve(assets.path("story.audio")))).get("bindings");
         for(var binding:audioBindings)assert !(binding.getString("cue").startsWith("A-0")&&binding.getString("asset").equals("sfx.rollcall.bell")) : "Ending A must not use the roll-call bell: "+binding.getString("cue");
         String raw=Files.readString(visualFile);Path bad=fixtures.resolve("visual-invalid.json");
-        try{Files.writeString(bad,raw.replace("C-02-MAIN-E09","NO-SUCH-CUE"));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));Files.writeString(bad,raw.replace("\"anchor\": \"lastdesk\"","\"anchor\": \"no-such-object\""));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));}finally{Files.deleteIfExists(bad);}
+        try{Files.writeString(bad,raw.replace("C-02-MAIN-E11","NO-SUCH-CUE"));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));Files.writeString(bad,raw.replace("\"anchor\": \"lastdesk\"","\"anchor\": \"no-such-object\""));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));}finally{Files.deleteIfExists(bad);}
         String manifest=Files.readString(assetRoot.resolve(AssetCatalog.MANIFEST));int end=manifest.lastIndexOf(']');
         Path fakeManifest=fixtures.resolve("audio-manifest.json");Path audioConfig=fixtures.resolve("audio-config.json");
         try{

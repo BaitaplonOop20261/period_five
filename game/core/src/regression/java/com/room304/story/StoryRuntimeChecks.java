@@ -18,6 +18,7 @@ public final class StoryRuntimeChecks {
         world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==94;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
+        checkSpokenLines();
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
         checkRetreatDuringInvestigation();
         StorySession a=ready(false);a.interact("desk");drain(a);finishA(a);
@@ -226,7 +227,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkOptionalRoutes() {
-        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");s.interact("board");drain(s);verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
+        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("board");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
         go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
         assertChoices(s, "C5-01-CHOICE01", "C5-01-CHOICE02", "C5-01-CHOICE06");
@@ -247,7 +248,7 @@ public final class StoryRuntimeChecks {
     }
     private static void checkMissingAndPermutations() {
         StorySession e=newGame();e.interact("door.hall");e.interact("stairs");drain(e);assert !e.state().knows(Clue.ALTERED_REGISTER)&&e.exploring();
-        StorySession earlyNews=toDecision();choice(earlyNews,"C3-04-CHOICE02");choice(earlyNews,"C3-04-CHOICE03");go(earlyNews,RoomId.HALLWAY);earlyNews.interact("board");drain(earlyNews);assert earlyNews.state().reached(Event.NEWSLETTER_READ)&&!earlyNews.state().reached(Event.FINAL_WARNING_DONE);
+        StorySession earlyNews=toDecision();choice(earlyNews,"C3-04-CHOICE02");choice(earlyNews,"C3-04-CHOICE03");go(earlyNews,RoomId.GROUND_FLOOR);earlyNews.interact("board");drain(earlyNews);assert earlyNews.state().reached(Event.NEWSLETTER_READ)&&!earlyNews.state().reached(Event.FINAL_WARNING_DONE);
         StorySession gates=investigate(false,false);gates.interact("desk");drain(gates);assert gates.exploring();
         gates.interact("photo");drain(gates);gates.interact("desk");drain(gates);assert gates.exploring() && "OBJ-08".equals(gates.objectiveId());
         for(int variant=0;variant<24;variant++) {
@@ -279,7 +280,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkRemainingBlocks(Path fixtures,Path assets,AssetCatalog assetsCatalog) throws Exception {
-        StorySession photo=newGame();photo.interact("desk");drain(photo);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);photo.interact("door.hall");verifyLoop(photo);photo.interact("duc");drain(photo);choice(photo,"C2-02-CHOICE03");traceWall(photo);photo.interact("board");drain(photo);
+        StorySession photo=newGame();photo.interact("desk");drain(photo);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);photo.interact("door.hall");verifyLoop(photo);photo.interact("duc");drain(photo);choice(photo,"C2-02-CHOICE03");traceWall(photo);photo.interact("stairs");drain(photo);photo.interact("second.down");drain(photo);photo.interact("board");drain(photo);
         StorySession owned=investigate(false,false);owned.interact("crate");drain(owned);owned.interact("duc");drain(owned);choice(owned,"CHO-DUC-FAMILY");assert owned.state().has(Item.CASSETTE)&&!owned.state().knows(Clue.CASSETTE_CONTENT);
         // Source always places DUC at 304 for the first tape/power check. These ALONE
         // variants are defensive authored branches; exercise them with an absent-NPC config.
@@ -296,6 +297,15 @@ public final class StoryRuntimeChecks {
         GameState falseExit=new GameState();falseExit.events.add(Event.OUTSIDE_ALL);falseExit.npcStage=NpcStage.EXIT_B;rejectSnapshot(falseExit);
     }
     private static void rejectSnapshot(GameState state) {try{ProgressSnapshot.decode(ProgressSnapshot.encode(state),"invalid fixture");throw new AssertionError("Inconsistent snapshot accepted");}catch(IllegalArgumentException expected){}}
+    // A reminder that mixes narration with a named line must not show the narration as the speaker name.
+    private static void checkSpokenLines() {
+        for(String id:List.of("LOBBY-CALL","SECOND-NOTICE","SECOND-SOUND")) {
+            List<com.room304.dialogue.DialogueLine> lines=StorySession.spokenLines(content.text(id));
+            assert lines.size()==2 && lines.get(0).getSpeaker().isEmpty() && List.of("Linh","Đức","Bà Năm").contains(lines.get(1).getSpeaker()) : id+" "+lines.size();
+        }
+        assert StorySession.spokenLines(content.text("RE-GATE-LOOP")).getFirst().getSpeaker().isEmpty();
+        assert StorySession.spokenLines(content.text("RE-NAM-KEY")).getFirst().getSpeaker().equals("Bà Năm");
+    }
     private static void checkGuardRoomGeometry() {
         var room = world.scene(RoomId.GUARD_ROOM);
         assert !world.canStand(room, 12, 200) : "Guard room west wall";

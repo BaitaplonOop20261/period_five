@@ -139,14 +139,8 @@
     },
     {
       "cue": "C-02-MAIN-E02",
-      "room": null,
-      "actors": [
-        {
-          "id": "linh",
-          "pose": "pose.phone"
-        }
-      ],
-      "effect": "camera"
+      "room": "ROOM_304",
+      "actors": []
     },
     {
       "cue": "C1-04-HAUNT-E03",
@@ -286,7 +280,7 @@
           "id": "nga",
           "pose": "pose.seated",
           "anchor": "lastdesk",
-          "dy": 18,
+          "dy": 55,
           "alpha": 0.6
         }
       ]
@@ -299,7 +293,7 @@
           "id": "nga",
           "pose": "walk.down",
           "anchor": "lastdesk",
-          "dy": 18,
+          "dy": 55,
           "to": "door.hall",
           "seconds": 2,
           "alpha": 0.45
@@ -350,32 +344,66 @@
       "asset": "prop.papers"
     },
     {
-      "cue": "C-02-MAIN-E05",
+      "cue": "C-02-MAIN-E06",
       "room": "ROOM_304",
       "actors": [
         {
+          "id": "nga",
+          "pose": "idle.down",
+          "anchor": "lastdesk",
+          "dx": -44,
+          "dy": 32,
+          "alpha": 0.5
+        },
+        {
           "id": "trang",
-          "pose": "idle.up",
-          "anchor": "door.hall",
-          "dy": 30
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 5,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.left",
+          "waitArrival": true
         },
         {
           "id": "linh",
-          "pose": "idle.down",
-          "anchor": "door.hall",
-          "dy": 80
-        }
-      ]
-    },
-    {
-      "cue": "C-02-MAIN-E09",
-      "room": "ROOM_304",
-      "actors": [
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": -46,
+          "toDy": 44,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
         {
-          "id": "linh",
-          "pose": "pose.seated",
-          "anchor": "lastdesk",
-          "dy": 18
+          "id": "nam",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": -105,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
+        {
+          "id": "duc",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 55,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        },
+        {
+          "id": "hung",
+          "pose": "walk.auto",
+          "to": "door.hall",
+          "toDx": 120,
+          "toDy": 14,
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
         }
       ]
     },
@@ -384,12 +412,36 @@
       "room": "ROOM_304",
       "actors": [
         {
+          "id": "linh",
+          "pose": "walk.auto",
+          "to": "lastdesk",
+          "toDy": 55,
+          "speed": 120,
+          "endPose": "pose.seated",
+          "waitArrival": true
+        }
+      ]
+    },
+    {
+      "cue": "C-02-MAIN-E13",
+      "room": "ROOM_304",
+      "actors": [
+        {
           "id": "trang",
-          "pose": "pose.phone"
+          "pose": "pose.phone",
+          "anchor": "door.hall",
+          "dx": 5,
+          "dy": 14
         }
       ],
       "effect": "phone",
       "asset": "document.c_phone"
+    },
+    {
+      "cue": "C-02-MAIN-E16",
+      "room": "ROOM_304",
+      "actors": [],
+      "effect": "lastdesk"
     }
   ],
   "blockImages": {
