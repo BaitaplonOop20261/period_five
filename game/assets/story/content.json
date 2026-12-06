@@ -4116,7 +4116,7 @@
         },
         {
           "id": "C-02-MAIN-E06",
-          "visual": "Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra ngưỡng; Đức, thầy Hùng, bà Năm đi theo, đứng ở ngưỡng sau lưng Trang. Linh bước theo nhưng dừng ngay bên trong.",
+          "visual": "Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra giữa ngưỡng cửa; bà Năm đứng bên trái, Đức và thầy Hùng đứng bên phải Trang, cả bốn thành một hàng dọc tường phía cửa. Linh bước theo nhưng dừng ngay bên trong, ở lối đi giữa hai bàn đầu dãy.",
           "audio": "`C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
           "wait": "0,8 giây; Enter giữ phụ đề",
           "effect": "Không đổi."

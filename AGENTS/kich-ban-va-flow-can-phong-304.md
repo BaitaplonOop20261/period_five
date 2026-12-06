@@ -2511,7 +2511,7 @@ Toàn bộ hai cảnh dưới được viết để triển khai riêng. Mặc �
 
 **Khu vực và môi trường:** 304 từ bàn giáo viên tới cửa, khung sau nhìn từ vị trí Trang; cửa mở mà Linh không qua. Không thêm khu vực.
 
-**Nhân vật, đầu → cuối:** Năm người tại FINAL, bóng Nga ngồi bàn cuối → Trang/Đức/Hùng/bà Năm ra ngưỡng cửa; Linh tới ngưỡng rồi tự đi về ngồi bàn cuối; bóng Nga đứng cạnh bàn, không được gọi. Nga không được dựng thêm cảnh giải thoát.
+**Nhân vật, đầu → cuối:** Năm người tại FINAL, bóng Nga ngồi bàn cuối → Trang/Đức/Hùng/bà Năm ra ngưỡng cửa; Linh dừng ngay bên trong cửa rồi tự đi về ngồi bàn cuối; bóng Nga đứng cạnh bàn, không được gọi. Nga không được dựng thêm cảnh giải thoát.
 
 **Điều kiện vào:** C-01 xác nhận; ending_requested=C.
 
@@ -2532,7 +2532,7 @@ Toàn bộ hai cảnh dưới được viết để triển khai riêng. Mặc �
 | C-02-MAIN-TXT03 | Chữ màn hình | 33. Linh | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C-02-MAIN-D04 |
 | C-02-MAIN-D04 | Thoại | Giọng điểm danh: Đủ rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D05 |
 | C-02-MAIN-D05 | Thoại | Thầy Hùng: “Đủ rồi”… Năm đó thầy cũng báo “đủ” khi chưa hề thấy Nga đâu. Giờ Linh trả lời thay em ấy — đúng cái sai của thầy, lặp lại ngay trước mắt thầy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-E06 |
-| C-02-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra ngưỡng; Đức, thầy Hùng, bà Năm đi theo, đứng ở ngưỡng sau lưng Trang. Linh bước theo nhưng dừng ngay bên trong. | `C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.] | 0,8 giây; Enter giữ phụ đề | Không đổi. | C-02-MAIN-D07 |
+| C-02-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra giữa ngưỡng cửa; bà Năm đứng bên trái, Đức và thầy Hùng đứng bên phải Trang, cả bốn thành một hàng dọc tường phía cửa. Linh bước theo nhưng dừng ngay bên trong, ở lối đi giữa hai bàn đầu dãy. | `C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.] | 0,8 giây; Enter giữ phụ đề | Không đổi. | C-02-MAIN-D07 |
 | C-02-MAIN-D07 | Thoại | Trang: Linh, đi thôi! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D08 |
 | C-02-MAIN-D08 | Thoại | Linh: Tớ… không bước qua được, Trang. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D09 |
 | C-02-MAIN-D09 | Thoại | Bà Năm: Bà đếm rồi, con ạ. Ngoài này có bốn người, thiếu con. Năm ấy bà cũng đếm thiếu một đứa mà vẫn tin người ta bảo “đủ”. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D10 |
