@@ -167,7 +167,7 @@ public final class StorySession {
             case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"entry");
             case "B-01-GATE-E01" -> { move(RoomId.GUARD_ROOM,"farewell"); action(EXIT_B); }
             case "B-02-MAIN-E05" -> action(FINISH_B);
-            case "C-02-MAIN-E14" -> action(FINISH_C);
+            case "C-02-MAIN-E16" -> action(FINISH_C);
             default -> { }
         }
     }
@@ -301,9 +301,19 @@ public final class StorySession {
         });
     }
     private void say(String id,Runnable after) {
-        String t=content.text(id); int split=t.indexOf(':'); String speaker=split<0?"":t.substring(0,split); String text=split<0?t:t.substring(split+1).strip();
         block=id; elapsed=0; cue=null;
-        dialogue.start(new Dialogue(id,List.of(new DialogueLine(speaker,text,null))),c -> after.run());
+        dialogue.start(new Dialogue(id,spokenLines(content.text(id))),c -> after.run());
+    }
+    /** Splits a reminder string into one line per text line; "Name: text" names a speaker, anything else is narration. */
+    static List<DialogueLine> spokenLines(String source) {
+        List<DialogueLine> lines=new ArrayList<>();
+        for(String part:source.split("\n")) {
+            if(part.isBlank()) continue;
+            int split=part.indexOf(':');
+            boolean named=split>0 && split<=24 && part.substring(0,split).indexOf('.')<0;
+            lines.add(named?new DialogueLine(part.substring(0,split).strip(),part.substring(split+1).strip(),null):new DialogueLine("",part.strip(),null));
+        }
+        return lines;
     }
     private void say(String id) { say(id,this::explore); }
     private void read(String id,List<String> text,Runnable after) {

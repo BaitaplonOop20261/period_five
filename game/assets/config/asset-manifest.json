@@ -871,6 +871,13 @@
       "filter": "Linear"
     },
     {
+      "id": "document.register_name_linh",
+      "path": "documents/register_name_linh.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Linear"
+    },
+    {
       "id": "map.story.ground_floor",
       "path": "maps/ground_floor.png",
       "type": "texture",
