@@ -21,7 +21,7 @@ node game/tools/check-story-source.mjs
 
 `build` đã nối core regression vào `check`. Hai task `lwjgl3:*` cần OpenGL. Parity checker cần Node.js. Không có task lint riêng được xác nhận trong build file.
 
-Trạng thái baseline ngày 05/12/2026: build, core regression, hai desktop regression và parity checker đều pass trên working tree hiện tại. Kịch bản `AGENTS/kich-ban-va-flow-can-phong-304.md` đã được đồng bộ theo `content.json` cho lộ trình tầng hai → sảnh → phòng bảo vệ (commit `63320d5`). Phần mô tả văn xuôi của C2-04 trong kịch bản vẫn tả cửa ở cuối hành lang. Các thay đổi này, cùng phần sửa giúp hai desktop regression pass (khôi phục `game/assets/portraits/student_placeholder.png`, cập nhật `StoryDesktopChecks.java`) chưa được commit.
+Trạng thái baseline ngày 06/12/2026 (`main` sau PR #13 và #14, commit `d3e55b3`): build, core regression, hai desktop regression và parity checker đều pass. Hiện trạng chi tiết và các phần còn thiếu nằm ở đầu `DEVELOPMENT_PROGRESS.md`. `game/build.gradle` dừng build nếu Gradle không chạy bằng Oracle JDK 21.0.11. Nguồn và giấy phép của các file âm thanh chưa được xác nhận (xem `game/assets/audio/README.md`). Phần mô tả văn xuôi của C2-04 trong kịch bản vẫn tả cửa ở cuối hành lang.
 
 ## Quy ước code
 
@@ -38,6 +38,7 @@ Trạng thái baseline ngày 05/12/2026: build, core regression, hai desktop reg
 - Trước khi bắt đầu, nếu câu hỏi quá mơ hồ hoặc yêu cầu chưa rõ (phạm vi, file cần sửa, kết quả mong muốn), hỏi lại đúng điểm chưa rõ rồi mới làm. Không tự đoán rồi triển khai.
 - Khi nhận nhiệm vụ, nếu mức suy nghĩ có vẻ không phù hợp với độ khó, nói ngắn một dòng đề xuất mức phù hợp trước khi làm. Ví dụ: sửa logic story/ending, lifecycle/dispose hoặc lỗi chưa rõ nguyên nhân nên dùng High; việc lặt vặt như chạy test, sửa chính tả, commit không cần Xhigh/Max.
 - Với nhiệm vụ dài nhiều bước, ghi tiến độ vào `.claude/progress.md` sau mỗi bước hoàn tất: mục tiêu, đã xong, đang làm, bước tiếp theo, lệnh kiểm tra và kết quả gần nhất. Khi người dùng yêu cầu "tiếp tục" hoặc phiên mới bắt đầu giữa chừng, đọc file này và `git status` trước khi làm tiếp. Khi nhiệm vụ xong, ghi kết quả cuối và đánh dấu hoàn tất. File này là ghi chú làm việc cục bộ, không stage hoặc commit.
+- Khi một tính năng, lỗi hoặc trạng thái kiểm thử thực sự thay đổi, cập nhật phần "Hiện trạng" ở đầu `DEVELOPMENT_PROGRESS.md` (sửa mục "Còn thiếu" nếu cần) kèm ngày, lệnh kiểm tra và kết quả. Không ghi từng bước nhỏ như `.claude/progress.md`, không đánh dấu hoàn tất khi chưa kiểm chứng. Mục ngày tháng cũ bên dưới là lịch sử, không sửa lại.
 
 - Đọc `README.md`, `CODEX.md`, `AGENTS/AGENTS.md` và tài liệu liên quan trước khi sửa.
 - Chạy `git status` trước khi bắt đầu và bảo toàn mọi thay đổi staged/unstaged của người khác.
