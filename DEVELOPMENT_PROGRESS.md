@@ -1,5 +1,25 @@
 # Room304 — Tiến độ phát triển
 
+## Hiện trạng 06/12/2026
+
+Đánh giá trên `main` sau PR #13 (minigame sửa băng) và #14 (âm thanh), commit `d3e55b3`, chạy bằng Oracle JDK 21.0.11. `build` (gồm core regression), `:lwjgl3:desktopRegressionTest`, `:lwjgl3:storyDesktopTest` và `node game/tools/check-story-source.mjs` đều trả mã 0.
+
+- **Chơi được trọn vẹn:** story C0–C6 và ba kết thúc A/B/C (outro Ending A ở phòng bảo vệ, outro Ending C "Bàn cuối"), điều tra, minigame (nghiêng sổ, phấn, khay pin, sửa băng cassette), lưu một slot kèm backup, lobby, pause, ghi chú, thành tựu, ảnh cận cảnh đồ vật.
+- **Kiểm thử tự động:** core regression đi qua mọi khối truyện; 200 lượt chơi ngẫu nhiên có seed cố định ra A 81, B 103, C 16, không lượt nào kẹt, 2.449 lần lưu/tải lại. Story desktop đi bộ thật tới 149 điểm tương tác, 39.677 frame, đủ A/B/C, lưu/tải, 16:9 và 4:3. Parity kịch bản: 552 chuỗi, 388 nhịp, 367 đơn vị thoại, 97 khối.
+- **Nghe nhìn đã có:** 8 nền bản đồ PNG, Linh đi bốn hướng, idle một hướng cho Đức/Trang/Hùng/bà Năm/Nga, 24 ảnh cận cảnh và ảnh minigame sửa băng. Âm thanh: nhạc lobby, âm nền theo phòng (chim/trường và gió khi có hiện tượng), bản ghi băng C4-05 và 22 hiệu ứng đang được phát.
+- **Kiểm tra JDK:** `game/build.gradle` dừng build nếu Gradle không chạy bằng Oracle JDK 21.0.11. `gradle/gradle-daemon-jvm.properties` để Gradle tự chọn JDK 21 trên máy, không theo `JAVA_HOME`.
+- **PR đang mở:** #15 (nút "Bỏ qua" hội thoại) đã được yêu cầu sửa: conflict với `main` và nút chạy xuyên qua minigame giữa khối thoại.
+
+Còn thiếu hoặc chưa nghiệm thu:
+
+1. Chưa file âm thanh nào được xác nhận giấy phép (35 file); xem bảng trong `game/assets/audio/README.md`. 8 file đang không được phát ở đâu.
+2. Sprite cho `pose.seated`, `pose.phone`, `pose.book`, `pose.point` chưa có; runtime dùng hình thay thế. NPC chưa có animation đi hoặc idle theo hướng. Portrait học sinh vẫn là `student_placeholder.png`.
+3. `OpeningScreen`/`OpeningAmbience` không được runtime dùng, nên `school_distant_voices.ogg` chưa phát.
+4. Gói Windows (`:lwjgl3:packageWinX64`) chưa thử trên máy thứ hai.
+5. Chưa có người chơi tay trọn A/B/C, chơi khi tắt tiếng, hay nghe duyệt âm lượng; chưa đo thời lượng một lượt A.
+
+Các mục ngày tháng bên dưới là lịch sử. Bảng **Trạng thái** đã được chỉnh các hàng lệch với hiện trạng ngày 06/12/2026; những hàng còn lại giữ như lần đánh giá 13/10/2026.
+
 **26/11/2026 — Minigame nghiêng sổ ở cảnh C1-04.** Sau lời gợi ý của Trang, người chơi nghiêng sổ về phía ánh sáng rồi chụp khi nét mực cũ hiện rõ. Khi trở lại từ menu tạm dừng, trang sổ giữ nguyên góc nghiêng. Lần đọc lại dùng bản chụp. Kiểm thử logic đã đi qua 99/99 khối truyện. Kiểm thử desktop đã hoàn tất A/B/C, kiểm tra điều khiển bằng chuột và bàn phím, chụp sớm, tạm dừng và đọc lại. Hai ảnh kiểm tra là `game/lwjgl3/build/story-register-tilt-hidden.png` và `game/lwjgl3/build/story-register-tilt-readable.png`.
 
 Cập nhật 10/11/2026 — bố trí thùng và máy cassette: chuyển thùng thiết bị sang bên phải bục giảng, sát tường dưới bảng thông báo `(480,355)`, đồng bộ collision chân và depth. Máy cassette dùng hình đã vẽ trong nền; không chồng sprite world lên máy, giữ ảnh cận cảnh theo trạng thái. Renderer tôn trọng `inBackground` cho hình cơ sở, vẫn vẽ biến thể explicit như tủ mở. Build/core và story desktop trả exit 0 (A/B/C, 20.168 frame); kiểm pixel phát hiện sprite cassette chồng, kiểm đi tới thùng/máy và chặn xuyên chân thùng. Đã xem `story-interaction-crate-16x9.png` và `story-interaction-player-16x9.png` trong `game/lwjgl3/build/`.
@@ -45,27 +65,27 @@ DONE chỉ trong phạm vi và bằng chứng ghi tại hàng. PARTIAL còn ph�
 
 | Nhiệm vụ | Trạng thái | Phạm vi và bằng chứng |
 |---|---|---|
-| Full text/data C0→C6/A/B/C | DONE | 99 khối, 422 đơn vị dialogue; source parity 538 strings, 385 source beats, 364 text units; không tự sáng tác truyện. |
+| Full text/data C0→C6/A/B/C | DONE | 06/12/2026: 97 khối; source parity 552 strings, 388 beats, 367 text units; core regression không còn khối chưa chạy. Không tự sáng tác truyện. |
 | Story progression/choice/quest objectives | DONE | StorySession + Director chạy trong GameScreen; đủ gate, hai thử loop, xác minh rút lui, mở lại có hủy, cassette-owned khác heard, confess/sign/warning/final. Core chạy 24 biến thể và mọi khối. |
 | Ending A/B | DONE | A đầy đủ; B EARLY/HEARD/FULL, từ tủ và final; không chốt trước trial/evidence; source vật giữ/khóa/ra ngoài/trả chìa. A/B desktop qua. |
-| Ending C | Chơi được | Mở khóa sau khi hoàn thành cả A và B. Nút quay lại được chọn sẵn tại hộp xác nhận. Xác nhận đáp thay mới chạy kết thúc C. Còn thiếu sprite Linh ngồi, dàn cảnh cửa và bàn cuối, âm thanh, hình nền màn kết. |
+| Ending C | DONE | Mở khóa sau khi hoàn thành cả A và B; nút quay lại được chọn sẵn ở hộp xác nhận. Outro "Bàn cuối" (PR #10, 06/12/2026): tên Linh trên trang sổ, cả nhóm ra cửa, khung bàn cuối; Nga ở bàn cuối dùng `pose.seated`. Còn thiếu sprite tư thế ngồi thật (đang dùng hình thay thế). |
 | Runtime screen/menu/pause/end/replay | DONE | Menu thực mở New Game; Enter còn giữ không advance C0. Ending UI và Replay skip callback qua keyboard; fresh replay bắt đầu C1-01. Pause/help giữa final choice giữ pending choice. |
 | Player movement/input/collision | DONE | WASD/arrows, E/Enter/N/Esc theo mode, normalized/substeps, khóa modal/fade; legacy thin-wall/collision và mới đi tới 58 điểm E bằng runtime physics. Canvas/footprint tách asset. |
 | Bốn room/door/spawn/interaction | DONE | 304/HALLWAY/GUARD_ROOM/CLASSROOM; geometry JSON cấu hình, 0,35 s fade, gate đúng story. TMX fixture real loader/renderer xác minh scale, Y, ID và missing-layer rejection. Đây là logic, chưa map final. |
 | NPC ID/stage/presence | DONE | Config stage/room/event và x/y override; Đức bàn cuối trước confess, lớp sau đó, family chuyển tạm; nhóm ending ngoài cổng. Không thoại từ NPC vắng; app validate refs/slots. |
 | Common DialogueUI/controller | DONE | Một UI, speaker/portrait optional, pagination/typewriter, keyboard/click commands, choices theo flags, callback one-shot, mandatory scene không bị Esc hủy. Legacy và story desktop qua. |
 | Notes/document/transcript/objective/evidence | DONE | Data nguyên văn, knowledge lọc nội dung, xem lại không cấp chứng cứ, đóng bìa không tắt hiện tượng; N runtime + book/notes/core variants qua. Không có inventory/quest state trùng. |
-| Save/load logic + UI | DONE | Local one-slot atomic replace, version1 progress/room/position/facing; pause Save, Continue command; missing/corrupt/future/invalid position/state rejection; mature save load rồi chơi tới A; không lặp intro/events. Chỉ stable exploration, không mid-dialogue. |
+| Save/load logic + UI | DONE | Save v2 một slot kèm backup trong thư mục người dùng; đọc được v1; Continue ưu tiên bản chính, chỉ dùng backup khi không có bản chính; quản lý/xóa bản lưu ở lobby có xác nhận. Từ chối file hỏng/vị trí sai/state mâu thuẫn. Chỉ lưu lúc khám phá ổn định, không lưu giữa thoại. |
 | Asset manifest/cache/missing fallback | DONE | Required chỉ font + năm data/config file story; art optional. PNG/music/sound/atlas manager cấp app, grid/path/type/ref validation; cache/dispose legacy qua. Main gameplay bằng shapes/text không cần asset story. |
 | TMX adapter | DONE | Import finite orthogonal32, collision/spawn/interactables/doors/npcs; logical geometry cập nhật cho routing/save; cache từng room/lượt. Fixture loader/renderer qua; map final ở hàng dưới. |
 | UI skin integration | DONE | Code có style menu/body/speaker/HUD/choice và drawable menu/dialogue/HUD; optional skin thiếu vẫn hoạt động, atlas/font ownership giữ nguyên. Asset skin cuối chưa nghiệm thu ở hàng nghe nhìn. |
-| Audio/MIX-01 pipeline | DONE | Runtime hỗ trợ nhiều clip/line, voice/FX riêng, ambience, footsteps theo displacement thực, pause/mute/duck25%/FX40%/restore0,25s. Backend regression kiểm tra play/stop/volume/ownership. Config rỗng và clip thật chưa có; chưa nghiệm thu bằng tai. |
+| Audio/MIX-01 pipeline | DONE | Runtime hỗ trợ nhiều clip/line, voice/FX riêng, ambience, footsteps theo displacement thực, pause/mute/duck; bản ghi băng C4-05 điều khiển nhịp phụ đề. Đã có nhạc lobby, âm nền theo phòng/hiện tượng và 22 hiệu ứng đang phát (PR #13, #14). Giấy phép âm thanh chưa xác nhận. Chưa nghiệm thu bằng tai. |
 | Animation/portrait/document/props art | BLOCKED_BY_ASSETS | Avatar/canvas technical và named NPC fallback, đủ logic. Directional idle cuối/poses, portraits, giấy hình, props-state, FX-memories/ghế/bóng đầy đủ chưa có. Có 25 visual cue bindings cho pose/anchor/bóng/chụp/ghi/viết/memory/C; idle theo hướng người nói, pose.* hỗ trợ sheet. Có config scene/prop variants/document/menu images; chỉ cần asset và metadata chuẩn. |
-| Bốn TMX/TSX/tilesets/nghe nhìn cuối | BLOCKED_BY_ASSETS | PNG/TMX truyện chưa có, palette test không là art cuối. Import paths/layers/spawns/IDs có trong guide; cần test lại reachability sau thay collision. |
+| Nền bản đồ | PARTIAL | Dùng 8 ảnh nền PNG trong `game/assets/maps/`; va chạm, spawn và điểm tương tác lấy từ `config/story-world.json`. Các scene có slot TMX tùy chọn (`map.tmx.*`) nhưng chưa có file `.tmx` nào; adapter TMX vẫn có test bằng fixture. Cần test lại reachability mỗi khi thay ảnh hoặc va chạm. |
 | Specs bộ art cuối | BLOCKED_BY_REQUIREMENTS | Frame layout/count/duration/anchor/size chưa chốt. SDD32×48 không biến thành số frame giả; guide phân biệt metadata demo và test canvas. |
 | Mid-cutscene save/migration/multi-slot/autosave | TODO | Chưa nằm trong contract version1. Lưu stable exploration đủ resume lượt chơi; nếu mở rộng phải lưu cursor/giao dịch rõ, không serialize runtime graph. |
 | Async loading cho asset lớn | TODO | Load đồng bộ hiện đủ cho fallback/bộ nhỏ; AssetManager.update loading screen khi cần, giữ ownership hiện tại. |
-| Máy Windows thứ hai / Oracle21.0.11 | TODO | Build/test trên Temurin21.0.12; chưa nghiệm thu môi trường JDK/vender chốt hoặc installer trên máy khác. |
+| Máy Windows thứ hai / Oracle21.0.11 | PARTIAL | Máy phát triển build/test bằng Oracle 21.0.11; build dừng nếu sai JDK. Gói `packageWinX64` chạy trên máy phát triển (05/12/2026), chưa thử trên máy thứ hai. |
 | Đo thời lượng A với người chơi thật | TODO | Chưa đo mục tiêu15–20 phút; automated stepping không là phép đo nhịp đọc của người. |
 | Visual presentation bindings | DONE | StoryVisuals đọc 25 cues; real GL đã kiểm tra ghost/record/memory/C seated và chạy sheet demo qua profile runtime. Visual placements chỉ vẽ, không đổi Player physics hoặc tiến trình. Document refs + invalid cue/anchor có regression. |
 | Bàn giao code/asset | DONE | Guide A–G, path thật, bảng tồn tại/thiếu/tạm/unknown, instructions và các schema/config và phạm vi cần Java khi đổi loại hiệu ứng; checklist asset chưa đánh dấu qua. |
