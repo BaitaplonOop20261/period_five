@@ -217,6 +217,48 @@
       "required": false
     },
     {
+      "id": "sfx.message",
+      "path": "audio/sfx/sfx_message.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.open",
+      "path": "audio/sfx/sfx_door_open.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.close",
+      "path": "audio/sfx/sfx_door_close.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.unlock",
+      "path": "audio/sfx/sfx_unlock.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key",
+      "path": "audio/sfx/sfx_key.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key.rattle",
+      "path": "audio/sfx/sfx_key_rattle.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.stop",
+      "path": "audio/sfx/sfx_tape_stop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",
