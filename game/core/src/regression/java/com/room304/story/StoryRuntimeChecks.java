@@ -15,7 +15,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==97;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==94;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
@@ -353,12 +353,7 @@ public final class StoryRuntimeChecks {
             : "Solved rail trace must stop offering an interaction";
     }
     public static void drain(StorySession s) {
-        for(int i=0;i<3000;i++) {
-            if (s.tapeRepair() != null) {
-                solveCassetteRepair(s);
-                continue;
-            }
-            if (!s.dialogue().isActive()) return;
+        for(int i=0;i<3000 && s.dialogue().isActive();i++) {
             if(content.blockIds().contains(s.block()))visited.add(s.block());
             if(!s.dialogue().getLine().getChoices().isEmpty()) return;
             if (s.registerTiltActive()) {
@@ -366,13 +361,9 @@ public final class StoryRuntimeChecks {
                 s.photographRegister();
                 continue;
             }
-            if (s.cassetteControlActive()) {
-                s.clickCassetteControl();
-                continue;
-            }
             s.update(5);s.advance();
         }
-        throw new AssertionError("Sequence stuck " + s.block());
+        if(s.dialogue().isActive() && s.dialogue().getLine().getChoices().isEmpty()) throw new AssertionError("Sequence stuck " + s.block());
     }
     public static void choice(StorySession s,String id) { s.choose(id);drain(s); }
     /** A-02 plays in the guard room with the whole group beside Linh, then the photo beats close the run. */
@@ -446,21 +437,5 @@ public final class StoryRuntimeChecks {
         assertChoices(s, "C5-01-CHOICE04", "C5-01-CHOICE06");
         choice(s,"C5-01-CHOICE04");
         assert s.state().reached(Event.FINAL_WARNING_DONE) && s.exploring();go(s,RoomId.ROOM_304);return s;
-    }
-
-    static void solveCassetteRepair(StorySession session) {
-        TapeRepair repair = session.tapeRepair();
-        assert !session.exploring() && !session.canSave();
-        assert !session.finishTapeRepair();
-        repair.placeCut(.21f);
-        repair.placeCut(.78f);
-        repair.cut();
-        repair.removeDamagedTape();
-        repair.moveEnd(TapeRepair.End.LEFT, TapeRepair.CENTER);
-        repair.moveEnd(TapeRepair.End.RIGHT, TapeRepair.CENTER);
-        repair.splice();
-        assert repair.step() == TapeRepair.Step.COMPLETE && !session.state().knows(Clue.CASSETTE_CONTENT);
-        if (!session.finishTapeRepair()) throw new AssertionError("Repaired tape did not return to playback");
-        assert "C4-05-MAIN".equals(session.block()) && !session.state().knows(Clue.CASSETTE_CONTENT);
     }
 }

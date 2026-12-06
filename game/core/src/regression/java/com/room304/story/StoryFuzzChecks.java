@@ -60,10 +60,6 @@ public final class StoryFuzzChecks {
                     return s.state();
                 }
                 if (trail.size() > 60) trail.removeFirst();
-                if (s.tapeRepair() != null) {
-                    StoryRuntimeChecks.solveCassetteRepair(s);
-                    continue;
-                }
                 if (s.dialogue().isActive()) {
                     long revision = s.dialogue().getRevision();
                     var line = s.dialogue().getLine();
@@ -74,11 +70,9 @@ public final class StoryFuzzChecks {
                     } else if (s.registerTiltActive()) {
                         s.tiltRegister(1f, 1f);
                         s.photographRegister();
-                    } else if (s.cassetteControlActive()) {
-                        s.clickCassetteControl();
                     } else {
                         s.update(5f);
-                        if (revision == s.dialogue().getRevision()) s.advance();
+                        s.advance();
                     }
                     idle = revision == s.dialogue().getRevision() && s.dialogue().isActive() ? idle + 1 : 0;
                     if (idle > 20) throw new AssertionError("Dialogue does not advance at " + s.block() + "/" + line.getId());

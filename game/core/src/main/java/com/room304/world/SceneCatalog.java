@@ -69,12 +69,7 @@ public final class SceneCatalog {
                 for (Box b : s.collisions) validateBox(b,s);
                 for (ObjectDef o : s.objects) {
                     validateBox(o,s);
-                    if (o.inspection != null) texture(o.inspection, assets);
-                    for (var variant : o.inspectionVariants.entrySet()) {
-                        if (!Set.of("normal", "open", "closed", "locked", "empty", "powered", "playing", "final", "burnt").contains(variant.getKey()))
-                            throw new IllegalArgumentException("Unknown inspection variant " + o.id + "/" + variant.getKey());
-                        texture(variant.getValue(), assets);
-                    }
+                    if(o.inspection!=null)texture(o.inspection,assets);for(var variant:o.inspectionVariants.entrySet()){if(!Set.of("normal","open","closed","locked","empty","powered","playing","final").contains(variant.getKey()))throw new IllegalArgumentException("Unknown inspection variant "+o.id);texture(variant.getValue(),assets);}
                     if(o.depthSortY!=null && (!Float.isFinite(o.depthSortY)||o.depthSortY<0||o.depthSortY>s.height))throw new IllegalArgumentException("Invalid prop depth "+o.id);if(o.interactionArea!=null)validateBox(o.interactionArea,s);if(o.usableFrom!=null)validateBox(o.usableFrom,s);
                     if (o.id == null || !ids.add(o.id) || !Set.of("PROP","DOOR").contains(o.type) || o.label == null || !Float.isFinite(o.range) || o.range < 0)
                         throw new IllegalArgumentException("Invalid/duplicate interaction " + s.id + "/" + o.id);

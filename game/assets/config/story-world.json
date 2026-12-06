@@ -591,8 +591,7 @@
           "inspectionVariants": {
             "open": "inspection.player_open",
             "playing": "inspection.player_playing",
-            "powered": "inspection.player_powered",
-            "burnt": "inspection.cassette_burnt"
+            "powered": "inspection.player_powered"
           },
           "depthSortY": 290,
           "interactionArea": {

@@ -10,15 +10,6 @@ import static com.room304.story.StoryDirector.Action.*;
 
 /** Runtime story orchestration. One state/director/controller across all rooms; no rendering. */
 public final class StorySession {
-    public static final String CASSETTE_TRIAL = "C4-05-TRIAL";
-    public static final String CASSETTE_PLAY = "C4-05-TRIAL-PLAY";
-    public static final String CASSETTE_NOISE = "C4-05-TRIAL-NOISE";
-    public static final String CASSETTE_EJECT = "C4-05-TRIAL-EJECT";
-    public static final String CASSETTE_PULL = "C4-05-TRIAL-PULL";
-    public static final String CASSETTE_REVEAL = "C4-05-TRIAL-REVEAL";
-    public static final String CASSETTE_PLAY_RECORDING = "C4-05-MAIN-D03";
-    private static final String CASSETTE_RECORDING = "C4-05-RECORDING";
-    private static final String CASSETTE_RECORDING_TITLE = "C4-05-MAIN-TXT04";
     private static final String REGISTER_TILT_LINE = "C1-04-READ-TILT";
     private static final float REGISTER_TILT_SPEED = 1.4f;
     private static final float READABLE_TILT = 0.7f;
@@ -32,9 +23,7 @@ public final class StorySession {
     private final java.util.function.Consumer<String> onBlock;
     private String block, cue, objectiveOverride;
     private float elapsed;
-    private float recordingPosition;
     private float registerTilt;
-    private TapeRepair tapeRepair;
     private boolean ended, notes, gathered, ngaVisible;
     private String overlay="NONE";
     private String playthroughId=UUID.randomUUID().toString();
@@ -67,7 +56,7 @@ public final class StorySession {
     }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
-    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && !director.blocksExploration() && !ended; }
+    public boolean exploring() { return !dialogue.isActive() && !director.blocksExploration() && !ended; }
     /** The walk out in B is part of the ending, not a save boundary. */
     public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE) && state().requestedEnding() == Ending.NONE; }
     public String saveUnavailableReason(){return canSave()?"":"Hoàn tất hội thoại, ghi chú hoặc cảnh đang chạy để lưu.";}
@@ -96,7 +85,6 @@ public final class StorySession {
     }
     private void play(String id) {
         if (id.equals("C5-05-FULL")) director.begin(SIGN);
-        if (CASSETTE_RECORDING.equals(id)) recordingPosition = 0;
         onBlock.accept(id);block=id; elapsed=0; Dialogue data=content.dialogue(id);
         dialogue.start(data,choice -> { director.finishedBlock(id); afterBlock(id); });
         enteredLine();
@@ -110,48 +98,12 @@ public final class StorySession {
     public void update(float delta) {
         if (!Float.isFinite(delta) || delta < 0) throw new IllegalArgumentException("Invalid story delta");
         if (!dialogue.isActive() || registerTiltActive()) return;
-        if (cassetteRecordingActive()) {
-            updateCassettePosition(recordingPosition + delta);
-            return;
-        }
         elapsed += delta;
         if (dialogue.getLine().isAutomatic() && elapsed >= dialogue.getLine().getDuration()) advance();
     }
     public void advance() {
-        if (!dialogue.isActive() || registerTiltActive() || cassetteControlActive() || cassetteRecordingActive()
-            || !dialogue.getLine().getChoices().isEmpty() || elapsed < dialogue.getLine().getDuration()) return;
+        if (!dialogue.isActive() || registerTiltActive() || !dialogue.getLine().getChoices().isEmpty() || elapsed < dialogue.getLine().getDuration()) return;
         finishLine();
-    }
-    public boolean cassetteControlActive() {
-        if (!dialogue.isActive()) return false;
-        String line = dialogue.getLine().getId();
-        return CASSETTE_PLAY_RECORDING.equals(line)
-            || (CASSETTE_TRIAL.equals(block) && (CASSETTE_PLAY.equals(line) || CASSETTE_EJECT.equals(line)));
-    }
-    public void clickCassetteControl() {
-        if (cassetteControlActive()) finishLine();
-    }
-
-    public boolean cassetteRecordingActive() { return CASSETTE_RECORDING.equals(block) && dialogue.isActive(); }
-    public String cassetteRecordingTitle() { return content.text(CASSETTE_RECORDING_TITLE); }
-
-    /** Keeps the authored caption clock on the audio timeline. Infinity indicates the end of the track. */
-    public void updateCassettePosition(float position) {
-        if (!cassetteRecordingActive() || !(position > recordingPosition)) return;
-        elapsed += position - recordingPosition;
-        recordingPosition = position;
-        while (cassetteRecordingActive() && elapsed + .0001f >= dialogue.getLine().getDuration()) {
-            float remaining = Math.max(0, elapsed - dialogue.getLine().getDuration());
-            finishLine();
-            if (cassetteRecordingActive()) elapsed = remaining;
-        }
-    }
-    public TapeRepair tapeRepair() { return tapeRepair; }
-    public boolean finishTapeRepair() {
-        if (tapeRepair == null || tapeRepair.step() != TapeRepair.Step.COMPLETE) return false;
-        tapeRepair = null;
-        play("C4-05-MAIN");
-        return true;
     }
     private void finishLine() {
         String finished=dialogue.getLine().getCue();
@@ -177,7 +129,7 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; cue=null; }
+    public void close() { dialogue.close(); director.cancel(); cue=null; }
     private void explore() { block=null; cue=null; notes=false; dialogue.close(); }
     private void afterBeat(String id) {
         director.stageBeat(id);
@@ -202,6 +154,7 @@ public final class StorySession {
             case "C4-02-TAKE-E01" -> action(TAKE_TAPE);
             case "C4-03-END-E01" -> action(CHECK_POWER);
             case "C4-04-MAIN-E03" -> action(RECEIVE_BATTERIES);
+            case "C4-05-MAIN-E01" -> director.stageBeat("C4-05-MAIN-E01-PINS");
             case "C4-05-END-E01" -> action(HEAR_TAPE);
             case "C5-04-CONFESS-E16" -> action(CONFESS);
             case "C5-05-FULL-E11" -> action(SIGN);
@@ -240,11 +193,7 @@ public final class StorySession {
             case "C4-02-MAIN" -> play(present("duc")?"C4-02-DUC1":"C4-02-LABEL");
             case "C4-02-LABEL" -> play(present("duc")?"C4-02-DUC2":"C4-02-ALONE");
             case "C4-03-MAIN" -> play(present("duc")?"C4-03-WITH":"C4-03-ALONE");
-            case CASSETTE_RECORDING -> {
-                if (state().knows(Clue.CASSETTE_CONTENT)) explore();
-                else play("C4-05-REACTIONS");
-            }
-            case "C4-05-REACTIONS" -> play(state().knows(Clue.EVACUATION_AND_REPORT)?"C4-05-RECORDS":"C4-05-NORECORDS");
+            case "C4-05-MAIN" -> play(state().knows(Clue.EVACUATION_AND_REPORT)?"C4-05-RECORDS":"C4-05-NORECORDS");
             case "C5-02-DENY" -> {
                 if (state().knows(Clue.CLASS_PHOTO) && !state().reached(Event.ASKED_REGISTER_PHOTO)) play("C5-02-PHOTO"); else registerHint();
             }
@@ -259,11 +208,6 @@ public final class StorySession {
                 String target = content.next(id).split(";")[0].trim();
                 switch (target) {
                     case "EXP" -> explore();
-                    case "CASSETTE-REPAIR" -> {
-                        block = target;
-                        cue = null;
-                        tapeRepair = new TapeRepair();
-                    }
                     case "RETURN-HUNG" -> hungMenu();
                     case "UI-END" -> { dialogue.close(); block=null; cue=null; ended=true; }
                     case "C5-06" -> play("C5-06-MAIN");
@@ -367,28 +311,13 @@ public final class StorySession {
     }
     private List<String> document(String prefix) {
         if(prefix.equals("DOC-MSG")) return List.of(content.text("DOC-MSG-BODY"));
-        if (prefix.equals("TRANSCRIPT")) {
-            List<String> pages = new ArrayList<>();
-            pages.add(cassetteRecordingTitle());
-            Dialogue recording = content.dialogue(CASSETTE_RECORDING);
-            for (int i = 0; i < recording.getLineCount(); i++) pages.add(content.text(recording.getLine(i).getId()));
-            return pages;
-        }
+        if(prefix.equals("TRANSCRIPT")) return List.of("C4-05-MAIN-TXT04","C4-05-MAIN-D06","C4-05-MAIN-D07","C4-05-MAIN-D08","C4-05-MAIN-SFX09","C4-05-MAIN-SFX10","C4-05-MAIN-D11","C4-05-MAIN-D12","C4-05-MAIN-SFX13").stream().map(content::text).toList();
         int count=switch(prefix) { case "DOC-MSG","DOC-PHOTO","DOC-NEWS" -> 3; case "DOC-REGISTER","DOC-REPORT","DOC-INVENTORY" -> 5; case "DOC-GATE" -> 4; case "DOC-SIGNED" -> 7; default -> 1; };
         List<String> lines=new ArrayList<>(); for(int i=1;i<=count;i++) lines.add(content.text(prefix+"-"+String.format(java.util.Locale.ROOT,"%02d",i))); return lines;
     }
     private void readDocs(String prefix,Runnable after) { read(prefix,document(prefix),after); }
     private void objectRead(String reminder,List<String> pages) {
         say(reminder,() -> menu("OBJECT","",List.of("CHO-OBJECT-READ","CHO-OBJECT-BACK"),c -> { if(c.equals("CHO-OBJECT-READ")) read(reminder,pages,this::explore); else explore(); }));
-    }
-    private void heardCassetteMenu() {
-        say("RE-PLAYER-HEARD", () -> menu("OBJECT", "", List.of("CHO-PLAYER-REPLAY", "CHO-PLAYER-TRANSCRIPT", "CHO-OBJECT-BACK"), c -> {
-            switch (c) {
-                case "CHO-PLAYER-REPLAY" -> play(CASSETTE_RECORDING);
-                case "CHO-PLAYER-TRANSCRIPT" -> read("RE-PLAYER-HEARD", document("TRANSCRIPT"), this::explore);
-                default -> explore();
-            }
-        }));
     }
     public boolean available(SceneCatalog.ObjectDef object) {
         if (object.id.startsWith("chalk.")) {
@@ -413,8 +342,8 @@ public final class StorySession {
                 else if(state().reached(Event.INVESTIGATION_STARTED)) prepare(); else say("RE-DESK-EARLY");
             }
             case "player" -> {
-                if(state().knows(Clue.CASSETTE_CONTENT)) heardCassetteMenu();
-                else if(state().has(Item.BATTERY_PACK)) play(CASSETTE_TRIAL);
+                if(state().knows(Clue.CASSETTE_CONTENT)) objectRead("RE-PLAYER-HEARD",document("TRANSCRIPT"));
+                else if(state().has(Item.BATTERY_PACK)) play("C4-05-MAIN");
                 else if(state().reached(Event.RECORDER_CHECKED)) say("RE-PLAYER-POWER");
                 else if(state().has(Item.CASSETTE)) play("C4-03-MAIN");
                 else if(state().reached(Event.PLAYER_EXAMINED)) say("RE-PLAYER-EMPTY");

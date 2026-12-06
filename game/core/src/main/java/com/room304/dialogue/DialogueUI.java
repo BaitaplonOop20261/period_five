@@ -445,7 +445,6 @@ public final class DialogueUI implements Disposable {
         if(skin!=null && skin.has("choice",TextButton.TextButtonStyle.class))style=skin.get("choice",TextButton.TextButtonStyle.class);
         for (DialogueChoice choice : line.getChoices()) {
             TextButton button = new TextButton(escape(choice.getText()), style);
-            button.setName(choice.getId());
             button.setProgrammaticChangeEvents(false);
             button.setChecked(choiceButtons.isEmpty());
             choiceButtons.add(button);
@@ -484,24 +483,8 @@ public final class DialogueUI implements Disposable {
         return Normalizer.normalize(value, Normalizer.Form.NFC).replace("[", "[[");
     }
     public boolean isTextComplete() { return renderedCharacters == characterEnds.length; }
-    public void showFullText() {
-        if (line != null && !isTextComplete()) {
-            revealedCharacters = characterEnds.length;
-            refreshText();
-        }
-    }
     public Stage getStage() { return stage; }
     public DialogueHud getHud() { return hud; }
-    /** Positions the click target relative to the fitted texture, including at other window sizes. */
-    public void setInspectionControls(boolean hideNext, String caption, float imageX, float imageY) {
-        enter.setVisible(!hideNext);
-        hint.setVisible(!hideNext);
-        if (!inspection.isVisible()) caption = null;
-        inspection.validate();
-        hud.setInspectionControls(hideNext, caption,
-            inspection.getX() + inspection.getImageX() + inspection.getImageWidth() * imageX,
-            inspection.getY() + inspection.getImageY() + inspection.getImageHeight() * imageY);
-    }
     public String consumeChoiceRequest() { String request = choiceRequest; choiceRequest = null; return request; }
     public void clearCommands() { hud.clearRequests(); choiceRequest = null; stage.cancelTouchFocus(); }
 
