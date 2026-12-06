@@ -775,8 +775,12 @@ public final class StoryDesktopChecks {
         var art=(com.badlogic.gdx.scenes.scene2d.ui.Image)screen.dialogueUI().getStage().getRoot().findActor("inspection-art");
         check(art.isVisible()&&art.getY()>170&&art.getTop()<420,"Close-up fits above the dialogue text");
         int loaded=assets.loadedCount();
-        press(Input.Keys.ESCAPE);frame(Input.Keys.D);check(screen.isPaused(),"Pause remains available over inspection");
-        press(Input.Keys.ESCAPE);frame();check("inspection.window".equals(screen.dialogueUI().inspectionAsset()),"Resume preserves selected object");
+        press(Input.Keys.ESCAPE);frame(Input.Keys.D);
+        check(!screen.isPaused()&&screen.session().exploring()&&screen.dialogueUI().inspectionAsset()==null,"Esc leaves an inspected object instead of pausing");
+        check(progress.equals(ProgressSnapshot.encode(screen.session().state())),"Leaving an inspection with Esc grants nothing");
+        walk("window");press(Input.Keys.E);interactions++;
+        check("inspection.window".equals(screen.dialogueUI().inspectionAsset()),"E reopens the object after Esc");
+        screen.dialogueUI().continueText();frame();
         Gdx.graphics.setWindowedMode(800,600);Gdx.input=scripted;screen.resize(800,600);frame();snapshot("inspection-window-4x3");
         check(art.isVisible(),"Resize preserves close-up");
         Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);frame();
@@ -794,7 +798,7 @@ public final class StoryDesktopChecks {
         walk("trang");press(Input.Keys.E);interactions++;
         check(screen.dialogueUI().inspectionAsset()==null,"NPC dialogue must not reuse object close-up");
         checkDialogueFrame();drain();
-        System.out.println("Inspection UI passed: E/held keys, real dim pixels, movement lock, pause/resume, resize 16:9/4:3, repeat/cache, notes and NPC cleanup.");
+        System.out.println("Inspection UI passed: E/held keys, real dim pixels, movement lock, Esc leave/reopen, resize 16:9/4:3, repeat/cache, notes and NPC cleanup.");
     }
     private static Rectangle actorBounds(com.badlogic.gdx.scenes.scene2d.Actor actor) {
         var position=actor.localToStageCoordinates(new com.badlogic.gdx.math.Vector2());

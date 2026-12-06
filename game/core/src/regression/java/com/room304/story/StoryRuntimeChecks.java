@@ -28,6 +28,7 @@ public final class StoryRuntimeChecks {
         StorySession cancel=toDecision();choice(cancel,"C3-04-CHOICE02");drain(cancel);choice(cancel,"C3-04-CHOICE04");assert !cancel.state().reached(Event.INVESTIGATION_STARTED) && cancel.state().book()==BookLocation.LOCKED_CABINET;
         StorySession notes=investigate(false,false);notes.toggleNotes();choice(notes,"BOOK");drain(notes);choice(notes,"CHO-REG-CLOSE");drain(notes);assert notes.state().phenomenon()==Phenomenon.ACTIVE && notes.state().bookCoverClosed();
         checkNamTopics();
+        checkLeaveConversation();
         checkOptionalRoutes();
         checkMissingAndPermutations();
         checkRemainingBlocks(fixtures,assets,catalog);
@@ -193,6 +194,48 @@ public final class StoryRuntimeChecks {
         resumed.interact("nam");
         drain(resumed);
         assert resumed.exploring();
+    }
+    /** Esc may drop reminders, documents, leave-able menus and E scenes that recorded nothing yet; never a half-applied scene. */
+    private static void checkLeaveConversation() {
+        StorySession s = newGame();
+        String before = ProgressSnapshot.encode(s.state());
+        s.interact("window");
+        assert s.canLeaveConversation() && s.leaveConversation() && s.exploring() && s.block() == null;
+        assert before.equals(ProgressSnapshot.encode(s.state())) : "Leaving a reminder changed progress";
+        s.interact("photo");
+        assert s.block().startsWith("C1-02-") && s.leaveConversation() && s.exploring();
+        assert before.equals(ProgressSnapshot.encode(s.state())) : "Leaving an object scene before it records changed progress";
+        s.interact("photo");
+        while (s.dialogue().isActive() && before.equals(ProgressSnapshot.encode(s.state()))) {
+            assert s.canLeaveConversation() : "Unrecorded scene line must be leavable: " + s.block();
+            if (!s.dialogue().getLine().getChoices().isEmpty()) choice(s, s.dialogue().getLine().getChoices().get(0).getId());
+            else advanceOneLine(s);
+        }
+        assert s.state().knows(Clue.CLASS_PHOTO);
+        if (s.dialogue().isActive()) {
+            String scene = s.block();
+            assert !s.canLeaveConversation() && !s.leaveConversation() && scene.equals(s.block()) : "Recorded scene was left: " + scene;
+        }
+        drain(s);
+        s.toggleNotes();
+        assert "NOTES".equals(s.block()) && s.leaveConversation() && s.exploring() && !s.isNotes();
+
+        StorySession nam = investigate(false, false);
+        go(nam, RoomId.GUARD_ROOM);
+        nam.interact("nam");
+        assert nam.canLeaveConversation() && nam.leaveConversation() && nam.exploring();
+        nam.interact("nam");
+        drain(nam);
+        assertChoices(nam, "CHO-NAM-RECORDS", "CHO-NAM-LEAVE");
+        assert nam.leaveConversation() && nam.exploring() && !nam.state().knows(Clue.EVACUATION_AND_REPORT);
+        nam.interact("nam");
+        drain(nam);
+        assertChoices(nam, "CHO-NAM-RECORDS", "CHO-NAM-LEAVE");
+        choice(nam, "CHO-NAM-RECORDS");
+        assert nam.state().knows(Clue.EVACUATION_AND_REPORT);
+
+        StorySession decide = toDecision();
+        assert "DECIDE".equals(decide.block()) && !decide.leaveConversation() && "DECIDE".equals(decide.block());
     }
     private static void assertChoices(StorySession session, String... ids) {
         assert session.dialogue().isActive() : "Expected active choice menu";

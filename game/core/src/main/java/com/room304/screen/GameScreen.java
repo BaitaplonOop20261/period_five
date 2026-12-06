@@ -162,7 +162,12 @@ public final class GameScreen extends ScreenAdapter {
         float frameDelta = Math.max(0, delta);
         ScreenUtils.clear(.025f,.03f,.04f,1);delta=Math.min(Math.max(0,delta),.25f);input.capture(Gdx.input);
         walkDistance=0;boolean skipped=skipFrame;skipFrame=false;
-        if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
+        boolean escape=input.pressed(Input.Keys.ESCAPE);
+        // Esc closes a conversation that carries no progress; story scenes keep Esc as the pause menu.
+        if(escape && !paused && !showingAchievements && fadeRemaining==0 && mode==Mode.DIALOGUE && session.leaveConversation()){
+            inspectedObject=null;dialogueUI.clearCommands();input.modeChanged();sync();skipped=true;
+        }
+        else if(!showingAchievements && (escape||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
         if(!paused && fadeRemaining==0 && !skipped) update(delta, frameDelta);
         sound.update(session,paused,delta,walkDistance);
         world.render(session,player,!paused && fadeRemaining==0 && !world.focusCameraActive());
