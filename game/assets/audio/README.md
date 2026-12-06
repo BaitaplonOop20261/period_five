@@ -25,6 +25,11 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/ambience/wind.ogg` | `audio.wind` | Âm nền mọi phòng khi hiện tượng `ACTIVE` | thangpd2k7 `e20dcc7` | Chưa ghi | Chưa xác nhận |
 | `audio/ambience/school_distant_voices.ogg` | `audio.school.voices` | Chưa dùng (chỉ `OpeningAmbience` nạp, `OpeningScreen` không được runtime khởi tạo) | thangpd2k7 `e20dcc7` | Chưa ghi | Chưa xác nhận |
 | `audio/tape/cassette_record_audio.wav` | `audio.cassette.recording` | Bản ghi băng C4-05 | long `ac7c7e8` | Chưa ghi | Chưa xác nhận |
+| `audio/voice/call.wav` | `audio.voice.call` | Giọng điểm danh: “Nguyễn Thu Nga.” (`C1-04`, `C5-06`, `C6-01`, `B-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/nga_stayed.wav` | `audio.voice.nga_stayed` | Nga: “Thầy bảo em ở lại.” (`C5-04-CONFESS`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/nga_present.wav` | `audio.voice.nga_present` | Nga ở Ending A: “Có.” (`A-01`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/linh_present.wav` | `audio.voice.linh_present` | Linh ở Ending C: “Có.” (`C-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/enough.wav` | `audio.voice.enough` | Giọng điểm danh ở Ending C: “Đủ rồi.” (`C-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 
 ### Hiệu ứng
 
