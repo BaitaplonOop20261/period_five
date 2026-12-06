@@ -37,3 +37,23 @@ before redistributing the game.
 | `sfx_page_turn.mp3` | `Am_thanh_chuyen_trang-www_tiengdong_com.mp3` | Not provided |
 | `sfx_writing.mp3` | `tieng_dung_but_may_viet_cham-www_tiengdong_com.mp3` | Not provided |
 | `sfx_gate_open.mp3` | First 4.5 seconds of `tieng_mo_cua_sat_nha_xuong_va_tieng_buoc_chan_di-www_tiengdong_com.mp3` | Not provided |
+| `sfx_key_insert_turn.mp3` | `tieng_khoa_cua-www_tiengdong_com.mp3` | Not provided |
+
+`sfx_key_insert_turn.mp3` is used for the key insertion/turning action while
+locking the register in C3-02 and ending B. The clip is 2.32 seconds; its
+original download page and license were not supplied.
+
+## Ambience Still Needed
+
+These ambience assets are referenced by the audio design but are not present
+in the repository or the supplied Downloads folder:
+
+| Asset | Intended sound | Intended scenes |
+| --- | --- | --- |
+| `audio/ambience/school_birds.ogg` | Light birds with very distant, indistinct school ambience | Opening and ordinary school scenes before the register haunting; return after the register is locked |
+| `audio/ambience/wind.ogg` | Subtle wind for the anomalous atmosphere, not a musical sting | Active-haunting scenes after C1-04 |
+
+The old `school_distant_voices.ogg` manifest slot is not a separate mix in the
+current audio design; the school ambience is intended as one combined loop.
+Neither ambience is bound in `story-audio.json` until a real, licensed audio
+file is supplied.
