@@ -520,7 +520,7 @@ public final class StoryWorldView implements Disposable {
                 } else poseFacings.put(id,facing(new Vector2(end.x-start.x,end.y-start.y)));
             }
         }
-        if(cue.effect()!=null){effect=cue.effect();effectAsset=cue.asset();effectTime=time;if(effect.equals("record")){recording=true;recordAsset=cue.asset();}if(effect.equals("chair")){chairShift=true;chairAsset=cue.asset();}}
+        if(cue.effect()!=null){effect=cue.effect();effectAsset=cue.asset();effectTime=time;if(effect.equals("record")&&!session.state().knows(Clue.CASSETTE_CONTENT)){recording=true;recordAsset=cue.asset();}if(effect.equals("chair")){chairShift=true;chairAsset=cue.asset();}}
         // Borrow optional art during update, never allocate textures in draw.
         if(cue.asset()!=null)texture(cue.asset());
         texture(scene.backgrounds.get(session.state().phenomenon().name()));
@@ -537,18 +537,22 @@ public final class StoryWorldView implements Disposable {
             case "cabinet"->"C3-02-MAIN-E02".equals(line)||"C3-04-CONFIRM-E01".equals(line)||"B-01-LOCK-E02".equals(line)
                 ||!state.cabinetLocked()?"open":"locked";
             case "crate"->state.has(Item.CASSETTE)||"C4-02-TAKE-E01".equals(line)?"open":"closed";
-            case "player"->state.batteryLocation()==BatteryLocation.PLAYER?
-                (state.tapeLocation()==TapeLocation.PLAYER && cassettePlaying(line)?"playing":"powered"):
-                state.tapeLocation()==TapeLocation.PLAYER||state.reached(Event.RECORDER_CHECKED)?"open":"empty";
+            case "player" -> {
+                if (StorySession.CASSETTE_REVEAL.equals(line)) yield "burnt";
+                if (state.batteryLocation() == BatteryLocation.PLAYER)
+                    yield cassettePlaying(line) ? "playing" : "powered";
+                yield state.tapeLocation() == TapeLocation.PLAYER || state.reached(Event.RECORDER_CHECKED) ? "open" : "empty";
+            }
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
             default->"normal";
         };
     }
     private static boolean cassettePlaying(String line) {
-        // Playback begins with the installation cue and ends at the tape-stop cue.
+        if (StorySession.CASSETTE_NOISE.equals(line)) return true;
+        // The full recording runs from the opening hiss to Nga's last line.
         int beat=beatNumber(line,"C4-05-MAIN-");
-        return beat>=1 && beat<13;
+        return beat>=5 && beat<=12;
     }
     private static int beatNumber(String line,String prefix) {
         if(line==null || !line.startsWith(prefix)) return -1;
