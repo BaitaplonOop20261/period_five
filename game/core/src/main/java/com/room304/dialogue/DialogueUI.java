@@ -402,7 +402,10 @@ public final class DialogueUI implements Disposable {
         choices.setVisible(selecting);
         choicePane.setVisible(selecting);
         layoutInspection();
-        hud.showProgress(complete, selecting);
+        boolean skippable = true;
+        for (int i = 0; i < conversation.getLineCount(); i++)
+            if (!conversation.getLine(i).getChoices().isEmpty()) { skippable = false; break; }
+        hud.showProgress(complete, selecting, skippable);
         hint.setText(selecting ? "Xác nhận · Lên / xuống để chọn" : complete
             ? "Tiếp tục" + (pages.size() > 1 ? "   " + (pageIndex + 1) + "/" + pages.size() : "")
             : "Skipping");

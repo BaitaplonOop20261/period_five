@@ -220,10 +220,15 @@ public final class GameScreen extends ScreenAdapter {
             if(input.pressed(Input.Keys.N) && !world.focusCameraActive()){session.toggleNotes();input.modeChanged();}
             else if(session.dialogue().isActive() && !staging) {
                 dialogueUI.moveChoice(input.choiceDirection());String choice=dialogueUI.consumeChoiceRequest();
+                boolean skip=dialogueUI.getHud().consumeSkipRequest();
+                if(skip) session.skipDialogueBlock();
+                if(skip) { sync(); }
+                else {
                 boolean confirm=input.pressed(Input.Keys.ENTER)||dialogueUI.getHud().consumeContinueRequest();
                 if(choice==null && confirm && dialogueUI.isChoosing()) choice=dialogueUI.selectedChoiceId();
                 if(choice!=null) session.choose(choice);
                 else if(confirm && (session.dialogue().getLine().getText().isBlank() || dialogueUI.continueText())) session.advance();
+                }
             } else if(exploration && (input.pressed(Input.Keys.E)||input.pressed(Input.Keys.ENTER))) {
                 world.update(0,session,player);
                 String target=world.target();

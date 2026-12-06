@@ -53,6 +53,12 @@ public class DialogueController {
     }
 
     public Dialogue getDialogue() { return dialogue; }
+    public boolean canSkipDialogue() {
+        if (!isActive()) return false;
+        for (int i = 0; i < dialogue.getLineCount(); i++)
+            if (!dialogue.getLine(i).getChoices().isEmpty()) return false;
+        return true;
+    }
     public DialogueLine getLine() { return isActive() ? dialogue.getLine(lineIndex) : null; }
     public String getLastChoiceId() { return lastChoiceId; }
     public long getRevision() { return revision; }

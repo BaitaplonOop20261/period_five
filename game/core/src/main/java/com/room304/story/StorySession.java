@@ -105,6 +105,18 @@ public final class StorySession {
         if (!dialogue.isActive() || registerTiltActive() || !dialogue.getLine().getChoices().isEmpty() || elapsed < dialogue.getLine().getDuration()) return;
         finishLine();
     }
+    /** Completes the current choice-free dialogue block while applying every authored story beat. */
+    public boolean skipDialogueBlock() {
+        if (!dialogue.canSkipDialogue() || registerTiltActive()) return false;
+        Dialogue current = dialogue.getDialogue();
+        while (dialogue.isActive() && dialogue.getDialogue() == current) {
+            String finished = dialogue.getLine().getCue();
+            if (finished != null) afterBeat(finished);
+            dialogue.advance();
+            if (dialogue.isActive() && dialogue.getDialogue() == current) enteredLine();
+        }
+        return true;
+    }
     private void finishLine() {
         String finished=dialogue.getLine().getCue();
         if (finished != null) afterBeat(finished);
