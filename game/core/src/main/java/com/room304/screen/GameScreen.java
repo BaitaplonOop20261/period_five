@@ -155,7 +155,7 @@ public final class GameScreen extends ScreenAdapter {
         photoEpilogue.update(session,paused?0:delta);
         photoEpilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         registerName.update(session,paused?0:delta);
-        registerName.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
+        registerName.draw(fadeViewport,fade,panel.stage().getBatch());
         if (ChalkPuzzle.active(session.block())) {
             chalk.draw(assets.texture("map.story.hallway"),fadeViewport,fade,panel.stage().getBatch(),panel.font());
         } else if (session.registerTiltActive()) {

@@ -5,26 +5,23 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.room304.assets.GameAssets;
 import com.room304.story.StorySession;
-import com.room304.ui.UiFont;
 import java.util.Objects;
 import java.util.Set;
 
 /**
  * The phenomenon's layer over the class register: in C5-06 Linh's name shows faintly under line 33 and fades,
- * in C-02 it covers Nga's name on line 33. The page art is never changed; the name is drawn over it.
- * Presentation only; borrows the page, font, batch and shapes, so it owns nothing to dispose.
+ * in C-02 it covers Nga's name on line 33. The page art is never changed; the name is drawn over it in the
+ * page's own handwriting (documents/register_name_linh.png, built by game/tools/make-register-name.py).
+ * Presentation only; borrows both textures, the batch and shapes, so it owns nothing to dispose.
  */
 public final class RegisterNameView {
-    private static final String PAGE = "document.register_open";
+    private static final String PAGE = "document.register_open", NAME_ART = "document.register_name_linh";
     private static final Set<String> FAINT_LINES = Set.of("C5-06-MAIN-E02", "C5-06-MAIN-TXT03", "C5-06-MAIN-D04",
         "C5-06-MAIN-D05", "C5-06-MAIN-D06", "C5-06-MAIN-E07");
     private static final String FAINT_FADE_LINE = "C5-06-MAIN-E07";
@@ -32,28 +29,30 @@ public final class RegisterNameView {
     // Source pixels of documents/register_open.png (top-left origin): name column and rows 33/34 between ruled lines.
     // Handwriting sits on the lower ruled line of its row and its tails reach DESCENT pixels below it.
     private static final int NAME_LEFT = 133, NAME_RIGHT = 334, ROW33_TOP = 185, ROW34_TOP = 208, ROW_HEIGHT = 23;
-    private static final int DESCENT = 9, RULE_THICKNESS = 2, CAP_HEIGHT = 15;
-    private static final float MAX_PAGE_WIDTH = 580, TOP_MARGIN = 14, DIALOGUE_GAP = 10, TEXT_INSET = 7;
+    private static final int DESCENT = 12;
+    private static final float RULE_THICKNESS = 2;
+    // The name art starts where the hand-written names start; its ruled line is ART_LINE pixels below its top.
+    private static final int ART_LEFT = 139, ART_LINE = 24;
+    private static final float MAX_PAGE_WIDTH = 580, TOP_MARGIN = 14, DIALOGUE_GAP = 10;
     private static final float FADE_SECONDS = .35f, FAINT_SECONDS = .5f, FAINT_OUT_SECONDS = 1.5f, INK_SECONDS = .6f;
-    private static final float FAINT_ALPHA = .8f, WASH_ALPHA = .9f, STROKE_OFFSET = .6f;
+    private static final float FAINT_ALPHA = .5f, WASH_ALPHA = .9f;
     private static final Color BACKDROP = new Color(.04f, .04f, .05f, .82f);
-    private static final Color PAPER = new Color(.90f, .82f, .72f, 1), RULE = new Color(.69f, .63f, .57f, 1);
-    private static final Color FAINT_INK = new Color(.32f, .42f, .58f, 1), CLEAR_INK = new Color(.09f, .10f, .20f, 1);
+    private static final Color PAPER = new Color(.90f, .82f, .72f, 1), RULE = new Color(.74f, .68f, .61f, 1);
 
-    private final Texture page;
-    private final String name = "Linh";
+    private final Texture page, nameArt;
     private final float dialogueClearance;
-    private final GlyphLayout layout = new GlyphLayout();
     private final Rectangle pageBounds = new Rectangle(), nameBounds = new Rectangle();
-    private final Color ink = new Color();
     private String line;
     private float lineTime, activeTime;
     private boolean faint;
 
     public RegisterNameView(GameAssets assets, float dialogueClearance) {
         page = Objects.requireNonNull(assets.texture(PAGE), PAGE);
+        nameArt = Objects.requireNonNull(assets.texture(NAME_ART), NAME_ART);
         if (page.getWidth() < NAME_RIGHT || page.getHeight() < ROW34_TOP + ROW_HEIGHT)
             throw new IllegalArgumentException("Register rows outside image: " + PAGE);
+        if (ART_LEFT + nameArt.getWidth() > NAME_RIGHT || nameArt.getHeight() <= ART_LINE)
+            throw new IllegalArgumentException("Name art does not fit the name column: " + NAME_ART);
         this.dialogueClearance = dialogueClearance;
     }
 
@@ -75,7 +74,7 @@ public final class RegisterNameView {
     /** Last drawn name cell (row 34 when faint, row 33 when clear), in 640 x 480 overlay coordinates. */
     public Rectangle nameBounds(Rectangle out) { return out.set(nameBounds); }
 
-    public void draw(Viewport viewport, ShapeRenderer shapes, Batch batch, BitmapFont font) {
+    public void draw(Viewport viewport, ShapeRenderer shapes, Batch batch) {
         if (!active()) return;
         viewport.apply();
         float width = viewport.getWorldWidth(), height = viewport.getWorldHeight();
@@ -109,18 +108,14 @@ public final class RegisterNameView {
             shapes.end();
         }
         Gdx.gl.glDisable(GL20.GL_BLEND);
+        // Written on the row's lower ruled line, in the same hand as the other names.
+        float artWidth = nameArt.getWidth() * scale, artHeight = nameArt.getHeight() * scale;
+        float artX = pageBounds.x + ART_LEFT * scale, artY = nameBounds.y + ART_LINE * scale - artHeight;
         batch.begin();
-        UiFont.scale(font, 1);
-        layout.setText(font, name);
-        UiFont.scale(font, CAP_HEIGHT * scale / layout.height);
-        ink.set(faint ? FAINT_INK : CLEAR_INK).a = nameAlpha * fade;
-        layout.setText(font, name, ink, nameBounds.width, Align.left, false);
-        // Written on the row's lower ruled line like the hand-written names; a second pass gives it a pen's weight.
-        float textX = nameBounds.x + TEXT_INSET * scale, textTop = nameBounds.y + 2 * scale + layout.height;
-        font.draw(batch, layout, textX, textTop);
-        font.draw(batch, layout, textX + STROKE_OFFSET, textTop);
+        batch.setColor(1, 1, 1, nameAlpha * fade);
+        batch.draw(nameArt, artX, artY, artWidth, artHeight);
+        batch.setColor(Color.WHITE);
         batch.end();
-        UiFont.scale(font, 1);
     }
 
     /** Faint name: appears over half a second, holds, and fades away during C5-06-E07. */
