@@ -16,7 +16,7 @@ import static com.room304.story.GameState.*;
 
 /** Playable story runtime. Presentation borrows assets; all progress belongs to StorySession. */
 public final class GameScreen extends ScreenAdapter {
-    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, CHALK, FADE, PAUSE }
+    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, CHALK, TAPE_REPAIR, FADE, PAUSE }
 
     private final GameAssets assets;
     private final StoryContent content;
@@ -28,6 +28,7 @@ public final class GameScreen extends ScreenAdapter {
     private UiPanel panel;
     private DialogueUI dialogueUI;
     private RegisterTiltView registerView;
+    private TapeRepairView repairView;
     private EndingBEpilogueView epilogue;
     private EndingAEpilogueView photoEpilogue;
     private RegisterNameView registerName;
@@ -84,10 +85,19 @@ public final class GameScreen extends ScreenAdapter {
         if (fadeRemaining > 0) return Mode.FADE;
         if (ChalkPuzzle.active(session.block())) return Mode.CHALK;
         if (session.registerTiltActive()) return Mode.REGISTER_TILT;
+        if (session.tapeRepair() != null) return Mode.TAPE_REPAIR;
         return session.dialogue().isActive() ? Mode.DIALOGUE : Mode.EXPLORE;
     }
     private void sync() {
         Mode next = currentMode();
+        if (repairView != null && session.tapeRepair() == null) {
+            repairView.dispose();
+            repairView = null;
+        }
+        if (next == Mode.TAPE_REPAIR && repairView == null) {
+            repairView = new TapeRepairView(assets, panel.font(), session.tapeRepair());
+            repairView.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        }
         if (next != mode) {
             if (next == Mode.CHALK && mode != Mode.PAUSE) chalk.start(session.block());
             mode = next;
@@ -95,10 +105,12 @@ public final class GameScreen extends ScreenAdapter {
             dialogueUI.clearCommands();
             panel.clearCommands();
             registerView.clearCommands();
+            if (repairView != null) repairView.clearCommands();
         }
         InputProcessor processor = switch (mode) {
             case PAUSE -> showingAchievements ? achievements.stage() : panel.stage();
             case REGISTER_TILT -> registerView.stage();
+            case TAPE_REPAIR -> repairView.stage();
             case DIALOGUE -> dialogueUI.getStage();
             default -> null;
         };
@@ -112,6 +124,12 @@ public final class GameScreen extends ScreenAdapter {
         String document=line==null?null:world.visuals().document(line,session.block());
         String inspection=inspectedObject==null?null:StoryWorldView.inspectionAsset(inspectedObject,session.state(),line);
         String title=inspectedObject==null?null:inspectedObject.name;
+        boolean recording = session.cassetteRecordingActive();
+        if (recording || "C4-05-REACTIONS".equals(session.block())) {
+            SceneCatalog.ObjectDef cassette = world.scene().object("player");
+            inspection = StoryWorldView.inspectionAsset(cassette, session.state(), line);
+            title = recording ? session.cassetteRecordingTitle() : cassette.name;
+        }
         if(StoryWorldView.OPEN_REGISTER_ART.equals(document)) {
             inspection=document;
             title="Sổ đầu bài";
@@ -126,14 +144,26 @@ public final class GameScreen extends ScreenAdapter {
             inspection = "document.register_revealed";
             title = "Sổ đầu bài";
         }
+        if (StorySession.CASSETTE_REVEAL.equals(line)) title = "Cuộn cassette";
+        if (StorySession.CASSETTE_PULL.equals(line)) inspection = null;
         dialogueUI.present(session.dialogue(), document, inspection, title);
+        if (recording) dialogueUI.showFullText();
+        boolean trial = StorySession.CASSETTE_TRIAL.equals(session.block());
+        switch (line) {
+            case StorySession.CASSETTE_PLAY -> dialogueUI.setInspectionControls(true, "Phát thử", .55f, .76f);
+            case StorySession.CASSETTE_PLAY_RECORDING -> dialogueUI.setInspectionControls(true, "Phát băng", .55f, .76f);
+            case StorySession.CASSETTE_EJECT -> dialogueUI.setInspectionControls(true, "Lấy băng", .63f, .49f);
+            case "C4-05-MAIN-E01", "C4-05-MAIN-D02" -> dialogueUI.setInspectionControls(true, null, 0, 0);
+            case null, default -> dialogueUI.setInspectionControls(recording || trial && !StorySession.CASSETTE_REVEAL.equals(line), null, 0, 0);
+        }
     }
     @Override public void show(){sync();}
     @Override public void render(float delta) {
+        float frameDelta = Math.max(0, delta);
         ScreenUtils.clear(.025f,.03f,.04f,1);delta=Math.min(Math.max(0,delta),.25f);input.capture(Gdx.input);
         walkDistance=0;boolean skipped=skipFrame;skipFrame=false;
         if(!showingAchievements && (input.pressed(Input.Keys.ESCAPE)||dialogueUI.getHud().consumeMenuRequest())){if(paused) resumePlay();else pausePlay();skipped=true;}
-        if(!paused && fadeRemaining==0 && !skipped) update(delta);
+        if(!paused && fadeRemaining==0 && !skipped) update(delta, frameDelta);
         sound.update(session,paused,delta,walkDistance);
         world.render(session,player,!paused && fadeRemaining==0 && !world.focusCameraActive());
         if ("DESCENT-SECOND".equals(session.block())) {
@@ -161,6 +191,8 @@ public final class GameScreen extends ScreenAdapter {
         } else if (session.registerTiltActive()) {
             registerView.draw(paused ? 0 : delta, session.registerTilt(), session.registerInkVisibility(),
                 session.canPhotographRegister());
+        } else if (repairView != null) {
+            repairView.draw(paused ? 0 : delta, mode == Mode.TAPE_REPAIR);
         } else if (!world.staging(session,player)) {
             dialogueUI.draw();
         }
@@ -195,7 +227,7 @@ public final class GameScreen extends ScreenAdapter {
             finish.accept(session.state().ending());
         }
     }
-    private void update(float delta) {
+    private void update(float delta, float frameDelta) {
         if (mode == Mode.CHALK) {
             String previousBlock=session.block();
             chalk.update(session,fadeViewport,input.horizontal(),input.vertical(),input.pressed(Input.Keys.E)||input.pressed(Input.Keys.ENTER),delta);
@@ -210,14 +242,32 @@ public final class GameScreen extends ScreenAdapter {
             sync();
             return;
         }
+        if (mode == Mode.TAPE_REPAIR) {
+            if (repairView.consumeFinish() && session.finishTapeRepair()) {
+                inspectedObject = world.scene().object("player");
+                inspectedBlock = session.block();
+                inspectedRoom = world.scene().id;
+                world.update(0, session, player);
+                sync();
+            }
+            return;
+        }
         boolean exploration=session.exploring() && !world.focusCameraActive();long revision=session.dialogue().getRevision();
-        session.update(delta);sync();
+        if (session.cassetteRecordingActive()) {
+            float position = sound.cassettePosition();
+            if (Float.isNaN(position)) session.update(frameDelta);
+            else session.updateCassettePosition(position);
+        } else session.update(delta);
+        sync();
         // Staged actors walk to their marks first; the line is shown and accepts Enter only after they arrive.
         boolean staging=world.staging(session,player);
         if(staging)dialogueUI.getHud().consumeContinueRequest();else dialogueUI.update(delta);
         boolean automaticChanged=revision!=session.dialogue().getRevision();
-        if(!automaticChanged) {
+        if(!automaticChanged && !session.cassetteRecordingActive()) {
             if(input.pressed(Input.Keys.N) && !world.focusCameraActive()){session.toggleNotes();input.modeChanged();}
+            else if(session.cassetteControlActive() && !staging) {
+                if(dialogueUI.getHud().consumeContinueRequest()) session.clickCassetteControl();
+            }
             else if(session.dialogue().isActive() && !staging) {
                 dialogueUI.moveChoice(input.choiceDirection());String choice=dialogueUI.consumeChoiceRequest();
                 boolean confirm=input.pressed(Input.Keys.ENTER)||dialogueUI.getHud().consumeContinueRequest();
@@ -274,17 +324,19 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void saveNow(){try{saves.save(session,player.getX(),player.getY(),player.facing(),catalog);pauseMenu("Đã lưu tiến độ.\n"+SaveMenu.summary(saves.load(),content));}catch(RuntimeException e){pauseMenu(e.getMessage());}}
     public void error(String message){paused=true;pauseMenu(message);sync();}
-    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
+    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);if(repairView!=null)repairView.resize(w,h);panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
     @Override public void pause(){if(!paused)pausePlay();}
     @Override public void hide(){
         InputProcessor processor = Gdx.input.getInputProcessor();
         if ((dialogueUI != null && processor == dialogueUI.getStage())
             || (panel != null && processor == panel.stage())
             || (registerView != null && processor == registerView.stage())
+            || (repairView != null && processor == repairView.stage())
             || (achievements != null && processor == achievements.stage())) Gdx.input.setInputProcessor(null);
         if (dialogueUI != null) dialogueUI.clearCommands();
         if (registerView != null) registerView.clearCommands();
+        if (repairView != null) repairView.clearCommands();
         if (panel != null) panel.clearCommands();
     }
-    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(achievements!=null)achievements.dispose();if(panel!=null)panel.dispose();fade.dispose();}
+    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(repairView!=null)repairView.dispose();if(achievements!=null)achievements.dispose();if(panel!=null)panel.dispose();fade.dispose();}
 }

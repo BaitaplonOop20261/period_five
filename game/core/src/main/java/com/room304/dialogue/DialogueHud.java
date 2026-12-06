@@ -14,6 +14,7 @@ import com.room304.ui.UiFont;
 public final class DialogueHud extends Group {
     static final float MENU_WIDTH = 72;
     private final TextButton next;
+    private final TextButton inspectionAction;
     private final Image arrow;
     private boolean continueRequested;
     private boolean menuRequested;
@@ -30,6 +31,10 @@ public final class DialogueHud extends Group {
         if(skin!=null&&skin.has("hud",TextButton.TextButtonStyle.class))buttonStyle=skin.get("hud",TextButton.TextButtonStyle.class);
         next = button("Tiếp tục", buttonStyle, layout.controlFontScale, () -> continueRequested = true);
         next.setName("dialogue-next");
+        inspectionAction = button("", buttonStyle, layout.controlFontScale, () -> continueRequested = true);
+        inspectionAction.setName("inspection-action");
+        inspectionAction.setSize(layout.controlsWidth, layout.buttonHeight);
+        inspectionAction.setVisible(false);
         arrow = new Image(assets.arrow);
         arrow.setColor(.96f, .79f, .50f, 1);
         arrow.setTouchable(Touchable.disabled);
@@ -46,6 +51,16 @@ public final class DialogueHud extends Group {
         controls.pack();
         controls.setPosition(layout.width - layout.controlsRight - controls.getWidth(), layout.controlsBottom);
         addActor(controls);
+        addActor(inspectionAction);
+    }
+
+    void setInspectionControls(boolean hideNext, String caption, float centerX, float centerY) {
+        next.setVisible(!hideNext);
+        inspectionAction.setVisible(caption != null);
+        if (caption != null) {
+            inspectionAction.setText(caption);
+            inspectionAction.setPosition(centerX, centerY, com.badlogic.gdx.utils.Align.center);
+        }
     }
 
     private TextButton button(String text, TextButton.TextButtonStyle style, float scale, Runnable request) {

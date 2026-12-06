@@ -265,6 +265,18 @@
       "required": false
     },
     {
+      "id": "sfx.cassette.jam",
+      "path": "audio/sfx/cassette_ket.wav",
+      "type": "sound",
+      "required": true
+    },
+    {
+      "id": "audio.cassette.recording",
+      "path": "audio/tape/cassette_record_audio.wav",
+      "type": "music",
+      "required": true
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",
@@ -842,6 +854,41 @@
     {
       "id": "inspection.player_powered",
       "path": "ui/inspection/player_powered.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.cassette_burnt",
+      "path": "ui/inspection/cassette_burnt.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "repair.bench",
+      "path": "ui/repair/bench.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "repair.tape.damaged",
+      "path": "ui/repair/tape_damaged.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "repair.tape.spliced",
+      "path": "ui/repair/tape_spliced.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "repair.scissors",
+      "path": "ui/repair/scissors.png",
       "type": "texture",
       "required": true,
       "filter": "Nearest"

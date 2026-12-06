@@ -106,7 +106,7 @@
     "OBJ-09": "Tìm bằng chứng về vị trí của Nga lúc báo động.",
     "OBJ-10": "Thử cuộn băng trên máy cassette trong 304.",
     "OBJ-11": "Hỏi bà Năm lấy bộ 4 pin AA 1,5 V.",
-    "OBJ-12": "Lắp pin và nghe băng tại phòng 304.",
+    "OBJ-12": "Lắp pin và thử băng tại phòng 304.",
     "OBJ-13": "Đối chiếu tư liệu với thầy Hùng.",
     "OBJ-14": "Chụp ảnh lớp trong phòng 304 để đối chiếu.",
     "OBJ-15": "Nhờ thầy Hùng viết và ký bản bổ sung.",
@@ -449,17 +449,21 @@
     "C4-04-MAIN-D04": "Linh: Hôm đó lớp 12A3 có tập phát thanh phải không bà?",
     "C4-04-MAIN-D05": "Bà Năm: Ừ, bà nghe có nhạc từ tầng ba vọng xuống. Nhưng bà không ở trên đó, không biết các cháu tập đến lúc nào.",
     "C4-04-MAIN-D06": "Linh: Dạ. Tụi con nghe thử xem băng ghi được gì.",
-    "C4-05-MAIN-D02": "Linh: Lên nguồn rồi. Tớ ghi âm lại bằng điện thoại, lỡ băng cũ quá mà đứt.",
+    "C4-05-TRIAL-INSTALL": "[Linh lắp pin vào máy cassette.]",
+    "C4-05-TRIAL-PLAY": "Linh: Máy lên nguồn rồi.",
+    "C4-05-TRIAL-NOISE": "[Băng rè ngắt quãng.]",
+    "C4-05-TRIAL-EJECT": "[Máy kẹt. Băng dừng hẳn.]",
+    "C4-05-TRIAL-PULL": "[Linh lấy băng ra và kéo một đoạn dây.]",
+    "C4-05-TRIAL-REVEAL": "Linh: Đoạn dây này bị cháy…",
+    "C4-05-MAIN-E01": "[Linh lắp lại cuộn cassette.]",
+    "C4-05-MAIN-D02": "Linh: Máy lên nguồn rồi. Tớ ghi lại đoạn phát bằng điện thoại, để còn đối chiếu.",
     "C4-05-MAIN-D03": "Đức: Cứ để nó chạy. Tớ muốn nghe.",
     "C4-05-MAIN-TXT04": "Băng cassette — bản thu ngày 11/09/2015",
-    "C4-05-MAIN-D06": "Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé. Xong rồi em xuống.",
-    "C4-05-MAIN-D07": "Nga (trên băng): Dạ. Em cất máy ghi âm luôn phải không thầy?",
-    "C4-05-MAIN-D08": "Thầy Hùng (trên băng): Ừ. Để băng chạy hết rồi cất giúp thầy.",
-    "C4-05-MAIN-SFX09": "[Tiếng cửa khép. Tiếng giấy được xếp.]",
-    "C4-05-MAIN-SFX10": "[Còi báo động; tiếng người chạy ngoài hành lang.]",
-    "C4-05-MAIN-D11": "Nga (trên băng): Có ai ngoài đó không?",
-    "C4-05-MAIN-D12": "Nga (trên băng): Em vẫn ở trong lớp! Có ai nghe không?",
-    "C4-05-MAIN-SFX13": "[Băng nhiễu rồi dừng.]",
+    "C4-05-MAIN-D06": "Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé, xong rồi em xuống.",
+    "C4-05-MAIN-D07": "Nga (trên băng): Dạ, em cất máy ghi âm luôn phải không thầy?",
+    "C4-05-MAIN-D08": "Thầy Hùng (trên băng): Ừ, để băng chạy hết rồi cất giúp thầy.",
+    "C4-05-MAIN-D11": "Nga (trên băng): Có ai ngoài đó không, em vẫn ở trong lớp.",
+    "C4-05-MAIN-D12": "Nga (trên băng): Có ai nghe... không...",
     "C4-05-MAIN-SFX14": "[Tiếng ghế kéo — bàn cuối.]",
     "C4-05-MAIN-D15": "Đức: Chị gọi… Chị gọi mà không ai nghe thấy.",
     "C4-05-MAIN-D16": "Linh: Lúc còi hú, chị ấy vẫn ở đây. Đang làm đúng việc thầy Hùng giao.",
@@ -609,7 +613,13 @@
     "C4-05-MAIN-D18": "Đức: Mười năm nay ai cũng bảo chị dại. Mẹ tớ còn tự trách mình đã không dạy chị cẩn thận hơn.",
     "C4-05-MAIN-D19": "Linh: Không phải lỗi của chị ấy. Giờ mình có băng rồi, Đức.",
     "C5-04-CONFESS-D17": "Thầy Hùng: Sáng nay thầy lấy cuốn sổ ra, để trên bàn, rồi nhắn các em lên chụp. Thầy tự nhủ là vì bản tin.",
-    "C5-04-CONFESS-D18": "Thầy Hùng: Có lẽ thầy chỉ không đủ can đảm tự mình mở lại trang đó."
+    "C5-04-CONFESS-D18": "Thầy Hùng: Có lẽ thầy chỉ không đủ can đảm tự mình mở lại trang đó.",
+    "C4-05-MAIN-E05": "[Tiếng rè.]",
+    "C4-05-MAIN-ROOM05": "[Âm thanh lớp học.]",
+    "C4-05-MAIN-E09": "[Tiếng xếp tài liệu.]",
+    "C4-05-MAIN-E10": "[Còi báo động, hỗn loạn.]",
+    "CHO-PLAYER-REPLAY": "Phát lại",
+    "CHO-PLAYER-TRANSCRIPT": "Đọc bản chép"
   },
   "choices": [
     {
@@ -2656,100 +2666,124 @@
       "targets": []
     },
     {
+      "id": "C4-05-TRIAL",
+      "next": "CASSETTE-REPAIR",
+      "sourceRows": [],
+      "targets": []
+    },
+    {
       "id": "C4-05-MAIN",
-      "next": "C4-05-RECORDS nếu records_read; ngược lại C4-05-NORECORDS",
+      "next": "C4-05-RECORDING",
       "sourceRows": [
         {
           "id": "C4-05-MAIN-E01",
-          "visual": "Lắp bốn pin theo ký hiệu; lắp băng; đèn máy sáng. Đức tới cạnh Linh.",
-          "audio": "Nắp khép, máy chạy nhẹ.",
-          "wait": "0,5 giây",
-          "effect": "tape_location=PLAYER; battery_location=PLAYER"
+          "visual": "Linh lắp lại cuộn băng đã nối. Đức tới cạnh máy.",
+          "audio": "Giữ nền hiện tại.",
+          "wait": "1,6 giây",
+          "effect": "tape_location=PLAYER"
         },
         {
           "id": "C4-05-MAIN-D02",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "visual": "Giữ cận cảnh máy cassette.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "wait": "3 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D03",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "visual": "Nút Phát băng trên ảnh cận cảnh máy cassette.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "wait": "Bấm Phát băng",
           "effect": "Không đổi."
-        },
+        }
+      ],
+      "targets": [
+        "C4-05-RECORDING"
+      ]
+    },
+    {
+      "id": "C4-05-RECORDING",
+      "next": "C4-05-REACTIONS hoặc EXP khi phát lại",
+      "sourceRows": [
         {
           "id": "C4-05-MAIN-TXT04",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
+          "visual": "Tiêu đề trên ảnh cận cảnh máy khi phát băng.",
+          "audio": "Bản thu cassette.",
+          "wait": "Hiện trong lúc phát",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-E05",
-          "visual": "Biểu tượng ghi âm trên điện thoại; vạch âm di chuyển khi băng chạy.",
-          "audio": "Rè băng nhỏ.",
-          "wait": "0,3 giây",
+          "visual": "Máy chạy; biểu tượng ghi âm ở lần nghe đầu.",
+          "audio": "Bản thu cassette.",
+          "wait": "0–5,00 giây",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-MAIN-ROOM05",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "5,00–7,90 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D06",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "7,90–11,90 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D07",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "11,90–14,70 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D08",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "14,70–17,10 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-E09",
-          "visual": "Giữ máy trong khung; không hiện cảnh Nga ra khỏi lớp.",
-          "audio": "`C4-05-MAIN-SFX09`: [Tiếng cửa khép. Tiếng giấy được xếp.]",
-          "wait": "Âm 1 giây; Enter giữ phụ đề",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "17,10–20,70 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-E10",
-          "visual": "Dải âm ghi trên màn hình dày lên; ánh sáng không che chữ.",
-          "audio": "`C4-05-MAIN-SFX10`: [Còi báo động; tiếng người chạy ngoài hành lang.]",
-          "wait": "Âm 2 giây; Enter giữ phụ đề",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "20,70–23,00 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D11",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "23,00–26,70 giây",
           "effect": "Không đổi."
         },
         {
           "id": "C4-05-MAIN-D12",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Bản thu cassette.",
+          "wait": "26,70 giây đến hết băng",
           "effect": "Không đổi."
-        },
-        {
-          "id": "C4-05-MAIN-E13",
-          "visual": "Vạch âm nhiễu rồi dừng; không tiếng chết hoặc hình tử vong.",
-          "audio": "`C4-05-MAIN-SFX13`: [Băng nhiễu rồi dừng.]",
-          "wait": "Âm 1 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
+        }
+      ],
+      "targets": [
+        "C4-05-REACTIONS"
+      ]
+    },
+    {
+      "id": "C4-05-REACTIONS",
+      "next": "C4-05-RECORDS nếu records_read; ngược lại C4-05-NORECORDS",
+      "sourceRows": [
         {
           "id": "C4-05-MAIN-E14",
           "visual": "Ghế cuối dịch; bóng Nga đứng sau kính cửa, không chặn lối.",
@@ -6635,22 +6669,72 @@
       ]
     },
     {
+      "id": "C4-05-TRIAL",
+      "lines": [
+        {
+          "id": "C4-05-TRIAL-INSTALL",
+          "speaker": "",
+          "text": "[Linh lắp pin vào máy cassette.]",
+          "duration": 1,
+          "automatic": true,
+          "cue": "C4-05-TRIAL-INSTALL"
+        },
+        {
+          "id": "C4-05-TRIAL-PLAY",
+          "speaker": "Linh",
+          "speakerId": "linh",
+          "text": "Máy lên nguồn rồi.",
+          "automatic": false
+        },
+        {
+          "id": "C4-05-TRIAL-NOISE",
+          "speaker": "",
+          "text": "[Băng rè ngắt quãng.]",
+          "duration": 5,
+          "automatic": true,
+          "cue": "C4-05-TRIAL-NOISE"
+        },
+        {
+          "id": "C4-05-TRIAL-EJECT",
+          "speaker": "",
+          "text": "[Máy kẹt. Băng dừng hẳn.]",
+          "automatic": false,
+          "cue": "C4-05-TRIAL-EJECT"
+        },
+        {
+          "id": "C4-05-TRIAL-PULL",
+          "speaker": "",
+          "text": "[Linh lấy băng ra và kéo một đoạn dây.]",
+          "duration": 2.25,
+          "automatic": true
+        },
+        {
+          "id": "C4-05-TRIAL-REVEAL",
+          "speaker": "Linh",
+          "speakerId": "linh",
+          "text": "Đoạn dây này bị cháy…",
+          "automatic": false,
+          "cue": "C4-05-TRIAL-REVEAL"
+        }
+      ]
+    },
+    {
       "id": "C4-05-MAIN",
       "lines": [
         {
           "id": "C4-05-MAIN-E01",
           "speaker": "",
-          "text": "",
-          "duration": 0.5,
+          "text": "[Linh lắp lại cuộn cassette.]",
+          "duration": 1.6,
           "automatic": true,
           "cue": "C4-05-MAIN-E01"
         },
         {
           "id": "C4-05-MAIN-D02",
           "speaker": "Linh",
-          "text": "Lên nguồn rồi. Tớ ghi âm lại bằng điện thoại, lỡ băng cũ quá mà đứt.",
-          "duration": 0,
-          "automatic": false,
+          "text": "Máy lên nguồn rồi. Tớ ghi lại đoạn phát bằng điện thoại, để còn đối chiếu.",
+          "duration": 3,
+          "automatic": true,
           "cue": null,
           "speakerId": "linh",
           "expression": "normal"
@@ -6664,29 +6748,34 @@
           "cue": null,
           "speakerId": "duc",
           "expression": "normal"
-        },
-        {
-          "id": "C4-05-MAIN-TXT04",
-          "speaker": "",
-          "text": "Băng cassette — bản thu ngày 11/09/2015",
-          "duration": 0,
-          "automatic": false,
-          "cue": null
-        },
+        }
+      ]
+    },
+    {
+      "id": "C4-05-RECORDING",
+      "lines": [
         {
           "id": "C4-05-MAIN-E05",
           "speaker": "",
-          "text": "",
-          "duration": 0.3,
+          "text": "[Tiếng rè.]",
+          "duration": 5,
           "automatic": true,
           "cue": "C4-05-MAIN-E05"
         },
         {
+          "id": "C4-05-MAIN-ROOM05",
+          "speaker": "",
+          "text": "[Âm thanh lớp học.]",
+          "duration": 2.9,
+          "automatic": true,
+          "cue": null
+        },
+        {
           "id": "C4-05-MAIN-D06",
           "speaker": "Thầy Hùng (trên băng)",
-          "text": "Nga ở lại cất giúp thầy bộ tư liệu nhé. Xong rồi em xuống.",
-          "duration": 0,
-          "automatic": false,
+          "text": "Nga ở lại cất giúp thầy bộ tư liệu nhé, xong rồi em xuống.",
+          "duration": 4,
+          "automatic": true,
           "cue": null,
           "speakerId": "hung_tape",
           "expression": "normal"
@@ -6694,9 +6783,9 @@
         {
           "id": "C4-05-MAIN-D07",
           "speaker": "Nga (trên băng)",
-          "text": "Dạ. Em cất máy ghi âm luôn phải không thầy?",
-          "duration": 0,
-          "automatic": false,
+          "text": "Dạ, em cất máy ghi âm luôn phải không thầy?",
+          "duration": 2.8,
+          "automatic": true,
           "cue": null,
           "speakerId": "nga_tape",
           "expression": "normal"
@@ -6704,9 +6793,9 @@
         {
           "id": "C4-05-MAIN-D08",
           "speaker": "Thầy Hùng (trên băng)",
-          "text": "Ừ. Để băng chạy hết rồi cất giúp thầy.",
-          "duration": 0,
-          "automatic": false,
+          "text": "Ừ, để băng chạy hết rồi cất giúp thầy.",
+          "duration": 2.4,
+          "automatic": true,
           "cue": null,
           "speakerId": "hung_tape",
           "expression": "normal"
@@ -6714,25 +6803,25 @@
         {
           "id": "C4-05-MAIN-E09",
           "speaker": "",
-          "text": "[Tiếng cửa khép. Tiếng giấy được xếp.]",
-          "duration": 1,
-          "automatic": false,
-          "cue": "C4-05-MAIN-E09"
+          "text": "[Tiếng xếp tài liệu.]",
+          "duration": 3.6,
+          "automatic": true,
+          "cue": null
         },
         {
           "id": "C4-05-MAIN-E10",
           "speaker": "",
-          "text": "[Còi báo động; tiếng người chạy ngoài hành lang.]",
-          "duration": 2,
-          "automatic": false,
-          "cue": "C4-05-MAIN-E10"
+          "text": "[Còi báo động, hỗn loạn.]",
+          "duration": 2.3,
+          "automatic": true,
+          "cue": null
         },
         {
           "id": "C4-05-MAIN-D11",
           "speaker": "Nga (trên băng)",
-          "text": "Có ai ngoài đó không?",
-          "duration": 0,
-          "automatic": false,
+          "text": "Có ai ngoài đó không, em vẫn ở trong lớp.",
+          "duration": 3.7,
+          "automatic": true,
           "cue": null,
           "speakerId": "nga_tape",
           "expression": "normal"
@@ -6740,21 +6829,18 @@
         {
           "id": "C4-05-MAIN-D12",
           "speaker": "Nga (trên băng)",
-          "text": "Em vẫn ở trong lớp! Có ai nghe không?",
-          "duration": 0,
-          "automatic": false,
+          "text": "Có ai nghe... không...",
+          "duration": 4.27297,
+          "automatic": true,
           "cue": null,
           "speakerId": "nga_tape",
           "expression": "normal"
-        },
-        {
-          "id": "C4-05-MAIN-E13",
-          "speaker": "",
-          "text": "[Băng nhiễu rồi dừng.]",
-          "duration": 1,
-          "automatic": false,
-          "cue": "C4-05-MAIN-E13"
-        },
+        }
+      ]
+    },
+    {
+      "id": "C4-05-REACTIONS",
+      "lines": [
         {
           "id": "C4-05-MAIN-E14",
           "speaker": "",
