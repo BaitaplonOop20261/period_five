@@ -110,6 +110,18 @@ public final class StoryDesktopChecks {
                 check(session.state().room()==RoomId.GUARD_ROOM && session.visibleNpcs().containsAll(List.of("trang","duc","nam","hung")),"B farewell shows everyone in the guard room");
                 snapshot("ending-b-farewell");continue;
             }
+            if ("A-02-MAIN-D01".equals(lineId) && visualChecks.add("a-farewell")) { checkAFarewell(); continue; }
+            if ("A-02-MAIN-E08".equals(lineId) && visualChecks.add("a-handoff")) { checkAHandoff(); continue; }
+            if ("A-02-MAIN-T09".equals(lineId) && visualChecks.add("a-photo")) { checkAPhoto(); continue; }
+            if ("A-02-MAIN-TXT11".equals(lineId) && visualChecks.add("a-final")) {
+                for(int k=0;k<3;k++)tick();
+                check(screen.epilogueA().active() && !screen.epilogueA().showingCaption(),"A closing card keeps the captioned photo above the dialogue box");
+                snapshot("ending-a-final");continue;
+            }
+            if ("C-02-MAIN-TXT15".equals(lineId) && visualChecks.add("c-recorded")) {
+                check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded when the story sets it, before the end page");
+                continue;
+            }
             if ("B-02-MAIN-D04".equals(lineId) && visualChecks.add("b-facade")) { checkBFacade(); continue; }
             if ("B-02-MAIN-E06".equals(lineId) && visualChecks.add("b-notebook")) { checkBNotebook(); continue; }
             if(!session.dialogue().getLine().getChoices().isEmpty()){
@@ -130,6 +142,42 @@ public final class StoryDesktopChecks {
         check(epilogue.active() && !epilogue.showingNote() && epilogue.lightOut()==0,"B call shows the lit facade");
         snapshot("ending-b-facade");
     }
+    /** A-02 opens in the guard room with all four beside Linh, clear of the dialogue box; nothing recorded yet. */
+    private static void checkAFarewell() {
+        for(int k=0;k<3;k++)tick();
+        var session=screen.session();
+        check(session.state().room()==RoomId.GUARD_ROOM && session.visibleNpcs().containsAll(List.of("trang","duc","nam","hung")),"A farewell shows everyone in the guard room");
+        check(!new SaveStore(save.path()).hasCompletedEnding(Ending.A),"A is not recorded before its ending beat");
+        Rectangle bounds=new Rectangle();screen.world().cameraBounds(bounds);
+        float clear=bounds.y+bounds.height*screen.dialogueUI().worldClearance();
+        for(String id:List.of("linh","trang","duc","nam","hung")) {
+            var p=screen.world().actorPosition(id,session,screen.player());
+            check(bounds.contains(p.x,p.y) && p.y>=clear,"A farewell keeps "+id+" in frame above the dialogue box: "+p.x+","+p.y+" clear "+clear);
+        }
+        check(screen.world().pose("linh").equals("idle.down"),"Linh faces the group in A, not the school");
+        snapshot("ending-a-farewell");
+    }
+    /** The key and papers change hands under the ordinary-bell subtitle; the ending is set only when it closes. */
+    private static void checkAHandoff() {
+        for(int k=0;k<3;k++)tick();
+        check("handoff".equals(screen.world().effect()),"A hand-off effect plays");
+        check(screen.session().state().ending()==Ending.NONE,"A ending waits for the hand-off beat to finish");
+        snapshot("ending-a-handoff");
+    }
+    /** Caption sits below the untouched photo, above the dialogue box; A is already recorded; pause cannot skip it. */
+    private static void checkAPhoto() {
+        for(int k=0;k<6;k++)tick();
+        var view=screen.epilogueA();
+        check("A-02-MAIN-T09".equals(screen.session().dialogue().getLine().getId()) && view.active() && view.showingCaption(),"A photo waits for the player");
+        Rectangle photo=view.photoBounds(new Rectangle()),caption=view.captionBounds(new Rectangle());
+        check(photo.width>0 && caption.width>0 && caption.y+caption.height<=photo.y && !caption.overlaps(photo),"A caption stays below the photo frame: "+photo+" / "+caption);
+        check(caption.y>=480*screen.dialogueUI().worldClearance()-1,"A caption clears the dialogue box: "+caption);
+        check(new SaveStore(save.path()).hasCompletedEnding(Ending.A),"A is recorded when the story sets it, before the end page");
+        press(Input.Keys.ESCAPE);check(screen.isPaused(),"Pause over A photo");press(Input.Keys.ESCAPE);
+        for(int k=0;k<3;k++)tick();
+        check("A-02-MAIN-T09".equals(screen.session().dialogue().getLine().getId()),"Pause does not skip the A photo");
+        snapshot("ending-a-photo");
+    }
     /** Linh's page waits for Enter, survives pause, and is drawn after the window has gone dark. */
     private static void checkBNotebook() {
         for(int k=0;k<12;k++)tick();
@@ -138,6 +186,7 @@ public final class StoryDesktopChecks {
         press(Input.Keys.ESCAPE);check(screen.isPaused(),"Pause over B notebook");press(Input.Keys.ESCAPE);
         for(int k=0;k<3;k++)tick();
         check("B-02-MAIN-E06".equals(screen.session().dialogue().getLine().getId()),"Pause does not skip the B notebook");
+        check(new SaveStore(save.path()).hasCompletedEnding(Ending.B),"B is recorded once the window has gone dark, before the end page");
         snapshot("ending-b-notebook");
     }
     private static void chalkKeys(int key,int frames) {
@@ -251,7 +300,7 @@ public final class StoryDesktopChecks {
         interact("door.hall");interact("stairs");interact("stairs");chalkKeys(Input.Keys.LEFT,40);press(Input.Keys.E);drain();interact("stairs");interact("chalk.left");interact("duc");choice("C2-02-CHOICE03");traceRail();downstairs();interact("guard.door");interact("cabinet");
     }
     // Once the guard door is revealed, the hallway stairs lead to the second floor, whose stairway reaches the lobby.
-    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR)interact("second.down");}
+    private static void downstairs(){interact("stairs");if(screen.session().state().room()==RoomId.SECOND_FLOOR){if(visualChecks.add("second-floor"))snapshot("second-floor");interact("second.down");}}
     private static void investigate() throws ReflectiveOperationException {
         decision();
         byte[] lockedCabinet = cabinetPixels();
@@ -1513,7 +1562,7 @@ public final class StoryDesktopChecks {
             checkTmx(folder);
             world.npc("trang").animations.put("idle.down","npc.trang.idle");world.npc("trang").canvasWidth=40;world.npc("trang").anchorX=.4f;world.player().animations.put("pose.phone","player.idle");
             begin(true,null);check(assets.loadedCount()>0,"Existing demo sheets load through story profile config");
-            ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");System.out.println("Desktop A complete");
+            ready();checkEndingCLocked();press(Input.Keys.ESCAPE);check(((com.badlogic.gdx.scenes.scene2d.ui.TextButton)((com.badlogic.gdx.scenes.scene2d.Stage)Gdx.input.getInputProcessor()).getRoot().findActor("menu-option-1")).isDisabled(),"Save disabled during final choice");press(Input.Keys.DOWN);press(Input.Keys.ENTER);press(Input.Keys.ENTER);press(Input.Keys.ENTER);check(!screen.isPaused()&&screen.session().block().equals("FINAL"),"Help during final choice must preserve pending choice");snapshot("final-choices-16x9");choice("C6-01-CHOICE03");check(screen.session().ended()&&screen.session().state().ending()==Ending.A,"A runtime ending");check(visualChecks.containsAll(Set.of("a-farewell","a-handoff","a-photo","a-final")),"A farewell, hand-off, photo and closing card shown: "+visualChecks);System.out.println("Desktop A complete");
             check(new SaveStore(save.path()).hasCompletedEnding(Ending.A),"Finishing A records it across store instances");
             begin(true,null);ready();checkEndingCLocked();
             begin(true,null);decision();choice("C3-04-CHOICE01");
@@ -1522,7 +1571,7 @@ public final class StoryDesktopChecks {
             interact("gate");check(screen.session().ended()&&screen.session().state().ending()==Ending.B,"B runtime ending");
             check(visualChecks.contains("b-facade")&&visualChecks.contains("b-notebook"),"B epilogue facade and notebook shown");System.out.println("Desktop B complete");
             world = SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")), manifest);
-            begin(true,null);ready();choice("C6-01-CHOICE05");check(screen.dialogueUI().selectedChoiceId().equals("C-01-CHOICE02"),"C cancel selected first");choice("C-01-CHOICE02");choice("C6-01-CHOICE05");choice("C-01-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.C,"C runtime ending");System.out.println("Desktop C complete");
+            begin(true,null);ready();choice("C6-01-CHOICE05");check(screen.dialogueUI().selectedChoiceId().equals("C-01-CHOICE02"),"C cancel selected first");choice("C-01-CHOICE02");choice("C6-01-CHOICE05");choice("C-01-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.C,"C runtime ending");check(visualChecks.contains("c-recorded"),"C recorded at its ending beat");System.out.println("Desktop C complete");
             Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();MenuScreen end=new MenuScreen(assets,content,new AudioSettings(),save,replaySkip::set,()->{},()->{},Ending.C);try{end.show();end.resize(800,600);end.render(0);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}
             checkLobbyUi();
             checkSaveRouting();

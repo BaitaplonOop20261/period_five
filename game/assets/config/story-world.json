@@ -257,26 +257,26 @@
       {
         "id": "trang",
         "room": "GUARD_ROOM",
-        "x": 260,
-        "y": 36
+        "x": 245,
+        "y": 204
       },
       {
         "id": "duc",
         "room": "GUARD_ROOM",
-        "x": 210,
-        "y": 36
+        "x": 168,
+        "y": 214
       },
       {
         "id": "nam",
         "room": "GUARD_ROOM",
-        "x": 460,
-        "y": 36
+        "x": 377,
+        "y": 204
       },
       {
         "id": "hung",
         "room": "GUARD_ROOM",
-        "x": 390,
-        "y": 36
+        "x": 454,
+        "y": 214
       }
     ],
     "EXIT_B": [
@@ -359,10 +359,10 @@
           "height": 480
         },
         {
-          "x": 70,
-          "y": 338,
-          "width": 104,
-          "height": 24
+          "x": 74,
+          "y": 340,
+          "width": 90,
+          "height": 54
         },
         {
           "x": 602,
@@ -371,7 +371,7 @@
           "height": 28
         },
         {
-          "x": 480,
+          "x": 398,
           "y": 355,
           "width": 54,
           "height": 10
@@ -534,15 +534,15 @@
           "id": "photo",
           "type": "PROP",
           "label": "UI-PHOTO",
-          "x": 100,
-          "y": 422,
+          "x": 483,
+          "y": 414,
           "width": 44,
           "height": 38,
           "range": 44,
           "asset": "prop.photo",
           "name": "Ảnh lớp",
           "interactionArea": {
-            "x": 100,
+            "x": 483,
             "y": 398,
             "width": 44,
             "height": 16
@@ -553,19 +553,19 @@
           "id": "desk",
           "type": "PROP",
           "label": "UI-REGISTER",
-          "x": 70,
-          "y": 338,
-          "width": 104,
-          "height": 42,
+          "x": 76,
+          "y": 343,
+          "width": 86,
+          "height": 54,
           "range": 44,
           "asset": "prop.register",
           "name": "Bàn giáo viên",
-          "inBackground": false,
+          "inBackground": true,
           "usableFrom": {
             "x": 70,
-            "y": 330,
+            "y": 310,
             "width": 388,
-            "height": 64
+            "height": 84
           },
           "depthSortY": 362,
           "inspection": "inspection.register",
@@ -573,11 +573,6 @@
             "empty": "inspection.desk_empty",
             "final": "inspection.desk_final",
             "open": "document.register_open"
-          },
-          "variants": {
-            "open": "prop.desk_empty",
-            "empty": "prop.desk_empty",
-            "final": "prop.desk_final"
           }
         },
         {
@@ -611,7 +606,7 @@
           "id": "crate",
           "type": "PROP",
           "label": "UI-CRATE",
-          "x": 480,
+          "x": 398,
           "y": 355,
           "width": 54,
           "height": 28,
@@ -719,10 +714,10 @@
         }
       },
       "backgroundRegion": {
-        "x": 192,
-        "y": 106,
-        "width": 1070,
-        "height": 871
+        "x": 85,
+        "y": 47,
+        "width": 473,
+        "height": 385
       }
     },
     {
@@ -735,15 +730,15 @@
       "tmx": "map.tmx.hallway",
       "spawns": {
         "entry": {
-          "x": 1333,
+          "x": 1401,
           "y": 218
         },
         "room304": {
-          "x": 1333,
+          "x": 1401,
           "y": 218
         },
         "hung": {
-          "x": 402,
+          "x": 437,
           "y": 218
         },
         "guard": {
@@ -751,7 +746,7 @@
           "y": 212
         },
         "chalk": {
-          "x": 850,
+          "x": 890,
           "y": 215
         }
       },
@@ -786,7 +781,7 @@
           "id": "door.304",
           "type": "DOOR",
           "label": "WORLD-SIGN-304",
-          "x": 1304,
+          "x": 1374,
           "y": 244,
           "width": 72,
           "height": 23,
@@ -800,7 +795,7 @@
           "id": "stairs",
           "type": "DOOR",
           "label": "WORLD-SIGN-STAIR",
-          "x": 704,
+          "x": 738,
           "y": 244,
           "width": 86,
           "height": 22,
@@ -810,7 +805,7 @@
           "name": "Cầu thang",
           "inBackground": true,
           "interactionArea": {
-            "x": 704,
+            "x": 738,
             "y": 232,
             "width": 86,
             "height": 16
@@ -821,7 +816,7 @@
           "type": "PROP",
           "label": "OBJ-KNOCK",
           "name": "Nét phấn cạnh tay vịn",
-          "x": 704,
+          "x": 738,
           "y": 270,
           "width": 30,
           "height": 50,
@@ -829,7 +824,7 @@
           "requiredEvent": "DUC_MET",
           "inBackground": true,
           "interactionArea": {
-            "x": 699,
+            "x": 733,
             "y": 232,
             "width": 32,
             "height": 16
@@ -839,7 +834,7 @@
           "id": "board",
           "type": "PROP",
           "label": "UI-BOARD",
-          "x": 337,
+          "x": 369,
           "y": 285,
           "width": 24,
           "height": 32,
@@ -848,7 +843,7 @@
           "inspection": "inspection.board",
           "inBackground": false,
           "interactionArea": {
-            "x": 332,
+            "x": 364,
             "y": 232,
             "width": 30,
             "height": 16
@@ -860,14 +855,14 @@
           "type": "PROP",
           "name": "Vệt phấn",
           "label": "OBJ-MARK",
-          "x": 680,
+          "x": 710,
           "y": 307,
           "width": 18,
           "height": 18,
           "range": 44,
           "inBackground": true,
           "interactionArea": {
-            "x": 678,
+            "x": 708,
             "y": 232,
             "width": 22,
             "height": 16
@@ -878,14 +873,14 @@
           "type": "PROP",
           "name": "Vệt phấn",
           "label": "OBJ-MARK",
-          "x": 935,
+          "x": 972,
           "y": 307,
           "width": 18,
           "height": 18,
           "range": 44,
           "inBackground": true,
           "interactionArea": {
-            "x": 933,
+            "x": 970,
             "y": 232,
             "width": 22,
             "height": 16
@@ -894,31 +889,31 @@
       ],
       "npcSlots": {
         "trang": {
-          "x": 957,
+          "x": 991,
           "y": 190
         },
         "duc": {
-          "x": 435,
+          "x": 469,
           "y": 205
         },
         "nam": {
-          "x": 880,
+          "x": 914,
           "y": 145
         },
         "hung": {
-          "x": 370,
+          "x": 404,
           "y": 170
         },
         "nga": {
-          "x": 475,
+          "x": 509,
           "y": 180
         }
       },
       "backgroundRegion": {
         "x": 0,
-        "y": 32,
+        "y": 39,
         "width": 2048,
-        "height": 619
+        "height": 640
       }
     },
     {
@@ -1123,9 +1118,9 @@
       },
       "collisions": [
         { "x": 0, "y": 0, "width": 640, "height": 8 },
-        { "x": 0, "y": 478.9, "width": 640, "height": 108.1 },
-        { "x": 0, "y": 0, "width": 11.8, "height": 587 },
-        { "x": 633, "y": 0, "width": 7, "height": 587 },
+        { "x": 0, "y": 460, "width": 640, "height": 127 },
+        { "x": 0, "y": 0, "width": 30, "height": 587 },
+        { "x": 610, "y": 0, "width": 30, "height": 587 },
         { "x": 0, "y": 0, "width": 374.4, "height": 15.2 },
         { "x": 460.4, "y": 0, "width": 179.6, "height": 15.2 },
         { "x": 33.4, "y": 442.3, "width": 51.3, "height": 40.7 },
@@ -1137,7 +1132,13 @@
         { "x": 556, "y": 350.1, "width": 81, "height": 88.1 },
         { "x": 394, "y": 363.7, "width": 128.3, "height": 115.2 },
         { "x": 353.5, "y": 417.9, "width": 37.8, "height": 61 },
-        { "x": 231.9, "y": 180.6, "width": 175.6, "height": 172.2 }
+        { "x": 270, "y": 180.6, "width": 100, "height": 144.4 },
+        { "x": 231.7, "y": 213.7, "width": 38.3, "height": 113.3 },
+        { "x": 370, "y": 213.7, "width": 38.3, "height": 113.3 },
+        { "x": 300.7, "y": 325, "width": 37.6, "height": 29.3 },
+        { "x": 301, "y": 155, "width": 36, "height": 25.6 },
+        { "x": 560, "y": 438, "width": 67, "height": 22 },
+        { "x": 522.3, "y": 408, "width": 37.7, "height": 52 }
       ],
       "objects": [
         {
@@ -1158,12 +1159,18 @@
           "id": "evidence",
           "type": "PROP",
           "label": "UI-INTERACT",
-          "x": 269.7,
-          "y": 196,
-          "width": 99.9,
-          "height": 40.7,
-          "range": 44,
+          "x": 326,
+          "y": 209,
+          "width": 39,
+          "height": 17,
+          "range": 30,
           "name": "Bàn tài liệu",
+          "interactionArea": {
+            "x": 269.7,
+            "y": 165,
+            "width": 99.9,
+            "height": 71.7
+          },
           "inspection": "inspection.evidence",
           "inspectionVariants": {
             "final": "inspection.evidence_signed"
@@ -1346,7 +1353,7 @@
       "height": 480,
       "background": "map.story.hallway",
       "spawns": {
-        "entry": { "x": 850, "y": 215 }
+        "entry": { "x": 890, "y": 215 }
       },
       "collisions": [
         { "x": 0, "y": 0, "width": 1536, "height": 18 },
@@ -1359,7 +1366,7 @@
           "id": "stairs.up",
           "type": "DOOR",
           "name": "Lên tầng ba",
-          "x": 820,
+          "x": 866,
           "y": 244,
           "width": 65,
           "height": 22,
@@ -1373,7 +1380,7 @@
           "id": "second.down",
           "type": "DOOR",
           "name": "Xuống tầng trệt",
-          "x": 704,
+          "x": 734,
           "y": 244,
           "width": 65,
           "height": 22,
@@ -1387,25 +1394,25 @@
           "id": "second.notice",
           "type": "PROP",
           "name": "Bảng ảnh cũ",
-          "x": 337,
+          "x": 369,
           "y": 285,
           "width": 24,
           "height": 32,
           "range": 60,
           "inspection": "inspection.board",
-          "interactionArea": { "x": 330, "y": 232, "width": 40, "height": 16 },
+          "interactionArea": { "x": 362, "y": 232, "width": 40, "height": 16 },
           "label": "SECOND-NOTICE",
           "asset": "prop.board"
         }
       ],
       "npcSlots": {
-        "trang": { "x": 940, "y": 195 },
-        "duc": { "x": 1010, "y": 200 },
-        "nam": { "x": 880, "y": 145 },
-        "hung": { "x": 370, "y": 170 },
-        "nga": { "x": 475, "y": 180 }
+        "trang": { "x": 974, "y": 195 },
+        "duc": { "x": 1044, "y": 200 },
+        "nam": { "x": 914, "y": 145 },
+        "hung": { "x": 404, "y": 170 },
+        "nga": { "x": 509, "y": 180 }
       },
-      "backgroundRegion": { "x": 0, "y": 32, "width": 2048, "height": 619 }
+      "backgroundRegion": { "x": 0, "y": 39, "width": 2048, "height": 640 }
     }
   ]
 }

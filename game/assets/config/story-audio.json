@@ -16,7 +16,6 @@
     { "cue": "C4-02-TAKE-E01",   "asset": "sfx.camera",        "channel": "fx", "hold": true },
     { "cue": "C5-05-FULL-E11",   "asset": "sfx.camera",        "channel": "fx", "hold": true },
     { "cue": "C1-04-HAUNT-E02",  "asset": "sfx.rollcall.bell", "channel": "fx", "hold": true },
-    { "cue": "A-02-MAIN-E08",    "asset": "sfx.rollcall.bell", "channel": "fx", "hold": true },
     { "cue": "C1-04-HAUNT-E03",  "asset": "sfx.chair",         "channel": "fx", "hold": true },
     { "cue": "C4-05-MAIN-E14",   "asset": "sfx.chair",         "channel": "fx", "hold": true },
     { "cue": "C6-01-GATHER-E10", "asset": "sfx.paper",         "channel": "fx", "hold": true },

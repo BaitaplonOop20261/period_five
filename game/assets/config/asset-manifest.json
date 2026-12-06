@@ -368,6 +368,12 @@
       "required": false
     },
     {
+      "id": "prop.papers",
+      "path": "sprites/props/papers.png",
+      "type": "texture",
+      "required": true
+    },
+    {
       "id": "prop.register",
       "path": "sprites/props/register.png",
       "type": "texture",
@@ -413,7 +419,7 @@
       "id": "document.photo",
       "path": "documents/photo.png",
       "type": "texture",
-      "required": false
+      "required": true
     },
     {
       "id": "document.register",

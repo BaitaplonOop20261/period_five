@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.room304.assets.GameAssets;
 import com.room304.story.*;
 import com.room304.ui.ObjectiveHud;
+import com.badlogic.gdx.utils.Align;
 import com.room304.ui.UiFont;
 import java.util.*;
 import static com.room304.story.GameState.*;
@@ -23,10 +24,19 @@ import static com.room304.story.GameState.*;
 /** Asset-independent geometry and fallback presentation. TMX replaces geometry without replacing routing. */
 public final class StoryWorldView implements Disposable {
     public static final String OPEN_REGISTER_ART = "document.register_open";
+    /** Top-left pixel in room_304.png covered by sprites/props/chair.png (last desk, chair pulled out). */
+    private static final float CHAIR_PATCH_SOURCE_X = 173.26f, CHAIR_PATCH_SOURCE_Y = 381f;
+    /** chair.png was cut from the 1448x1086 room art; room_304.png is now 640x480. */
+    private static final float CHAIR_PATCH_TEXELS_PER_MAP_PIXEL = 1448f/640f;
     private static final float INTERACTION_MARK_HEIGHT = 18f;
     private static final float NGA_CAMERA_SECONDS = .45f;
     private static final float SHOT_MARGIN = 12f;
     private static final float SILENT_SHOT_CLEARANCE = .1f;
+    // A-02 hand-off: key and papers travel between hands, then settle and fade (seconds / world pixels).
+    private static final float HANDOFF_MOVE_SECONDS = .6f, HANDOFF_PAPER_DELAY = .35f, HANDOFF_HOLD_SECONDS = .6f, HANDOFF_FADE_SECONDS = .4f;
+    private static final float HANDOFF_HAND_HEIGHT = 9f, HANDOFF_PAPER_WIDTH = 24f;
+    private static final Color KEY_BRASS = new Color(.80f, .64f, .30f, 1), KEY_HOLE = new Color(.20f, .14f, .08f, 1);
+    private static final Color KEY_TAG = new Color(.93f, .89f, .78f, 1);
     private final GameAssets assets;
     private final SceneCatalog catalog;
     private final StoryContent content;
@@ -73,6 +83,8 @@ public final class StoryWorldView implements Disposable {
     public StoryVisuals visuals(){return visuals;}
     private Texture texture(String id){if(id==null)return null;if(!textures.containsKey(id))textures.put(id,assets.texture(id));return textures.get(id);}
     public boolean recording(){return recording;}
+    /** Current cue effect (camera, memory, handoff, ...) or null; presentation state for checks. */
+    public String effect(){return effect;}
     public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":a.pose();}
     public boolean ngaCameraActive() { return ngaFocus > 0; }
     public void cameraBounds(Rectangle result) { camera.visibleBounds(result); }
@@ -253,7 +265,6 @@ public final class StoryWorldView implements Disposable {
     }
 
     public void render(StorySession session,Player player,boolean interactionsEnabled) {
-        boolean hallway = session.state().room() == RoomId.HALLWAY || session.state().room() == RoomId.SECOND_FLOOR;
         positionCamera(session, player);
         shapes.setProjectionMatrix(camera.combined);batch.setProjectionMatrix(camera.combined);
         boolean cold=session.state().phenomenon()==Phenomenon.ACTIVE || (session.block()!=null && session.block().startsWith("C1-04-HAUNT"));
@@ -277,12 +288,17 @@ public final class StoryWorldView implements Disposable {
             else batch.draw(bg,0,0,scene.width,scene.height,region.x,region.y,region.width,region.height,false,false);
         }
         if (session.state().room() == RoomId.SECOND_FLOOR) {
+            // The shared hallway art says 301-304: repaint each plate face (inside its border) with 201-204.
+            float[] plates={63.75f,423.75f,1024.5f,1386.75f};float plateY=435.75f,plateWidth=43.5f,plateHeight=17.25f;
             batch.end(); shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(.30f,.27f,.21f,1);
-            for (int x : new int[]{59,389,979,1319}) shapes.rect(x,424,48,26);
-            shapes.end(); batch.begin(); font.setColor(Color.LIGHT_GRAY);
-            int number=201;
-            for (int x : new int[]{62,392,982,1322}) font.draw(batch,Integer.toString(number++),x,445);
+            shapes.setColor(.56f,.52f,.44f,1);
+            for (float x : plates) shapes.rect(x,plateY,plateWidth,plateHeight);
+            shapes.end(); batch.begin();
+            float scaleX=font.getData().scaleX,scaleY=font.getData().scaleY;
+            UiFont.scale(font,1);UiFont.scale(font,11/font.getCapHeight());font.setColor(.09f,.07f,.07f,1);
+            float textY=plateY+(plateHeight+font.getCapHeight())/2;
+            for (int i=0;i<plates.length;i++) font.draw(batch,Integer.toString(201+i),plates[i],textY,plateWidth,Align.center,false);
+            font.getData().setScale(scaleX,scaleY);
         }
         // Keep placeholders for missing items, without covering furniture painted into the map.
         if(renderer==null && bg!=null){
@@ -298,7 +314,8 @@ public final class StoryWorldView implements Disposable {
             shapes.rectLine(x, 316, x+8, 321, 2);
             shapes.rectLine(x, 311, x+3, 313, 2);
             shapes.rectLine(x+5, 314, x+8, 316, 2);
-            if (session.state().reached(Event.DUC_MET)) {
+            // The solved trace stays as confirmation until Linh has followed it down to the lobby.
+            if (session.state().reached(Event.DUC_MET) && !session.state().reached(Event.LOBBY_REACHED)) {
                 var rail = scene.object("rail.trace");
                 shapes.setColor(session.state().reached(Event.GUARD_DOOR_REVEALED) ? Color.WHITE : Color.LIGHT_GRAY);
                 shapes.rectLine(rail.x, rail.y+35, rail.x+12, rail.y+22, 1.5f);
@@ -322,7 +339,7 @@ public final class StoryWorldView implements Disposable {
                     if(book!=null) batch.draw(book,o.x+o.width*.48f,o.y+o.height*.46f,28,14);
                 } else if(o.id.equals("evidence") && session.state().book()==BookLocation.DESK_HUNG) {
                     Texture book=textures.get(OPEN_REGISTER_ART);
-                    if(book!=null) batch.draw(book,o.x+o.width*.14f,o.y+o.height*.42f,16,8);
+                    if(book!=null) batch.draw(book,o.x-20,o.y+3,16,8);
                 }
             };
             if(o.depthSortY==null) draw.run();
@@ -333,9 +350,14 @@ public final class StoryWorldView implements Disposable {
         if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
             var desk=scene.object("lastdesk");
             Texture chair=textures.get(chairAsset==null?"prop.chair":chairAsset);
-            if(chair!=null) {
-                float x=desk.x+(desk.width-chair.getWidth())/2f,y=desk.y+4;
-                depthDraws.add(new DepthDraw(y,()->batch.draw(chair,x,y)));
+            var region=scene.backgroundRegion;
+            if(chair!=null && region!=null) {
+                // The chair art is a patch of room_304.png (pulled-out chair); place it with the background's own mapping.
+                float unitX=scene.width/region.width,unitY=scene.height/region.height;
+                float patchWidth=chair.getWidth()/CHAIR_PATCH_TEXELS_PER_MAP_PIXEL,patchHeight=chair.getHeight()/CHAIR_PATCH_TEXELS_PER_MAP_PIXEL;
+                float x=(CHAIR_PATCH_SOURCE_X-region.x)*unitX,y=scene.height-(CHAIR_PATCH_SOURCE_Y+patchHeight-region.y)*unitY;
+                float width=patchWidth*unitX,height=patchHeight*unitY;
+                depthDraws.add(new DepthDraw(desk.y+4,()->batch.draw(chair,x,y,width,height)));
             }
         }
         for(String actor:actors) {
@@ -343,7 +365,7 @@ public final class StoryWorldView implements Disposable {
         }
         depthDraws.sort(Comparator.comparingDouble(draw->-draw.y()));
         for(DepthDraw draw:depthDraws)draw.draw().run();
-        drawEffects(session);
+        drawEffects(session,player);
         font.setColor(Color.LIGHT_GRAY);
         UiFont.scale(font, .74f);
         String selected=target();
@@ -382,11 +404,6 @@ public final class StoryWorldView implements Disposable {
         if(session.exploring() && !ngaCameraActive()) {
             if (interactionsEnabled) {
                 objectiveHud.draw(batch, font, hudViewport.getWorldHeight(), scene.name, session.objective());
-            }
-            if (!hallway && session.state().room() != RoomId.GROUND_FLOOR) {
-                font.setColor(Color.WHITE);
-                UiFont.scale(font, .72f);
-                font.draw(batch,"WASD / phím hướng · Shift chạy · E tương tác · N ghi chú · Esc tạm dừng",16,24);
             }
         }
         UiFont.scale(font, 1);
@@ -508,11 +525,44 @@ public final class StoryWorldView implements Disposable {
         if(!session.dialogue().isActive()||!id.equals(session.dialogue().getLine().getSpeakerId()))return "down";
         SceneCatalog.Point p=catalog.npcPosition(session.state(),id);float dx=player.getX()-p.x,dy=player.getY()-p.y;return Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"up":"down";
     }
-    private void drawEffects(StorySession session){
+    private void drawEffects(StorySession session,Player player){
         float elapsed=time-effectTime;
+        if("handoff".equals(effect))drawHandoff(session,player,elapsed);
         if(recording){Texture icon=textures.get(recordAsset);if(icon!=null)batch.draw(icon,420,scene.height-105,icon.getWidth(),icon.getHeight());font.setColor(Color.SALMON);UiFont.scale(font,.8f);font.draw(batch,content.text("UI-RECORD-ICON"),420,scene.height-70);UiFont.scale(font,1);}
         if("memory".equals(effect)){SceneCatalog.ObjectDef door=scene.object("door.hall"),desk=scene.object("lastdesk");Texture art=textures.get(effectAsset);for(int i=0;i<3;i++){float t=Math.min(1,Math.max(0,(elapsed-i*.2f)/2));float x=MathUtils.lerp(desk.x-i*42,door.x+i*12,t),y=MathUtils.lerp(desk.y-28,door.y+32,t);if(art!=null){batch.setColor(1,1,1,.25f*(1-t));batch.draw(art,x,y,art.getWidth(),art.getHeight());batch.setColor(Color.WHITE);}else drawBody(x,y,24,40,"",new Color(.6f,.7f,.8f,.25f*(1-t)),"down");}}
         if("camera".equals(effect)&&elapsed<.45f){Texture art=textures.get(effectAsset);if(art!=null)batch.draw(art,470,scene.height-120,art.getWidth(),art.getHeight());font.setColor(Color.WHITE);UiFont.scale(font,.8f);font.draw(batch,"Đã chụp",470,scene.height-95);UiFont.scale(font,1);}
+    }
+    /**
+     * A-02 hand-off at hand height: the cabinet key passes from Linh to bà Năm, then her gate record and
+     * report pass to Linh. Both settle and fade, so nothing lingers over the photo that follows.
+     */
+    private void drawHandoff(StorySession session,Player player,float elapsed){
+        if(!session.visibleNpcs().contains("nam"))return;
+        SceneCatalog.Point linh=actorPosition("linh",session,player),nam=actorPosition("nam",session,player);
+        float linhX=linh.x+catalog.player().footWidth/2,namX=nam.x+catalog.npc("nam").footWidth/2;
+        float linhY=linh.y+HANDOFF_HAND_HEIGHT,namY=nam.y+HANDOFF_HAND_HEIGHT;
+        float keyT=Interpolation.smooth.apply(MathUtils.clamp(elapsed/HANDOFF_MOVE_SECONDS,0,1));
+        float keyAlpha=1-MathUtils.clamp((elapsed-HANDOFF_MOVE_SECONDS-HANDOFF_HOLD_SECONDS)/HANDOFF_FADE_SECONDS,0,1);
+        float paperStart=elapsed-HANDOFF_PAPER_DELAY;
+        float paperT=Interpolation.smooth.apply(MathUtils.clamp(paperStart/HANDOFF_MOVE_SECONDS,0,1));
+        float paperAlpha=paperStart<0?0:1-MathUtils.clamp((paperStart-HANDOFF_MOVE_SECONDS-HANDOFF_HOLD_SECONDS)/HANDOFF_FADE_SECONDS,0,1);
+        Texture papers=textures.get(effectAsset);
+        if(papers!=null&&paperAlpha>0){
+            float width=HANDOFF_PAPER_WIDTH,height=width*papers.getHeight()/papers.getWidth();
+            float x=MathUtils.lerp(namX,linhX,paperT)-width/2,y=MathUtils.lerp(namY,linhY,paperT)+2;
+            batch.setColor(1,1,1,paperAlpha);batch.draw(papers,x,y,width,height);batch.setColor(Color.WHITE);
+        }
+        if(keyAlpha<=0)return;
+        // Bow centre; the tag hangs left and the bit points right, so the whole key is centred on the hand.
+        float x=MathUtils.lerp(linhX,namX,keyT)-3,y=MathUtils.lerp(linhY,namY,keyT)+6;
+        batch.end();Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapes.begin(ShapeRenderer.ShapeType.Filled);
+        shapes.setColor(KEY_HOLE.r,KEY_HOLE.g,KEY_HOLE.b,keyAlpha*.6f);shapes.rect(x-11,y-5,23,10);
+        shapes.setColor(KEY_TAG.r,KEY_TAG.g,KEY_TAG.b,keyAlpha);shapes.rect(x-10,y-4,6,8);
+        shapes.setColor(KEY_BRASS.r,KEY_BRASS.g,KEY_BRASS.b,keyAlpha);
+        shapes.circle(x,y,4.4f,14);shapes.rect(x+3,y-1.1f,8,2.2f);shapes.rect(x+7,y-4,1.8f,3);shapes.rect(x+9.4f,y-4,1.8f,3);
+        shapes.setColor(KEY_HOLE.r,KEY_HOLE.g,KEY_HOLE.b,keyAlpha);shapes.circle(x,y,1.7f,10);
+        shapes.end();batch.begin();
     }
     private void drawBody(float x,float y,float width,float height,String name,Color color,String facing) {
         // Geometry only: no generated substitute game artwork.
