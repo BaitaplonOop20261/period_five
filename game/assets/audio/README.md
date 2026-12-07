@@ -59,6 +59,14 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_writing.mp3` | `sfx.writing` | Viết (C5-05) | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `tieng_dung_but_may_viet_cham` | Chưa xác nhận |
 | `audio/sfx/sfx_fire_crackle.wav` | `sfx.fire.crackle` | Lửa ảo giác ở hành lang (C2-01/C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
 | `audio/sfx/sfx_extinguisher_spray.wav` | `sfx.extinguisher.spray` | Giữ Space trong minigame dập lửa (C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
+| `audio/sfx/sfx_lockpick_move.wav` | `sfx.lockpick.move` | Chuyển / cọ chốt pin trong minigame phá khóa (C4-04) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_lockpick_set.wav` | `sfx.lockpick.set` | Chốt khóa khớp vào nấc (C4-04) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_lockpick_snap.wav` | `sfx.lockpick.snap` | Kẹp tóc gãy / trượt chốt (C4-04) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_breath_low.wav` | `sfx.breath.low` | Thở gấp và ho khẽ khi oxy thấp (C2-01/C2-02, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_suffocate_faint.wav` | `sfx.suffocate.faint` | Ngã ngất khi hết oxy (C2-01/C2-02) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_tape_cut.wav` | `sfx.tape.cut` | Cắt băng bằng kéo trong minigame sửa băng (C4-05) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_tape_remove.wav` | `sfx.tape.remove` | Gỡ đoạn băng hỏng trong minigame sửa băng (C4-05) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_tape_splice.wav` | `sfx.tape.splice` | Dán nối cuộn băng trong minigame sửa băng (C4-05) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
 | `audio/sfx/sfx_door_close.wav` | `sfx.door.close` | Chưa dùng | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_knock_three.mp3` | `sfx.knock.three` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_lock_double.mp3` | `sfx.lock.double` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
