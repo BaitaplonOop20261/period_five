@@ -6,13 +6,13 @@
 - **Âm nền theo phòng:** mục `ambience` trong `config/story-audio.json` gắn mỗi cặp `PHÒNG/HIỆN_TƯỢNG` với một loop. Hiện `ACTIVE` dùng `audio.wind`, các trạng thái khác dùng `audio.school.birds`.
 - **Hiệu ứng trong truyện:** mục `bindings` gắn từng cue (mã dòng thoại) với một asset; `StoryAudio` phát và dừng theo story. Mọi binding đều dùng kênh `fx`; kênh `voice` được hỗ trợ nhưng chưa có lồng tiếng.
 - **Bản ghi băng C4-05:** `cassetteRecording` phát `audio.cassette.recording`; phụ đề cảnh nghe băng chạy theo vị trí của file này.
-- **Gọi từ Java:** tiếng bước chân phát theo quãng đường Linh đi thực tế (`footsteps`); tiếng phấn (`sfx.chalk`) do `GameScreen` phát khi minigame phấn chuyển khối truyện.
+- **Gọi từ Java:** tiếng bước chân phát theo quãng đường Linh đi thực tế (`footsteps`). Khi hành lang đang cháy ảo giác (C2-01/C2-02), `StoryAudio` lặp `fireLoop` (`sfx.fire.crackle`); trong minigame dập lửa, giữ Space thì lặp `sprayLoop` (`sfx.extinguisher.spray`).
 
 Không cần sửa `game/assets/assets.txt` bằng tay: Gradle sinh lại danh sách khi build.
 
 ## Nguồn và giấy phép
 
-Mỗi file đưa vào game phải ghi nguồn, giấy phép và credit trong bảng này. Bảng được lập ngày 06/12/2026 từ lịch sử Git, tên file gốc người thêm đã ghi lại, và metadata trong file. **Chưa file nào được xác nhận giấy phép.** Người đã thêm file cần điền cột Giấy phép trước khi phát hành bản nộp, hoặc thay file bằng âm thanh có giấy phép rõ.
+Mỗi file đưa vào game phải ghi nguồn, giấy phép và credit trong bảng này. Bảng được lập ngày 06/12/2026 từ lịch sử Git, tên file gốc người thêm đã ghi lại, và metadata trong file. **Chưa file nào được xác nhận giấy phép**, trừ hai file tự tạo cho ảo giác cháy (06/12/2026). Người đã thêm file cần điền cột Giấy phép trước khi phát hành bản nộp, hoặc thay file bằng âm thanh có giấy phép rõ.
 
 Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay code nào phát file đó.
 
@@ -37,10 +37,10 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_button_press.mp3` | `sfx.button.press` | Nút máy cassette, máy ghi | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `tieng_bip_khi_nhan_nut_1_tieng` | Chưa xác nhận |
 | `audio/sfx/sfx_camera.mp3` | `sfx.camera` | Chụp ảnh | thangpd2k7 `694b851` | Tag trong file: TiengDong.com | Chưa xác nhận |
 | `audio/sfx/sfx_chair.mp3` | `sfx.chair` | Ghế kéo | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
-| `audio/sfx/sfx_chalk.mp3` | `sfx.chalk` | Minigame phấn (gọi từ Java) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
-| `audio/sfx/sfx_door_open.wav` | `sfx.door.open` | Mở cửa (C0-03) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_chalk.mp3` | `sfx.chalk` | Chưa dùng (bỏ minigame phấn 06/12/2026) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_door_open.wav` | `sfx.door.open` | Mở cửa (C0-03, C2-04) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_footstep.mp3` | `sfx.footstep` | Bước chân Linh, cảnh C-02 | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
-| `audio/sfx/sfx_footsteps_distant.mp3` | `sfx.footstep.distant` | Bước chân xa (C2-04) | thangpd2k7 `a5a7c24` | File gốc `dragon-studio-footsteps-on-wood-397989` | Chưa xác nhận |
+| `audio/sfx/sfx_footsteps_distant.mp3` | `sfx.footstep.distant` | Chưa dùng (C2-04 viết lại 06/12/2026) | thangpd2k7 `a5a7c24` | File gốc `dragon-studio-footsteps-on-wood-397989` | Chưa xác nhận |
 | `audio/sfx/sfx_gate_open.mp3` | `sfx.gate.open` | Mở cổng (C3-02, Ending B) | thangpd2k7 `ab243ac` | TiengDong.com, 4,5 giây đầu của `tieng_mo_cua_sat_nha_xuong_va_tieng_buoc_chan_di` | Chưa xác nhận |
 | `audio/sfx/sfx_key.wav` | `sfx.key` | Chìa khóa | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_key_insert_turn.mp3` | `sfx.key.insert.turn` | Tra chìa, khóa tủ (C3-02, Ending B) | thangpd2k7 `ec7796f` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
@@ -52,6 +52,8 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_phone.mp3` | `sfx.phone` | Điện thoại (C-02) | thangpd2k7 `eaccb5e` | Tag trong file: TiengDong.com | Chưa xác nhận |
 | `audio/sfx/sfx_unlock.wav` | `sfx.unlock` | Mở khóa (C3-04) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_writing.mp3` | `sfx.writing` | Viết (C5-05) | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `tieng_dung_but_may_viet_cham` | Chưa xác nhận |
+| `audio/sfx/sfx_fire_crackle.wav` | `sfx.fire.crackle` | Lửa ảo giác ở hành lang (C2-01/C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
+| `audio/sfx/sfx_extinguisher_spray.wav` | `sfx.extinguisher.spray` | Giữ Space trong minigame dập lửa (C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
 | `audio/sfx/sfx_door_close.wav` | `sfx.door.close` | Chưa dùng | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_knock_three.mp3` | `sfx.knock.three` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_lock_double.mp3` | `sfx.lock.double` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |

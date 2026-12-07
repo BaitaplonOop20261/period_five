@@ -129,7 +129,7 @@ Sau đó thêm dòng:
 
 **Trong lúc khám phá:** ánh sáng và âm thanh giữ ổn định dù người chơi đọc lâu. Biểu tượng tương tác hiện khi tới gần đồ vật; không có tiếng lạ phát theo bộ đếm để thúc người chơi mở sổ. Ảnh, máy và sổ đều dễ nhận ra; lần mở đúng trang sổ mới chuyển không khí sang bất thường.
 
-**Nếu thử ra ngoài trước khi đọc sổ:** cửa vẫn mở bình thường, hành lang giữ nắng và âm thanh sau giờ học; Trang ở lại 304. Chưa có Đức xuất hiện, cửa phòng bảo vệ đổi chỗ hoặc vòng lặp cầu thang. Tương tác lối xuống chỉ hiện **Linh:** “Mình còn chưa chụp trang tên lớp. Xong việc rồi xuống.” Người chơi trở lại phòng để tiếp tục; không coi đây là ending B. Khi quay vào, không chạy lại lời thoại vào phòng.
+**Nếu thử ra ngoài trước khi đọc sổ:** cửa vẫn mở bình thường, hành lang giữ nắng và âm thanh sau giờ học; Trang ở lại 304. Chưa có hiện tượng nào ở hành lang. Tương tác lối xuống chỉ hiện **Linh:** “Mình còn chưa chụp trang tên lớp. Xong việc rồi xuống.” Người chơi trở lại phòng để tiếp tục; không coi đây là ending B. Khi quay vào, không chạy lại lời thoại vào phòng.
 
 ### C1-02 — Ảnh lớp
 
@@ -201,13 +201,9 @@ Sau đó thêm dòng:
 
 **Giọng điểm danh:** Nguyễn Thu Nga.
 
-*[Im lặng. Một bóng nữ sinh ngồi ở bàn cuối hiện trên tường; chiếc ghế thật vẫn trống.]*
+*[Im lặng. Một bóng nữ sinh ngồi ở bàn cuối hiện trên tường; chiếc ghế thật vẫn trống. Linh nhìn sững vào cái bóng; tiếng điểm danh kéo dài rồi tắt hẳn. Khung hình tối dần tới đen — Linh ngất.]*
 
-**Trang:** Linh… mình ra ngoài trước đi.
-
-**Linh:** Mang sổ theo. Mình tìm bà Năm hỏi.
-
-**Kết quả:** lưu manh mối sổ bị sửa; Linh mang sổ theo, kích hoạt ký ức một lần và chuyển hành lang sang trạng thái bất thường. Cửa 304 vẫn đi qua được; vòng lặp xảy ra ở cầu thang, không phải cửa tự khoá. Đây chưa phải chỗ cho người chơi đáp “Có”.
+**Kết quả:** lưu manh mối sổ bị sửa; Linh mang sổ theo, kích hoạt ký ức một lần. Linh tỉnh lại giữa hành lang tầng ba đang cháy (`C2-01`). Đây chưa phải chỗ cho người chơi đáp “Có”.
 
 ### Dàn cảnh cụ thể của hiện tượng đầu tiên
 
@@ -222,8 +218,8 @@ Sau đó thêm dòng:
 | Hai bạn phản ứng | Trang hỏi “Cậu có chạm vào cái ghế đó không?”; Linh đáp. | Giảm hiệu ứng xuống khi đọc thoại. Không chồng thêm tiếng thì thầm. | Bấm tiếp thoại theo tốc độ đọc. |
 | Gọi tên | Ghế thật vẫn trống. | Một giọng nam từ trong phòng, xa và hơi vang, đọc đúng “Nguyễn Thu Nga”. Câu hiện trong hộp thoại với tên “Giọng điểm danh”. | Chưa có lựa chọn trả lời. |
 | Không có người đáp | Bóng nữ sinh ngồi hiện trên tường gần bàn cuối trong khoảng một đến hai giây; giữ một khung rõ trước khi mờ đi. | Im lặng; không có câu nói của Nga ở đoạn này. | Không yêu cầu phản xạ hoặc đi tới bóng để qua cảnh. |
-| Quyết định ra ngoài | Trang nói ra ngoài; Linh mang sổ và đề nghị tìm bà Năm. | Một nền gió rất nhỏ thay nền sân trường. Lời thoại vẫn dễ đọc/nghe. | Đọc xong mới trả quyền di chuyển. |
-| Đi qua cửa | Nhân vật ra hành lang. Ở đây nắng nhạt, tiếng học sinh dưới sân đã mất; cửa 304 vẫn phía sau. | Bước chân và gió, không phát lại cả đoạn gọi tên. | Mục tiêu: “Tìm bà Năm ở phòng bảo vệ.” Đi cầu thang mới chạy `C2-01`. |
+| Ngất | Linh nhìn sững vào bóng; khung tối dần tới đen hẳn trong khoảng một giây, không nhấp nháy. | Tiếng điểm danh kéo dài rồi tắt; phụ đề giữ tới khi bấm. | Không trả quyền di chuyển. |
+| Tỉnh dậy | Màn đen mở dần; Linh nằm giữa hành lang đang cháy, Trang gọi. | Tiếng lửa cháy lách tách, có phụ đề. | Chạy thẳng `C2-01`; không quay lại khám phá 304. |
 
 **Cảm giác cần đạt:** lúc mới bước vào, người chơi nhận ra một phòng kho ở trường mình; sau khi đọc sổ, những âm thanh quen thuộc mất đi và một tiếng chuông xuất hiện sai giờ. Sự bất an đến từ thay đổi có nguyên nhân và chỗ ngồi trống, không cần quái vật lao vào màn hình.
 
@@ -239,75 +235,51 @@ Sau đó thêm dòng:
 | Chuông trường | Mốc bất thường ở `C1-04` | Một lần theo sự kiện; không chạy theo giờ thật của máy hay một bộ đếm trong phòng. |
 | Ghế kéo | Sau chuông | Khớp với một lần ghế dịch; phụ đề chỉ vị trí bàn cuối. |
 | Giọng điểm danh | Sau hai lượt phản ứng | Một câu ngắn; không đọc đồng thời với lời Trang hoặc Linh. Có thể thu giọng nam, thêm độ vang nhẹ; không cần thu toàn bộ thoại mở màn. |
-| Gió nhẹ trong ký ức | Sau lần gọi tên, sang hành lang | Một nền nhỏ, tương phản với tiếng sân trường trước đó. Không có tiếng nói mang thông tin cốt truyện bị giấu trong nền. |
+| Gió nhẹ trong ký ức | Sau lần gọi tên, khi hiện tượng còn hoạt động | Một nền nhỏ, tương phản với tiếng sân trường trước đó. Không có tiếng nói mang thông tin cốt truyện bị giấu trong nền. |
 
 **Nếu dùng nhạc:** chỉ thêm một nền rất nhẹ sau hiện tượng; tránh giai điệu rõ hoặc nhịp dồn ở đoạn giới thiệu. Bản đầu có thể dùng tiếng môi trường và hiệu ứng mà vẫn giữ được nhịp này. Các lớp trên là mô tả nội dung cần chuẩn bị, chưa phải file âm thanh đã có.
 
 **Khi tắt âm thanh:** vẫn có tin nhắn, phụ đề chuông/ghế, màu ánh sáng đổi, ghế dịch và bóng trên tường. Người chơi hiểu sự kiện và biết mục tiêu tiếp theo. Lời thoại Linh–Trang vẫn hiện đủ bằng chữ nếu nhóm chưa thu giọng.
 
-## Cảnh 2 — Tầng ba không chịu kết thúc
+## Cảnh 2 — Hành lang cháy
 
-### C2-01 — Cầu thang đưa về chỗ cũ
+*Cập nhật 06/12/2026: thay vòng lặp cầu thang bằng ảo giác cháy. Bản đầy đủ theo nhịp nằm trong `AGENTS/kich-ban-va-flow-can-phong-304.md`; đây là lời thoại tóm tắt cho nhóm đọc.*
 
-**Kích hoạt:** lần đầu đi qua lối cầu thang sau chuông. Nhân vật được đặt lại gần cửa 304.
+### C2-01 — Hành lang cháy
 
-**Trang:** Sao lại là cửa này?
+**Kích hoạt:** ngay sau khi Linh thấy bóng ở bàn cuối 304. Linh nhìn sững, tiếng điểm danh kéo dài rồi tắt; khung hình tối dần tới đen hẳn. Linh ngất.
 
-**Linh:** Mình vừa đi xuống một tầng.
+*[Mở mắt dần. Linh nằm giữa hành lang tầng ba. Lửa cháy khắp nơi, một đám lửa lớn chặn kín cầu thang. Phụ đề: “Tiếng lửa cháy lách tách.”]*
 
-**Trang:** Hay có hai phòng cùng số?
+**Trang:** Linh! Linh, dậy đi! Cháy rồi!
 
-*[Linh lấy mẩu phấn trong khay cạnh cửa và đánh một vạch lên tường.]*
+**Linh:** Trang? Sao… sao tụi mình lại nằm ngoài này?
 
-**Linh:** Tớ đánh dấu ở đây. Thử thêm một lần thôi.
+**Trang:** Tớ cũng vừa tỉnh. Lửa chặn kín cầu thang rồi, không xuống được đâu!
 
-*[Cảnh chuyển ngắn. Hai người trở lại trước vạch phấn. Không yêu cầu người chơi đi lặp nhiều lần.]*
+**Trang:** Tủ bình cứu hỏa ngay cạnh tớ đây. Lại đây, nhanh lên!
 
-**Trang:** Vạch vẫn ở đây.
+**Khi tới tủ cạnh Trang:**
 
-**Linh:** Không phải đi nhầm. Mình đang quay lại cùng một chỗ.
+**Trang:** Tớ mở tủ rồi. Cậu cầm bình đi, tay tớ run quá.
 
-**Trang:** Vậy đừng đi cầu thang nữa. Tìm người khác trước.
+**Linh:** Rút chốt, nhắm vào gốc lửa… phải không?
 
-**Kết quả:** xác nhận vòng lặp; Đức xuất hiện trong hành lang. Nếu thử cầu thang tiếp, chỉ hiện câu: “Lối này vẫn đưa mình về 304.”
+**Kết quả:** Linh cầm bình cứu hỏa. Khi lửa còn cháy, cầu thang chưa có bình chỉ hiện “Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.”; cửa 304 hiện “Trong lớp khói đặc rồi, đừng quay vào.”
 
-### C2-02 — Gặp Đức
+### C2-02 — Dập lửa ở cầu thang
 
-**Kích hoạt:** nói chuyện lần đầu với Đức ở hành lang.
+**Trang:** Đứng lùi lại chút. Xịt vào gốc, quét qua lại!
 
-**Đức:** Hai bạn cũng không xuống được à?
+*[Minigame ngắn: rút chốt, hạ vòi xuống gốc lửa, giữ để xịt và quét qua ba cụm lửa. Không hẹn giờ, không thua; xịt vào ngọn lửa thì không tắt.]*
 
-**Linh:** Cậu bị như vậy từ lúc nào?
+*[Tiếng xịt tắt dần. Đám lửa ở cầu thang lụi xuống.]*
 
-**Đức:** Từ khi chuông reo. Trước đó tớ đang chờ bà Năm lấy ảnh cũ.
+**Trang:** Cầu thang… thông rồi!
 
-**Trang:** Tụi tớ đang chụp tư liệu phòng 304.
+**Linh:** Lửa vẫn lan khắp hành lang. Xuống báo bà Năm, phải cho mọi người sơ tán!
 
-**Đức:** Ban nãy có ai gọi tên chị tớ trong đó.
-
-**Linh:** Nguyễn Thu Nga?
-
-**Đức:** Ừ. Chị tớ học lớp 12A3. Chị mất mười năm trước.
-
-**Linh:** Tớ xin lỗi. Tụi tớ vừa tìm thấy tên chị ấy trong sổ.
-
-**Đức:** Tớ biết mọi người kể chị tự quay vào lấy đồ. Nhà tớ chưa bao giờ biết chị quay lại lấy cái gì.
-
-**Lựa chọn — hỏi cả hai được, không chặn nhau:**
-
-1. **“Cậu đến lấy ảnh của chị à?”**
-
-   **Đức:** Khu này sắp sửa. Tớ muốn xin ảnh trước khi họ dọn hết.
-
-   **Trang:** Nếu thấy ảnh lớp, tụi tớ sẽ chụp cho cậu một bản.
-
-2. **“Bà Năm đang ở đâu?”**
-
-   **Đức:** Phòng bảo vệ. Nhưng cầu thang cứ đưa tớ về đây.
-
-   **Linh:** Mình thử tìm lối khác. Cậu đi cùng tụi tớ nhé.
-
-**Kết quả:** biết quan hệ Nga–Đức; Đức theo nhóm trong các đoạn chuyển cảnh, không cần hệ thống AI đi theo. Đến chỗ tương tác, cậu đứng tại vị trí định sẵn.
+**Kết quả:** cầu thang dẫn thẳng xuống sảnh tầng trệt. Cổng vẫn giữ cả nhóm lại khi hiện tượng còn hoạt động.
 
 ### C2-03 — Mẩu nội san
 
@@ -331,77 +303,125 @@ Sau đó thêm dòng:
 
 **Kết quả:** lưu cảnh báo. Đây là thông tin mở rộng; nếu người chơi bỏ qua bảng tin, Trang vẫn nhắc quy luật và cảnh 5 vẫn minh hoạ trước lựa chọn nguy hiểm.
 
-### C2-04 — Tiếng gõ ở cuối hành lang
+### C2-04 — Không có đám cháy nào
 
-**Kích hoạt:** sau khi đã gặp Đức và xác nhận vòng lặp. Không bắt buộc đọc nội san.
+**Kích hoạt:** lần đầu vào phòng bảo vệ sau khi dập lửa. Không bắt buộc đọc nội san.
 
-*[Phụ đề: “Ba tiếng gõ — từ cuối hành lang”. Cánh cửa cuối hành lang rung nhẹ. Biển “Phòng bảo vệ” hiện ra trên cửa.]*
+*[Cửa phòng bảo vệ bật mở.]*
 
-**Đức:** Ở cửa bên kia. Không phải dưới cầu thang.
+**Đức:** …Bà tìm giúp cháu một tấm thôi ạ. Trường sắp phá rồi, ảnh lớp nào có chị cháu cũng được.
 
-**Trang:** Lúc mình đi qua, chỗ đó là tường mà.
+**Linh:** Bà Năm ơi! Tầng ba cháy lớn lắm, lửa lan khắp hành lang rồi. Bà gọi mọi người sơ tán ngay đi ạ!
 
-**Linh:** Có người bên trong. Bà Năm ơi!
+**Bà Năm:** Cháy ở đâu? Con nhìn bảng báo cháy đây này: đèn vẫn xanh hết, còi không kêu, bà cũng chẳng ngửi thấy mùi khét nào.
 
-**Bà Năm, sau cửa:** Bà đây. Mấy đứa còn ở trong trường à?
+**Trang:** Không thể nào… Tụi con phải dập lửa ở cầu thang mới xuống được đây. Trên đó khói đen kín cả trần!
 
-**Đức:** Bà mở giúp tụi con với!
+**Bà Năm:** Bà ngồi trực ở đây từ chiều. Tầng ba mà cháy thật thì đứng dưới sân cũng phải thấy khói rồi con ạ.
 
-**Kết quả:** lối phòng bảo vệ xuất hiện; người chơi nhìn thấy vị trí mà không cần nghe âm thanh. Sang cảnh 3 khi tương tác cửa.
+**Linh:** Không thể nào… lửa còn bén lên tận cửa lớp, tụi con nhìn thấy tận mắt mà.
+
+**Đức:** Khoan đã. Hai cậu vừa từ tầng ba xuống à? Ở phòng nào?
+
+**Linh:** Phòng 304. Tớ vừa mở cuốn sổ điểm danh lớp 12A3 thì có giọng ai đó đọc tên, rồi một cái bóng hiện ở bàn cuối. Tớ ngất đi, tỉnh dậy đã thấy lửa.
+
+**Đức:** Phòng 304, lớp 12A3… À, tớ nhớ ra rồi, chị tớ ngày trước học đúng lớp đó. Nhưng chị đã mất trong vụ cháy mười năm trước.
+
+**Trang:** Lúc nãy trong lớp học, sau khi chúng tớ mở sổ điểm danh đã xuất hiện một giọng điểm danh cứ gọi đi gọi lại một cái tên… Nguyễn Thu Nga.
+
+**Đức:** …Đó là tên chị tớ. Tớ chỉ đến xin một tấm ảnh của chị trước khi trường bị phá. Cho tớ đi cùng các cậu được không?
+
+**Linh:** Được chứ. Có thêm cậu, tụi tớ cũng đỡ sợ hơn.
+
+**Kết quả:** biết quan hệ Nga–Đức; Đức đi cùng nhóm. Linh và Trang vẫn chưa tin là không có cháy. Nối thẳng sang cảnh 3 trong phòng bảo vệ.
 
 ## Cảnh 3 — Chìa khoá và lối rút lui
 
 ### C3-01 — Bà Năm nhận ra cuốn sổ
 
-**Kích hoạt:** gặp bà Năm lần đầu. Bà đứng cạnh bảng chìa khoá trong phòng bảo vệ.
+**Kích hoạt:** ngay sau C2-04, trong phòng bảo vệ.
 
-**Bà Năm:** Bà thử mở cổng ba lần rồi. Cứ mở ra là lại thấy hành lang tầng ba.
+**Bà Năm:** Thôi, đứa nào cũng tái mét cả rồi. Ngồi xuống đây đã.
 
-**Trang:** Tụi con đi cầu thang cũng vậy.
+**Trang:** Tụi con cứ tưởng… lần này chết thật.
 
-**Bà Năm:** Cái sổ trên tay con… lấy ở phòng 304 phải không?
+**Bà Năm:** Cuốn sổ con đang cầm… sổ ở phòng 304 phải không?
 
-**Linh:** Dạ. Con mở trang này thì nghe tiếng điểm danh.
+**Linh:** Dạ. Từ lúc con mở nó ra, mọi chuyện mới bắt đầu.
 
-**Bà Năm:** Trước đây bà cũng nghe. Mấy lần dọn kho, ai để sổ ngoài tủ là tối đó có tiếng gọi.
+**Bà Năm:** Cháy thì bà không thấy. Nhưng tiếng gọi ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm.
 
-**Đức:** Lần này bà có nghe tên chị Nga không?
+**Đức:** Bà có nghe tên chị Nga không ạ?
 
-**Bà Năm:** Có. Bà còn tưởng có người mở máy ghi âm.
+**Bà Năm:** Có. Lần đầu bà còn tưởng đứa nào nghịch, mở máy ghi âm.
 
-**Linh:** Bà làm gì để tiếng đó ngừng?
+**Linh:** Thế bà làm sao cho nó im đi ạ?
 
-**Bà Năm:** Cất sổ đúng ngăn dưới, rồi khoá lại. Bà chỉ biết làm vậy thì yên. Chưa lần nào cả khu bị giữ như hôm nay.
+**Bà Năm:** Cất sổ về đúng ngăn dưới, khóa lại. Bà không biết vì sao, chỉ biết làm thế thì yên.
 
-**Linh:** Mình thử được không bà?
+**Bà Năm:** Còn cái cổng… chiều nay bà ra khóa cổng, bước qua rồi lại thấy mình đứng trong sảnh. Ba lần liền. Bà sợ nói ra người ta cười, nên cứ ngồi im đây.
 
-**Bà Năm:** Được. Bà có chìa đây. Đi cùng bà, đừng tách nhau ra.
+**Linh:** Bà cho tụi con thử cách đó được không ạ?
 
-**Kết quả:** nhận chìa khoá; nhóm chuyển về 304 để thử. Chìa khoá dùng nhiều lần, không mất sau khi khoá tủ.
+**Bà Năm:** Được. Chìa bà giữ đây. Cả bọn đi cùng nhau, đừng đứa nào tách ra.
+
+**Đức:** Vậy mình lên 304 cất sổ luôn đi, càng sớm càng tốt.
+
+**Linh:** Ừ, đi thôi. Mọi người theo sát tớ nhé.
+
+**Kết quả:** nhận chìa khoá (dùng nhiều lần, không mất sau khi khoá tủ). Người chơi điều khiển Linh ngay trong phòng bảo vệ; Trang, Đức và bà Năm đi theo sau Linh qua sảnh, lên cầu thang. Trong lúc dẫn nhóm chỉ mở đường lên 304, các tương tác khác nhắc "Lên 304 cất sổ cùng mọi người trước đã."
+
+### C3-01-HALL — Hành lang không hề cháy
+
+**Kích hoạt:** cả nhóm lên tới tầng ba lần đầu sau C3-01.
+
+*[Hành lang nắng chiều, không lửa, không khói. Trang, Đức và bà Năm đứng cạnh cầu thang.]*
+
+*[Tiếng sân trường vọng lên, bình thường như mọi chiều.]*
+
+*[Tiếng bước chân Linh dọc hành lang, dừng trước tủ bình cứu hỏa.]*
+
+**Trang:** Linh… nhìn kìa. Hành lang vẫn y nguyên, không có lấy một vết cháy.
+
+**Linh:** Không thể nào. Lúc nãy lửa bén lên tận cửa lớp, khói đen kín cả trần nhà cơ mà.
+
+**Trang:** Tường không ám khói, sàn cũng chẳng có tí bột chữa cháy nào… Vậy là bà Năm nói đúng.
+
+**Linh:** Khoan, để tớ xem cái tủ bình cứu hỏa đã.
+
+**Linh:** Bình vẫn nằm nguyên trên giá, chốt niêm phong còn chưa đứt. Lúc nãy chính tay tớ rút chốt, xịt gần hết cả bình mà…
+
+**Linh:** Vậy là đúng rồi. Lúc nãy tụi mình thực sự bị ảo giác.
+
+**Đức:** Vậy càng phải cất cuốn sổ đi sớm. Vào 304 thôi.
+
+**Kết quả:** Linh tự xác nhận đám cháy là ảo giác (`fire_disproved`) và đứng cạnh tủ bình cứu hỏa. Người chơi dẫn nhóm vào 304. Từ đây nhấn E vào tủ chỉ còn câu: "Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa."
 
 ### C3-02 — Thử cất sổ
 
-**Kích hoạt:** tương tác đúng ngăn tủ cùng bà Năm. Nếu chỉ đóng bìa sổ, dùng câu nhắc ở mục cuối.
+**Kích hoạt:** tương tác đúng ngăn tủ trong 304 khi đã có chìa. Nếu chỉ đóng bìa sổ, dùng câu nhắc ở mục cuối.
 
-**Bà Năm:** Ngăn này. Để sổ nằm phẳng rồi khoá cửa lại.
+**Bà Năm:** Ngăn dưới cùng đây con. Đặt sổ nằm phẳng vào trong rồi khóa cửa lại cho bà.
 
-*[Linh đặt sổ vào ngăn dưới và xoay chìa. Tiếng kéo ghế ngừng. Ánh sáng ngoài cửa trở lại màu chiều.]*
+*[Ổ khóa khép lại. Tiếng ghế kéo ngừng.]*
 
-**Trang:** Cậu nghe thấy không?
+**Trang:** …Linh, cậu còn nghe thấy gì không? Tiếng điểm danh ấy.
 
-**Linh:** Không còn tiếng gọi nữa.
+**Linh:** Không. Im hẳn rồi, cả tiếng ghế kéo ở bàn cuối cũng ngừng.
 
-**Đức:** Cầu thang cũng đổi rồi. Tớ nhìn thấy tầng dưới.
+**Đức:** Nếu lần này cổng chịu mở thì đúng là cuốn sổ đã giữ tụi mình lại trong trường.
 
-**Bà Năm:** Khoan, để bà xem cổng.
+**Bà Năm:** Để bà ra mở thử xem. Mấy đứa đứng lùi lại sau bà.
 
-*[Cảnh ngắn: cổng hiện trên lối ra trong bản đồ phòng bảo vệ và mở được.]*
+*[Cổng mở ra phía ngoài trường.]*
 
-**Bà Năm:** Ra ngoài được rồi.
+**Bà Năm:** Mở rồi… Ra được thật rồi các con ạ.
 
-**Trang:** Vậy cách này có tác dụng thật.
+**Trang:** Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng.
 
-**Linh:** Mình giữ chìa. Nếu cần, vẫn có thể khoá lại lần nữa.
+**Linh:** Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được.
+
+**Trang:** Về thôi, Linh. Về ngay lúc còn về được.
 
 **Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Đi qua lớp học hiện tại để gặp Hùng trước lựa chọn tiếp tục/rút lui.
 
@@ -1050,7 +1070,7 @@ Các câu này thay đoạn dài đã xem. Chọn câu phù hợp tiến độ; 
 | Máy, đã nghe | **Linh:** Mình đã lưu đoạn ghi lại. Có thể xem bản chép trong ghi chú. |
 | Đóng bìa sổ khi hiện tượng đang hoạt động | **Trang:** Đóng bìa chưa đủ. Phải cất đúng ngăn và khoá tủ. |
 | Tủ, trước khi có chìa / chưa biết cách rút lui | **Linh:** Ngăn dưới bị khoá. Hỏi bà Năm trước. |
-| Cầu thang sau khi đã xác nhận vòng lặp | **Linh:** Lối này vẫn đưa mình về 304. Tìm cửa phòng bảo vệ. |
+| Cầu thang khi lửa ảo giác còn cháy, chưa có bình | **Linh:** Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa. |
 
 **Nói với Trang khi cô đang ở phòng khác:** game chỉ mở hội thoại khi Linh tới đúng vị trí của Trang. Các gợi ý trong bảng có thể hiện như ghi chú mục tiêu sau cảnh tương ứng, không phát tiếng một NPC vắng mặt.
 
@@ -1062,7 +1082,7 @@ Các câu này thay đoạn dài đã xem. Chọn câu phù hợp tiến độ; 
 
 ```text
 Mở màn: địa điểm → tin nhắn → hành lang → vào 304
-    → khám phá 304 → mở sổ → hành lang lặp → gặp Đức → gặp bà Năm
+    → khám phá 304 → mở sổ → ngất, tỉnh giữa hành lang cháy → dập lửa → phòng bảo vệ: gặp Đức và bà Năm
     → thử cất sổ → gặp Hùng → quyết định
                                   ├─ rời trường → B
                                   └─ mở lại sổ → tìm tư liệu + nghe băng
@@ -1080,7 +1100,8 @@ Sau khi đã biết cách cất sổ, có thể trở lại tủ để chọn B 
 |---|---|---|
 | Đã xem ảnh lớp | `C1-02` hoặc xem cùng Đức ở `C4-01` | Đối chiếu sĩ số; cần cho bộ tư liệu A. |
 | Đã đọc sổ bị sửa | `C1-04` | Kích hoạt ký ức, giữ trang gốc; cần cho A. |
-| Đã gặp Đức | `C2-02` | Mở lối tới bà Năm và các cảnh có Đức. |
+| Đã dập lửa | `C2-02` | Mở cầu thang xuống sảnh và phòng bảo vệ. |
+| Đã gặp Đức | `C2-04` | Đức đi cùng nhóm; nối sang bà Năm (`C3-01`). |
 | Có chìa và đã thử khoá tủ | `C3-01` + `C3-02` | Cho chọn B một cách đã được kiểm chứng. |
 | Đã đọc bản ghi và báo cáo | `C3-05` | Đối chiếu 32 người ra ngoài với lời “đủ”; cần cho A. |
 | Có băng | `C4-02` | Cho lắp băng; chưa đồng nghĩa biết nội dung. |

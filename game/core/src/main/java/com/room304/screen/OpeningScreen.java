@@ -32,7 +32,7 @@ public final class OpeningScreen extends ScreenAdapter {
     private static final String SUBTITLE = "Buổi điểm danh cuối cùng";
     private static final String SCHOOL = "TRƯỜNG THPT AN BÌNH";
     private static final String TIME = "16:40 — NĂM 2025";
-    private static final String NOTE = "Khu nhà cũ sẽ được sửa chữa trong thời gian tới.";
+    private static final String NOTE = "Cuối học kỳ này, trường sẽ bị phá dỡ để xây lại.";
     private static final String BUTTON_TEXT = "Bắt đầu Thoát Tiếp tục";
     private static final String HINT = "Enter / F / Space hoặc nhấp nút để tiếp tục";
 

@@ -1073,6 +1073,86 @@
       "type": "texture",
       "required": false,
       "filter": "Nearest"
+    },
+    {
+      "id": "fx.fire.small",
+      "path": "effects/fire_small.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 24,
+      "frameHeight": 36,
+      "frameCount": 6,
+      "frameDuration": 0.11
+    },
+    {
+      "id": "fx.fire.large",
+      "path": "effects/fire_large.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 80,
+      "frameHeight": 72,
+      "frameCount": 6,
+      "frameDuration": 0.12
+    },
+    {
+      "id": "fx.smoke",
+      "path": "effects/smoke.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "frameDuration": 0.2
+    },
+    {
+      "id": "prop.fire_cabinet",
+      "path": "sprites/props/fire_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "prop.fire_cabinet_empty",
+      "path": "sprites/props/fire_cabinet_empty.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "prop.extinguisher",
+      "path": "sprites/props/extinguisher.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.fire_cabinet",
+      "path": "ui/inspection/fire_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.fire_cabinet_empty",
+      "path": "ui/inspection/fire_cabinet_empty.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "sfx.fire.crackle",
+      "path": "audio/sfx/sfx_fire_crackle.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.extinguisher.spray",
+      "path": "audio/sfx/sfx_extinguisher_spray.wav",
+      "type": "sound",
+      "required": false
     }
   ]
 }

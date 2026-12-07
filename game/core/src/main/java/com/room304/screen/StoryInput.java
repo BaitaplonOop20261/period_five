@@ -5,7 +5,7 @@ import java.util.*;
 
 /** Key edges use held state, so mode changes can suppress controls until release. */
 public final class StoryInput {
-    private static final int[] COMMANDS={Input.Keys.E,Input.Keys.ENTER,Input.Keys.N,Input.Keys.ESCAPE,Input.Keys.UP,Input.Keys.DOWN,Input.Keys.LEFT,Input.Keys.RIGHT,Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D};
+    private static final int[] COMMANDS={Input.Keys.E,Input.Keys.ENTER,Input.Keys.N,Input.Keys.ESCAPE,Input.Keys.UP,Input.Keys.DOWN,Input.Keys.LEFT,Input.Keys.RIGHT,Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D,Input.Keys.SPACE};
     private final Set<Integer> held=new HashSet<>(),pressed=new HashSet<>(),suppressed=new HashSet<>();
     private Input input;
     public void capture(Input input) {
@@ -14,6 +14,8 @@ public final class StoryInput {
     }
     public void modeChanged() { suppressed.addAll(held);pressed.clear(); }
     public boolean pressed(int key) { return pressed.contains(key); }
+    /** Held, honouring suppression after a mode change (a key held into the mode does not count). */
+    public boolean held(int key) { return down(key); }
     public int choiceDirection() { return pressed(Input.Keys.DOWN)?1:pressed(Input.Keys.UP)?-1:0; }
     public float horizontal() { return (down(Input.Keys.D)||down(Input.Keys.RIGHT)?1:0)-(down(Input.Keys.A)||down(Input.Keys.LEFT)?1:0); }
     public float vertical() { return (down(Input.Keys.W)||down(Input.Keys.UP)?1:0)-(down(Input.Keys.S)||down(Input.Keys.DOWN)?1:0); }

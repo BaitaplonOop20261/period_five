@@ -24,7 +24,7 @@ Các bản bố trí 320×240 trước đây vẫn được lưu trong lịch s�
 
 Hành lang tầng ba và sảnh tầng trệt dùng camera cuộn ngang khi Linh đến gần mép màn hình. Nhân vật ở hai khu vực hiển thị lớn 1,5 lần; tốc độ đi ở hành lang tăng 15%. Kiến trúc tầng trệt thu nhỏ 15% và bổ sung sàn phía trước. HUD neo góc trên trái, nền tối và minigame phủ toàn cửa sổ; khung hội thoại giữ canvas 640×480 căn giữa.
 
-Vòng lặp hành lang dùng minigame phấn trên tay vịn, sau đó xuống sảnh tầng trệt để gặp bà Năm tại phòng bảo vệ. Điện thoại hiển thị tin nhắn trong hai khung nội dung trên hình vỏ điện thoại.
+Sau khi đọc sổ, Linh ngất và tỉnh giữa hành lang đang cháy (ảo giác); người chơi lấy bình và dập lửa bằng minigame, rồi xuống sảnh tầng trệt gặp Đức và bà Năm tại phòng bảo vệ. Điện thoại hiển thị tin nhắn trong hai khung nội dung trên hình vỏ điện thoại.
 
 ## Điều khiển luồng chính
 
@@ -124,6 +124,6 @@ Xem [hướng dẫn Dialogue Presentation](game/assets/dialogue/README.md) cho s
 
 Không tạo texture/font/listener mỗi frame. Getter bounds trả đối tượng mutable để đọc; caller không tự sửa tọa độ/hitbox. Khi thêm tài nguyên ngoài, ghi nguồn, giấy phép và credit. Đọc [CODEX.md](CODEX.md) và [AGENTS/AGENTS.md](AGENTS/AGENTS.md) trước khi sửa; giữ UTF-8 và dấu tiếng Việt. Sửa logic cần regression phù hợp; sửa input/render/lifecycle cần kiểm tra desktop và chơi thử. Compile và test logic không chứng minh chất lượng art/audio cuối cùng.
 
-### Bản thử tầng hai
+### Ảo giác cháy ở đoạn đầu
 
-Sau khi phá vòng lặp tầng ba, nhóm đi qua hành lang tầng hai trước khi xuống tầng trệt gặp bà Năm. Tầng hai dùng lại nền hành lang, biển lớp 201–204, bảng ảnh có thể xem hoặc bỏ qua, và cầu thang đi hai chiều. Tiếng chổi hiện được mô tả bằng lời, chưa có âm thanh riêng.
+Sau C1-04, Linh ngất khi thấy bóng Nga rồi tỉnh giữa hành lang tầng ba đang cháy. Chỉ Linh và Trang thấy lửa. Người chơi lấy bình ở tủ cạnh Trang, tự dập đám lửa chặn cầu thang bằng minigame (E rút chốt, WASD/mũi tên đưa vòi, giữ Space xịt vào gốc lửa), rồi xuống thẳng sảnh và vào phòng bảo vệ gặp Đức và bà Năm. Lửa và âm thanh lửa hiện là asset tạm do `game/tools/make-fire-art.py` tạo (xem `ASSET_SPEC/16_FIRE_HALLUCINATION_2026-12-06.md`).
