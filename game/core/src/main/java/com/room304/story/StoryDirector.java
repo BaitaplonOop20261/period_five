@@ -73,6 +73,7 @@ public final class StoryDirector {
             case "C5-02-DENY" -> Event.ASKED_REGISTER;
             case "C5-02-PHOTO" -> Event.ASKED_REGISTER_PHOTO;
             case "C5-03-DENY" -> Event.ASKED_COUNT;
+            case "C4-04-MAIN" -> Event.BATTERY_CABINET_KNOWN;
             default -> null;
         };
         if (event != null) state.events.add(event);
@@ -93,6 +94,21 @@ public final class StoryDirector {
             case "C5-04-MAIN-E02" -> state.npcStage = NpcStage.CONFRONT;
             default -> { }
         }
+    }
+    /**
+     * C4-04 tools: the screwdriver lies once in the desk drawer; bà Năm keeps a box of hairpins on the side table,
+     * so a broken hairpin can always be replaced. Only while the cabinet still holds the batteries.
+     */
+    public void takeTool(Item tool) {
+        if (tool != Item.SCREWDRIVER && tool != Item.HAIRPIN) throw new IllegalArgumentException("Not a lock tool " + tool);
+        if (!state.pickingBatteryCabinet() || state.room != RoomId.GUARD_ROOM || state.has(tool))
+            throw new IllegalStateException("Cannot take " + tool + " now");
+        state.items.add(tool);
+    }
+    /** The fourth overset in the lock breaks the hairpin; Linh has to fetch another one. */
+    public void breakHairpin() {
+        if (!state.pickingBatteryCabinet() || !state.has(Item.HAIRPIN)) throw new IllegalStateException("No hairpin to break");
+        state.items.remove(Item.HAIRPIN);
     }
     public void closeBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = true; }
     public void openBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = false; }
@@ -122,8 +138,8 @@ public final class StoryDirector {
             case READ_NEWSLETTER -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.GROUND_FLOOR;
             case TAKE_TAPE -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
             case CHECK_POWER -> state.has(Item.CASSETTE) && state.room == RoomId.ROOM_304;
-            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && !state.has(Item.BATTERY_PACK)
-                && state.room == RoomId.GUARD_ROOM;
+            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && state.pickingBatteryCabinet()
+                && state.has(Item.SCREWDRIVER) && state.has(Item.HAIRPIN) && state.room == RoomId.GUARD_ROOM;
             case HEAR_TAPE -> state.has(Item.CASSETTE) && state.has(Item.BATTERY_PACK) && state.room == RoomId.ROOM_304;
             case CONFESS -> state.knows(Clue.CASSETTE_CONTENT) && !state.reached(Event.HUNG_CONFESSION_DONE)
                 && state.room == RoomId.CLASSROOM;
@@ -165,7 +181,8 @@ public final class StoryDirector {
             case READ_NEWSLETTER -> state.events.add(Event.NEWSLETTER_READ);
             case TAKE_TAPE -> { state.items.add(Item.CASSETTE); state.tape = TapeLocation.CARRIED; }
             case CHECK_POWER -> state.events.add(Event.RECORDER_CHECKED);
-            case RECEIVE_BATTERIES -> { state.items.add(Item.BATTERY_PACK); state.battery = BatteryLocation.CARRIED; }
+            // The tools go back to bà Năm's desk once the cabinet is open.
+            case RECEIVE_BATTERIES -> { state.items.add(Item.BATTERY_PACK); state.items.removeAll(EnumSet.of(Item.SCREWDRIVER, Item.HAIRPIN)); state.battery = BatteryLocation.CARRIED; }
             case HEAR_TAPE -> { state.clues.add(Clue.CASSETTE_CONTENT); state.battery = BatteryLocation.PLAYER; }
             case CONFESS -> { state.events.add(Event.HUNG_CONFESSION_DONE); state.npcStage = NpcStage.CONFRONT; }
             case SIGN -> { state.clues.add(Clue.SIGNED_ADDENDUM); state.book = BookLocation.DESK_HUNG; state.supplement = SupplementLocation.DESK_HUNG; }

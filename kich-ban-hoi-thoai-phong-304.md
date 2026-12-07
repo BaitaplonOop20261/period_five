@@ -423,13 +423,19 @@ Sau đó thêm dòng:
 
 **Trang:** Về thôi, Linh. Về ngay lúc còn về được.
 
-**Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Đi qua lớp học hiện tại để gặp Hùng trước lựa chọn tiếp tục/rút lui.
+**Bà Năm:** Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.
+
+**Linh:** Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.
+
+*[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]*
+
+**Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Bà Năm phải gọi Hùng ra trước khi khóa cổng, nên cả nhóm theo bà vào phòng giáo viên gặp Hùng trước lựa chọn tiếp tục/rút lui.
 
 ### C3-03 — Gặp thầy Hùng
 
-**Kích hoạt:** nhóm gặp Hùng tại lớp học hiện tại sau lần thử. Bàn có sách đang đóng thùng trước khi thầy nghỉ hưu.
+**Kích hoạt:** nhóm theo bà Năm vào phòng giáo viên dưới sảnh sau lần thử. Bàn có sách đang đóng thùng trước khi thầy nghỉ hưu.
 
-**Thầy Hùng:** Các em ở đây à? Thầy vừa đi dọc hành lang mà không tìm được cầu thang.
+**Thầy Hùng:** Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.
 
 **Trang:** Tụi em cũng bị giữ lại. Bà Năm vừa giúp cất sổ.
 
@@ -444,6 +450,8 @@ Sau đó thêm dòng:
 **Thầy Hùng:** Đức… thầy biết. Nhưng thầy không nghĩ các em nên ở lại đây lúc này.
 
 **Linh:** Tụi em chưa biết đã xảy ra chuyện gì. Tụi em chỉ muốn hỏi đúng người.
+
+*[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]*
 
 **Kết quả:** Hùng chưa thú nhận. Không ghi vào sổ manh mối rằng Hùng đã sửa sổ; hiện mới biết thầy từng chủ nhiệm và có mặt ở trường.
 
@@ -593,21 +601,39 @@ Sau đó thêm dòng:
 
 **Kết quả:** lưu việc máy thiếu nguồn; mở câu hỏi xin pin. Không yêu cầu mua pin hay thêm bản đồ.
 
-### C4-04 — Xin pin ở phòng bảo vệ
+### C4-04 — Xin pin ở phòng bảo vệ, phá khóa tủ hồ sơ
 
 **Kích hoạt:** đã biết máy thiếu nguồn, nói với bà Năm. Pin đúng loại dùng cho máy trong 304.
 
-**Linh:** Bà có pin dự phòng loại này không? Tụi con tìm được băng ghi ngày xảy ra cháy.
+**Linh:** Bà ơi, bà có bốn viên pin AA loại một phẩy năm vôn không ạ? Tụi con tìm được cuộn băng thu đúng ngày cháy.
 
-**Bà Năm:** Có. Bộ mới trong ngăn bên trái. Con lấy cả bộ nhé.
+**Bà Năm:** Có. Vỉ mới bà cất ở ngăn dưới cái tủ hồ sơ góc kia.
 
-**Linh:** Bà biết ngày đó lớp có tập phát thanh không?
+**Bà Năm:** Ơ… chùm chìa tủ đâu rồi nhỉ? Thôi chết, sáng nay bà để quên ở nhà mất rồi.
 
-**Bà Năm:** Có nghe nhạc từ tầng ba. Bà không ở trong lớp, không biết tập đến lúc nào.
+**Linh:** Hôm đó lớp 12A3 có tập phát thanh phải không bà?
 
-**Linh:** Dạ. Tụi con nghe thử rồi đem những gì biết được đối chiếu lại.
+**Bà Năm:** Ừ, bà nghe có nhạc từ tầng ba vọng xuống. Nhưng bà không ở trên đó, không biết các cháu tập đến lúc nào.
 
-**Kết quả:** nhận pin một lần. Khi đã nhận, bà chỉ nhắc: “Pin con cầm rồi. Máy ở phòng 304.”
+**Linh:** Dạ. Tụi con nghe thử xem băng ghi được gì. Nhưng phải mở được tủ đã. Bà cho con thử mở nhé?
+
+**Bà Năm:** Tủ cũ rồi, khóa cũng lỏng. Con tìm quanh đây xem có gì chọc vào được thì cứ thử, nhẹ tay thôi.
+
+**Linh:** Cần một cái gì mảnh để nâng chốt, với một cái cứng cứng để giữ lực xoay… Con tìm quanh phòng ạ.
+
+*[Người chơi tự tìm: tua vít nhỏ trong ngăn kéo bàn bà Năm, kẹp tóc trong hộp cạnh phích nước. Đủ hai món thì E vào tủ hồ sơ để phá khóa.]*
+
+**Linh (ở tủ):** Tua vít giữ lực ở đáy ổ, kẹp nâng từng chốt một… Từ từ thôi.
+
+*[Minigame: năm chốt có lò xo. Chọn chốt, giữ phím nâng, thả khi chốt nằm trong vạch. Nâng quá vạch thì chốt rơi và kẹp cong thêm; lần thứ 4 kẹp gãy: “Tách… gãy mất rồi. Phải lấy cái kẹp khác thôi.” Hộp còn nhiều kẹp nên lấy lại được.]*
+
+**Linh:** Mở được rồi! Vỉ bốn viên AA, còn nguyên.
+
+**Bà Năm:** Ơ, con mở được thật à. Thôi cầm pin đi, tua vít để lại trên bàn cho bà.
+
+**Linh:** Dạ, con cảm ơn bà. Con lên 304 lắp pin đây.
+
+**Kết quả:** có pin sau khi tự mở tủ. Khi đã nhận, bà chỉ nhắc: “Pin con cầm rồi. Máy ở phòng 304.” Trước khi mở được tủ, bà nhắc: “Chìa bà để quên ở nhà mất rồi. Con xem có gì chọc được cái khóa thì cứ thử.”
 
 ### C4-05 — Phát băng
 

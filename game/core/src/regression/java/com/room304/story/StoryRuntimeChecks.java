@@ -15,7 +15,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==98;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==103;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
@@ -28,6 +28,7 @@ public final class StoryRuntimeChecks {
         StorySession cancel=toDecision();choice(cancel,"C3-04-CHOICE02");drain(cancel);choice(cancel,"C3-04-CHOICE04");assert !cancel.state().reached(Event.INVESTIGATION_STARTED) && cancel.state().book()==BookLocation.LOCKED_CABINET;
         StorySession notes=investigate(false,false);notes.toggleNotes();choice(notes,"BOOK");drain(notes);choice(notes,"CHO-REG-CLOSE");drain(notes);assert notes.state().phenomenon()==Phenomenon.ACTIVE && notes.state().bookCoverClosed();
         checkNamTopics();
+        checkLockPickModel();
         checkOptionalRoutes();
         checkCabinetAfterFire();
         checkOxygen();
@@ -187,14 +188,129 @@ public final class StoryRuntimeChecks {
         drain(session);
         assertChoices(session, "CHO-NAM-BAT", "CHO-NAM-LEAVE");
         rejectMenuChoice(session, "CHO-NAM-RECORDS");
+        // C4-04: bà Năm only points at her cabinet; the key is at her home, so no batteries from the talk.
         choice(session, "CHO-NAM-BAT");
-        assert session.state().has(Item.BATTERY_PACK);
+        assert !session.state().has(Item.BATTERY_PACK) && session.state().reached(Event.BATTERY_CABINET_KNOWN);
+        assert "OBJ-11A".equals(session.objectiveId()) : session.objectiveId();
+        assert !session.director().canBegin(StoryDirector.Action.RECEIVE_BATTERIES) : "Talking never hands over the batteries";
+        session.interact("nam");
+        assert "RE-NAM-LOCK".equals(session.block()) : session.block();
+        drain(session);
+        assert session.exploring() : "Asked once: no battery topic is offered again";
+
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-BOTH".equals(session.block()) : session.block();
+        drain(session);
+        session.interact("guard.table");
+        assert "C4-04-HAIRPIN".equals(session.block()) : session.block();
+        drain(session);
+        assert session.state().has(Item.HAIRPIN) && session.exploring();
+        session.interact("guard.table");
+        assert "RE-GTABLE-TAKEN".equals(session.block());
+        drain(session);
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-SCREWDRIVER".equals(session.block()) : session.block();
+        drain(session);
+        // A save with one tool in hand resumes with it.
+        GameState holding = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Năm hairpin");
+        ProgressSnapshot.validateForResume(holding);
+        assert holding.has(Item.HAIRPIN) && !holding.has(Item.SCREWDRIVER);
+        session.interact("guard.drawer");
+        assert "C4-04-DRAWER".equals(session.block());
+        drain(session);
+        assert session.state().has(Item.SCREWDRIVER);
+        session.interact("guard.drawer");
+        assert "RE-GDRAWER-TAKEN".equals(session.block());
+        drain(session);
+
+        // Four oversets break the hairpin; another one comes from the same box.
+        session.interact("guard.cabinet");
+        assert "C4-04-PICK".equals(session.block());
+        while (session.dialogue().isActive()) { session.update(5); session.advance(); }
+        LockPick lock = session.lockPick();
+        assert lock != null && !session.exploring() && !session.canSave() && !session.finishLockPick();
+        for (int miss = 0; miss < LockPick.MAX_MISTAKES; miss++) {
+            lock.lift(true, 10f);
+            assert lock.mistakes() == miss + 1 && lock.height(lock.selected()) == 0;
+            lock.lift(true, 10f);
+            assert lock.mistakes() == miss + 1 : "Holding through an overset never costs a second mistake";
+            lock.lift(false, 0);
+        }
+        assert lock.state() == LockPick.State.BROKEN && session.finishLockPick() && "C4-04-BREAK".equals(session.block());
+        drain(session);
+        assert session.exploring() && !session.state().has(Item.HAIRPIN) && session.state().has(Item.SCREWDRIVER);
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-HAIRPIN".equals(session.block());
+        drain(session);
+        session.interact("guard.table");
+        assert "C4-04-HAIRPIN".equals(session.block());
+        drain(session);
+        session.interact("guard.cabinet");
+        drain(session);
+        assert session.state().has(Item.BATTERY_PACK) && session.state().batteryLocation() == BatteryLocation.CARRIED;
+        assert !session.state().has(Item.SCREWDRIVER) && !session.state().has(Item.HAIRPIN) : "The tools go back to bà Năm";
+        assert "OBJ-12".equals(session.objectiveId());
         assert !session.director().canBegin(StoryDirector.Action.RECEIVE_BATTERIES);
+        for (String done : List.of("guard.cabinet", "guard.drawer", "guard.table")) {
+            session.interact(done);
+            assert session.block().startsWith("RE-G") && session.block().endsWith("-DONE") : session.block();
+            drain(session);
+        }
         GameState saved = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Năm topics");
         StorySession resumed = new StorySession(content, world, saved, (room, spawn) -> {});
         resumed.interact("nam");
         drain(resumed);
         assert resumed.exploring();
+    }
+    /** C4-04 lock model alone: setting, early release, overset and the pin order are independent of the story. */
+    private static void checkLockPickModel() {
+        LockPick lock = new LockPick();
+        lock.select(-1);
+        assert lock.selected() == 0;
+        lock.lift(true, lock.low(0) / LockPick.LIFT_SPEED * .5f);
+        lock.select(1);
+        assert lock.selected() == 0 : "No switching pins while one is lifted";
+        lock.lift(false, 0);
+        assert !lock.isSet(0) && lock.height(0) == 0 && lock.feedback() == LockPick.Feedback.DROPPED && lock.mistakes() == 0;
+        lock.lift(true, (lock.low(0) + lock.high(0)) / 2 / LockPick.LIFT_SPEED);
+        assert lock.inBand();
+        lock.lift(false, 0);
+        assert lock.isSet(0) && lock.feedback() == LockPick.Feedback.SET && lock.selected() == 1;
+        lock.select(-1);
+        assert lock.selected() == 1 : "Set pins are skipped";
+        lock.select(1);
+        lock.select(1);
+        assert lock.selected() == 3;
+        lock.lift(true, 10);
+        assert lock.mistakes() == 1 && lock.feedback() == LockPick.Feedback.OVERSET && !lock.isSet(3);
+        lock.lift(false, 0);
+        lock.lift(true, Float.NaN);
+        assert lock.height(3) == 0;
+        for (int i = 0; i < LockPick.PINS && lock.picking(); i++) setSelectedPin(lock);
+        assert lock.state() == LockPick.State.OPEN && lock.setCount() == LockPick.PINS;
+        lock.lift(true, 1);
+        lock.select(-1);
+        assert lock.state() == LockPick.State.OPEN : "A finished lock ignores input";
+    }
+    /** Lifts the selected pin in small steps and releases it inside its band. */
+    private static void setSelectedPin(LockPick lock) {
+        for (int step = 0; step < 1000 && !lock.inBand(); step++) lock.lift(true, .01f);
+        assert lock.inBand();
+        lock.lift(false, 0);
+    }
+    static void solveLockPick(StorySession session) {
+        LockPick lock = session.lockPick();
+        assert !session.exploring() && !session.canSave() && !session.finishLockPick();
+        while (lock.picking()) setSelectedPin(lock);
+        assert lock.state() == LockPick.State.OPEN && session.finishLockPick();
+    }
+    /** Talks to bà Năm's cabinet with both tools after she pointed at it (CHO-NAM-BAT already chosen). */
+    static void pickBatteries(StorySession s) {
+        assert s.state().room() == RoomId.GUARD_ROOM && s.state().pickingBatteryCabinet();
+        s.interact("guard.drawer");drain(s);
+        s.interact("guard.table");drain(s);
+        s.interact("guard.cabinet");drain(s);
+        assert s.state().has(Item.BATTERY_PACK) && s.exploring();
     }
     private static void assertChoices(StorySession session, String... ids) {
         assert session.dialogue().isActive() : "Expected active choice menu";
@@ -259,7 +375,7 @@ public final class StoryRuntimeChecks {
             if(!photoEarly && !familyLate){s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");}
             if(recordsFirst){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
             s.interact("player");drain(s); // Alone in investigation, cassette still absent.
-            s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);
+            s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");pickBatteries(s);go(s,RoomId.ROOM_304);s.interact("player");drain(s);
             assert !s.director().canBegin(StoryDirector.Action.REQUEST_B);
             if(recordsFirst && s.state().knows(Clue.CLASS_PHOTO)){s.interact("desk");drain(s);assert s.exploring();}
             go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
@@ -424,6 +540,10 @@ public final class StoryRuntimeChecks {
                 solveFireExtinguish(s);
                 continue;
             }
+            if (s.lockPick() != null) {
+                solveLockPick(s);
+                continue;
+            }
             if (!s.dialogue().isActive()) return;
             if(content.blockIds().contains(s.block()))visited.add(s.block());
             if(!s.dialogue().getLine().getChoices().isEmpty()) return;
@@ -522,7 +642,7 @@ public final class StoryRuntimeChecks {
     public static StorySession ready(boolean reverse) {
         StorySession s=investigate(!reverse,false);
         if(!reverse){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
-        s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE03");
+        s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");pickBatteries(s);go(s,RoomId.ROOM_304);s.interact("player");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE03");
         if(reverse) {
             assert s.exploring() && !s.director().canBegin(StoryDirector.Action.SIGN);
             go(s,RoomId.ROOM_304);s.interact("photo");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);

@@ -210,7 +210,7 @@ final class PresentationChecks {
             assert entry.required()&&image!=null&&image.getColorModel().hasAlpha() : "Invalid packaged close-up "+entry.id();
             images++;
         }
-        assert images==27;
+        assert images==30;
         GameState state=new GameState();state.enteredRoom(RoomId.ROOM_304);
         var room=world.scene(RoomId.ROOM_304);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.register");
