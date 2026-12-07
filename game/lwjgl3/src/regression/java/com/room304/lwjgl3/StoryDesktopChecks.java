@@ -44,6 +44,7 @@ public final class StoryDesktopChecks {
         if ("new-game-menu".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("New game menu checks passed");return;}
         if ("phone-ui".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Phone UI checks passed");return;}
         if ("room304-frame".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Room 304 framing passed");return;}
+        if ("stairs-fire".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Stairs fire collision and descent checks passed");return;}
         if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Hallway desktop checks passed");return;}
         if ("achievements".equals(System.getenv("ROOM304_CHECK"))) {System.out.println("Achievement desktop checks passed");return;}
         System.out.println("Story desktop checks passed: A/B/C, "+interactions+" E/Enter interactions reached by walking, "+frames+" rendered frames, menu/replay, pause, notes, disk save/load, 16:9 and 4:3.");
@@ -167,7 +168,15 @@ public final class StoryDesktopChecks {
                 continue;
             }
             if(session.fireExtinguish()!=null){
-                extinguishFire();
+                if (visualChecks.add("retry-during-spray")) {
+                    press(Input.Keys.E);
+                    frame(Input.Keys.SPACE);
+                    check(session.fireExtinguish().spraying(), "Extinguisher is spraying before suffocation");
+                    suffocateAndRetry(Input.Keys.SPACE);
+                    check(session.state().reached(Event.EXTINGUISHER_TAKEN), "Retry keeps the extinguisher");
+                    walk("stairs");
+                    press(Input.Keys.E);
+                } else extinguishFire();
                 continue;
             }
             if(session.lockPick()!=null){
@@ -387,6 +396,7 @@ public final class StoryDesktopChecks {
         float before=session.oxygen();for(int k=0;k<30;k++)frame();
         check(session.oxygen()<before,"Breath falls while exploring the fire: "+before+" -> "+session.oxygen());
         if(visualChecks.add("suffocate")) suffocateAndRetry();
+        checkStairsFireCollision(true);
         interact("stairs");
         check(session.state().room()==RoomId.HALLWAY && session.fireActive(),"The fire blocks the stairs without the extinguisher");
         interact("fire.cabinet");
@@ -394,23 +404,46 @@ public final class StoryDesktopChecks {
         interact("stairs");
         check(session.state().reached(Event.FIRE_OUT) && !session.fireActive() && session.state().room()==RoomId.HALLWAY,"Fire out at the stairs");
         check(session.fireVisible() && session.stairsFireOut(),"The rest of the hallway keeps burning after the stairs are cleared");
+        checkStairsFireCollision(false);
         if(visualChecks.add("hallway-after-fire")) snapshot("hallway-after-fire");
     }
+    private static void checkStairsFireCollision(boolean burning) {
+        Player player = screen.player();
+        Rectangle fire = screen.world().scene().stairsFireCollision.bounds();
+        float originalX = player.getX(), originalY = player.getY();
+        Rectangle feet = player.getBounds();
+        float startY = fire.y - feet.height - 24;
+        player.setPosition(fire.x + (fire.width - feet.width) / 2, startY);
+        hold(20, Input.Keys.W);
+        if (burning) {
+            check(player.getY() > startY && feet.y + feet.height <= fire.y,
+                "Linh can approach the stairs but cannot step into the flames");
+        } else {
+            check(feet.overlaps(fire), "Linh can step into the cleared stairway");
+        }
+        player.setPosition(originalX, originalY);
+        frame();
+    }
     /** Running out of breath shows the smoke game over; Enter on "Thử lại" wakes Linh again with full breath. */
-    private static void suffocateAndRetry() {
+    private static void suffocateAndRetry(int... held) {
         var session=screen.session();
-        for(int k=0;k<10;k++)frame();
-        session.breathe(session.oxygen());
-        check(session.suffocated(),"Breath ran out");
+        session.breathe(session.oxygen() - .01f);
+        frame(held);
+        check(session.suffocated() && session.fireExtinguish()==null,"Breath ran out and any spray was cancelled");
         float x=screen.player().getX();
         for(int k=0;k<90;k++)frame(Input.Keys.LEFT);
         check(screen.player().getX()==x,"Linh cannot walk once out of breath");
         press(Input.Keys.ESCAPE);check(!screen.isPaused(),"Esc does not open the pause menu over the game over");
-        snapshot("suffocate");
+        if (held.length == 0) snapshot("suffocate");
         press(Input.Keys.ENTER);
         for(int k=0;k<40;k++)frame();
         check(!session.suffocated() && session.exploring() && session.oxygen()>StorySession.OXYGEN_SECONDS-2,"Retry gives full breath and control back");
         check(session.state().room()==RoomId.HALLWAY && session.fireActive(),"Retry wakes Linh in the burning hallway");
+        var wake = screen.world().scene().spawn("fire_wake");
+        check(screen.player().getX()==wake.x && screen.player().getY()==wake.y,"Retry returns to the wake-up point");
+        frame(Input.Keys.D);
+        check(screen.player().getX()>wake.x,"Linh can move after retry");
+        frame();
     }
     /** After the gathering Nga stays the shadow seated at the last desk, with Đức standing beside it. */
     private static void checkLastDeskSeat(String moment) {
@@ -1225,14 +1258,10 @@ public final class StoryDesktopChecks {
         var graph=(Group)panel.findActor("achievement-graph");
         var graphBounds=actorBounds(graph);
         check(bounds.contains(graphBounds),"The graph fits inside the panel");
-        // The pannable tree is a clipped layer exactly the graph's size; an opened panel starts unpanned.
+        // The pannable tree is clipped to the graph, including its branches outside the starting view.
         var tree=(Group)graph.findActor("achievement-tree");
         check(tree!=null&&tree.getParent()==graph,"The graph owns the pannable achievement tree");
-        check(tree.getX()==0&&tree.getY()==0&&tree.getWidth()==graph.getWidth()&&tree.getHeight()==graph.getHeight(),
-            "The achievement tree fills the graph at its reset position");
-        for (Actor tile:tree.getChildren()) {
-            if (tile.isVisible()) check(graphBounds.contains(actorBounds(tile)),tile.getName()+" fits inside the graph");
-        }
+        check(tree.getWidth()==graph.getWidth()&&tree.getHeight()==graph.getHeight(),"The tree uses the graph's viewport");
     }
 
     private static String achievementLabel(com.badlogic.gdx.scenes.scene2d.Stage stage,String name) {
@@ -1263,12 +1292,13 @@ public final class StoryDesktopChecks {
         check(border.getDrawable()!=neutral && beginBorder.getDrawable()==beginNeutral,"Only the hovered tile is highlighted");
         int x=Math.round(pointerOverride.x),y=Math.round(pointerOverride.y);
         var tree=stage.getRoot().findActor("achievement-tree");
+        float startY=tree.getY();
         var detail=stage.getRoot().findActor("achievement-detail");
         stage.touchDown(x,y,0,Input.Buttons.LEFT);
         stage.touchDragged(x+1,y+1,0);
         frame();
         stage.touchUp(x+1,y+1,0,Input.Buttons.LEFT);
-        check(tree.getX()==0&&tree.getY()==0&&detail.isVisible()&&border.getDrawable()!=neutral,
+        check(tree.getX()==0&&tree.getY()==startY&&detail.isVisible()&&border.getDrawable()!=neutral,
             "A click with a small jitter neither pans the graph nor drops the hover");
         check(!stage.touchDown(x,y,0,Input.Buttons.RIGHT),"Right click does not grab the graph");
         stage.touchUp(x,y,0,Input.Buttons.RIGHT);
@@ -1280,13 +1310,13 @@ public final class StoryDesktopChecks {
             pointerOverride.set(gx+40,gy+30);
             stage.touchDragged(gx+40,gy+30,0);
             frame();
-            check(tree.getX()>0&&tree.getY()<0,"Dragging pans the achievement tree with the pointer");
+            check(tree.getX()>0&&tree.getY()<startY,"Dragging pans the achievement tree with the pointer");
             check(!detail.isVisible()&&border.getDrawable()==neutral,"Dragging hides the tooltip and clears the highlight");
             stage.touchUp(gx+40,gy+30,0,button);
             stage.touchDown(gx+40,gy+30,0,button);
             stage.touchDragged(gx,gy,0);
             stage.touchUp(gx,gy,0,button);
-            check(tree.getX()==0&&tree.getY()==0,"Dragging back returns the tree to its start");
+            check(tree.getX()==0&&tree.getY()==startY,"Dragging back returns the tree to its start");
         }
         pointerOverride.set(0,0);
         frame();
@@ -1332,6 +1362,16 @@ public final class StoryDesktopChecks {
         check(achievementNodeVisible(stage,"c")== (hasA&&hasB),"C appears only after completing both A and B");
         var begin=achievementNode(stage,"begin");
         var first=achievementNode(stage,branched?"b":"initial");
+        var tree=(Group)stage.getRoot().findActor("achievement-tree");
+        var graph=actorBounds(tree.getParent());
+        check(tree.getX()==0 && tree.getY()==-86,"Opening achievements resets the drag position");
+        for (Actor tile:tree.getChildren()) {
+            if (tile.isVisible() && tile!=achievementNode(stage,"c"))
+                check(graph.contains(actorBounds(tile)),tile.getName()+" fits inside the starting view");
+        }
+        var suffocation=achievementNode(stage,"suffocation");
+        check(suffocation.isVisible() && suffocation.getY()>begin.getY()
+            && suffocation.getX()>begin.getX() && suffocation.getX()<first.getX(),"Suffocation branches above Begin and the first ending");
         check(first.getX()>begin.getX() && Math.abs(first.getY()-begin.getY())<.01f,
             "The first question or B sits to the right of Begin on its row");
         if (branched) {
@@ -1345,7 +1385,6 @@ public final class StoryDesktopChecks {
         if (!branched) checkAchievementQuestion(stage,"initial");
         if (branched&&!hasA) checkAchievementQuestion(stage,"a");
         if (branched&&!hasB) checkAchievementQuestion(stage,"b");
-        if (hasA&&hasB&&!completed.contains(Ending.C)) checkAchievementQuestion(stage,"c");
         for (Ending ending:completed) {
             var art=stage.getRoot().findActor("achievement-node-"+ending.name().toLowerCase(Locale.ROOT)+"-art");
             check(art!=null && art.isVisible(),"Completed tile shows its illustration: "+ending);
@@ -1381,7 +1420,7 @@ public final class StoryDesktopChecks {
             check(achievementLabel(stage,"achievement-detail-title").equals(title),"Wrong achievement title: "+id);
             check(achievementLabel(stage,"achievement-detail-body").equals(body),"Wrong achievement annotation: "+id);
             var card=actorBounds(detail);
-            for (String node:List.of("begin","initial","a","b","c")) {
+            for (String node:List.of("begin","initial","suffocation","a","b","c")) {
                 if (achievementNodeVisible(stage,node))
                     check(!card.overlaps(actorBounds(achievementNode(stage,node))),"Hover card covers achievement tile: "+node);
             }
@@ -1398,6 +1437,8 @@ public final class StoryDesktopChecks {
         check(stage!=pause && screen.isPaused(),"Opening achievements keeps the session paused");
         checkAchievementLayout(stage,Set.of());
         checkFixedAchievementGraph(stage);
+        checkAchievementQuestion(stage,"suffocation");
+        checkAchievementNote(stage,"suffocation","","???",StoryDesktopChecks::frame);
         checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",StoryDesktopChecks::frame);
         snapshot("achievements-pause-960x540");
         Gdx.graphics.setWindowedMode(800,600);Gdx.input=scripted;screen.resize(800,600);frame();
@@ -1430,6 +1471,15 @@ public final class StoryDesktopChecks {
         var stage=achievementStage();
         check(stage!=lobby,"Keyboard opens the achievement view from the lobby");
         checkAchievementLayout(stage,completed);
+        if (profile.hasSuffocationAchievement()) {
+            checkAchievementNote(stage,"suffocation","Ngạt khí","Khói tràn kín hành lang. Linh không thở nổi nữa.",render);
+            check(achievementLabel(stage,"achievement-detail-summary").equals(content.text("UI-ACHIEVEMENT-SUMMARY-SUFFOCATION")),
+                "The suffocation tooltip shows the approved story summary");
+            check(stage.getRoot().findActor("achievement-node-suffocation-art").isVisible(),"Earned suffocation shows its icon");
+            if (completed.isEmpty()) snapshot("achievements-lobby-suffocation");
+        } else {
+            checkAchievementQuestion(stage,"suffocation");
+        }
         checkAchievementNote(stage,"begin",null,null,render);
         if (completed.isEmpty()) {
             checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",render);
@@ -1441,6 +1491,17 @@ public final class StoryDesktopChecks {
             if (hasA&&hasB) {
                 boolean hasC=completed.contains(Ending.C);
                 if (!hasC) snapshot("achievements-lobby-ab-a-note");
+                var center=actorScreenCenter(stage,"achievement-graph");
+                int gx=Math.round(center.x), gy=Math.round(center.y);
+                stage.touchDown(gx,gy,0,Input.Buttons.LEFT);
+                stage.touchDragged(gx,gy-90,0);
+                stage.touchUp(gx,gy-90,0,Input.Buttons.LEFT);
+                Actor graph=stage.getRoot().findActor("achievement-graph");
+                check(actorBounds(graph).contains(actorBounds(achievementNode(stage,"c"))),"Dragging reaches the full bottom branch");
+                if (!hasC) {
+                    render.run();
+                    checkAchievementQuestion(stage,"c");
+                }
                 checkAchievementNote(stage,"c",hasC?"Người trả lời thay":"",
                     hasC?"Mãi mãi bị lời nguyền giam cầm":"???",render);
             } else if (hasB) {
@@ -1449,7 +1510,7 @@ public final class StoryDesktopChecks {
         }
         snapshot(snapshotName);
         if (completed.isEmpty()) {
-            // Leave the tree panned to its limit; the next opening must reset it (checked in checkCompactAchievementPanel).
+            // Leave the tree panned to its limit; the next opening must reset it.
             var center=actorScreenCenter(stage,"achievement-graph");
             int gx=Math.round(center.x),gy=Math.round(center.y);
             stage.touchDown(gx,gy,0,Input.Buttons.LEFT);
@@ -1457,6 +1518,10 @@ public final class StoryDesktopChecks {
             stage.touchUp(gx+2000,gy-2000,0,Input.Buttons.LEFT);
             var tree=stage.getRoot().findActor("achievement-tree");
             check(tree.getX()==94&&tree.getY()==72,"Panning stops at the tree's limits");
+            stage.touchDown(gx,gy,0,Input.Buttons.LEFT);
+            stage.touchDragged(gx,gy+2000,0);
+            stage.touchUp(gx,gy+2000,0,Input.Buttons.LEFT);
+            check(tree.getY()==-128,"The upper branch has expanded drag space");
         }
         if (completed.size()==3) {
             for (int[] size:new int[][]{{1280,720},{800,600},{640,480},{1280,960},{1200,500},{960,540}}) {
@@ -1631,6 +1696,11 @@ public final class StoryDesktopChecks {
             if ("achievements".equals(System.getenv("ROOM304_CHECK"))) {
                 begin(false,null);
                 checkAchievementInPause();
+                interact("desk");
+                check(!save.hasSuffocationAchievement(),"Entering the smoke does not grant Ngạt khí");
+                suffocateAndRetry();
+                check(new SaveStore(save.path()).hasSuffocationAchievement() && !save.exists(),
+                    "Suffocation unlocks the achievement across sessions without a manual save");
                 checkAchievementMilestones();
                 return;
             }
@@ -1754,6 +1824,13 @@ public final class StoryDesktopChecks {
                 var field=StoryWorldView.class.getDeclaredField("camera");
                 field.setAccessible(true);
                 checkRoomFraming((FollowCamera)field.get(screen.world()),RoomId.ROOM_304);
+                return;
+            }
+            if ("stairs-fire".equals(System.getenv("ROOM304_CHECK"))) {
+                begin(false, null);
+                interact("desk");
+                escapeFire();
+                downstairs();
                 return;
             }
             if ("hallway".equals(System.getenv("ROOM304_CHECK"))) {

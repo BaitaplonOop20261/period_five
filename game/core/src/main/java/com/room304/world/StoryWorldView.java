@@ -89,6 +89,7 @@ public final class StoryWorldView implements Disposable {
     private final java.util.Map<RoomId,TiledMap> mapCache=new EnumMap<>(RoomId.class);
     private OrthogonalTiledMapRenderer renderer;
     private List<Wall> walls=List.of();
+    private Wall stairsFireWall;
     private float time,effectTime;
     private final StoryVisuals visuals;
     private final Map<String,StoryVisuals.Actor> poses=new HashMap<>();
@@ -186,6 +187,8 @@ public final class StoryWorldView implements Disposable {
         scene=candidate;catalog.useGeometry(candidate);map=nextMap;renderer=nextRenderer;
         trail.reset();followersEnter=true;
         walls=scene.collisions.stream().map(b->new Wall(b.x,b.y,b.width,b.height)).toList();
+        SceneCatalog.Box fire = scene.stairsFireCollision;
+        stairsFireWall = fire == null ? null : new Wall(fire.x, fire.y, fire.width, fire.height);
         focus=0;camera.zoom=1;
         viewport.setWorldSize(scene.width,scene.height);camera.position.set(scene.width/2,scene.height/2,0);camera.update();
     }
@@ -254,6 +257,7 @@ public final class StoryWorldView implements Disposable {
     public String target() {return selector.getActiveTarget()==null?null:selector.getActiveTarget().getId();}
     public List<Wall> walls(StorySession session) {
         List<Wall> result=new ArrayList<>(walls);
+        if (stairsFireWall != null && fireShown(session) && !session.stairsFireOut()) result.add(stairsFireWall);
         // People walking behind Linh never block her, so she can turn back through the group.
         List<String> followers=session.followers();
         for(String id:session.visibleNpcs()) if(!id.equals("nga")&&!followers.contains(id)) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}

@@ -13,6 +13,7 @@ final class SaveChecks {
     static void run(Path fixtures)throws Exception{
         var world=StoryRuntimeChecks.world;
         checkLoopSnapshotMigration();
+        checkStairsFireSavePosition();
         checkEscortSnapshots();
         Path dir=Files.createTempDirectory(fixtures,"save-v2-");
         SaveStore store=new SaveStore(dir.resolve("room304.json"));
@@ -120,6 +121,22 @@ final class SaveChecks {
         later.resume();assert later.exploring() && !later.state().reached(Event.FIRE_DISPROVED) && "OBJ-05".equals(later.objectiveId());
         later.interact("cabinet");StoryRuntimeChecks.drain(later);assert "DECIDE".equals(later.block()) : later.block();
         System.out.println("Escort saves passed: the lobby resumes behind Linh, 304 saves still reach the lock trial.");
+    }
+    private static void checkStairsFireSavePosition() {
+        var world = StoryRuntimeChecks.world;
+        var hallway = world.scene(RoomId.HALLWAY);
+        var fire = hallway.stairsFireCollision;
+        var wake = hallway.spawn("fire_wake");
+        var session = StoryRuntimeChecks.newGame();
+        session.interact("desk");
+        StoryRuntimeChecks.drain(session);
+        var insideFire = new SaveStore.Loaded(session.state(), fire.x + fire.width / 2, fire.y, "up");
+        var resolved = SaveStore.resolvePosition(insideFire, world);
+        assert resolved.x() == wake.x && resolved.y() == wake.y : "Older saves inside the fire need a safe spawn";
+        assert resolved.state() == insideFire.state() && resolved.playthroughId().equals(insideFire.playthroughId());
+        assert SaveStore.resolvePosition(resolved, world) == resolved : "Safe hallway positions are already valid";
+        StoryRuntimeChecks.escapeFire(session);
+        assert SaveStore.resolvePosition(insideFire, world) == insideFire : "Cleared stairway positions are valid";
     }
     private static void checkLoopSnapshotMigration() {
         // Still inside the old loop (on the second floor): back to the hallway, where resume replays the wake-up.

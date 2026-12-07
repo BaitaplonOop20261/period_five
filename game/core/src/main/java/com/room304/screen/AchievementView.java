@@ -30,10 +30,11 @@ import com.room304.story.StoryContent;
 import com.room304.ui.PixelFrame;
 import com.room304.ui.UiFont;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /** A shared, read-only achievement chart for the lobby and pause menu. */
 public final class AchievementView implements Disposable {
@@ -42,7 +43,9 @@ public final class AchievementView implements Disposable {
     private static final float NODE_SIZE = 60;
     private static final int GRID_SPACING = 23;
     private static final float FIRST_FORK = 184, SECOND_FORK = 296;
-    private static final float DETAIL_WIDTH = 226, ENDING_DETAIL_WIDTH = 244;
+    private static final float SUFFOCATION_FORK = 136;
+    private static final float START_PAN_Y = -86, MIN_PAN_Y = -128, MAX_PAN_Y = 72;
+    private static final float DETAIL_WIDTH = 226, SUMMARY_DETAIL_WIDTH = 244;
     private static final Color PAPER = Color.valueOf("221D19");
     private static final Color PANEL = Color.valueOf("211C19");
     private static final Color INSET = Color.valueOf("2B241F");
@@ -62,10 +65,11 @@ public final class AchievementView implements Disposable {
 
     private static final Node BEGIN = new Node("begin", Ending.NONE, 54, 228);
     private static final Node INITIAL = new Node("initial", Ending.NONE, 294, 228);
+    private static final Node SUFFOCATION = new Node("suffocation", Ending.NONE, 230, 310);
     private static final Node B = new Node("b", Ending.B, 294, 228);
     private static final Node A = new Node("a", Ending.A, 394, 148);
     private static final Node C = new Node("c", Ending.C, 394, 38);
-    private static final List<Node> NODES = List.of(BEGIN, INITIAL, B, A, C);
+    private static final List<Node> NODES = List.of(BEGIN, INITIAL, SUFFOCATION, B, A, C);
 
     private final Stage stage = new Stage(new ExtendViewport(960, 540));
     private final Texture pixel;
@@ -74,7 +78,7 @@ public final class AchievementView implements Disposable {
     private final SaveStore saves;
     private final StoryContent content;
     private final EnumSet<Ending> completed = EnumSet.noneOf(Ending.class);
-    private final EnumMap<Ending, TextureRegionDrawable> icons = new EnumMap<>(Ending.class);
+    private final Map<Node, TextureRegionDrawable> icons = new HashMap<>();
     private final List<NodeTile> tiles = new ArrayList<>();
     private final Vector2 pointer = new Vector2();
     private final Group panel = new Group();
@@ -87,6 +91,7 @@ public final class AchievementView implements Disposable {
     private final Label summary;
     private final PixelFrame tileOpen, tileEarned, tileLocked, tileLockedHovered, tileHovered;
     private Node hovered;
+    private boolean suffocationEarned;
 
     public AchievementView(GameAssets assets, StoryContent content, SaveStore saves, Runnable back) {
         this.saves = saves;
@@ -103,10 +108,11 @@ public final class AchievementView implements Disposable {
         solid = new TextureRegion(pixel);
         try {
             for (Node node : NODES) {
-                if (node == INITIAL) continue;
+                if (node == INITIAL || node == SUFFOCATION) continue;
                 Texture icon = assets.optionalTexture("ui.achievement." + node.id());
-                if (icon != null) icons.put(node.ending(), new TextureRegionDrawable(new TextureRegion(icon)));
+                if (icon != null) icons.put(node, new TextureRegionDrawable(new TextureRegion(icon)));
             }
+            icons.put(SUFFOCATION, new TextureRegionDrawable(assets.animation("fx.fire.small").getKeyFrames()[0]));
         } catch (RuntimeException e) {
             dispose();
             throw e;
@@ -168,6 +174,7 @@ public final class AchievementView implements Disposable {
         for (Ending ending : ROUTES) {
             if (saves.hasCompletedEnding(ending)) completed.add(ending);
         }
+        suffocationEarned = saves.hasSuffocationAchievement();
         hovered = null;
         graph.reset();
         refresh();
@@ -196,7 +203,7 @@ public final class AchievementView implements Disposable {
     private boolean visible(Node node) {
         boolean any = completed.contains(Ending.A) || completed.contains(Ending.B);
         return switch (node.id()) {
-            case "begin" -> true;
+            case "begin", "suffocation" -> true;
             case "initial" -> !any;
             case "a", "b" -> any;
             case "c" -> completed.contains(Ending.A) && completed.contains(Ending.B);
@@ -204,7 +211,7 @@ public final class AchievementView implements Disposable {
         };
     }
 
-    private boolean earned(Node node) { return completed.contains(node.ending()); }
+    private boolean earned(Node node) { return node == SUFFOCATION ? suffocationEarned : completed.contains(node.ending()); }
 
     private void refresh() {
         for (NodeTile tile : tiles) tile.refresh();
@@ -212,7 +219,7 @@ public final class AchievementView implements Disposable {
         detail.setVisible(tooltip != null);
         if (tooltip == null) return;
 
-        float width = tooltip.summary().isEmpty() ? DETAIL_WIDTH : ENDING_DETAIL_WIDTH;
+        float width = tooltip.summary().isEmpty() ? DETAIL_WIDTH : SUMMARY_DETAIL_WIDTH;
         float textWidth = width - 24;
         float summaryHeight = measureTooltipText(summary, tooltip.summary(), textWidth);
         float annotationHeight = measureTooltipText(annotation, tooltip.annotation(), textWidth);
@@ -248,6 +255,11 @@ public final class AchievementView implements Disposable {
 
     private Tooltip tooltip(Node node) {
         if (node == INITIAL) return new Tooltip("", "Có lẽ hôm nay là một ngày bình thường thôi", "");
+        if (node == SUFFOCATION) {
+            return suffocationEarned ? new Tooltip(content.text("UI-ACHIEVEMENT-SUFFOCATION"),
+                content.text("UI-ACHIEVEMENT-ANNOTATION-SUFFOCATION"), content.text("UI-ACHIEVEMENT-SUMMARY-SUFFOCATION"))
+                : new Tooltip("", "???", "");
+        }
         if (!earned(node)) return node == C ? new Tooltip("", "???", "") : null;
         String annotation = switch (node.ending()) {
             case A -> "Sự thật động trời";
@@ -322,7 +334,7 @@ public final class AchievementView implements Disposable {
                 place(this, icon, 5, 5, 50, 50);
                 place(this, glyph, 0, 0, NODE_SIZE, NODE_SIZE);
             }
-            if (node != INITIAL) icon.setDrawable(icons.get(node.ending()));
+            icon.setDrawable(icons.get(node));
             place(this, pin, NODE_SIZE - 9, NODE_SIZE - 9, 7, 7);
         }
 
@@ -352,6 +364,7 @@ public final class AchievementView implements Disposable {
                     drawBranch(batch, FIRST_FORK, B.y(), A, edgeColor(A));
                     if (visible(C)) drawBranch(batch, SECOND_FORK, A.y(), C, edgeColor(C));
                 }
+                drawBranch(batch, SUFFOCATION_FORK, BEGIN.y(), SUFFOCATION, edgeColor(SUFFOCATION));
                 super.drawChildren(batch, parentAlpha);
             }
         };
@@ -385,7 +398,7 @@ public final class AchievementView implements Disposable {
                     if (!dragging && dx * dx + dy * dy < 16) return;
                     dragging = true;
                     tree.setPosition(MathUtils.clamp(startPanX + dx, -94, 94),
-                        MathUtils.clamp(startPanY + dy, -72, 72));
+                        MathUtils.clamp(startPanY + dy, MIN_PAN_Y, MAX_PAN_Y));
                 }
                 @Override public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
                     if (pointer != dragPointer) return;
@@ -399,7 +412,7 @@ public final class AchievementView implements Disposable {
             stage.cancelTouchFocus();
             dragPointer = -1;
             dragging = false;
-            tree.setPosition(0, 0);
+            tree.setPosition(0, START_PAN_Y);
         }
 
         @Override public Actor hit(float x, float y, boolean touchable) {
@@ -455,8 +468,8 @@ public final class AchievementView implements Disposable {
 
         private void positionDetail(Node node) {
             float margin = NODE_SIZE / 2 + 14;
-            // Keep B's tooltip clear of the A tile below it.
-            float x = tree.getX() + (node == B ? A.x() : node.x()) + margin;
+            // Keep tall tooltips on the upper branches clear of the ending tiles below.
+            float x = tree.getX() + (node == B || node == SUFFOCATION ? A.x() : node.x()) + margin;
             x = MathUtils.clamp(x, 6, getWidth() - detail.getWidth() - 6);
             float y = MathUtils.clamp(tree.getY() + node.y() - detail.getHeight() / 2, 6, getHeight() - detail.getHeight() - 6);
             detail.setPosition(getX() + Math.round(x), getY() + Math.round(y));

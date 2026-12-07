@@ -753,6 +753,7 @@
       "height": 480,
       "background": "map.story.hallway",
       "tmx": "map.tmx.hallway",
+      "stairsFireCollision": { "x": 720, "y": 224, "width": 260, "height": 24 },
       "spawns": {
         "entry": {
           "x": 1401,

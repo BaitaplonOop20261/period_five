@@ -337,9 +337,14 @@ public final class GameScreen extends ScreenAdapter {
         session.breathe(delta); // full rate while walking, a third while talking or reading
         world.update(delta,session,player);sync();
     }
-    /** Out of breath: a game over over the frozen scene; retry keeps everything done in the fire so far. */
+    /** Show the game-over menu above the hallway. */
     private void showGameOver() {
         gameOverShown = true;
+        try {
+            saves.recordSuffocation();
+        } catch (IllegalStateException e) {
+            Gdx.app.error("Room304", "Không thể ghi thành tựu Ngạt khí.", e);
+        }
         gameOverTime = 0;
         input.modeChanged();
         dialogueUI.clearCommands();
@@ -351,9 +356,6 @@ public final class GameScreen extends ScreenAdapter {
     private void retryAfterSuffocation() {
         session.retryAfterSuffocation();
         gameOverShown = false;
-        skipFrame = true;
-        input.modeChanged();
-        panel.clearCommands();
         world.update(0, session, player);
         sync();
     }

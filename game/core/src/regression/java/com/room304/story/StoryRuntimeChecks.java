@@ -567,13 +567,15 @@ public final class StoryRuntimeChecks {
         s.interact("stairs");assert s.suffocated() && !s.dialogue().isActive() : "No interaction after suffocating";
         s.retryAfterSuffocation();
         assert !s.suffocated() && s.oxygen()==full && s.exploring() && s.state().room()==RoomId.HALLWAY && s.state().reached(Event.EXTINGUISHER_TAKEN);
-        // Out of breath in the drill: retry restarts the drill, not the hallway.
+        // Running out of breath with the pin pulled ends the drill and returns to hallway exploration on retry.
         s.interact("stairs");assert "C2-02-AIM".equals(s.block()) : s.block();
         while(s.dialogue().isActive()){s.update(5);s.advance();}
         FireExtinguish drill=s.fireExtinguish();assert drill!=null && s.oxygenActive();
-        drill.pullPin();s.breathe(full+1);assert s.suffocated();
+        drill.pullPin();s.breathe(full+1);assert s.suffocated() && s.fireExtinguish()==null;
         s.retryAfterSuffocation();
-        assert s.fireExtinguish()!=null && s.fireExtinguish()!=drill && s.fireExtinguish().step()==FireExtinguish.Step.PULL_PIN && s.oxygen()==full;
+        assert s.exploring() && s.block()==null && s.fireExtinguish()==null && s.oxygen()==full;
+        assert s.state().room()==RoomId.HALLWAY && s.state().reached(Event.EXTINGUISHER_TAKEN);
+        s.interact("stairs");
         drain(s);
         assert s.state().reached(Event.FIRE_OUT) && !s.oxygenActive();s.breathe(full);assert !s.suffocated() : "The cleared stairs end the breath timer";
     }
