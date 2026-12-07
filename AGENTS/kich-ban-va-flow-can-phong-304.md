@@ -777,11 +777,11 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C3-03-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nhóm đi từ cổng lên lớp bên cạnh 304 trong mờ chuyển; Hùng đang thu xếp sách trước khi nghỉ hưu. | Bước chân thường. | 0,7 giây | npc_stage=DECISION | C3-03-MAIN-D02 |
-| C3-03-MAIN-D02 | Thoại | Thầy Hùng: Các em còn ở đây à? Thầy đi hết dãy hành lang mà không thấy cầu thang đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D03 |
+| C3-03-MAIN-D02 | Thoại | Thầy Hùng: Các em vẫn còn ở đây à? Nãy giờ thầy đi hết dãy hành lang mấy lần mà không thấy cầu thang đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D03 |
 | C3-03-MAIN-D03 | Thoại | Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D04 |
-| C3-03-MAIN-D04 | Thoại | Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D05 |
+| C3-03-MAIN-D04 | Thoại | Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc là thầy quên cất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D05 |
 | C3-03-MAIN-D05 | Thoại | Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D06 |
-| C3-03-MAIN-D06 | Thoại | Thầy Hùng: Hồ sơ ghi em ấy đã về trước. Chuyện cũng mười năm rồi, các em đừng… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D07 |
+| C3-03-MAIN-D06 | Thoại | Thầy Hùng: Hồ sơ ghi em ấy đã về trước. Chuyện cũng hơn mười năm rồi, các em đừng… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D07 |
 | C3-03-MAIN-D07 | Thoại | Đức: Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D08 |
 | C3-03-MAIN-D08 | Thoại | Thầy Hùng: Đức… thầy biết em. Nhưng giờ không phải lúc. Các em nên về đi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D09 |
 | C3-03-MAIN-D09 | Thoại | Linh: Tụi em chưa biết hôm đó đã xảy ra chuyện gì. Nhưng nếu phải hỏi, tụi em muốn hỏi đúng người. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-E10 |
@@ -1279,13 +1279,13 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C5-01-AFTER-D01 | Thoại | Thầy Hùng: Thầy sẽ viết lại những gì thầy đã làm. Các em mang đủ giấy tờ tới đây, mình đặt cạnh nhau. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-01-MENU |
+| C5-01-AFTER-D01 | Thoại | Thầy Hùng: Các em mang đủ giấy tờ tới đây nhé. Mình đặt cạnh nhau xem cho rõ, rồi thầy viết lại những việc thầy đã làm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-01-MENU |
 
 **Khối C5-01-SIGNED** — Tương tác mới sau signed
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C5-01-SIGNED-D01 | Thoại | Thầy Hùng: Thầy ký rồi. Thầy đi cùng các em lên 304. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-01-MENU |
+| C5-01-SIGNED-D01 | Thoại | Thầy Hùng: Thầy ký xong rồi. Lên phòng 304 đi, thầy đi với các em. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-01-MENU |
 
 **Khối C5-01-MENU** — Đích quay về từ câu hỏi; hoặc tương tác lại trước thú nhận
 
@@ -1335,7 +1335,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C5-02-DENY-D01 | Thoại | Linh: Dòng tên Nga bị viết đè từ “có mặt” thành “vắng”. Ai đã sửa ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-DENY-D02 |
-| C5-02-DENY-D02 | Thoại | Thầy Hùng: Sau tai nạn, sổ sách được rà lại cả. Có người bảo Nga về trước rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-DENY-D03 |
+| C5-02-DENY-D02 | Thoại | Thầy Hùng: Sau vụ cháy năm đó, sổ sách đều được rà lại cả. Có người bảo Nga về trước rồi nên thầy đã sửa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-DENY-D03 |
 | C5-02-DENY-D03 | Thoại | Linh: Người đó tận mắt thấy chị ấy về, hay chỉ đoán thế ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-DENY-D04 |
 | C5-02-DENY-D04 | Thoại | Thầy Hùng: Thầy… lúc đó thầy không hỏi kỹ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-PHOTO nếu photo_seen và chưa asked_register_photo; ngược lại C5-02-HINT |
 
@@ -1344,7 +1344,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C5-02-PHOTO-D01 | Thoại | Linh: Ảnh lớp có ba mươi ba người. Sao hồ sơ chỉ tính ba mươi hai ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-PHOTO-D02 |
-| C5-02-PHOTO-D02 | Thoại | Thầy Hùng: Ảnh chỉ cho biết sĩ số. Nó đâu nói được hôm ấy ai đi học. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-PHOTO-D03 |
+| C5-02-PHOTO-D02 | Thoại | Thầy Hùng: Ảnh lớp chỉ cho biết sĩ số. Nó đâu có nói được hôm ấy ai đi học chứ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-PHOTO-D03 |
 | C5-02-PHOTO-D03 | Thoại | Linh: Dạ, em biết. Nên em mới đi tìm thêm, chứ chưa kết luận gì cả. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-02-HINT; đặt asked_register_photo=true |
 
 **Khối C5-02-HINT** — Sau câu hỏi trước thú nhận; chưa tape_heard thì hiện dòng dưới, đã nghe bỏ khối
@@ -1398,11 +1398,11 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C5-03-DENY-D01 | Thoại | Linh: Bà Năm đếm được ba mươi hai học sinh ngoài sân. Vậy mà báo cáo của thầy ghi lớp đã đủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D02 |
-| C5-03-DENY-D02 | Thoại | Thầy Hùng: Lúc ấy thầy nghĩ Nga đã về. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D03 |
+| C5-03-DENY-D02 | Thoại | Thầy Hùng: Lúc ấy thầy nghĩ Nga về trước rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D03 |
 | C5-03-DENY-D03 | Thoại | Linh: Thầy có tìm chị ấy trước khi báo không ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D04 |
-| C5-03-DENY-D04 | Thoại | Thầy Hùng: Không. Khói, còi, học sinh chạy khắp nơi… Các em không biết lúc đó thế nào đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D05 |
+| C5-03-DENY-D04 | Thoại | Thầy Hùng: Không. Lúc đó khói lửa, còi báo động, còn học sinh thì chạy khắp nơi… Các em không biết lúc đó thế nào đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D05 |
 | C5-03-DENY-D05 | Thoại | Linh: Vậy “đã đủ” là thầy nghĩ thế, chứ thầy chưa kiểm tra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-DENY-D06 |
-| C5-03-DENY-D06 | Thoại | Thầy Hùng: Mười năm rồi. Thầy không còn nhớ rõ từng việc. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-HEARD nếu tape_heard; ngược lại C5-03-UNHEARD; đặt asked_count=true |
+| C5-03-DENY-D06 | Thoại | Thầy Hùng: Mười năm rồi. Thầy không còn nhớ rõ từng việc nữa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-03-HEARD nếu tape_heard; ngược lại C5-03-UNHEARD; đặt asked_count=true |
 
 **Khối C5-03-REPEAT** — Chưa confessed; đã asked_count
 
@@ -1462,13 +1462,13 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C5-04-MAIN-D01 | Thoại | Linh: Để em gọi Đức sang. Chuyện này cậu ấy phải được nghe. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-MAIN-E02 |
-| C5-04-MAIN-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trang ra cửa gọi Đức; mờ chuyển, Đức bước vào và đứng cạnh bàn. | Bước chân nhỏ. | 0,5 giây | npc_stage=CONFRONT | C5-04-MAIN-D03 |
+| C5-04-MAIN-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Đức bước vào từ cửa phòng giáo viên và đi đến chỗ đứng bên phải thầy Hùng. | Bước chân nhỏ. | Chờ Đức đi tới vị trí. | npc_stage=CONFRONT | C5-04-MAIN-D03 |
 | C5-04-MAIN-D03 | Thoại | Linh: Thầy nghe đoạn này giúp em. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-MAIN-D04 |
 | C5-04-MAIN-D04 | Thoại | Thầy Hùng (trên băng): Nga ở lại cất giúp thầy bộ tư liệu nhé. Xong rồi em xuống. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-MAIN-D05 |
 | C5-04-MAIN-D05 | Thoại | Nga (trên băng): Dạ. Em cất máy ghi âm luôn phải không thầy? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-MAIN-E06 |
 | C5-04-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh dừng đoạn thu điện thoại ngay sau câu hỏi; băng gốc vẫn được giữ. | Nút dừng nhỏ; không phát kêu cứu. | 0,2 giây | Không đổi. | C5-04-MAIN-D07 |
 | C5-04-MAIN-D07 | Thoại | Linh: Chính thầy nhờ chị ấy ở lại. Rồi lúc còi hú, băng vẫn còn ghi được tiếng chị ấy gọi người. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-MAIN-D08 |
-| C5-04-MAIN-D08 | Thoại | Thầy Hùng: …Đó là giọng Nga. Thầy nhận ra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-REPORT nếu records_read; ngược lại C5-04-NOREPORT |
+| C5-04-MAIN-D08 | Thoại | Thầy Hùng: Giọng Nga… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-REPORT nếu records_read; ngược lại C5-04-NOREPORT |
 
 **Khối C5-04-REPORT** — Đã đọc báo cáo
 
@@ -1489,20 +1489,20 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C5-04-CONFESS-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Ánh lớp hạ trong 0,3 giây, bóng sau Hùng hiện; hộp chữ giữ sáng. | Gió ngắn, không tiếng nổ. | 0,5 giây | Không đổi. | C5-04-CONFESS-D02 |
 | C5-04-CONFESS-D02 | Thoại | Nga: Thầy bảo em ở lại mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-E03 |
 | C5-04-CONFESS-E03 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Sáng lại, Hùng nhìn bàn, bóng mờ. | Nền hạ thấp. | 0,4 giây | Không đổi. | C5-04-CONFESS-D04 |
-| C5-04-CONFESS-D04 | Thoại | Thầy Hùng: …Đúng. Thầy bảo em cất tư liệu rồi xuống văn phòng tìm thầy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D05 |
-| C5-04-CONFESS-D05 | Thoại | Thầy Hùng: Xuống sân, thầy đếm được ba mươi hai. Có em bảo Nga về rồi. Thầy gật đầu, rồi báo lớp đủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D06 |
+| C5-04-CONFESS-D04 | Thoại | Thầy Hùng: Ừ. Thầy dặn em cất tư liệu xong thì xuống văn phòng tìm thầy… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D05 |
+| C5-04-CONFESS-D05 | Thoại | Thầy Hùng: Xuống tới sân, thầy chỉ đếm được ba mươi hai bạn. Nhưng có em bảo rằng Nga về rồi, nên thầy mới báo là lớp đã đủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D06 |
 | C5-04-CONFESS-D06 | Thoại | Linh: Nhưng thầy vừa mới giao việc cho chị ấy cơ mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D07 |
-| C5-04-CONFESS-D07 | Thoại | Thầy Hùng: Thầy biết. Thầy biết, mà vẫn bám lấy câu nói ấy. Vì nếu Nga còn ở trên đó, thì là do thầy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D08 |
+| C5-04-CONFESS-D07 | Thoại | Thầy Hùng: Thầy biết. Lúc đó thầy chỉ muốn tin là Nga đã về. Nếu em ấy còn ở trên kia thì là vì thầy đã bảo em ấy ở lại. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D08 |
 | C5-04-CONFESS-D08 | Thoại | Đức: Rồi thầy sửa tên chị em thành “vắng”? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D09 |
-| C5-04-CONFESS-D09 | Thoại | Thầy Hùng: Thầy sửa. Thầy sợ phải nhận là mình đã báo sai. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D10 |
-| C5-04-CONFESS-D10 | Thoại | Thầy Hùng: Trong tường trình, thầy viết Nga rời lớp trước báo động. Không ai thấy điều đó cả. Thầy tự viết ra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D11 |
+| C5-04-CONFESS-D09 | Thoại | Thầy Hùng: Đúng… Là thầy sửa. Lúc đó thầy sợ phải thừa nhận rằng mình đã báo sai. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D10 |
+| C5-04-CONFESS-D10 | Thoại | Thầy Hùng: Cái dòng "Nga đã rời lớp trước báo động" trong tường trình là do thầy tự viết vào. Chẳng ai thấy em ấy ra khỏi lớp cả. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D11 |
 | C5-04-CONFESS-D11 | Thoại | Đức: Mười năm. Mười năm nhà em nghe người ta bảo chị dại, tự chạy vào chỗ cháy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D12 |
-| C5-04-CONFESS-D12 | Thoại | Thầy Hùng: Là thầy để câu đó sống tới bây giờ. Thầy không có lời nào bào chữa được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D17 |
-| C5-04-CONFESS-D17 | Thoại | Thầy Hùng: Sáng nay thầy lấy cuốn sổ ra, để trên bàn, rồi nhắn các em lên chụp. Thầy tự nhủ là vì bản tin. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D18 |
-| C5-04-CONFESS-D18 | Thoại | Thầy Hùng: Có lẽ thầy chỉ không đủ can đảm tự mình mở lại trang đó. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D13 |
+| C5-04-CONFESS-D12 | Thoại | Thầy Hùng: Thầy biết người ta nói vậy, thầy biết chứ, nhưng suốt chừng ấy năm, thầy vẫn cứ che giấu. Thầy xin lỗi, Đức. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D17 |
+| C5-04-CONFESS-D17 | Thoại | Thầy Hùng: Sáng nay thầy tự lấy sổ ra, để trên bàn rồi nhắn các em lên chụp. Lúc đó thầy cứ tự nhủ là mình làm vậy vì bản tin. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D18 |
+| C5-04-CONFESS-D18 | Thoại | Thầy Hùng: Chắc có lẽ thầy vẫn sợ tự tay mở lại đúng trang ấy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D13 |
 | C5-04-CONFESS-D13 | Thoại | Đức: Em không biết nói gì với thầy lúc này. Nhưng thầy phải tự nói lại với mẹ em, với nhà trường. Không phải qua ai hết. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D14 |
 | C5-04-CONFESS-D14 | Thoại | Linh: Không ai biết nếu báo sớm hơn thì chị ấy có kịp ra không. Nhưng việc bỏ sót chị, rồi sửa hồ sơ, phải được ghi lại đúng như nó đã xảy ra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-D15 |
-| C5-04-CONFESS-D15 | Thoại | Thầy Hùng: Thầy sẽ viết bản xác nhận. Viết đủ: thầy giao Nga ở lại, báo đủ khi chưa đủ, rồi sửa sổ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-E16 |
+| C5-04-CONFESS-D15 | Thoại | Thầy Hùng: Thầy sẽ viết bản xác nhận. Chuyện thầy bảo Nga ở lại rồi vẫn báo lớp đủ khi còn thiếu em ấy, thầy sẽ ghi rõ. Cả việc thầy sửa sổ sau đó nữa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-04-CONFESS-E16 |
 | C5-04-CONFESS-E16 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh ghi rõ đây là lời nhận của Hùng; không thêm ảnh hoặc giấy chưa đọc. | Không âm mới. | Sau Enter | confessed=true; NOTE-CONFESSION-01; OBJ tính lại | RETURN-HUNG |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
@@ -1553,12 +1553,12 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C5-05-FULL-D02 | Thoại | Trang: Ảnh lớp, trang sổ gốc, bản ghi ở cổng, cuộn băng. Đủ cả rồi, thầy ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D03 |
 | C5-05-FULL-D03 | Thoại | Thầy Hùng: Hôm đó lớp có đủ ba mươi ba em. Thầy điểm danh trước giờ tập phát thanh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D04 |
 | C5-05-FULL-D04 | Thoại | Linh: Nhưng ngoài sân chỉ đếm được ba mươi hai. Lúc còi hú, Nga vẫn ở trong phòng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D05 |
-| C5-05-FULL-D05 | Thoại | Thầy Hùng: Thầy xác nhận. Ghi Nga vắng là sai. Báo lớp đủ cũng là sai. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D06 |
+| C5-05-FULL-D05 | Thoại | Thầy Hùng: Phải. Thầy báo lớp đủ là sai. Còn dòng điểm danh của Nga, thầy biết em ấy có mặt mà vẫn sửa lại thành "vắng". | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D06 |
 | C5-05-FULL-D06 | Thoại | Trang: Thầy đừng sửa gì vào trang cũ. Thầy viết bản bổ sung, ghi năm 2025, ký tên, nói rõ chỗ nào cần đính chính. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-E07 |
 | C5-05-FULL-E07 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Hùng viết trên tờ mới, ký “Hùng”; không tô lại trang cũ. | `C5-05-FULL-SFX07`: [Tiếng bút viết trên giấy.] | 1 giây; Enter giữ phụ đề | Chưa cấp signed cho tới khi đọc hết tài liệu | C5-05-FULL-T08 |
 | C5-05-FULL-T08 | Tài liệu | Hiện nguyên văn các chuỗi `DOC-SIGNED-01 đến DOC-SIGNED-07` tại mục 5. | Mở tài liệu trên nền tối vừa; không che chữ. | Tiếng giấy nhỏ; không đọc chồng lời. | Enter | Không đổi. | C5-05-FULL-D09 |
 | C5-05-FULL-D09 | Thoại | Linh: Em chụp lại bản này. Băng với trang sổ gốc cũng phải giữ nguyên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-D10 |
-| C5-05-FULL-D10 | Thoại | Thầy Hùng: Thầy sẽ mang nó đến nhà trường, và đến nhà Nga. Viết ra ở đây mới là phần dễ nhất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-E11 |
+| C5-05-FULL-D10 | Thoại | Thầy Hùng: Thầy sẽ mang bản này cho nhà trường và gia đình Nga xem. Khi gặp mẹ em ấy, thầy sẽ tự kể lại chuyện của ngày hôm đó. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-05-FULL-E11 |
 | C5-05-FULL-E11 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh chụp giấy ký, để sổ mở trên bàn cho cảnh kế; băng ở cạnh. | Tiếng chụp nhỏ. | 0,2 giây | signed=true; supplement_location=DESK_HUNG; NOTE-SIGNED-01; chưa trả di chuyển | C5-06 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
@@ -1600,7 +1600,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C5-06-MAIN-E07 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh im lặng; bàn tay không chạm mực; tên mờ hết. | Im lặng. | 1,5 giây | overlay_name=NONE | C5-06-MAIN-D08 |
 | C5-06-MAIN-D08 | Thoại | Linh: …Mờ đi rồi. Mất rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-06-MAIN-D09 |
 | C5-06-MAIN-D09 | Thoại | Trang: Cậu thấy chưa? Nó chỉ cần một người đáp. Ai đáp, người đó ngồi vào chỗ ấy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-06-MAIN-D10 |
-| C5-06-MAIN-D10 | Thoại | Thầy Hùng: Năm đó thầy báo “đủ” khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy. Lần này thầy sẽ im lặng, để em ấy tự đáp. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-06-MAIN-E11 |
+| C5-06-MAIN-D10 | Thoại | Thầy Hùng: Năm đó thầy báo "đủ" khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy vậy. Lần này thầy sẽ im lặng, để em ấy tự đáp lại. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C5-06-MAIN-E11 |
 | C5-06-MAIN-E11 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh cầm sổ, bản ký và băng; Trang/Đức/Hùng giữ lớp. | Giấy nhỏ. | 0,3 giây | warning_seen=true; register_location=LINH; supplement_location=LINH; tape_location=LINH; npc_stage=READY; NOTE-WARNING-02; OBJ-16 | EXP |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
@@ -1672,7 +1672,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C6-01-GATHER-D05 | Thoại | Trang: Trang sổ gốc để đây. Bản bổ sung đặt ngay cạnh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-D06 |
 | C6-01-GATHER-D06 | Thoại | Linh: Bản ghi ở cổng với cuộn băng nữa. Không cần phát lại tiếng chị kêu đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-D07 |
 | C6-01-GATHER-D07 | Thoại | Thầy Hùng: Nga… Hôm ấy em có mặt. Là thầy bảo em ở lại. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-D08 |
-| C6-01-GATHER-D08 | Thoại | Thầy Hùng: Thầy không đi tìm em. Thầy báo đủ khi em còn ở trên này, rồi viết rằng em đã đi. Thầy xin lỗi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-D09 |
+| C6-01-GATHER-D08 | Thoại | Thầy Hùng: Lúc ấy em vẫn ở trên này. Thầy chưa đi tìm em đã báo lớp đủ. Sau đó thầy còn viết là em về rồi. Thầy xin lỗi em. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-D09 |
 | C6-01-GATHER-D09 | Thoại | Đức: Chị không tự quay vào. Giờ ai cũng biết rồi, chị ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-E10 |
 | C6-01-GATHER-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Ghế ngừng chuyển động; bóng Nga ngồi thẳng. Sổ lật vài trang, dừng dòng 33. Không tạo thêm tên học sinh để thu âm. | `C6-01-GATHER-SFX10`: [Tiếng lật sổ dừng ở tên cuối.] | 0,5 giây; Enter giữ phụ đề | Không đổi. | C6-01-GATHER-D11 |
 | C6-01-GATHER-D11 | Thoại | Giọng điểm danh: Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C6-01-GATHER-E12 |
@@ -1761,7 +1761,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A-02-MAIN-D01 | Thoại | Thầy Hùng: Đức, thầy sẽ tới nhà em. Thầy phải tự nói lại những gì thầy đã viết. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | A-02-MAIN-D02 |
+| A-02-MAIN-D01 | Thoại | Thầy Hùng: Đức, thầy sẽ qua nhà em. Những chuyện trong bản xác nhận, thầy sẽ thú nhận tất cả sự thật. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | A-02-MAIN-D02 |
 | A-02-MAIN-D02 | Thoại | Đức: Em sẽ kể với mẹ là tụi em tìm được cuộn băng. Còn phần của thầy, thầy tự nói với mẹ em. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | A-02-MAIN-D03 |
 | A-02-MAIN-D03 | Thoại | Thầy Hùng: Thầy hiểu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | A-02-MAIN-D04 |
 | A-02-MAIN-D04 | Thoại | Trang: Ảnh chụp với đoạn ghi âm vẫn còn trong máy chứ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | A-02-MAIN-D05 |
@@ -1828,7 +1828,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-01-FULL-D01 | Thoại | Linh: Tớ muốn đưa mọi người ra ngoài trước. Bản xác nhận với cuộn băng vẫn phải tới tay nhà trường. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-FULL-D02 |
-| B-01-FULL-D02 | Thoại | Thầy Hùng: Thầy sẽ mang đi. Khóa căn phòng lại cũng không xóa được những gì thầy đã làm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-FULL-D03 |
+| B-01-FULL-D02 | Thoại | Thầy Hùng: Thầy sẽ mang cả hai nộp lại cho nhà trường. Khi nộp, thầy sẽ nói rõ những gì thầy đã làm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-FULL-D03 |
 | B-01-FULL-D03 | Thoại | Đức: Còn chị… vẫn chưa được tự đáp tên mình. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | B-01-ALREADY nếu sổ đang khóa; ngược lại B-01-LOCK |
 
 **Khối B-01-ALREADY** — register_location=CABINET và cabinet_locked=true
@@ -2555,7 +2555,7 @@ Toàn bộ hai cảnh dưới được viết để triển khai riêng. Mặc �
 | C-02-MAIN-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Tiếng lật sổ ngừng. Trên trang sổ, tên Nga ở dòng 33 chìm xuống; chữ Linh hiện rõ trên lớp hình của hiện tượng. Trang gốc, bản chụp và bản ký không đổi. | Tiếng mực sột nhẹ có thể bỏ; hình đủ rõ. | 0,6 giây | overlay_name=CLEAR_LINH | C-02-MAIN-TXT03 |
 | C-02-MAIN-TXT03 | Chữ màn hình | 33. Linh | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C-02-MAIN-D04 |
 | C-02-MAIN-D04 | Thoại | Giọng điểm danh: Đủ rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D05 |
-| C-02-MAIN-D05 | Thoại | Thầy Hùng: “Đủ rồi”… Năm đó thầy cũng báo “đủ” khi chưa hề thấy Nga đâu. Giờ Linh trả lời thay em ấy — đúng cái sai của thầy, lặp lại ngay trước mắt thầy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-E06 |
+| C-02-MAIN-D05 | Thoại | Thầy Hùng: "Đủ rồi"… Năm đó thầy cũng nói thế khi còn chưa thấy Nga đâu. Linh, em vừa đáp thay Nga rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-E06 |
 | C-02-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra giữa ngưỡng cửa; bà Năm đứng bên trái, Đức và thầy Hùng đứng bên phải Trang, cả bốn thành một hàng dọc tường phía cửa. Linh bước theo nhưng dừng ngay bên trong, ở lối đi giữa hai bàn đầu dãy. | `C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.] | 0,8 giây; Enter giữ phụ đề | Không đổi. | C-02-MAIN-D07 |
 | C-02-MAIN-D07 | Thoại | Trang: Linh, đi thôi! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D08 |
 | C-02-MAIN-D08 | Thoại | Linh: Tớ… không bước qua được, Trang. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C-02-MAIN-D09 |

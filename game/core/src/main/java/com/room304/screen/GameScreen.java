@@ -272,7 +272,9 @@ public final class GameScreen extends ScreenAdapter {
             float position = sound.cassettePosition();
             if (Float.isNaN(position)) session.update(frameDelta);
             else session.updateCassettePosition(position);
-        } else session.update(delta);
+        } else if (!world.staging(session, player)) {
+            session.update(delta);
+        }
         sync();
         // Staged actors walk to their marks first; the line is shown and accepts Enter only after they arrive.
         boolean staging=world.staging(session,player);
