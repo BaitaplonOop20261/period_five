@@ -277,6 +277,36 @@
       "required": true
     },
     {
+      "id": "audio.voice.call",
+      "path": "audio/voice/call.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.nga_stayed",
+      "path": "audio/voice/nga_stayed.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.nga_present",
+      "path": "audio/voice/nga_present.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.linh_present",
+      "path": "audio/voice/linh_present.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.enough",
+      "path": "audio/voice/enough.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",
