@@ -3,7 +3,7 @@ package com.room304.story;
 /**
  * The C2-02 drill, following the PASS steps: pull the pin, aim at the base, squeeze, sweep across.
  * Positions are fractions of the close-up (x left to right, y base to tip), independent of the screen.
- * There is no timer and no way to fail: spraying the wrong place only does nothing.
+ * StorySession handles the oxygen timer; a missed spray leaves the flames burning.
  */
 public final class FireExtinguish {
     public enum Step { PULL_PIN, SPRAY, COMPLETE }

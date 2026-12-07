@@ -99,18 +99,18 @@ public final class StorySession {
         if (rate <= 0 || delta <= 0) return;
         float floor = rate < 1 ? Math.min(oxygen, OXYGEN_TALK_FLOOR) : 0;
         oxygen = Math.max(floor, oxygen - delta * rate);
-        if (oxygen == 0) suffocated = true;
+        if (oxygen == 0) {
+            suffocated = true;
+            fireExtinguish = null;
+        }
     }
-    /**
-     * Game over in the smoke, then "Thử lại": nothing in the burning hallway is lost (a taken extinguisher stays
-     * taken). Death in the drill restarts the drill; death while walking wakes Linh again where she first woke.
-     */
+    /** Retry from the hallway wake-up point, keeping already completed story progress. */
     public void retryAfterSuffocation() {
         if (!suffocated) return;
-        suffocated = false;
+        move(RoomId.HALLWAY, "fire_wake");
+        explore();
         oxygen = OXYGEN_SECONDS;
-        if (fireExtinguish != null) fireExtinguish = new FireExtinguish();
-        else move(RoomId.HALLWAY, "fire_wake");
+        suffocated = false;
     }
     /** Shared hallucination on the third floor; presentation reads this, never the event set directly. */
     public boolean fireActive() { return state().fireActive(); }

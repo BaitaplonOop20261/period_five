@@ -36,6 +36,7 @@ public final class SceneCatalog {
         public ImageRegion backgroundRegion; public boolean followCamera;
         /** Optional background shown while the school gate is open (GameState.gateOpen()). */
         public String gateOpenBackground;
+        public Box stairsFireCollision;
         public HashMap<String,Point> spawns, npcSlots;
         public ArrayList<Box> collisions; public ArrayList<ObjectDef> objects; public ArrayList<Fire> fires = new ArrayList<>();
         public ObjectDef object(String id) { return objects.stream().filter(o -> o.id.equals(id)).findFirst().orElseThrow(() -> new IllegalArgumentException("Missing interaction " + this.id + "/" + id)); }
@@ -75,6 +76,7 @@ public final class SceneCatalog {
                 if(s.gateOpenBackground!=null)texture(s.gateOpenBackground,assets);
                 Set<String> ids = new HashSet<>();
                 for (Box b : s.collisions) validateBox(b,s);
+                if (s.stairsFireCollision != null) validateBox(s.stairsFireCollision,s);
                 for (ObjectDef o : s.objects) {
                     validateBox(o,s);
                     if (o.inspection != null) texture(o.inspection, assets);
@@ -142,6 +144,7 @@ public final class SceneCatalog {
     }
     public void validateGeometry(Scene s) {
         if(!positive(s.width)||!positive(s.height))throw new IllegalArgumentException("Invalid map dimensions "+s.id);
+        if (s.stairsFireCollision != null) validateBox(s.stairsFireCollision,s);
         for(Box b:s.collisions)validateBox(b,s);for(ObjectDef o:s.objects){validateBox(o,s);if(o.depthSortY!=null && (!Float.isFinite(o.depthSortY)||o.depthSortY<0||o.depthSortY>s.height))throw new IllegalArgumentException("Invalid prop depth "+o.id);if(o.interactionArea!=null)validateBox(o.interactionArea,s);if(o.usableFrom!=null)validateBox(o.usableFrom,s);}
         for(Point p:s.spawns.values())if(!canStand(s,p.x,p.y))throw new IllegalArgumentException("Blocked/outside spawn "+s.id);
         for(var slot:s.npcSlots.entrySet())if(!npcs.containsKey(slot.getKey())||!npcCanStand(s,slot.getKey(),slot.getValue().x,slot.getValue().y))throw new IllegalArgumentException("Invalid NPC slot "+s.id+"/"+slot.getKey());

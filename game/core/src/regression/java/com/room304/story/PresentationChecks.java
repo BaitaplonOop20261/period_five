@@ -52,6 +52,7 @@ final class PresentationChecks {
         checkStagePath();
         checkInspections(assetRoot,assets,world);
         checkRegisterShutter(assetRoot,assets,content,world);
+        checkFireSprayStops(assetRoot, assets, content);
         checkCassetteAudio(assetRoot, assets, content, world, false);
         checkCassetteAudio(assetRoot, assets, content, world, true);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
@@ -108,6 +109,32 @@ final class PresentationChecks {
             Files.writeString(audioConfig,config.replace("\"distance\":10","\"distance\":0"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
         }finally{Files.deleteIfExists(fakeManifest);Files.deleteIfExists(audioConfig);}
         System.out.println("Presentation checks passed: document/pose refs, cassette audio with sound and muted, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+    }
+    private static void checkFireSprayStops(Path root, AssetCatalog assets, StoryContent content) {
+        StorySession session = StoryRuntimeChecks.newGame();
+        session.interact("desk");
+        StoryRuntimeChecks.drain(session);
+        session.interact("fire.cabinet");
+        StoryRuntimeChecks.drain(session);
+        session.interact("stairs");
+        while (session.dialogue().isActive()) { session.update(5); session.advance(); }
+
+        Backend spray = new Backend();
+        Sound clip = (Sound) spray.proxy(Sound.class);
+        StoryAudio audio = new StoryAudio(new FileHandle(root.resolve(assets.path("story.audio")).toFile()),
+            assets, id -> id.equals("sfx.extinguisher.spray") ? clip : null, id -> null, new AudioSettings(), content);
+        try {
+            session.fireExtinguish().pullPin();
+            session.fireExtinguish().spray(true, .1f);
+            audio.update(session, false, .1f);
+            assert spray.plays == 1 && spray.playing : "Holding spray starts its loop";
+            session.breathe(session.oxygen());
+            audio.update(session, false, 0);
+            assert spray.stops == 1 && !spray.playing : "Suffocation stops the spray before retry";
+            session.retryAfterSuffocation();
+            audio.update(session, false, 0);
+            assert spray.plays == 1 && spray.stops == 1 : "The spray stays off in the hallway";
+        } finally { audio.dispose(); session.close(); }
     }
     private static void checkCassetteAudio(Path root, AssetCatalog assets, StoryContent content, SceneCatalog world, boolean muted) {
         GameState state = new GameState();

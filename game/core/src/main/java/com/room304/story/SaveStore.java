@@ -52,14 +52,29 @@ public final class SaveStore {
 
     public void recordCompletedEnding(Ending ending) {
         if (ending == Ending.NONE) throw new IllegalArgumentException("Chưa hoàn thành kết thúc.");
-        Path marker = endingMarker(ending);
+        createHistoryMarker(endingMarker(ending), "Không thể ghi kết thúc " + ending);
+    }
+
+    public boolean hasSuffocationAchievement() {
+        return Files.isRegularFile(suffocationMarker());
+    }
+
+    public void recordSuffocation() {
+        createHistoryMarker(suffocationMarker(), "Không thể ghi thành tựu Ngạt khí");
+    }
+
+    private Path suffocationMarker() {
+        return file.resolveSibling(file.getFileName() + ".achievement-suffocation");
+    }
+
+    private static void createHistoryMarker(Path marker, String error) {
         try {
             Files.createDirectories(marker.getParent());
             Files.createFile(marker);
         } catch (FileAlreadyExistsException e) {
-            if (!Files.isRegularFile(marker)) throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+            if (!Files.isRegularFile(marker)) throw new IllegalStateException(error, e);
         } catch (IOException e) {
-            throw new IllegalStateException("Không thể ghi kết thúc " + ending, e);
+            throw new IllegalStateException(error, e);
         }
     }
 
@@ -164,13 +179,19 @@ public final class SaveStore {
     public static Loaded resolvePosition(Loaded saved, SceneCatalog world) {
         var room = world.scene(saved.state().room());
         float x = saved.x(), y = saved.y();
+        SceneCatalog.Point fallback = null;
         // Older guard-room saves can be inside the newly blocked perimeter.
         if (saved.state().room() == RoomId.GUARD_ROOM && !world.canStand(room, x, y)
             && x >= 8 && y >= 8 && x + world.player().footWidth <= room.width - 8
             && y + world.player().footHeight <= room.height - 8) {
-            var entry = room.spawn("entry");
-            validatePosition(saved.state(), entry.x, entry.y, world);
-            return new Loaded(saved.state(), entry.x, entry.y, saved.facing(), saved.playthroughId(),
+            fallback = room.spawn("entry");
+        } else if (saved.state().fireActive() && room.stairsFireCollision != null
+            && room.stairsFireCollision.bounds().overlaps(new Rectangle(x, y, world.player().footWidth, world.player().footHeight))) {
+            fallback = room.spawn("fire_wake");
+        }
+        if (fallback != null) {
+            validatePosition(saved.state(), fallback.x, fallback.y, world);
+            return new Loaded(saved.state(), fallback.x, fallback.y, saved.facing(), saved.playthroughId(),
                 saved.savedAt(), saved.objectiveId());
         }
         validatePosition(saved.state(), x, y, world);

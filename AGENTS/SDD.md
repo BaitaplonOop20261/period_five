@@ -143,7 +143,7 @@ Sổ là vật đặc biệt quản lý bằng `bookLocation`, không đồng th
 | Xem ảnh `C1-02` / cùng Đức `C4-01` | Nhận `CLASS_PHOTO`; ảnh chỉ xác nhận sĩ số lớp, chưa chứng minh đi học hôm cháy. |
 | Mở đúng sổ `C1-04` | Lần đầu, người chơi nghiêng sổ về phía ánh sáng để đọc nét mực bị viết đè, rồi chụp cả trang. Cảnh chuông, ghế và bóng tiếp diễn. Khi cảnh hoàn tất, Linh nhận `ALTERED_REGISTER` và mang sổ theo (`TABLE_304 → CARRIED`). Khi xem lại, Linh đọc trực tiếp trang đã chụp. |
 | Hành lang cháy `C2-01` | Trước khi mở sổ, cầu thang chỉ nhắc hoàn thành việc chụp ảnh. Sau `C1-04`, Linh ngất rồi tỉnh giữa hành lang đang cháy (ảo giác) → `FIRE_WOKE`; lấy bình ở tủ cạnh Trang → `EXTINGUISHER_TAKEN`. |
-| Dập lửa `C2-02` | Minigame ở cầu thang (rút chốt, nhắm gốc, xịt) → `FIRE_OUT`; cầu thang xuống thẳng sảnh. Đọc nội san là tuỳ chọn. |
+| Dập lửa `C2-02` | Minigame ở cầu thang (rút chốt, nhắm gốc, xịt) → `FIRE_OUT`; cầu thang xuống thẳng sảnh. Hết ôxy trong hành lang hoặc khi dập lửa sẽ ngắt lượt xịt. Chọn **Thử lại** để về điểm tỉnh dậy với đầy ôxy và giữ bình nếu đã lấy. Đọc nội san là tuỳ chọn. |
 | Gặp Đức `C2-04` | Lần đầu vào phòng bảo vệ sau `FIRE_OUT` → `DUC_MET`, nối thẳng `C3-01`. |
 | Nhận chìa `C3-01` | Nhận `CABINET_KEY` một lần. Chưa tự mở kết thúc B. |
 | Thử khoá `C3-02` | Có chìa, sổ đang mang → `LOCKED_CABINET`, `RETREAT_TRIAL_DONE`. Hiện tượng tạm ngừng; chưa phải ending. |
