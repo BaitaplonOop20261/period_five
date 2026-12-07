@@ -21,6 +21,7 @@ public final class StoryRuntimeChecks {
         checkRegisterTilt(true);
         checkSpokenLines();
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
+        checkGateOpen();
         checkRetreatDuringInvestigation();
         StorySession a=ready(false);a.interact("desk");drain(a);finishA(a);
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
@@ -649,6 +650,14 @@ public final class StoryRuntimeChecks {
     static void trangSays(StorySession s,String id) { assert s.exploring()&&s.present("trang"):"Trang must be available for "+id; s.interact("trang"); assert id.equals(s.block()):"Trang reminder "+s.block()+" instead of "+id; drain(s); }
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
+    /** The gate shows open from bà Năm's test until the register is taken out again; choosing B keeps it open. */
+    private static void checkGateOpen() {
+        assert !newGame().state().gateOpen() : "Gate starts shut";
+        StorySession stay=toDecision();assert stay.state().gateOpen() : "Gate open after the exit test";
+        choice(stay,"C3-04-CHOICE02");drain(stay);choice(stay,"C3-04-CHOICE03");drain(stay);
+        assert stay.state().reached(Event.INVESTIGATION_STARTED) && !stay.state().gateOpen() : "Reopening the register shuts the gate";
+        StorySession leave=toDecision();choice(leave,"C3-04-CHOICE01");assert leave.state().gateOpen() : "Choosing B keeps the gate open";
+    }
     public static StorySession toDecision() {
         StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);assert s.present("duc")==false;s.interact("guard.door");assert "C2-04-MAIN".equals(s.block()) : s.block();assert s.present("duc") && s.present("nam");drain(s);assert s.state().reached(Event.DUC_MET) && s.state().reached(Event.NAM_MET);
         leadGroupUp(s);s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;

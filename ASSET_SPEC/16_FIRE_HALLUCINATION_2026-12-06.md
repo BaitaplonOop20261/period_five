@@ -24,7 +24,7 @@ Từ 07/12/2026, tủ và bình cứu hỏa dùng hai ảnh do người dùng g�
 | inspection.fire_cabinet | ui/inspection/fire_cabinet.png | 716×1298 RGBA (import-fire-props.py) | Cận cảnh tủ **đóng** cửa kính, bình bên trong, nền trong suốt như `inspection.crate`; dùng ngoài ảo giác (từ `fire_cabinet_closed_inspection_source.png`) |
 | inspection.fire_cabinet_open | ui/inspection/fire_cabinet_open.png | 996×980 RGBA (import-fire-props.py) | Cận cảnh tủ **mở**, bình còn bên trong; chỉ khi hành lang đang cháy và Linh chưa lấy bình (từ `fire_cabinet_open_inspection_source.png`) |
 | inspection.fire_cabinet_empty | ui/inspection/fire_cabinet_empty.png | RGBA (import-fire-props.py) | Cận cảnh tủ trống trên mảng tường hành lang |
-| prop.extinguisher | sprites/props/extinguisher.png | 40×76 (import-fire-props.py) | Bình trong minigame |
+| prop.extinguisher | sprites/props/extinguisher.png | cao 76, rộng theo tỉ lệ ảnh, hiện 31×76 (import-fire-props.py) | Bình trong minigame; ảnh không có vòi (từ 07/12/2026), vòi do `FireExtinguishView` vẽ từ miệng van |
 | sfx.fire.crackle | audio/sfx/sfx_fire_crackle.wav | WAV PCM16 mono 44,1 kHz, loop | Lửa cháy khi ảo giác còn |
 | sfx.extinguisher.spray | audio/sfx/sfx_extinguisher_spray.wav | WAV PCM16 mono 44,1 kHz, loop | Khi giữ Space |
 

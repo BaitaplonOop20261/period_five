@@ -78,4 +78,7 @@ public final class GameState {
         if (!knows(Clue.ALTERED_REGISTER)) return Phenomenon.NORMAL;
         return book == BookLocation.LOCKED_CABINET && cabinetLocked ? Phenomenon.SUSPENDED : Phenomenon.ACTIVE;
     }
+    /** The school gate stands open once bà Năm has opened it (C3-02) and while the register stays locked away;
+     *  reopening the register to keep investigating shuts it again. */
+    public boolean gateOpen() { return reached(Event.RETREAT_TRIAL_DONE) && phenomenon() == Phenomenon.SUSPENDED; }
 }

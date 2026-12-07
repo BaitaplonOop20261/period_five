@@ -238,7 +238,8 @@ final class PresentationChecks {
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.desk_final");
         assert StoryWorldView.inspectionAsset(world.scene(RoomId.CLASSROOM).object("evidence"),state).equals("inspection.evidence_signed");
         var door=world.scene(RoomId.GROUND_FLOOR).object("guard.door");
-        assert StoryWorldView.inspectionAsset(door,state).equals("inspection.guard_door");
+        // Like the teachers' room door, the guard-room door only says its line: no close-up of the door.
+        assert StoryWorldView.inspectionAsset(door,state)==null : StoryWorldView.inspectionAsset(door,state);
         state.clues.add(Clue.ALTERED_REGISTER);
         var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
         assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet");
