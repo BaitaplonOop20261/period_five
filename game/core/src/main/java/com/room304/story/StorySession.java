@@ -252,6 +252,7 @@ public final class StorySession {
             case "C3-02-MAIN-E02" -> action(LOCK_REGISTER);
             case "C3-02-MAIN-E05" -> move(RoomId.GROUND_FLOOR,"gate");
             case "C3-02-MAIN-E08" -> action(VERIFY_EXIT);
+            case "C3-02-MAIN-E15" -> move(RoomId.CLASSROOM,"table"); // the caption walks the group from the gate to the teachers' room
             case "C3-03-MAIN-E10" -> action(MEET_HUNG);
             case "C3-04-CONFIRM-E04" -> action(REOPEN_REGISTER);
             case "C3-05-SAVE-E01" -> action(READ_RECORDS);
@@ -287,7 +288,7 @@ public final class StorySession {
             case "C2-03-DOC" -> play(present("trang")?"C2-03-WITH":"C2-03-ALONE");
             case "C2-03-WITH" -> { if (present("duc") && state().reached(Event.DUC_MET)) play("C2-03-DUC"); else explore(); }
             case "C3-01-MAIN" -> explore(); // The test begins only when E targets the lower cabinet.
-            case "C3-02-MAIN" -> { move(RoomId.CLASSROOM,"table"); play("C3-03-MAIN"); }
+            case "C3-02-MAIN" -> play("C3-03-MAIN");
             case "C3-03-MAIN" -> { move(RoomId.ROOM_304,"cabinet"); play("C3-04-MAIN"); }
             case "C3-04-MAIN" -> decision();
             case "C3-04-CONFIRMBOX" -> reopenMenu();

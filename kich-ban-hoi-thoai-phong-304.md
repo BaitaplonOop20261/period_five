@@ -423,13 +423,19 @@ Sau đó thêm dòng:
 
 **Trang:** Về thôi, Linh. Về ngay lúc còn về được.
 
-**Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Đi qua lớp học hiện tại để gặp Hùng trước lựa chọn tiếp tục/rút lui.
+**Bà Năm:** Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.
+
+**Linh:** Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.
+
+*[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]*
+
+**Kết quả:** đã kiểm chứng cách tạm ngừng; sổ đang ở trong tủ, chưa được giải thoát. Bà Năm phải gọi Hùng ra trước khi khóa cổng, nên cả nhóm theo bà vào phòng giáo viên gặp Hùng trước lựa chọn tiếp tục/rút lui.
 
 ### C3-03 — Gặp thầy Hùng
 
-**Kích hoạt:** nhóm gặp Hùng tại lớp học hiện tại sau lần thử. Bàn có sách đang đóng thùng trước khi thầy nghỉ hưu.
+**Kích hoạt:** nhóm theo bà Năm vào phòng giáo viên dưới sảnh sau lần thử. Bàn có sách đang đóng thùng trước khi thầy nghỉ hưu.
 
-**Thầy Hùng:** Các em ở đây à? Thầy vừa đi dọc hành lang mà không tìm được cầu thang.
+**Thầy Hùng:** Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.
 
 **Trang:** Tụi em cũng bị giữ lại. Bà Năm vừa giúp cất sổ.
 
@@ -445,11 +451,17 @@ Sau đó thêm dòng:
 
 **Linh:** Tụi em chưa biết đã xảy ra chuyện gì. Tụi em chỉ muốn hỏi đúng người.
 
+**Thầy Hùng:** …Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.
+
+**Bà Năm:** Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.
+
+*[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]*
+
 **Kết quả:** Hùng chưa thú nhận. Không ghi vào sổ manh mối rằng Hùng đã sửa sổ; hiện mới biết thầy từng chủ nhiệm và có mặt ở trường.
 
 ### C3-04 — Có thể ra về
 
-**Kích hoạt:** nhóm trở lại gần cửa 304, sổ đã khoá và đường ra đang mở. Đây là điểm kết thúc B sớm nhất.
+**Kích hoạt:** nhóm theo thầy Hùng lên 304 xem tủ; sổ đã khoá và đường ra đang mở. Tiếng gõ vang lên khi thầy đứng sát tủ. Đây là điểm kết thúc B sớm nhất.
 
 *[Một tiếng gõ nhẹ từ ngăn tủ. Phụ đề: “Một tiếng gõ — trong tủ đã khoá”.]*
 
