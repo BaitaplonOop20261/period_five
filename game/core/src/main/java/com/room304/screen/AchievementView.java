@@ -41,7 +41,8 @@ public final class AchievementView implements Disposable {
     private static final float GRAPH_INSET = 18, GRAPH_WIDTH = PANEL_WIDTH - 2 * GRAPH_INSET, GRAPH_HEIGHT = 266;
     private static final float NODE_SIZE = 60;
     private static final int GRID_SPACING = 23;
-    private static final float FIRST_FORK = 184, SECOND_FORK = 296, DETAIL_WIDTH = 226;
+    private static final float FIRST_FORK = 184, SECOND_FORK = 296;
+    private static final float DETAIL_WIDTH = 226, ENDING_DETAIL_WIDTH = 244;
     private static final Color PAPER = Color.valueOf("221D19");
     private static final Color PANEL = Color.valueOf("211C19");
     private static final Color INSET = Color.valueOf("2B241F");
@@ -57,7 +58,7 @@ public final class AchievementView implements Disposable {
     private static final Ending[] ROUTES = {Ending.A, Ending.B, Ending.C};
 
     private record Node(String id, Ending ending, float x, float y) {}
-    private record Tooltip(String title, String text) {}
+    private record Tooltip(String title, String annotation, String summary) {}
 
     private static final Node BEGIN = new Node("begin", Ending.NONE, 54, 228);
     private static final Node INITIAL = new Node("initial", Ending.NONE, 294, 228);
@@ -82,7 +83,8 @@ public final class AchievementView implements Disposable {
     private final Group detail = new Group();
     private final Image detailFrame;
     private final Label title;
-    private final Label body;
+    private final Label annotation;
+    private final Label summary;
     private final PixelFrame tileOpen, tileEarned, tileLocked, tileLockedHovered, tileHovered;
     private Node hovered;
 
@@ -138,11 +140,16 @@ public final class AchievementView implements Disposable {
         title.setWrap(true);
         title.setAlignment(Align.topLeft);
         detail.addActor(title);
-        body = label("", .54f, MUTED);
-        body.setName("achievement-detail-body");
-        body.setWrap(true);
-        body.setAlignment(Align.topLeft);
-        detail.addActor(body);
+        annotation = label("", .54f, MUTED);
+        annotation.setName("achievement-detail-body");
+        annotation.setWrap(true);
+        annotation.setAlignment(Align.topLeft);
+        detail.addActor(annotation);
+        summary = label("", .50f, PALE);
+        summary.setName("achievement-detail-summary");
+        summary.setWrap(true);
+        summary.setAlignment(Align.topLeft);
+        detail.addActor(summary);
 
         stage.addCaptureListener(new InputListener() {
             @Override public boolean keyDown(InputEvent event, int keycode) {
@@ -205,21 +212,27 @@ public final class AchievementView implements Disposable {
         detail.setVisible(tooltip != null);
         if (tooltip == null) return;
 
-        float textWidth = DETAIL_WIDTH - 24;
-        boolean showTitle = !tooltip.title().isEmpty();
-        title.setText(tooltip.title());
-        title.setWidth(textWidth);
-        title.setVisible(showTitle);
-        body.setText(tooltip.text());
-        body.setWidth(textWidth);
-        float bodyHeight = (float)Math.ceil(body.getPrefHeight());
-        float titleHeight = showTitle ? (float)Math.ceil(title.getPrefHeight()) + 4 : 0;
-        float height = 20 + bodyHeight + titleHeight;
-        body.setBounds(12, 10, textWidth, bodyHeight);
-        title.setBounds(12, 10 + bodyHeight + 4, textWidth, titleHeight);
-        detailFrame.setSize(DETAIL_WIDTH, height);
-        detail.setSize(DETAIL_WIDTH, height);
+        float width = tooltip.summary().isEmpty() ? DETAIL_WIDTH : ENDING_DETAIL_WIDTH;
+        float textWidth = width - 24;
+        float summaryHeight = measureTooltipText(summary, tooltip.summary(), textWidth);
+        float annotationHeight = measureTooltipText(annotation, tooltip.annotation(), textWidth);
+        float titleHeight = measureTooltipText(title, tooltip.title(), textWidth);
+        float annotationY = 10 + (summaryHeight > 0 ? summaryHeight + 8 : 0);
+        float titleY = annotationY + annotationHeight + (titleHeight > 0 ? 4 : 0);
+        float height = titleY + titleHeight + 10;
+        summary.setBounds(12, 10, textWidth, summaryHeight);
+        annotation.setBounds(12, annotationY, textWidth, annotationHeight);
+        title.setBounds(12, titleY, textWidth, titleHeight);
+        detailFrame.setSize(width, height);
+        detail.setSize(width, height);
         graph.positionDetail(hovered);
+    }
+
+    private static float measureTooltipText(Label label, String text, float width) {
+        label.setText(text);
+        label.setWidth(width);
+        label.setVisible(!text.isEmpty());
+        return label.isVisible() ? (float)Math.ceil(label.getPrefHeight()) : 0;
     }
 
     private String earnedTitle(Node node) {
@@ -234,15 +247,16 @@ public final class AchievementView implements Disposable {
     }
 
     private Tooltip tooltip(Node node) {
-        if (node == INITIAL) return new Tooltip("", "Có lẽ hôm nay là một ngày bình thường thôi");
-        if (!earned(node)) return node == C ? new Tooltip("", "???") : null;
+        if (node == INITIAL) return new Tooltip("", "Có lẽ hôm nay là một ngày bình thường thôi", "");
+        if (!earned(node)) return node == C ? new Tooltip("", "???", "") : null;
         String annotation = switch (node.ending()) {
             case A -> "Sự thật động trời";
             case B -> "Mọi thứ đã trở lại bình thường, nhưng còn sự thật?";
             case C -> "Mãi mãi bị lời nguyền giam cầm";
             case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
         };
-        return new Tooltip(earnedTitle(node), annotation);
+        String summary = content.text("UI-ACHIEVEMENT-SUMMARY-" + node.ending().name());
+        return new Tooltip(earnedTitle(node), annotation, summary);
     }
 
     private PixelFrame frame(Color fill, Color border, boolean decorated) {

@@ -274,6 +274,22 @@
       "clear": true
     },
     {
+      "cue": "C5-04-MAIN-E02",
+      "room": "CLASSROOM",
+      "actors": [
+        {
+          "id": "duc",
+          "pose": "walk.auto",
+          "anchor": "door.hall",
+          "dy": 18,
+          "to": "npc:duc",
+          "speed": 120,
+          "endPose": "idle.down",
+          "waitArrival": true
+        }
+      ]
+    },
+    {
       "cue": "C5-04-CONFESS-E01",
       "room": "CLASSROOM",
       "actors": [

@@ -55,6 +55,7 @@ public final class StoryDesktopChecks {
     private static final Set<String> walkingLines = new HashSet<>();
     private record WalkSample(String line,String id,float x,float y,boolean standable) {}
     private static final List<WalkSample> walkSamples = new ArrayList<>();
+    private static final Rectangle ducEntranceCamera = new Rectangle();
     /** Where the group stood on the last line of C3-01; the next exploring frame must start them from there. */
     private static Map<String,Vector2> talkEnd;
     private static void observeVisuals(){
@@ -68,8 +69,9 @@ public final class StoryDesktopChecks {
             talkEnd=new HashMap<>();for(String id:List.of("trang","duc","nam")){var p=screen.world().actorPosition(id,s,screen.player());talkEnd.put(id,new Vector2(p.x,p.y));}
         }
         if(screen.session().dialogue().isActive() && screen.world().staging(screen.session(),screen.player())) {
-            String walking=screen.session().dialogue().getLine().getId();
-            check(!screen.dialogueUI().isTextComplete(),"A line must stay hidden while actors walk: "+walking);
+            var line = s.dialogue().getLine();
+            String walking = line.getId();
+            check(line.getText().isBlank() || !screen.dialogueUI().isTextComplete(), "A line must stay hidden while actors walk: " + walking);
             walkingLines.add(walking);
             if("C-02-MAIN".equals(screen.session().block()))for(String id:List.of("linh","trang","nam","duc","hung")){
                 var q=screen.world().actorPosition(id,screen.session(),screen.player());
@@ -85,6 +87,35 @@ public final class StoryDesktopChecks {
             return;
         }
         String id=screen.session().dialogue().getLine().getId();
+        if ("C5-04-MAIN-D01".equals(id)) {
+            check(!s.present("duc"), "Đức waits outside until Linh calls him");
+            screen.world().cameraBounds(ducEntranceCamera);
+        }
+        if ("C5-04-MAIN-E02".equals(id)) {
+            var position = screen.world().actorPosition("duc", s, screen.player());
+            check(screen.world().canStand(position.x, position.y), "Đức walks on free floor");
+            var shot = new Rectangle();
+            screen.world().cameraBounds(shot);
+            check(shot.equals(ducEntranceCamera), "The camera stays on Linh's frame while Đức walks in");
+            if (visualChecks.add("duc-enters")) {
+                var door = screen.world().scene().object("door.hall");
+                check(walkingLines.contains(id) && position.x >= door.x && position.x < door.x + door.width
+                    && position.y >= door.y && position.y < door.y + door.height, "Đức starts walking at the teacher's room doorway");
+                String pose = screen.world().pose("duc");
+                String walkAsset = world.npc("duc").animations.get(pose);
+                var walkAnimation = walkAsset == null ? null : assets.animation(walkAsset);
+                check(pose.startsWith("walk.") && walkAnimation != null && walkAnimation.getKeyFrames().length > 1,
+                    "Đức's staged entrance uses an animated walk sprite");
+                snapshot("duc-enters");
+            }
+        }
+        if ("C5-04-MAIN-D03".equals(id) && visualChecks.add("duc-arrives")) {
+            var position = screen.world().actorPosition("duc", s, screen.player());
+            var slot = screen.world().scene().npcSlots.get("duc");
+            check(visualChecks.contains("duc-enters") && s.present("duc") && !screen.world().staging(s, screen.player())
+                && Vector2.dst(position.x, position.y, slot.x, slot.y) < .1f, "Linh speaks again only after Đức reaches his place");
+            snapshot("duc-arrives");
+        }
         if ("C3-02-MAIN-D07".equals(id) && !screen.world().staging(screen.session(),screen.player()) && visualChecks.add("gate-test")) {
             var gate=screen.world().scene().object("gate");var p=screen.world().actorPosition("nam",screen.session(),screen.player());
             check(Math.abs(p.x+9-gate.x-gate.width/2)<12 && gate.y-p.y<24,"Bà Năm walks up to the gate before trying it: "+p.x+","+p.y);
@@ -1869,7 +1900,7 @@ public final class StoryDesktopChecks {
             checkSaveRouting();
             check(new SaveStore(save.path()).hasCompletedRequiredEndings() && save.hasCompletedEnding(Ending.C),
                 "Ending history survives save management and records C after completion");
-            check(visualChecks.containsAll(Set.of("open-register","haunt","cassette-spliced-sound","cassette-spliced-muted","cassette-recording","memory","seated")),"Missing runtime visual coverage: "+visualChecks);System.out.println("Runtime visual bindings passed: open register, cassette repair with sound and muted, full recording, real animation profiles, haunt/memory/C seated, unchanged physics.");
+            check(visualChecks.containsAll(Set.of("open-register","haunt","cassette-spliced-sound","cassette-spliced-muted","cassette-recording","duc-arrives","memory","seated")),"Missing runtime visual coverage: "+visualChecks);System.out.println("Runtime visual bindings passed: open register, cassette repair with sound and muted, full recording, Đức's entrance, real animation profiles, haunt/memory/C seated, unchanged physics.");
         }finally{if(screen!=null)screen.dispose();assets.dispose();Gdx.input=original;Files.deleteIfExists(save.path());Files.deleteIfExists(save.backupPath());Files.deleteIfExists(folder.resolve("c-world.json"));Files.deleteIfExists(folder.resolve("geometry.tmx"));
             // OneDrive can mark a newly created fixture directory read-only on Windows.
             var dos=Files.getFileAttributeView(folder,java.nio.file.attribute.DosFileAttributeView.class);if(dos!=null)dos.setReadOnly(false);
