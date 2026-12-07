@@ -126,6 +126,13 @@ public final class StoryWorldView implements Disposable {
     }
     public SceneCatalog.Scene scene() { return scene; }
     public StoryVisuals visuals(){return visuals;}
+    /** The beat where bà Năm swings the gate open; the open-gate art shows from this caption on. */
+    private static final String GATE_OPENS_LINE="C3-02-MAIN-E08";
+    /** Background asset for the current scene: the open-gate art while the gate is open, else the phenomenon variant. */
+    public String backgroundAsset(GameState state,String line){
+        if(scene.gateOpenBackground!=null&&(state.gateOpen()||GATE_OPENS_LINE.equals(line)))return scene.gateOpenBackground;
+        return scene.backgrounds.getOrDefault(state.phenomenon().name(),scene.background);
+    }
     private Texture texture(String id){if(id==null)return null;if(!textures.containsKey(id))textures.put(id,assets.texture(id));return textures.get(id);}
     public boolean recording(){return recording;}
     /** Current cue effect (camera, memory, handoff, ...) or null; presentation state for checks. */
@@ -162,8 +169,9 @@ public final class StoryWorldView implements Disposable {
             Texture background=assets.texture(candidate.background);
             textures.put(candidate.background,background);
             for(String assetId:candidate.backgrounds.values())texture(assetId);
+            texture(candidate.gateOpenBackground);
             if(candidate.backgroundRegion!=null){
-                var region=candidate.backgroundRegion;List<String> backgrounds=new ArrayList<>(candidate.backgrounds.values());backgrounds.add(candidate.background);
+                var region=candidate.backgroundRegion;List<String> backgrounds=new ArrayList<>(candidate.backgrounds.values());backgrounds.add(candidate.background);if(candidate.gateOpenBackground!=null)backgrounds.add(candidate.gateOpenBackground);
                 for(String assetId:backgrounds){Texture image=textures.get(assetId);if(image!=null && ((long)region.x+region.width>image.getWidth() || (long)region.y+region.height>image.getHeight()))throw new IllegalArgumentException("Background region outside image: "+assetId);}
             }
             for(var o:candidate.objects)for(String assetId:o.variants.values())texture(assetId);
@@ -367,8 +375,8 @@ public final class StoryWorldView implements Disposable {
         for(SceneCatalog.ObjectDef o:scene.objects) {shapes.setColor(o.type.equals("DOOR")?.28f:.30f,.28f,.22f,1);shapes.rect(o.x,o.y,o.width,o.height);}
         shapes.end();
         if(renderer!=null){renderer.setView(camera);renderer.render();}
-        batch.begin();Texture bg=textures.get(scene.backgrounds.getOrDefault(session.state().phenomenon().name(),scene.background));
         String line = session.dialogue().isActive() ? session.dialogue().getLine().getId() : null;
+        batch.begin();Texture bg=textures.get(backgroundAsset(session.state(),line));
         if(renderer==null && bg!=null){
             var region=scene.backgroundRegion;
             if(session.state().room()==RoomId.GROUND_FLOOR && region==null) {

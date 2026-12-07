@@ -22,7 +22,7 @@ Từ 07/12/2026, tủ và bình cứu hỏa dùng hai ảnh do người dùng g�
 | fx.smoke | effects/smoke.png | 4 khung 32×32, 0,2 s (dùng từng khung làm hình cụm khói) | Khói bốc từ mỗi ngọn lửa ở hành lang và trong minigame |
 | prop.fire_cabinet / prop.fire_cabinet_empty | sprites/props/fire_cabinet*.png | 30×50 (import-fire-props.py) | Tủ bình cứu hỏa đầy/trống |
 | inspection.fire_cabinet / inspection.fire_cabinet_empty | ui/inspection/fire_cabinet*.png | 480×320 RGBA (import-fire-props.py) | Cận cảnh khi nhấn E |
-| prop.extinguisher | sprites/props/extinguisher.png | 40×76 (import-fire-props.py) | Bình trong minigame |
+| prop.extinguisher | sprites/props/extinguisher.png | cao 76, rộng theo tỉ lệ ảnh, hiện 31×76 (import-fire-props.py) | Bình trong minigame; ảnh không có vòi (từ 07/12/2026), vòi do `FireExtinguishView` vẽ từ miệng van |
 | sfx.fire.crackle | audio/sfx/sfx_fire_crackle.wav | WAV PCM16 mono 44,1 kHz, loop | Lửa cháy khi ảo giác còn |
 | sfx.extinguisher.spray | audio/sfx/sfx_extinguisher_spray.wav | WAV PCM16 mono 44,1 kHz, loop | Khi giữ Space |
 
