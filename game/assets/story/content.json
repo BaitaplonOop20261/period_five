@@ -364,7 +364,7 @@
     "C3-02-MAIN-D14": "Linh: Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
     "C3-02-MAIN-SFX15": "[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]",
     "C3-03-MAIN-D02": "Thầy Hùng: Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.",
-    "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
+    "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]",
     "C3-03-MAIN-D03": "Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
     "C3-03-MAIN-D04": "Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất.",
     "C3-03-MAIN-D05": "Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga.",
@@ -372,6 +372,8 @@
     "C3-03-MAIN-D07": "Đức: Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ.",
     "C3-03-MAIN-D08": "Thầy Hùng: Đức… thầy biết em. Nhưng giờ không phải lúc. Các em nên về đi.",
     "C3-03-MAIN-D09": "Linh: Tụi em chưa biết hôm đó đã xảy ra chuyện gì. Nhưng nếu phải hỏi, tụi em muốn hỏi đúng người.",
+    "C3-03-MAIN-D11": "Thầy Hùng: …Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.",
+    "C3-03-MAIN-D12": "Bà Năm: Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.",
     "C3-04-MAIN-SFX01": "[Một tiếng gõ — trong tủ đã khóa.]",
     "C3-04-MAIN-D02": "Đức: Khóa lại thì im. Nhưng chị tớ… vẫn ở trong đó à?",
     "C3-04-MAIN-D03": "Bà Năm: Bà không biết, con ạ. Bà chỉ biết khóa lại thì nó thôi gọi.",
@@ -1923,9 +1925,23 @@
           "effect": "Không đổi."
         },
         {
+          "id": "C3-03-MAIN-D11",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C3-03-MAIN-D12",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
           "id": "C3-03-MAIN-E10",
-          "visual": "Hùng rời bàn, đi cùng nhóm về 304 để bàn việc ở lại hay ra về.",
-          "audio": "`C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.] Bước chân ngắn.",
+          "visual": "Hùng rời bàn, đi trước lên 304 xem tủ; cả nhóm theo sau.",
+          "audio": "`C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.] Bước chân ngắn.",
           "wait": "0,5 giây; Enter giữ phụ đề",
           "effect": "hung_met=true; NOTE-HUNG-01"
         }
@@ -1940,7 +1956,7 @@
       "sourceRows": [
         {
           "id": "C3-04-MAIN-E01",
-          "visual": "Khung giữ tủ đóng, một nhịp rung rất nhẹ.",
+          "visual": "Hùng đứng sát tủ đóng; một nhịp rung rất nhẹ, thầy lùi lại một bước.",
           "audio": "`C3-04-MAIN-SFX01`: [Một tiếng gõ — trong tủ đã khóa.]",
           "wait": "0,3 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
@@ -5896,9 +5912,29 @@
           "expression": "normal"
         },
         {
+          "id": "C3-03-MAIN-D11",
+          "speaker": "Thầy Hùng",
+          "text": "…Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C3-03-MAIN-D12",
+          "speaker": "Bà Năm",
+          "text": "Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
           "id": "C3-03-MAIN-E10",
           "speaker": "",
-          "text": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
+          "text": "[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]",
           "duration": 0.5,
           "automatic": false,
           "cue": "C3-03-MAIN-E10",
