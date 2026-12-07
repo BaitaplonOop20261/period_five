@@ -570,8 +570,9 @@ public final class StoryWorldView implements Disposable {
             }
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
-            // Empty only inside the hallucination; after bà Năm the real cabinet was never touched.
-            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)&&!state.reached(Event.DUC_MET)?"empty":"normal";
+            // Open, then empty, only inside the hallucination; after bà Năm the real cabinet was never touched and stays shut.
+            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)&&!state.reached(Event.DUC_MET)?"empty"
+                :state.fireActive()?"open":"normal";
             default->"normal";
         };
     }

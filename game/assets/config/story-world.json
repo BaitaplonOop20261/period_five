@@ -860,6 +860,7 @@
           },
           "inspection": "inspection.fire_cabinet",
           "inspectionVariants": {
+            "open": "inspection.fire_cabinet_open",
             "empty": "inspection.fire_cabinet_empty"
           },
           "interactionArea": {

@@ -210,7 +210,7 @@ final class PresentationChecks {
             assert entry.required()&&image!=null&&image.getColorModel().hasAlpha() : "Invalid packaged close-up "+entry.id();
             images++;
         }
-        assert images==30;
+        assert images==31;
         GameState state=new GameState();state.enteredRoom(RoomId.ROOM_304);
         var room=world.scene(RoomId.ROOM_304);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.register");
@@ -242,7 +242,9 @@ final class PresentationChecks {
         state.clues.add(Clue.ALTERED_REGISTER);
         var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
         assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet");
-        state.events.add(Event.FIRE_WOKE);state.events.add(Event.EXTINGUISHER_TAKEN);
+        state.events.add(Event.FIRE_WOKE);
+        assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet_open");
+        state.events.add(Event.EXTINGUISHER_TAKEN);
         assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet_empty");
         state.events.add(Event.FIRE_OUT);
         var gate=world.scene(RoomId.GROUND_FLOOR).object("gate");

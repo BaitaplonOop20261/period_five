@@ -285,7 +285,7 @@ Mini game C4-04 chơi được bằng các phần dưới đây. Tất cả là 
 | Tua vít, kẹp tóc | `ui/lockpick/screwdriver.png`, `ui/lockpick/hairpin.png` (bảng UI ở trên) | Giữ kích thước/điểm neo, hoặc sửa `TOOL_SCALE`, `HOOK_X`, `HOOK_LEFT`, `HOOK_WIDTH`, `HOOK_FROM_TOP`. |
 | Hộp kẹp trên bàn | `sprites/props/hairpin_box.png` (bảng Đồ vật) | Giữ tỉ lệ 10×7 hoặc sửa ô `guard.table` trong `story-world.json`. |
 | Khung ổ khóa gỗ, 5 ống chốt, lò xo, chốt trên (xám), chốt dưới (vàng), vạch cài | Hình khối vẽ trong `LockPickView.drawLockShapes` | Khung 340×330 tại (150,96) trên sân khấu 640×480; ống chốt rộng 22, cách nhau 52; chốt nâng tối đa 150 px. Có thể thay hàm này bằng texture mà không đổi `LockPick`. |
-| Ảnh cận cảnh ngăn kéo, tủ hồ sơ, hộp kẹp | `ui/inspection/guard_drawer.png`, `guard_cabinet.png`, `hairpin_box.png`: cắt từ `maps/guard_room.png` phóng ×4 | Ảnh cận cảnh vẽ riêng, PNG RGBA, cùng ID `inspection.guard_drawer` / `inspection.guard_cabinet` / `inspection.hairpin_box`. |
+| Ảnh cận cảnh ngăn kéo, tủ hồ sơ, hộp kẹp | **Đã thay 07/12/2026** bằng ảnh vẽ riêng do người dùng gửi, nền trong suốt (`game/tools/import-guard-closeups.py`, nguồn ở `game/tools/art-source/guard/`; nguồn/giấy phép chưa xác nhận). | Không còn là asset tạm; giữ ID `inspection.guard_drawer` / `inspection.guard_cabinet` / `inspection.hairpin_box`. |
 | Âm thanh | Mượn `sfx.key.rattle`, `sfx.key`, `sfx.unlock` cho các nhịp lấy tua vít, lấy kẹp, mở tủ. Lúc phá khóa chưa có tiếng (chỉ có phụ đề trạng thái). | Tiếng cài chốt, tiếng chốt rơi, tiếng kẹp gãy. |
 
-Tạo lại: `python game/tools/make-lockpick-art.py` từ thư mục gốc (Pillow, cho ra cùng kết quả mỗi lần chạy).
+Tạo lại: `python game/tools/make-lockpick-art.py` (asset tạm) và `python game/tools/import-guard-closeups.py` (ba ảnh cận cảnh) từ thư mục gốc; Pillow, cho ra cùng kết quả mỗi lần chạy.
