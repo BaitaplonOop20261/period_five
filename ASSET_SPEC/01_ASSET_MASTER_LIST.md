@@ -8,6 +8,8 @@ Ngày kiểm kê: 11/10/2026. Đây là nguồn chuẩn của ID, đường dẫ
 
 Nền phòng 304 dùng slot hiện có `map.story.room_304` → `maps/room_304.png`, được imagegen vẽ lại theo ảnh nguồn và xuất PNG RGBA kín 640×480 ở 1×, lọc Nearest. Bố cục tám bàn và geometry đã nhập giữ nguyên. Đây là đường PNG thay thế được người dùng giao thực hiện; chưa bổ sung các TMX/tileset trong kế hoạch sản xuất. Checksum, geometry, prompt và công cụ xuất được ghi tại biên bản 09.
 
+**Đợt nhập ngày 07/12/2026 — tầng trệt, bảng tin, bình minigame:** người dùng gửi bốn ảnh. `maps/ground_floor.png` thay bằng bản mới (2172×724, cổng đóng; tấm cạnh phòng bảo vệ là "BẢNG TIN" thay cho "LỊCH TRỰC"). Thêm `map.story.ground_floor_open` → `maps/ground_floor_open.png`, cùng khung nhưng cổng mở, dùng qua `gateOpenBackground` của cảnh `GROUND_FLOOR` từ lúc bà Năm mở cổng (C3-02-MAIN-E08) tới khi mở lại sổ. Hai nền vẫn được kéo giãn theo kích thước cảnh 1224×480 nên tọa độ cửa, cổng và bảng tin không đổi. `ui/inspection/board.png` thay bằng ảnh bảng tin mới, cắt sát vùng không trong suốt (1019×429). Ảnh gốc bình cứu hỏa không vòi thay `game/tools/art-source/fire/extinguisher_source.png`, xem `16_FIRE_HALLUCINATION_2026-12-06.md`. Nguồn gốc và giấy phép bốn ảnh chưa được xác nhận.
+
 | Nhóm | Tổng file | Cần làm | P0 / P1 / P2 |
 | --- | --- | --- | --- |
 | Nhân vật | 53 | 53 | 32 / 5 / 16 |

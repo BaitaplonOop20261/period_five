@@ -120,7 +120,12 @@ public final class StoryDesktopChecks {
             var gate=screen.world().scene().object("gate");var p=screen.world().actorPosition("nam",screen.session(),screen.player());
             check(Math.abs(p.x+9-gate.x-gate.width/2)<12 && gate.y-p.y<24,"Bà Năm walks up to the gate before trying it: "+p.x+","+p.y);
             for(String who:List.of("linh","trang","duc")){var q=screen.world().actorPosition(who,screen.session(),screen.player());check(q.y<p.y-20 && screen.world().canStand(q.x,q.y),who+" stays back behind bà Năm");}
+            check("map.story.ground_floor".equals(screen.world().backgroundAsset(screen.session().state(),id)),"Gate still shut before bà Năm opens it");
             snapshot("gate-test");
+        }
+        if ("C3-02-MAIN-D09".equals(id) && visualChecks.add("gate-open")) {
+            check("map.story.ground_floor_open".equals(screen.world().backgroundAsset(screen.session().state(),id)),"Gate shows open after bà Năm opens it");
+            snapshot("gate-open");
         }
         if ("C3-01-HALL-D03".equals(id) && visualChecks.add("hall-calm")) {
             check(!screen.session().fireVisible(),"No fire on the calm hallway");snapshot("hall-calm");
