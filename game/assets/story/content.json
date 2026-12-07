@@ -606,7 +606,11 @@
     "RE-TRANG-SPRAY": "Trang: Cầu thang kìa! Xịt vào gốc lửa ấy!",
     "RE-TRANG-DOWN": "Trang: Cầu thang thông rồi. Xuống báo bà Năm cho mọi người sơ tán đi!",
     "RE-FIRE-STAIRS": "Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.",
-    "RE-FIRE-304": "Linh: Trong lớp khói đặc rồi, đừng quay vào.",
+    "C2-01-DOOR-T01": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+    "C2-01-DOOR-D02": "Linh: Có ai trong đó không?",
+    "C2-01-DOOR-D03": "Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+    "RE-FIRE-304-REPEAT": "Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã.",
+    "RE-FIRE-304-AFTER": "Linh: Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.",
     "RE-FIRE-CABINET": "Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa.",
     "FIRE-UI-TITLE": "Dập lửa ở cầu thang",
     "FIRE-UI-PIN": "E: rút chốt an toàn",
@@ -4457,6 +4461,34 @@
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C2-01-DOOR",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "visual": "Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe.",
+          "audio": "Hiện phụ đề.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "fire_door_checked=true"
         }
       ],
       "targets": []
@@ -9221,6 +9253,36 @@
           "duration": 0,
           "automatic": false,
           "cue": null,
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C2-01-DOOR",
+      "lines": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "speaker": "",
+          "text": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+          "duration": 0,
+          "next": "C2-01-DOOR-D02"
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "speaker": "Linh",
+          "text": "Có ai trong đó không?",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "C2-01-DOOR-D03"
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "speaker": "Linh",
+          "text": "Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
           "next": "END"
         }
       ]

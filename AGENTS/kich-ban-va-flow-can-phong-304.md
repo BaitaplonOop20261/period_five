@@ -39,7 +39,7 @@ Mọi sự kiện hiện tại diễn ra trong năm 2025, mở màn khoảng 16:
 | Khu vực | Bố cục và tương tác | Lối đi |
 |---|---|---|
 | MAP-304 | Cửa dưới; bàn giáo viên phía trên với sổ; ảnh trên tường trái; máy trên bàn phụ phải; thùng dưới máy; tủ ngăn dưới góc trên phải; bàn cuối gần cửa sổ phải. Đường đi rộng tối thiểu hai ô nhân vật. | Cửa ra hành lang luôn đi qua được khi đang khám phá; không khóa cửa 304 để tạo vòng lặp. |
-| MAP-HALL | 304 giữa; lớp Hùng bên trái; cầu thang đầu trái; tủ bình cứu hỏa cạnh chỗ Trang đứng; điểm tỉnh dậy fire_wake giữa hành lang. Ảo giác cháy (từ C2-01 tới khi duc_met): lửa dọc chân tường, leo lên cửa các lớp và bậu cửa sổ, đám lớn chặn cầu thang, khói đen đặc dưới trần, ánh cam phủ cả khung. Minigame C2-02 chỉ dập đám ở cầu thang; phần còn lại cháy tới khi bà Năm bác bỏ đám cháy. | Cầu thang dẫn thẳng xuống sảnh tầng trệt. Trước fire_out: cầu thang bị chặn (RE-FIRE-STAIRS / C2-02-AIM). Chưa duc_met: cửa 304 dùng RE-FIRE-304. |
+| MAP-HALL | 304 giữa; lớp Hùng bên trái; cầu thang đầu trái; tủ bình cứu hỏa cạnh chỗ Trang đứng; điểm tỉnh dậy fire_wake giữa hành lang. Ảo giác cháy (từ C2-01 tới khi duc_met): lửa dọc chân tường, leo lên cửa các lớp và bậu cửa sổ, đám lớn chặn cầu thang, khói đen đặc dưới trần, ánh cam phủ cả khung. Minigame C2-02 chỉ dập đám ở cầu thang; phần còn lại cháy tới khi bà Năm bác bỏ đám cháy. | Cầu thang dẫn thẳng xuống sảnh tầng trệt. Trước fire_out, cầu thang bị chặn (RE-FIRE-STAIRS / C2-02-AIM). Cửa 304 vẫn khóa khi ảo giác còn hiện trên hành lang. |
 | MAP-GUARD | Sảnh tầng trệt: bảng tin treo trên tường bên phải cửa phòng bảo vệ. Trong phòng: bàn giấy bên trái, bà Năm cạnh bảng chìa, ngăn pin dưới bàn; lối cổng ở dưới, ngưỡng ngoài cổng vẫn trong bản đồ này. | Khi hiện tượng: cổng trả về cửa 304, chỉ một chuyển ngắn + nhắc; không ending. Sau khóa: cổng mở, nhưng chỉ B-01/A-02 mới hoàn tất rời trường. |
 | MAP-HUNG | Hùng bên bàn sách giữa; bàn đối chiếu bên phải; Trang đứng cạnh bàn; lối vào dưới. | Nối hành lang; dùng cùng bản đồ khi đối chất và ký. |
 
@@ -495,6 +495,14 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C2-01-MAIN-D05 | Thoại | Trang: Tủ bình cứu hỏa ngay cạnh tớ đây. Lại đây, nhanh lên! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-E06 |
 | C2-01-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trả điều khiển; tủ bình cứu hỏa cạnh Trang có viền sáng. | Lửa cháy nền. | 0,3 giây | fire_woke=true; OBJ-02 | EXP |
 
+**Khối C2-01-DOOR** — Lần đầu thử cửa 304 khi lửa còn chặn cầu thang
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C2-01-DOOR-T01 | Chữ màn hình | [Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.] | Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe. | Hiện phụ đề. | Enter | Không đổi. | C2-01-DOOR-D02 |
+| C2-01-DOOR-D02 | Thoại | Linh: Có ai trong đó không? | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | Không đổi. | C2-01-DOOR-D03 |
+| C2-01-DOOR-D03 | Thoại | Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được. | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | fire_door_checked=true | EXP |
+
 **Khối C2-01-TAKE** — E tủ bình cứu hỏa khi lửa còn cháy, chưa cầm bình
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
@@ -505,7 +513,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp.
 
-**Lối quay lại và tương tác sau:** Khi lửa còn cháy: cầu thang chưa có bình dùng RE-FIRE-STAIRS; cửa 304 dùng RE-FIRE-304. Tủ bình cứu hỏa sau khi lấy bình không còn tương tác.
+**Lối quay lại và tương tác sau:** Cầu thang khi lửa còn cháy và chưa có bình dùng RE-FIRE-STAIRS. Cửa 304 dùng C2-01-DOOR lần đầu, RE-FIRE-304-REPEAT từ lần sau. Sau khi dập lửa, người chơi có thể thử lại cửa để đọc RE-FIRE-304-AFTER hoặc xuống thẳng phòng bảo vệ. Tủ bình cứu hỏa sau khi lấy bình không còn tương tác.
 
 **Kết quả, đường ra:** fire_woke=true; extinguisher_taken=true; E cầu thang chạy C2-02.
 
@@ -2265,7 +2273,8 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-CAB-UPPER-EARLY | Linh: Ngăn trên chỉ còn mấy bìa hồ sơ rỗng. | Trước biết cách, không cho cất sổ |
 | RE-TEST-FIRST | Linh: Lên 304 cất sổ cùng mọi người trước đã. | nam_met, chưa thử cất sổ: mọi đồ/cửa ngoài đường lên 304 và tủ |
 | RE-FIRE-STAIRS | Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa. | Lửa còn cháy, chưa extinguisher_taken |
-| RE-FIRE-304 | Linh: Trong lớp khói đặc rồi, đừng quay vào. | fire_woke, chưa duc_met; cửa 304 |
+| RE-FIRE-304-REPEAT | Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã. | fire_door_checked, chưa fire_out |
+| RE-FIRE-304-AFTER | Linh: Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được. | fire_out, chưa duc_met; cửa 304 |
 | Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa. | fire_disproved; tủ bình cứu hỏa |
 | RE-GATE-LOOP | Linh bước qua cổng, nhưng lại đứng trong sảnh. Lửa đã tắt, còn ngôi trường vẫn giữ cả nhóm lại. | Thử cổng khi ACTIVE |
 | RE-B-WAIT | Trang: Đủ người rồi. Ra cổng thôi, Linh. | B sau khóa: nói với người đang chờ ở cổng sảnh |

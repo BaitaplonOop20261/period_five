@@ -542,7 +542,12 @@ public final class StorySession {
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
-            case "door.304" -> { if(state().hallwayBurning()) say("RE-FIRE-304"); else passage(id); }
+            case "door.304" -> {
+                if (!state().hallwayBurning()) passage(id);
+                else if (!fireActive()) say("RE-FIRE-304-AFTER");
+                else if (state().reached(Event.FIRE_DOOR_CHECKED)) say("RE-FIRE-304-REPEAT");
+                else play("C2-01-DOOR");
+            }
             case "fire.cabinet" -> { if (state().reached(Event.DUC_MET)) say("RE-FIRE-CABINET"); else play("C2-01-TAKE"); }
             case "stairs" -> stairs();
             case "stairs.up" -> {

@@ -19,7 +19,7 @@ public final class GameState {
         /** C3-01-HALL: back on the third floor with the group, the hallway was never burnt. */
         FIRE_DISPROVED,
         /** C4-04: bà Năm told Linh the batteries are in her locked filing cabinet, and the key is at her home. */
-        BATTERY_CABINET_KNOWN
+        BATTERY_CABINET_KNOWN, FIRE_DOOR_CHECKED
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }

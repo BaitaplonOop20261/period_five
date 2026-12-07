@@ -265,7 +265,17 @@ Sau đó thêm dòng:
 
 **Linh:** Rút chốt, nhắm vào gốc lửa… phải không?
 
-**Kết quả:** Linh cầm bình cứu hỏa. Khi lửa còn cháy, cầu thang chưa có bình chỉ hiện “Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.”; cửa 304 hiện “Trong lớp khói đặc rồi, đừng quay vào.”
+**Kết quả:** Linh cầm bình cứu hỏa. Khi lửa còn cháy, cầu thang chưa có bình hiện “Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.”
+
+**Nếu thử cửa 304 khi lửa còn chặn cầu thang**
+
+*[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]*
+
+**Linh:** Có ai trong đó không?
+
+**Linh:** Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.
+
+**Nếu thử lại:** “Vẫn khóa. Dập lửa ở cầu thang trước đã.”
 
 ### C2-02 — Dập lửa ở cầu thang
 
@@ -278,6 +288,8 @@ Sau đó thêm dòng:
 **Trang:** Cầu thang… thông rồi!
 
 **Linh:** Lửa vẫn lan khắp hành lang. Xuống báo bà Năm, phải cho mọi người sơ tán!
+
+**Nếu quay lại thử cửa 304:** “Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.”
 
 **Kết quả:** cầu thang dẫn thẳng xuống sảnh tầng trệt. Cổng vẫn giữ cả nhóm lại khi hiện tượng còn hoạt động.
 
