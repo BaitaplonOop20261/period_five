@@ -2,7 +2,8 @@
 
 Run from the repository root:  python game/tools/import-fire-props.py
 Sources (kept beside this script, not packed into the game):
-  art-source/fire/extinguisher_source.png  - extinguisher on a transparent background
+  art-source/fire/extinguisher_source.png  - extinguisher without its hose, on a transparent background
+                                            (the fire-extinguish minigame draws the hose itself)
   art-source/fire/fire_cabinet_source.jpg  - wall cabinet with the extinguisher, on black
 Writes only the files in OUTPUTS. Needs Pillow.
 """
@@ -25,7 +26,7 @@ CABINET_BOX = (412, 320, 796, 957)
 # Inside the glass door, relative to CABINET_BOX: the extinguisher and its hose sit here.
 INTERIOR = (0.15, 0.085, 0.82, 0.915)
 SPRITE_SIZE = (30, 50)          # world units; story-world.json fire.cabinet uses the same size
-EXTINGUISHER_SIZE = (40, 76)    # drawn 1:1 beside the fire-extinguish close-up
+EXTINGUISHER_HEIGHT = 76        # drawn 1:1 beside the fire-extinguish close-up; width keeps the art's ratio
 
 
 def out(key):
@@ -103,7 +104,9 @@ def inspection(art):
 
 def extinguisher():
     art = Image.open(os.path.join(SOURCE, "extinguisher_source.png")).convert("RGBA")
-    return art.crop(art.getbbox()).resize(EXTINGUISHER_SIZE, Image.LANCZOS)
+    art = art.crop(art.getbbox())
+    width = round(art.width * EXTINGUISHER_HEIGHT / art.height)
+    return art.resize((width, EXTINGUISHER_HEIGHT), Image.LANCZOS)
 
 
 if __name__ == "__main__":

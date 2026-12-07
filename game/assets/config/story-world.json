@@ -1289,6 +1289,7 @@
       "width": 1224,
       "height": 480,
       "background": "map.story.ground_floor",
+      "gateOpenBackground": "map.story.ground_floor_open",
       "tmx": "map.tmx.ground_floor",
       "spawns": {
         "entry": {
@@ -1379,8 +1380,7 @@
           "range": 44,
           "target": "GUARD_ROOM",
           "spawn": "entry",
-          "inBackground": true,
-          "inspection": "inspection.guard_door"
+          "inBackground": true
         },
         {
           "id": "gate",

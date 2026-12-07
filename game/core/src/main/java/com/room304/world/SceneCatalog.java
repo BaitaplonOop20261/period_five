@@ -34,6 +34,8 @@ public final class SceneCatalog {
     public static final class Scene {
         public String id, name, background, tmx; public float width, height; public HashMap<String,String> backgrounds = new HashMap<>();
         public ImageRegion backgroundRegion; public boolean followCamera;
+        /** Optional background shown while the school gate is open (GameState.gateOpen()). */
+        public String gateOpenBackground;
         public HashMap<String,Point> spawns, npcSlots;
         public ArrayList<Box> collisions; public ArrayList<ObjectDef> objects; public ArrayList<Fire> fires = new ArrayList<>();
         public ObjectDef object(String id) { return objects.stream().filter(o -> o.id.equals(id)).findFirst().orElseThrow(() -> new IllegalArgumentException("Missing interaction " + this.id + "/" + id)); }
@@ -70,6 +72,7 @@ public final class SceneCatalog {
                 if (!assets.entry(s.background).type().equals("texture") || !assets.entry(s.tmx).type().equals("file")) throw new IllegalArgumentException("Wrong scene asset type " + s.id);
                 if(s.backgroundRegion!=null && (s.backgroundRegion.x<0 || s.backgroundRegion.y<0 || s.backgroundRegion.width<=0 || s.backgroundRegion.height<=0))throw new IllegalArgumentException("Invalid background region " + s.id);
                 for(var bg:s.backgrounds.entrySet()){Phenomenon.valueOf(bg.getKey());texture(bg.getValue(),assets);}
+                if(s.gateOpenBackground!=null)texture(s.gateOpenBackground,assets);
                 Set<String> ids = new HashSet<>();
                 for (Box b : s.collisions) validateBox(b,s);
                 for (ObjectDef o : s.objects) {

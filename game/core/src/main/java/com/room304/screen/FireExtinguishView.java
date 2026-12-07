@@ -118,7 +118,8 @@ final class FireExtinguishView implements Disposable {
         float bodyX = SCENE_X + SCENE_WIDTH + 8, bodyY = SCENE_Y;
         batch.setColor(Color.WHITE);
         batch.draw(extinguisher, bodyX, bodyY, extinguisher.getWidth(), extinguisher.getHeight());
-        float hoseX = bodyX + 5, hoseY = bodyY + extinguisher.getHeight() - 16;
+        // The hoseless art has its valve outlet at the upper left (prop.extinguisher, game/tools/import-fire-props.py).
+        float hoseX = bodyX + 4, hoseY = bodyY + extinguisher.getHeight() - 12;
         float aimX = sceneX(drill.nozzleX()), aimY = BASE_Y + drill.nozzleY() * AIM_HEIGHT;
         float nozzleX = MathUtils.lerp(hoseX, aimX, .35f), nozzleY = MathUtils.lerp(hoseY, aimY, .35f);
         line(batch, hoseX, hoseY, nozzleX, nozzleY, 3, HOSE);
