@@ -3,6 +3,7 @@ package com.room304.story;
 import com.badlogic.gdx.files.FileHandle;
 import com.room304.assets.AssetCatalog;
 import com.room304.world.SceneCatalog;
+import com.room304.world.StoryWorldView;
 import java.nio.file.*;
 import java.util.*;
 import static com.room304.story.GameState.*;
@@ -520,6 +521,7 @@ public final class StoryRuntimeChecks {
         assert s.state().room()==RoomId.HALLWAY;
         var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
         assert s.available(cabinet);
+        assert "inspection.fire_cabinet_open".equals(StoryWorldView.inspectionAsset(cabinet,s.state())) : "Open in the hallucination";
         s.interact("fire.cabinet");assert "C2-01-TAKE".equals(s.block()) : s.block();drain(s);
         assert s.state().reached(Event.EXTINGUISHER_TAKEN) && !s.available(cabinet) && "OBJ-03".equals(s.objectiveId());
         trangSays(s,"RE-TRANG-SPRAY");
@@ -544,6 +546,7 @@ public final class StoryRuntimeChecks {
         assert s.exploring() && s.state().room()==RoomId.ROOM_304 : s.block();
         s.interact("door.hall");assert s.exploring() && s.state().room()==RoomId.HALLWAY : s.block();
         assert s.available(cabinet) && !s.fireVisible();
+        assert "inspection.fire_cabinet".equals(StoryWorldView.inspectionAsset(cabinet,s.state())) : "The real cabinet is shut";
         var events=Set.copyOf(s.state().events());var clues=Set.copyOf(s.state().clues());
         s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : s.block();drain(s);
         assert s.exploring() && events.equals(s.state().events()) && clues.equals(s.state().clues());

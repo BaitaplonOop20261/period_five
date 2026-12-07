@@ -1217,6 +1217,13 @@
       "filter": "Nearest"
     },
     {
+      "id": "inspection.fire_cabinet_open",
+      "path": "ui/inspection/fire_cabinet_open.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
       "id": "inspection.fire_cabinet_empty",
       "path": "ui/inspection/fire_cabinet_empty.png",
       "type": "texture",

@@ -14,21 +14,9 @@ OUTPUTS = {
     "screwdriver": "ui/lockpick/screwdriver.png",
     "hairpin": "ui/lockpick/hairpin.png",
     "hairpin_box": "sprites/props/hairpin_box.png",
-    "inspection_drawer": "ui/inspection/guard_drawer.png",
-    "inspection_cabinet": "ui/inspection/guard_cabinet.png",
-    "inspection_hairpin_box": "ui/inspection/hairpin_box.png",
 }
-# Close-ups are cut from the guard room map (source pixels, left/top/right/bottom) and enlarged, so they match it.
-MAP = "maps/guard_room.png"
-CLOSE_UPS = {
-    "inspection_drawer": (360, 180, 460, 340),
-    "inspection_cabinet": (1262, 108, 1380, 312),
-    "inspection_hairpin_box": (1318, 530, 1418, 670),
-}
-CLOSE_UP_SCALE = 4
-# Where the hairpin tin sits on the side table, in map pixels (world 594,197 10x7 at 640/1448).
-TIN_ON_MAP = (1344, 624, 23, 16)
-
+# The guard-room close-ups (inspection.guard_drawer / guard_cabinet / hairpin_box) are final art now:
+# see import-guard-closeups.py.
 OUTLINE = (26, 20, 18, 255)
 STEEL_DARK = (92, 96, 102, 255)
 STEEL = (150, 156, 162, 255)
@@ -119,22 +107,9 @@ def hairpin_box():
     img.save(out("hairpin_box"))
 
 
-def close_ups():
-    """TẠM: enlarged crops of the map; the tin is pasted onto the side table so the close-up shows it."""
-    source = Image.open(os.path.join(ROOT, MAP)).convert("RGBA")
-    tin = Image.open(out("hairpin_box")).resize(TIN_ON_MAP[2:], Image.NEAREST)
-    with_tin = source.copy()
-    with_tin.alpha_composite(tin, TIN_ON_MAP[:2])
-    for key, box in CLOSE_UPS.items():
-        image = with_tin if key == "inspection_hairpin_box" else source
-        crop = image.crop(box)
-        crop.resize((crop.width * CLOSE_UP_SCALE, crop.height * CLOSE_UP_SCALE), Image.NEAREST).save(out(key))
-
-
 if __name__ == "__main__":
     screwdriver()
     hairpin()
     hairpin_box()
-    close_ups()
     for key, path in OUTPUTS.items():
         print("wrote", path)

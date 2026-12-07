@@ -5,11 +5,13 @@ Sources (kept beside this script, not packed into the game):
   art-source/fire/extinguisher_source.png  - extinguisher without its hose, on a transparent background
                                             (the fire-extinguish minigame draws the hose itself)
   art-source/fire/fire_cabinet_source.jpg  - wall cabinet with the extinguisher, on black
+  art-source/fire/fire_cabinet_closed_inspection_source.png - closed glass cabinet with the extinguisher, on black
+  art-source/fire/fire_cabinet_open_inspection_source.png   - same cabinet, door open (only in the fire hallucination)
 Writes only the files in OUTPUTS. Needs Pillow.
 """
 import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "art-source", "fire")
@@ -18,6 +20,7 @@ OUTPUTS = {
     "cabinet": "sprites/props/fire_cabinet.png",
     "cabinet_empty": "sprites/props/fire_cabinet_empty.png",
     "inspection": "ui/inspection/fire_cabinet.png",
+    "inspection_open": "ui/inspection/fire_cabinet_open.png",
     "inspection_empty": "ui/inspection/fire_cabinet_empty.png",
     "extinguisher": "sprites/props/extinguisher.png",
 }
@@ -102,6 +105,38 @@ def inspection(art):
     return panel
 
 
+# Close-ups shown on E while the extinguisher still hangs in the cabinet, cut out like inspection/crate.png:
+# open while the hallway burns, closed once the fire turns out to be a hallucination.
+BACKDROP_DARK = 14      # the black backdrop (brightest channel below this); the door glass is as dark but framed
+CUTOUT_MARGIN = 12
+
+
+def cabinet_inspection(source):
+    """Clear the black backdrop reachable from the image edge; the framed black glass stays opaque."""
+    art = Image.open(os.path.join(SOURCE, source)).convert("RGB")
+    w, h = art.size
+    r, g, b = art.split()
+    dark = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 1 if v < BACKDROP_DARK else 0).tobytes()
+    keep = bytearray([255]) * (w * h)
+    stack = [i for i in range(w * h) if (i < w or i >= w * (h - 1) or i % w in (0, w - 1)) and dark[i]]
+    for i in stack:
+        keep[i] = 0
+    while stack:
+        i = stack.pop()
+        x = i % w
+        for j, inside in ((i - 1, x > 0), (i + 1, x < w - 1), (i - w, i >= w), (i + w, i < w * (h - 1))):
+            if inside and keep[j] and dark[j]:
+                keep[j] = 0
+                stack.append(j)
+    mask = Image.frombytes("L", (w, h), bytes(keep))
+    cut = art.convert("RGBA")
+    cut.putalpha(mask)
+    cut = cut.crop(mask.getbbox())
+    panel = Image.new("RGBA", (cut.width + 2 * CUTOUT_MARGIN, cut.height + 2 * CUTOUT_MARGIN), (0, 0, 0, 0))
+    panel.alpha_composite(cut, (CUTOUT_MARGIN, CUTOUT_MARGIN))
+    return panel
+
+
 def extinguisher():
     art = Image.open(os.path.join(SOURCE, "extinguisher_source.png")).convert("RGBA")
     art = art.crop(art.getbbox())
@@ -114,7 +149,8 @@ if __name__ == "__main__":
     empty = empty_cabinet(full)
     sprite(full).save(out("cabinet"))
     sprite(empty).save(out("cabinet_empty"))
-    inspection(full).save(out("inspection"))
+    cabinet_inspection("fire_cabinet_closed_inspection_source.png").save(out("inspection"))
+    cabinet_inspection("fire_cabinet_open_inspection_source.png").save(out("inspection_open"))
     inspection(empty).save(out("inspection_empty"))
     extinguisher().save(out("extinguisher"))
     for path in OUTPUTS.values():
