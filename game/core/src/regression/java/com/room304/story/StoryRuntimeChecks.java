@@ -15,7 +15,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==97;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==103;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
@@ -29,7 +29,10 @@ public final class StoryRuntimeChecks {
         StorySession notes=investigate(false,false);notes.toggleNotes();choice(notes,"BOOK");drain(notes);choice(notes,"CHO-REG-CLOSE");drain(notes);assert notes.state().phenomenon()==Phenomenon.ACTIVE && notes.state().bookCoverClosed();
         checkNamTopics();
         checkLeaveConversation();
+        checkLockPickModel();
         checkOptionalRoutes();
+        checkCabinetAfterFire();
+        checkOxygen();
         checkMissingAndPermutations();
         checkRemainingBlocks(fixtures,assets,catalog);
         checkInvalidSnapshots();
@@ -186,9 +189,74 @@ public final class StoryRuntimeChecks {
         drain(session);
         assertChoices(session, "CHO-NAM-BAT", "CHO-NAM-LEAVE");
         rejectMenuChoice(session, "CHO-NAM-RECORDS");
+        // C4-04: bà Năm only points at her cabinet; the key is at her home, so no batteries from the talk.
         choice(session, "CHO-NAM-BAT");
-        assert session.state().has(Item.BATTERY_PACK);
+        assert !session.state().has(Item.BATTERY_PACK) && session.state().reached(Event.BATTERY_CABINET_KNOWN);
+        assert "OBJ-11A".equals(session.objectiveId()) : session.objectiveId();
+        assert !session.director().canBegin(StoryDirector.Action.RECEIVE_BATTERIES) : "Talking never hands over the batteries";
+        session.interact("nam");
+        assert "RE-NAM-LOCK".equals(session.block()) : session.block();
+        drain(session);
+        assert session.exploring() : "Asked once: no battery topic is offered again";
+
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-BOTH".equals(session.block()) : session.block();
+        drain(session);
+        session.interact("guard.table");
+        assert "C4-04-HAIRPIN".equals(session.block()) : session.block();
+        drain(session);
+        assert session.state().has(Item.HAIRPIN) && session.exploring();
+        session.interact("guard.table");
+        assert "RE-GTABLE-TAKEN".equals(session.block());
+        drain(session);
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-SCREWDRIVER".equals(session.block()) : session.block();
+        drain(session);
+        // A save with one tool in hand resumes with it.
+        GameState holding = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Năm hairpin");
+        ProgressSnapshot.validateForResume(holding);
+        assert holding.has(Item.HAIRPIN) && !holding.has(Item.SCREWDRIVER);
+        session.interact("guard.drawer");
+        assert "C4-04-DRAWER".equals(session.block());
+        drain(session);
+        assert session.state().has(Item.SCREWDRIVER);
+        session.interact("guard.drawer");
+        assert "RE-GDRAWER-TAKEN".equals(session.block());
+        drain(session);
+
+        // Four oversets break the hairpin; another one comes from the same box.
+        session.interact("guard.cabinet");
+        assert "C4-04-PICK".equals(session.block());
+        while (session.dialogue().isActive()) { session.update(5); session.advance(); }
+        LockPick lock = session.lockPick();
+        assert lock != null && !session.exploring() && !session.canSave() && !session.finishLockPick();
+        for (int miss = 0; miss < LockPick.MAX_MISTAKES; miss++) {
+            lock.lift(true, 10f);
+            assert lock.mistakes() == miss + 1 && lock.height(lock.selected()) == 0;
+            lock.lift(true, 10f);
+            assert lock.mistakes() == miss + 1 : "Holding through an overset never costs a second mistake";
+            lock.lift(false, 0);
+        }
+        assert lock.state() == LockPick.State.BROKEN && session.finishLockPick() && "C4-04-BREAK".equals(session.block());
+        drain(session);
+        assert session.exploring() && !session.state().has(Item.HAIRPIN) && session.state().has(Item.SCREWDRIVER);
+        session.interact("guard.cabinet");
+        assert "RE-GCAB-NEED-HAIRPIN".equals(session.block());
+        drain(session);
+        session.interact("guard.table");
+        assert "C4-04-HAIRPIN".equals(session.block());
+        drain(session);
+        session.interact("guard.cabinet");
+        drain(session);
+        assert session.state().has(Item.BATTERY_PACK) && session.state().batteryLocation() == BatteryLocation.CARRIED;
+        assert !session.state().has(Item.SCREWDRIVER) && !session.state().has(Item.HAIRPIN) : "The tools go back to bà Năm";
+        assert "OBJ-12".equals(session.objectiveId());
         assert !session.director().canBegin(StoryDirector.Action.RECEIVE_BATTERIES);
+        for (String done : List.of("guard.cabinet", "guard.drawer", "guard.table")) {
+            session.interact(done);
+            assert session.block().startsWith("RE-G") && session.block().endsWith("-DONE") : session.block();
+            drain(session);
+        }
         GameState saved = ProgressSnapshot.decode(ProgressSnapshot.encode(session.state()), "Năm topics");
         StorySession resumed = new StorySession(content, world, saved, (room, spawn) -> {});
         resumed.interact("nam");
@@ -237,6 +305,56 @@ public final class StoryRuntimeChecks {
         StorySession decide = toDecision();
         assert "DECIDE".equals(decide.block()) && !decide.leaveConversation() && "DECIDE".equals(decide.block());
     }
+    /** C4-04 lock model alone: setting, early release, overset and the pin order are independent of the story. */
+    private static void checkLockPickModel() {
+        LockPick lock = new LockPick();
+        lock.select(-1);
+        assert lock.selected() == 0;
+        lock.lift(true, lock.low(0) / LockPick.LIFT_SPEED * .5f);
+        lock.select(1);
+        assert lock.selected() == 0 : "No switching pins while one is lifted";
+        lock.lift(false, 0);
+        assert !lock.isSet(0) && lock.height(0) == 0 && lock.feedback() == LockPick.Feedback.DROPPED && lock.mistakes() == 0;
+        lock.lift(true, (lock.low(0) + lock.high(0)) / 2 / LockPick.LIFT_SPEED);
+        assert lock.inBand();
+        lock.lift(false, 0);
+        assert lock.isSet(0) && lock.feedback() == LockPick.Feedback.SET && lock.selected() == 1;
+        lock.select(-1);
+        assert lock.selected() == 1 : "Set pins are skipped";
+        lock.select(1);
+        lock.select(1);
+        assert lock.selected() == 3;
+        lock.lift(true, 10);
+        assert lock.mistakes() == 1 && lock.feedback() == LockPick.Feedback.OVERSET && !lock.isSet(3);
+        lock.lift(false, 0);
+        lock.lift(true, Float.NaN);
+        assert lock.height(3) == 0;
+        for (int i = 0; i < LockPick.PINS && lock.picking(); i++) setSelectedPin(lock);
+        assert lock.state() == LockPick.State.OPEN && lock.setCount() == LockPick.PINS;
+        lock.lift(true, 1);
+        lock.select(-1);
+        assert lock.state() == LockPick.State.OPEN : "A finished lock ignores input";
+    }
+    /** Lifts the selected pin in small steps and releases it inside its band. */
+    private static void setSelectedPin(LockPick lock) {
+        for (int step = 0; step < 1000 && !lock.inBand(); step++) lock.lift(true, .01f);
+        assert lock.inBand();
+        lock.lift(false, 0);
+    }
+    static void solveLockPick(StorySession session) {
+        LockPick lock = session.lockPick();
+        assert !session.exploring() && !session.canSave() && !session.finishLockPick();
+        while (lock.picking()) setSelectedPin(lock);
+        assert lock.state() == LockPick.State.OPEN && session.finishLockPick();
+    }
+    /** Talks to bà Năm's cabinet with both tools after she pointed at it (CHO-NAM-BAT already chosen). */
+    static void pickBatteries(StorySession s) {
+        assert s.state().room() == RoomId.GUARD_ROOM && s.state().pickingBatteryCabinet();
+        s.interact("guard.drawer");drain(s);
+        s.interact("guard.table");drain(s);
+        s.interact("guard.cabinet");drain(s);
+        assert s.state().has(Item.BATTERY_PACK) && s.exploring();
+    }
     private static void assertChoices(StorySession session, String... ids) {
         assert session.dialogue().isActive() : "Expected active choice menu";
         var actual = session.dialogue().getLine().getChoices().stream().map(c -> c.getId()).toList();
@@ -270,7 +388,7 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkOptionalRoutes() {
-        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE01");choice(s,"C2-02-CHOICE02");choice(s,"C2-02-CHOICE03");traceWall(s);s.interact("stairs");drain(s);s.interact("second.down");drain(s);s.interact("board");drain(s);s.interact("guard.door");drain(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
+        StorySession s=newGame();s.interact("player");drain(s);s.interact("photo");drain(s);s.interact("desk");drain(s);escapeFire(s);s.interact("board");drain(s);s.interact("guard.door");drain(s);leadGroupUp(s);s.interact("cabinet.upper");drain(s);s.interact("cabinet");drain(s);choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");
         s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");assert s.state().reached(Event.DUC_PHOTO_SEEN);
         go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
         assertChoices(s, "C5-01-CHOICE01", "C5-01-CHOICE02", "C5-01-CHOICE06");
@@ -300,7 +418,7 @@ public final class StoryRuntimeChecks {
             if(!photoEarly && !familyLate){s.interact("duc");drain(s);choice(s,"CHO-DUC-FAMILY");}
             if(recordsFirst){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
             s.interact("player");drain(s); // Alone in investigation, cassette still absent.
-            s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);
+            s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");pickBatteries(s);go(s,RoomId.ROOM_304);s.interact("player");drain(s);
             assert !s.director().canBegin(StoryDirector.Action.REQUEST_B);
             if(recordsFirst && s.state().knows(Clue.CLASS_PHOTO)){s.interact("desk");drain(s);assert s.exploring();}
             go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
@@ -323,7 +441,12 @@ public final class StoryRuntimeChecks {
         }
     }
     private static void checkRemainingBlocks(Path fixtures,Path assets,AssetCatalog assetsCatalog) throws Exception {
-        StorySession photo=newGame();photo.interact("desk");drain(photo);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);photo.interact("door.hall");verifyLoop(photo);photo.interact("duc");drain(photo);choice(photo,"C2-02-CHOICE03");traceWall(photo);photo.interact("stairs");drain(photo);photo.interact("second.down");drain(photo);photo.interact("board");drain(photo);
+        StorySession photo=newGame();photo.interact("desk");drain(photo);escapeFire(photo);go(photo,RoomId.ROOM_304);photo.interact("photo");drain(photo);assert photo.state().knows(Clue.CLASS_PHOTO);go(photo,RoomId.GROUND_FLOOR);photo.interact("board");drain(photo);
+        // Đức now joins in the guard room, and C3-01 holds every other interaction until the exit test, so the
+        // newsletter is read before he is with the group. C2-03-DUC stays a defensive branch; drive it directly.
+        StorySession withDuc=newGame();withDuc.interact("desk");drain(withDuc);escapeFire(withDuc);
+        withDuc.state().events.add(Event.DUC_MET);withDuc.state().npcStage=NpcStage.GROUP;
+        assert withDuc.present("duc");withDuc.interact("board");drain(withDuc);assert visited.contains("C2-03-DUC");
         StorySession owned=investigate(false,false);owned.interact("crate");drain(owned);owned.interact("duc");drain(owned);choice(owned,"CHO-DUC-FAMILY");assert owned.state().has(Item.CASSETTE)&&!owned.state().knows(Clue.CASSETTE_CONTENT);
         // Source always places DUC at 304 for the first tape/power check. These ALONE
         // variants are defensive authored branches; exercise them with an absent-NPC config.
@@ -342,10 +465,6 @@ public final class StoryRuntimeChecks {
     private static void rejectSnapshot(GameState state) {try{ProgressSnapshot.decode(ProgressSnapshot.encode(state),"invalid fixture");throw new AssertionError("Inconsistent snapshot accepted");}catch(IllegalArgumentException expected){}}
     // A reminder that mixes narration with a named line must not show the narration as the speaker name.
     private static void checkSpokenLines() {
-        for(String id:List.of("LOBBY-CALL","SECOND-NOTICE","SECOND-SOUND")) {
-            List<com.room304.dialogue.DialogueLine> lines=StorySession.spokenLines(content.text(id));
-            assert lines.size()==2 && lines.get(0).getSpeaker().isEmpty() && List.of("Linh","Đức","Bà Năm").contains(lines.get(1).getSpeaker()) : id+" "+lines.size();
-        }
         assert StorySession.spokenLines(content.text("RE-GATE-LOOP")).getFirst().getSpeaker().isEmpty();
         assert StorySession.spokenLines(content.text("RE-NAM-KEY")).getFirst().getSpeaker().equals("Bà Năm");
     }
@@ -384,31 +503,88 @@ public final class StoryRuntimeChecks {
             com.badlogic.gdx.utils.Json json=new com.badlogic.gdx.utils.Json();SaveStore.Data outside=json.fromJson(SaveStore.Data.class,original);outside.x=99999;Files.writeString(file,json.toJson(outside));try{store.load(world);throw new AssertionError("Outside save accepted");}catch(IllegalArgumentException expected){}
         }finally{Files.deleteIfExists(file);Files.deleteIfExists(store.backupPath());Files.deleteIfExists(folder);}
     }
-    static void verifyLoop(StorySession s) {
-        assert s.present("duc");
-        s.interact("duc");
-        assert "DUC-WAITING".equals(s.block());
-        drain(s);
-        assert !s.state().reached(Event.DUC_MET);
-        s.interact("stairs");drain(s);
-        assert !s.state().reached(Event.CHALK_MARK);
-        s.interact("stairs");drain(s);choice(s,"MARK-RIGHT");
-        s.interact("stairs");drain(s);
-        assert !s.state().reached(Event.LOOP_CONFIRMED);
-        s.interact("chalk.right");drain(s);
-        assert s.state().reached(Event.LOOP_CONFIRMED);
+    /**
+     * C1-04 ends in the burning hallway: the stairs stay blocked until Linh takes the extinguisher from the
+     * cabinet beside Trang and puts the fire out; then the stairs lead straight to the lobby, and the gate
+     * still keeps everyone in.
+     */
+    static void escapeFire(StorySession s) {
+        assert s.exploring() && s.state().room()==RoomId.HALLWAY && s.fireActive() : s.block()+" "+s.state().room();
+        assert s.state().reached(Event.FIRE_WOKE) && s.state().npcStage()==NpcStage.FIRE && "OBJ-02".equals(s.objectiveId()) : s.objectiveId();
+        assert !s.present("duc") : "Đức waits in the guard room, not upstairs";
+        trangSays(s,"RE-TRANG-FIRE");
+        s.interact("stairs");assert "RE-FIRE-STAIRS".equals(s.block()) : s.block();drain(s);
+        assert s.state().room()==RoomId.HALLWAY && s.fireActive();
+        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        assert s.state().room()==RoomId.HALLWAY;
+        var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
+        assert s.available(cabinet);
+        s.interact("fire.cabinet");assert "C2-01-TAKE".equals(s.block()) : s.block();drain(s);
+        assert s.state().reached(Event.EXTINGUISHER_TAKEN) && !s.available(cabinet) && "OBJ-03".equals(s.objectiveId());
+        trangSays(s,"RE-TRANG-SPRAY");
+        s.interact("stairs");assert "C2-02-AIM".equals(s.block()) : s.block();drain(s);
+        assert s.exploring() && s.state().reached(Event.FIRE_OUT) && !s.fireActive() && s.state().room()==RoomId.HALLWAY;
+        assert "OBJ-04".equals(s.objectiveId()) && !s.available(cabinet);
+        // Only the stairs are clear: the rest of the hallway (and room 304) still burns until bà Năm.
+        assert s.fireVisible() && s.stairsFireOut();
+        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        trangSays(s,"RE-TRANG-DOWN");
+        s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Stairs lead straight to the lobby: "+s.block();
+        s.interact("gate");assert "RE-GATE-LOOP".equals(s.block()) : s.block();drain(s);
+        assert s.state().room()==RoomId.GROUND_FLOOR && s.exploring();
+        // Going back up replays nothing; the stairs stay open while the rest still burns.
+        s.interact("stairs.up");drain(s);assert s.exploring() && s.state().room()==RoomId.HALLWAY && !s.fireActive() && s.fireVisible();
+        s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : s.block();
     }
-    static void traceWall(StorySession s) {
-        s.interact("rail.trace");drain(s);choice(s,"TRACE-DOWN");
-        assert !s.state().reached(Event.GUARD_DOOR_REVEALED);
-        choice(s,"TRACE-UP");choice(s,"TRACE-ACROSS");choice(s,"TRACE-DOWN");drain(s);
-        assert s.state().reached(Event.GUARD_DOOR_REVEALED) && !s.available(world.scene(RoomId.HALLWAY).object("rail.trace"))
-            : "Solved rail trace must stop offering an interaction";
+    /** After the calm hallway disproves the fire the extinguisher is back in its cabinet; looking at it changes nothing. */
+    static void checkCabinetAfterFire() {
+        var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
+        StorySession s=investigate(false,false);
+        assert s.exploring() && s.state().room()==RoomId.ROOM_304 : s.block();
+        s.interact("door.hall");assert s.exploring() && s.state().room()==RoomId.HALLWAY : s.block();
+        assert s.available(cabinet) && !s.fireVisible();
+        var events=Set.copyOf(s.state().events());var clues=Set.copyOf(s.state().clues());
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : s.block();drain(s);
+        assert s.exploring() && events.equals(s.state().events()) && clues.equals(s.state().clues());
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : "Reopens on a new press: "+s.block();drain(s);
+    }
+    /** Breath runs only while exploring the burning hallway or in the drill; out of breath is a game over with retry. */
+    static void checkOxygen() {
+        StorySession s=newGame();s.interact("desk");drain(s);
+        float full=StorySession.OXYGEN_SECONDS;
+        assert s.exploring() && s.fireActive() && s.oxygenActive() && s.oxygen()==full;
+        s.breathe(10);assert s.oxygen()==full-10 : s.oxygen();
+        s.toggleNotes();assert s.oxygenRate()==StorySession.OXYGEN_TALK_RATE;s.breathe(3);assert Math.abs(s.oxygen()-(full-11))<1e-3 : "Notes cost a third: "+s.oxygen();s.toggleNotes();
+        s.interact("fire.cabinet");assert "C2-01-TAKE".equals(s.block()) && s.oxygenRate()==StorySession.OXYGEN_TALK_RATE;s.breathe(3);assert Math.abs(s.oxygen()-(full-12))<1e-3 : "Dialogue costs a third: "+s.oxygen();
+        s.breathe(full*10);assert !s.suffocated() && s.oxygen()==1 : "A talk never ends the run mid-line: "+s.oxygen();
+        drain(s);assert s.exploring() && s.oxygenRate()==1;s.breathe(.5f);assert s.oxygen()==.5f;
+        s.breathe(full);
+        assert s.suffocated() && s.oxygen()==0 && !s.exploring() && !s.canSave() && !s.oxygenActive();
+        s.interact("stairs");assert s.suffocated() && !s.dialogue().isActive() : "No interaction after suffocating";
+        s.retryAfterSuffocation();
+        assert !s.suffocated() && s.oxygen()==full && s.exploring() && s.state().room()==RoomId.HALLWAY && s.state().reached(Event.EXTINGUISHER_TAKEN);
+        // Out of breath in the drill: retry restarts the drill, not the hallway.
+        s.interact("stairs");assert "C2-02-AIM".equals(s.block()) : s.block();
+        while(s.dialogue().isActive()){s.update(5);s.advance();}
+        FireExtinguish drill=s.fireExtinguish();assert drill!=null && s.oxygenActive();
+        drill.pullPin();s.breathe(full+1);assert s.suffocated();
+        s.retryAfterSuffocation();
+        assert s.fireExtinguish()!=null && s.fireExtinguish()!=drill && s.fireExtinguish().step()==FireExtinguish.Step.PULL_PIN && s.oxygen()==full;
+        drain(s);
+        assert s.state().reached(Event.FIRE_OUT) && !s.oxygenActive();s.breathe(full);assert !s.suffocated() : "The cleared stairs end the breath timer";
     }
     public static void drain(StorySession s) {
         for(int i=0;i<3000;i++) {
             if (s.tapeRepair() != null) {
                 solveCassetteRepair(s);
+                continue;
+            }
+            if (s.fireExtinguish() != null) {
+                solveFireExtinguish(s);
+                continue;
+            }
+            if (s.lockPick() != null) {
+                solveLockPick(s);
                 continue;
             }
             if (!s.dialogue().isActive()) return;
@@ -466,21 +642,39 @@ public final class StoryRuntimeChecks {
         assert page.getLast().equals(content.text(full?"NOTE-B-FULL":"NOTE-B-EARLY")) : page;
         assert full==page.contains(content.text("NOTE-B-SIGNED")) : page;
     }
-    // The arrival line and the lobby call play once, on the first descent after the loop breaks.
-    static void repeatDescentIsSilent(StorySession s) {
-        assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR && s.state().reached(Event.SECOND_FLOOR_REACHED) && s.state().reached(Event.LOBBY_REACHED);
-        s.interact("stairs.up");drain(s);
-        s.interact("stairs");
-        assert s.exploring() && s.state().room()==RoomId.SECOND_FLOOR : "Second floor arrival repeated: "+s.block();
-        s.interact("second.down");
-        assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Lobby descent repeated: "+s.block();
-    }
-    // Trang's reminder must point at the route that is actually open: the handrail chalk first, then the lobby guard room.
+    // Trang's reminder must point at what is actually open: the cabinet, the fire at the stairs, then the guard room.
     static void trangSays(StorySession s,String id) { assert s.exploring()&&s.present("trang"):"Trang must be available for "+id; s.interact("trang"); assert id.equals(s.block()):"Trang reminder "+s.block()+" instead of "+id; drain(s); }
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
     public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
     public static StorySession toDecision() {
-        StorySession s=newGame();s.interact("desk");drain(s);s.interact("door.hall");verifyLoop(s);s.interact("duc");drain(s);choice(s,"C2-02-CHOICE03");trangSays(s,"RE-TRANG-TRACE");traceWall(s);trangSays(s,"RE-TRANG-DOOR");s.interact("stairs");assert "SECOND-ARRIVAL".equals(s.block());drain(s);s.interact("second.down");assert "SECOND-SOUND".equals(s.block());drain(s);repeatDescentIsSilent(s);s.interact("guard.door");drain(s);assert s.state().room()==RoomId.ROOM_304;s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+        StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);assert s.present("duc")==false;s.interact("guard.door");assert "C2-04-MAIN".equals(s.block()) : s.block();assert s.present("duc") && s.present("nam");drain(s);assert s.state().reached(Event.DUC_MET) && s.state().reached(Event.NAM_MET);
+        leadGroupUp(s);s.interact("cabinet");drain(s);assert s.block().equals("DECIDE");return s;
+    }
+    /** After C3-01 Linh leads the group from the guard room; only the way up to 304 stays open. */
+    public static StorySession toEscortLobby() {
+        StorySession s=newGame();s.interact("desk");drain(s);escapeFire(s);s.interact("guard.door");drain(s);
+        assert s.exploring() && s.state().room()==RoomId.GUARD_ROOM : s.block();
+        assert s.followers().containsAll(List.of("trang","duc","nam")) : s.followers();
+        assert "OBJ-05A".equals(s.objectiveId()) : s.objectiveId();
+        s.interact("door.hall");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : s.block();
+        assert s.followers().size()==3 : s.followers();
+        s.interact("board");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        return s;
+    }
+    static void leadGroupUp(StorySession s) {
+        assert s.exploring() && s.state().room()==RoomId.GUARD_ROOM && s.followers().size()==3 : s.block()+" "+s.state().room()+" "+s.followers();
+        s.interact("door.hall");assert s.state().room()==RoomId.GROUND_FLOOR;
+        s.interact("board");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        finishEscort(s);
+    }
+    static void finishEscort(StorySession s) {
+        s.interact("stairs.up");assert "C3-01-HALL".equals(s.block()) : s.block();assert s.followers().size()==3 : "The group stays together through the scene";drain(s);
+        assert s.exploring() && s.state().room()==RoomId.HALLWAY && s.state().reached(Event.FIRE_DISPROVED) && !s.fireVisible();
+        assert s.followers().size()==3 && "OBJ-05".equals(s.objectiveId()) : s.followers()+" "+s.objectiveId();
+        s.interact("stairs");assert "RE-TEST-FIRST".equals(s.block()) : s.block();drain(s);
+        s.interact("fire.cabinet");assert "RE-FIRE-CABINET".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert s.exploring() && s.state().room()==RoomId.ROOM_304 : s.block();
+        s.interact("door.hall");assert "RE-TEST-FIRST".equals(s.block()) : "Stay in 304 for the lock trial: "+s.block();drain(s);
     }
     public static StorySession investigate(boolean photo,boolean family) {
         StorySession s=toDecision();choice(s,"C3-04-CHOICE02");choice(s,"C3-04-CHOICE03");assert s.canSave();
@@ -491,7 +685,7 @@ public final class StoryRuntimeChecks {
     public static StorySession ready(boolean reverse) {
         StorySession s=investigate(!reverse,false);
         if(!reverse){go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.ROOM_304);}
-        s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");go(s,RoomId.ROOM_304);s.interact("player");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE03");
+        s.interact("crate");drain(s);s.interact("player");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("nam");drain(s);choice(s,"CHO-NAM-BAT");pickBatteries(s);go(s,RoomId.ROOM_304);s.interact("player");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);choice(s,"C5-01-CHOICE03");
         if(reverse) {
             assert s.exploring() && !s.director().canBegin(StoryDirector.Action.SIGN);
             go(s,RoomId.ROOM_304);s.interact("photo");drain(s);go(s,RoomId.GUARD_ROOM);s.interact("records");drain(s);go(s,RoomId.CLASSROOM);s.interact("hung");drain(s);
@@ -499,6 +693,33 @@ public final class StoryRuntimeChecks {
         assertChoices(s, "C5-01-CHOICE04", "C5-01-CHOICE06");
         choice(s,"C5-01-CHOICE04");
         assert s.state().reached(Event.FINAL_WARNING_DONE) && s.exploring();go(s,RoomId.ROOM_304);return s;
+    }
+
+    /** Pull the pin, show that spraying the flames' tips does nothing, then sweep each base. */
+    static void solveFireExtinguish(StorySession session) {
+        FireExtinguish drill = session.fireExtinguish();
+        assert !session.exploring() && !session.canSave() && !session.finishFireExtinguish();
+        drill.spray(true, 1f);
+        assert !drill.spraying() && drill.burning() == FireExtinguish.FLAMES : "No spray before the pin";
+        drill.aim(-1, -1, 1f);
+        assert drill.nozzleX() == .5f && drill.nozzleY() == .75f : "No aiming before the pin";
+        drill.pullPin();
+        drill.spray(true, 1f);
+        assert drill.spraying() && drill.missed() && drill.intensity(1) == 1 : "Spraying the tips does nothing";
+        drill.aim(0, -1, 1f);
+        for (int i = 0; i < FireExtinguish.FLAMES; i++) {
+            float dx = drill.center(i) - drill.nozzleX();
+            drill.aim(Math.signum(dx), 0, Math.abs(dx) / .8f);
+            assert drill.target() == i : "Aim at flame " + i + " ended at " + drill.nozzleX();
+            drill.spray(true, .6f);
+            assert drill.intensity(i) > 0 && !drill.complete() : "One short burst is not enough";
+            drill.spray(true, 1f);
+            assert drill.intensity(i) == 0;
+        }
+        assert drill.complete() && !drill.spraying() && !session.state().reached(Event.FIRE_OUT);
+        if (!session.finishFireExtinguish()) throw new AssertionError("Extinguished fire did not continue the scene");
+        assert "C2-02-MAIN".equals(session.block()) && session.fireExtinguish() == null;
+        assert session.stairsFireOut() && session.fireVisible() : "The drill clears the stairs only; the hallway keeps burning";
     }
 
     static void solveCassetteRepair(StorySession session) {

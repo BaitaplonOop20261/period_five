@@ -12,6 +12,20 @@ buildscript {
   }
 }
 
+// Cả nhóm build bằng cùng một JDK (AGENTS.md mục 3). Sai JDK thì sửa môi trường, không nới kiểm tra này.
+def requiredJavaVendor = 'Oracle Corporation'
+def requiredJavaVersion = '21.0.11'
+def actualJavaVendor = System.getProperty('java.vendor')
+def actualJavaVersion = System.getProperty('java.version')
+if (actualJavaVendor != requiredJavaVendor || actualJavaVersion != requiredJavaVersion) {
+  throw new GradleException(
+    "Room304 cần Oracle JDK ${requiredJavaVersion} để build. " +
+    "Gradle đang chạy bằng: ${actualJavaVendor} ${actualJavaVersion} (${System.getProperty('java.home')}). " +
+    "Cài Oracle JDK ${requiredJavaVersion} và chọn nó làm Gradle JVM trong IntelliJ. " +
+    "Khi chạy gradlew, Gradle tự chọn một JDK 21 trên máy theo gradle/gradle-daemon-jvm.properties, " +
+    "nên máy có nhiều JDK 21 cần giữ Oracle ${requiredJavaVersion} làm bản được chọn.")
+}
+
 allprojects {
   apply plugin: 'eclipse'
   apply plugin: 'idea'

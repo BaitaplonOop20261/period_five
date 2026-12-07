@@ -203,14 +203,14 @@ final class PresentationChecks {
     }
     private static void checkInspections(Path root,AssetCatalog assets,SceneCatalog world)throws Exception {
         for(RoomId room:RoomId.values()) for(var object:world.scene(room).objects)
-            if(object.type.equals("PROP") && !java.util.Set.of("rail.trace","chalk.left","chalk.right").contains(object.id)) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
+            if(object.type.equals("PROP")) assert object.inspection!=null : "Missing close-up: "+room+"/"+object.id;
         int images=0;
         for(var entry:assets.entries()) if(entry.id().startsWith("inspection.")) {
             var image=ImageIO.read(root.resolve(entry.path()).toFile());
             assert entry.required()&&image!=null&&image.getColorModel().hasAlpha() : "Invalid packaged close-up "+entry.id();
             images++;
         }
-        assert images==25;
+        assert images==30;
         GameState state=new GameState();state.enteredRoom(RoomId.ROOM_304);
         var room=world.scene(RoomId.ROOM_304);
         assert StoryWorldView.inspectionAsset(room.object("desk"),state).equals("inspection.register");
@@ -239,7 +239,12 @@ final class PresentationChecks {
         assert StoryWorldView.inspectionAsset(world.scene(RoomId.CLASSROOM).object("evidence"),state).equals("inspection.evidence_signed");
         var door=world.scene(RoomId.GROUND_FLOOR).object("guard.door");
         assert StoryWorldView.inspectionAsset(door,state).equals("inspection.guard_door");
-        state.clues.add(Clue.ALTERED_REGISTER);state.events.add(Event.GUARD_DOOR_REVEALED);
+        state.clues.add(Clue.ALTERED_REGISTER);
+        var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
+        assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet");
+        state.events.add(Event.FIRE_WOKE);state.events.add(Event.EXTINGUISHER_TAKEN);
+        assert StoryWorldView.inspectionAsset(cabinet,state).equals("inspection.fire_cabinet_empty");
+        state.events.add(Event.FIRE_OUT);
         var gate=world.scene(RoomId.GROUND_FLOOR).object("gate");
         assert StoryWorldView.inspectionAsset(gate,state).equals("inspection.gate_closed");
         state.book=BookLocation.LOCKED_CABINET;state.cabinetLocked=true;

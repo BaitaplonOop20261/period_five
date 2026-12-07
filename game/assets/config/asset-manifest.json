@@ -91,8 +91,68 @@
       "required": false
     },
     {
+      "id": "audio.wind",
+      "path": "audio/ambience/wind.ogg",
+      "type": "music",
+      "required": false
+    },
+    {
       "id": "sfx.rollcall.bell",
       "path": "audio/sfx/roll_call_bell.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.school.bell.normal",
+      "path": "audio/sfx/sfx_school_bell_normal.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.footstep.distant",
+      "path": "audio/sfx/sfx_footsteps_distant.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.lock.double",
+      "path": "audio/sfx/sfx_lock_double.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key.insert.turn",
+      "path": "audio/sfx/sfx_key_insert_turn.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.running",
+      "path": "audio/sfx/sfx_running.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.button.press",
+      "path": "audio/sfx/sfx_button_press.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.page.turn",
+      "path": "audio/sfx/sfx_page_turn.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.writing",
+      "path": "audio/sfx/sfx_writing.mp3",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.gate.open",
+      "path": "audio/sfx/sfx_gate_open.mp3",
       "type": "sound",
       "required": false
     },
@@ -163,6 +223,48 @@
       "required": false
     },
     {
+      "id": "sfx.message",
+      "path": "audio/sfx/sfx_message.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.open",
+      "path": "audio/sfx/sfx_door_open.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.door.close",
+      "path": "audio/sfx/sfx_door_close.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.unlock",
+      "path": "audio/sfx/sfx_unlock.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key",
+      "path": "audio/sfx/sfx_key.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.key.rattle",
+      "path": "audio/sfx/sfx_key_rattle.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.stop",
+      "path": "audio/sfx/sfx_tape_stop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.cassette.jam",
       "path": "audio/sfx/cassette_ket.wav",
       "type": "sound",
@@ -173,6 +275,36 @@
       "path": "audio/tape/cassette_record_audio.wav",
       "type": "music",
       "required": true
+    },
+    {
+      "id": "audio.voice.call",
+      "path": "audio/voice/call.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.nga_stayed",
+      "path": "audio/voice/nga_stayed.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.nga_present",
+      "path": "audio/voice/nga_present.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.linh_present",
+      "path": "audio/voice/linh_present.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.voice.enough",
+      "path": "audio/voice/enough.wav",
+      "type": "sound",
+      "required": false
     },
     {
       "id": "player.idle",
@@ -971,6 +1103,128 @@
       "type": "texture",
       "required": false,
       "filter": "Nearest"
+    },
+    {
+      "id": "fx.fire.small",
+      "path": "effects/fire_small.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 24,
+      "frameHeight": 36,
+      "frameCount": 6,
+      "frameDuration": 0.11
+    },
+    {
+      "id": "fx.fire.large",
+      "path": "effects/fire_large.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 80,
+      "frameHeight": 72,
+      "frameCount": 6,
+      "frameDuration": 0.12
+    },
+    {
+      "id": "fx.smoke",
+      "path": "effects/smoke.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "frameDuration": 0.2
+    },
+    {
+      "id": "prop.fire_cabinet",
+      "path": "sprites/props/fire_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "prop.fire_cabinet_empty",
+      "path": "sprites/props/fire_cabinet_empty.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "prop.extinguisher",
+      "path": "sprites/props/extinguisher.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.fire_cabinet",
+      "path": "ui/inspection/fire_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.fire_cabinet_empty",
+      "path": "ui/inspection/fire_cabinet_empty.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "prop.hairpin_box",
+      "path": "sprites/props/hairpin_box.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.lockpick.screwdriver",
+      "path": "ui/lockpick/screwdriver.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.lockpick.hairpin",
+      "path": "ui/lockpick/hairpin.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.guard_drawer",
+      "path": "ui/inspection/guard_drawer.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.guard_cabinet",
+      "path": "ui/inspection/guard_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.hairpin_box",
+      "path": "ui/inspection/hairpin_box.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "sfx.fire.crackle",
+      "path": "audio/sfx/sfx_fire_crackle.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.extinguisher.spray",
+      "path": "audio/sfx/sfx_extinguisher_spray.wav",
+      "type": "sound",
+      "required": false
     }
   ]
 }

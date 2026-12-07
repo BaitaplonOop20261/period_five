@@ -7,8 +7,8 @@ import java.util.function.BooleanSupplier;
 /** Java conditions/effects, not a scripting language. Screen executes presentation then completes a ticket. */
 public final class StoryDirector {
     public enum Action {
-        OPENING("C0-03"), PHOTO("C1-02-SAVE"), OPEN_REGISTER("C1-04"), VERIFY_LOOP("C2-01"),
-        MEET_DUC("C2-02-MAIN"), REVEAL_GUARD_DOOR("C2-04"), RECEIVE_KEY("C3-01"),
+        OPENING("C0-03"), PHOTO("C1-02-SAVE"), OPEN_REGISTER("C1-04"), WAKE_IN_FIRE("C2-01"),
+        PUT_OUT_FIRE("C2-02"), MEET_DUC("C2-04"), RECEIVE_KEY("C3-01"),
         LOCK_REGISTER("C3-02-MAIN-E02"), VERIFY_EXIT("C3-02-MAIN-E08"), MEET_HUNG("C3-03"),
         REOPEN_REGISTER("C3-04-CONFIRM"), READ_RECORDS("C3-05"), FAMILY_PHOTO("C4-01"),
         READ_NEWSLETTER("C2-03"), TAKE_TAPE("C4-02"), CHECK_POWER("C4-03"),
@@ -68,13 +68,12 @@ public final class StoryDirector {
         Event event = switch (id) {
             case "C1-01-MAIN" -> Event.INITIAL_SCENE_DONE;
             case "C1-03-WITH", "C1-03-ALONE" -> Event.PLAYER_EXAMINED;
-            case "C2-02-PHOTO" -> Event.DUC_ASKED_PHOTO;
-            case "C2-02-NAM" -> Event.DUC_ASKED_NAM;
             case "C3-04-STAY" -> Event.STAY_EXPLAINED;
             case "C5-01-OPEN" -> Event.HUNG_MENU_OPENED;
             case "C5-02-DENY" -> Event.ASKED_REGISTER;
             case "C5-02-PHOTO" -> Event.ASKED_REGISTER_PHOTO;
             case "C5-03-DENY" -> Event.ASKED_COUNT;
+            case "C4-04-MAIN" -> Event.BATTERY_CABINET_KNOWN;
             default -> null;
         };
         if (event != null) state.events.add(event);
@@ -82,7 +81,8 @@ public final class StoryDirector {
     /** Physical staging during a locked sequence; save is permitted only at stable boundaries. */
     public void stageBeat(String id) {
         switch (id) {
-            case "C2-01-MAIN-E05" -> state.events.add(Event.CHALK_MARK);
+            case "C2-01-TAKE-E03" -> state.events.add(Event.EXTINGUISHER_TAKEN);
+            case "C3-01-HALL-E10" -> state.events.add(Event.FIRE_DISPROVED);
             case "C4-03-MAIN-E01", "C4-05-MAIN-E01" -> state.tape = TapeLocation.PLAYER;
             case "C4-03-END-E01", "C4-05-END-E01" -> state.tape = TapeLocation.CARRIED;
             case "C4-05-TRIAL-INSTALL" -> {
@@ -94,6 +94,21 @@ public final class StoryDirector {
             case "C5-04-MAIN-E02" -> state.npcStage = NpcStage.CONFRONT;
             default -> { }
         }
+    }
+    /**
+     * C4-04 tools: the screwdriver lies once in the desk drawer; bà Năm keeps a box of hairpins on the side table,
+     * so a broken hairpin can always be replaced. Only while the cabinet still holds the batteries.
+     */
+    public void takeTool(Item tool) {
+        if (tool != Item.SCREWDRIVER && tool != Item.HAIRPIN) throw new IllegalArgumentException("Not a lock tool " + tool);
+        if (!state.pickingBatteryCabinet() || state.room != RoomId.GUARD_ROOM || state.has(tool))
+            throw new IllegalStateException("Cannot take " + tool + " now");
+        state.items.add(tool);
+    }
+    /** The fourth overset in the lock breaks the hairpin; Linh has to fetch another one. */
+    public void breakHairpin() {
+        if (!state.pickingBatteryCabinet() || !state.has(Item.HAIRPIN)) throw new IllegalStateException("No hairpin to break");
+        state.items.remove(Item.HAIRPIN);
     }
     public void closeBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = true; }
     public void openBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = false; }
@@ -108,10 +123,10 @@ public final class StoryDirector {
             case OPENING -> !state.reached(Event.OPENING_DONE);
             case PHOTO -> !state.knows(Clue.CLASS_PHOTO) && state.room == RoomId.ROOM_304;
             case OPEN_REGISTER -> state.room == RoomId.ROOM_304 && state.book == BookLocation.TABLE_304 && !state.knows(Clue.ALTERED_REGISTER);
-            case VERIFY_LOOP -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.HALLWAY;
-            case MEET_DUC -> state.reached(Event.LOOP_CONFIRMED) && state.room == RoomId.HALLWAY;
-            case REVEAL_GUARD_DOOR -> state.reached(Event.DUC_MET) && state.room == RoomId.HALLWAY;
-            case RECEIVE_KEY -> state.reached(Event.GUARD_DOOR_REVEALED) && state.room == RoomId.GUARD_ROOM;
+            case WAKE_IN_FIRE -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.HALLWAY;
+            case PUT_OUT_FIRE -> state.fireActive() && state.reached(Event.EXTINGUISHER_TAKEN) && state.room == RoomId.HALLWAY;
+            case MEET_DUC -> state.reached(Event.FIRE_OUT) && state.room == RoomId.GUARD_ROOM;
+            case RECEIVE_KEY -> state.reached(Event.DUC_MET) && state.room == RoomId.GUARD_ROOM;
             case LOCK_REGISTER -> state.has(Item.CABINET_KEY) && state.book == BookLocation.CARRIED && state.room == RoomId.ROOM_304;
             case VERIFY_EXIT -> state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case MEET_HUNG -> state.reached(Event.RETREAT_TRIAL_DONE) && state.room == RoomId.CLASSROOM;
@@ -123,8 +138,8 @@ public final class StoryDirector {
             case READ_NEWSLETTER -> state.knows(Clue.ALTERED_REGISTER) && state.room == RoomId.GROUND_FLOOR;
             case TAKE_TAPE -> state.reached(Event.INVESTIGATION_STARTED) && state.room == RoomId.ROOM_304;
             case CHECK_POWER -> state.has(Item.CASSETTE) && state.room == RoomId.ROOM_304;
-            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && !state.has(Item.BATTERY_PACK)
-                && state.room == RoomId.GUARD_ROOM;
+            case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && state.pickingBatteryCabinet()
+                && state.has(Item.SCREWDRIVER) && state.has(Item.HAIRPIN) && state.room == RoomId.GUARD_ROOM;
             case HEAR_TAPE -> state.has(Item.CASSETTE) && state.has(Item.BATTERY_PACK) && state.room == RoomId.ROOM_304;
             case CONFESS -> state.knows(Clue.CASSETTE_CONTENT) && !state.reached(Event.HUNG_CONFESSION_DONE)
                 && state.room == RoomId.CLASSROOM;
@@ -150,10 +165,10 @@ public final class StoryDirector {
         switch (a) {
             case OPENING -> { state.events.add(Event.OPENING_DONE); state.npcStage = NpcStage.INITIAL; }
             case PHOTO -> state.clues.add(Clue.CLASS_PHOTO);
-            case OPEN_REGISTER -> { state.clues.add(Clue.ALTERED_REGISTER); state.book = BookLocation.CARRIED; state.bookCoverClosed = false; state.npcStage = NpcStage.LOOP; }
-            case VERIFY_LOOP -> state.events.add(Event.LOOP_CONFIRMED);
+            case OPEN_REGISTER -> { state.clues.add(Clue.ALTERED_REGISTER); state.book = BookLocation.CARRIED; state.bookCoverClosed = false; state.npcStage = NpcStage.FIRE; }
+            case WAKE_IN_FIRE -> state.events.add(Event.FIRE_WOKE);
+            case PUT_OUT_FIRE -> state.events.add(Event.FIRE_OUT);
             case MEET_DUC -> { state.events.add(Event.DUC_MET); state.npcStage = NpcStage.GROUP; }
-            case REVEAL_GUARD_DOOR -> state.events.add(Event.GUARD_DOOR_REVEALED);
             case RECEIVE_KEY -> { state.items.add(Item.CABINET_KEY); state.events.add(Event.NAM_MET); }
             case LOCK_REGISTER -> { state.book = BookLocation.LOCKED_CABINET; state.cabinetLocked = true; state.bookCoverClosed = true; }
             // Everyone else goes ahead and waits at the lobby gate; Linh walks there herself.
@@ -166,7 +181,8 @@ public final class StoryDirector {
             case READ_NEWSLETTER -> state.events.add(Event.NEWSLETTER_READ);
             case TAKE_TAPE -> { state.items.add(Item.CASSETTE); state.tape = TapeLocation.CARRIED; }
             case CHECK_POWER -> state.events.add(Event.RECORDER_CHECKED);
-            case RECEIVE_BATTERIES -> { state.items.add(Item.BATTERY_PACK); state.battery = BatteryLocation.CARRIED; }
+            // The tools go back to bà Năm's desk once the cabinet is open.
+            case RECEIVE_BATTERIES -> { state.items.add(Item.BATTERY_PACK); state.items.removeAll(EnumSet.of(Item.SCREWDRIVER, Item.HAIRPIN)); state.battery = BatteryLocation.CARRIED; }
             case HEAR_TAPE -> { state.clues.add(Clue.CASSETTE_CONTENT); state.battery = BatteryLocation.PLAYER; }
             case CONFESS -> { state.events.add(Event.HUNG_CONFESSION_DONE); state.npcStage = NpcStage.CONFRONT; }
             case SIGN -> { state.clues.add(Clue.SIGNED_ADDENDUM); state.book = BookLocation.DESK_HUNG; state.supplement = SupplementLocation.DESK_HUNG; }

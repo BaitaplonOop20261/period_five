@@ -24,8 +24,11 @@ public final class FoundationChecks {
     private static StoryDirector investigation() {
         GameState s = new GameState(); StoryDirector d = new StoryDirector(s);
         done(d, OPENING); s.enteredRoom(RoomId.ROOM_304); done(d, OPEN_REGISTER);
-        s.enteredRoom(RoomId.HALLWAY); done(d, VERIFY_LOOP); done(d, MEET_DUC); done(d, REVEAL_GUARD_DOOR);
-        s.enteredRoom(RoomId.GUARD_ROOM); done(d, RECEIVE_KEY);
+        s.enteredRoom(RoomId.HALLWAY); done(d, WAKE_IN_FIRE);
+        rejects(() -> d.begin(PUT_OUT_FIRE)); // the fire needs the extinguisher first
+        s.events.add(Event.EXTINGUISHER_TAKEN); done(d, PUT_OUT_FIRE);
+        assert !s.fireActive();
+        s.enteredRoom(RoomId.GUARD_ROOM); done(d, MEET_DUC); done(d, RECEIVE_KEY);
         assert !StoryConditions.canRetreat(s) : "Key alone is not B";
         s.enteredRoom(RoomId.ROOM_304); done(d, LOCK_REGISTER);
         assert !s.reached(Event.RETREAT_TRIAL_DONE) : "Locking alone is not verification";
@@ -42,7 +45,17 @@ public final class FoundationChecks {
     private static StoryDirector signed() {
         StoryDirector d = investigation(); reopen(d); GameState s = d.state();
         done(d, TAKE_TAPE); done(d, CHECK_POWER);
-        s.enteredRoom(RoomId.GUARD_ROOM); done(d, RECEIVE_BATTERIES);
+        s.enteredRoom(RoomId.GUARD_ROOM);
+        rejects(() -> d.begin(RECEIVE_BATTERIES)); // bà Năm's cabinet is locked: directions and tools first
+        rejects(() -> d.takeTool(Item.HAIRPIN));
+        d.finishedBlock("C4-04-MAIN");
+        rejects(() -> d.takeTool(Item.CASSETTE));
+        d.takeTool(Item.HAIRPIN); rejects(() -> d.begin(RECEIVE_BATTERIES));
+        d.breakHairpin(); rejects(d::breakHairpin);
+        d.takeTool(Item.HAIRPIN); d.takeTool(Item.SCREWDRIVER); rejects(() -> d.takeTool(Item.SCREWDRIVER));
+        done(d, RECEIVE_BATTERIES);
+        assert !s.has(Item.HAIRPIN) && !s.has(Item.SCREWDRIVER) && s.has(Item.BATTERY_PACK);
+        rejects(() -> d.takeTool(Item.HAIRPIN));
         s.enteredRoom(RoomId.ROOM_304); done(d, HEAR_TAPE);
         s.enteredRoom(RoomId.CLASSROOM); done(d, CONFESS);
         assert !s.knows(Clue.CLASS_PHOTO) && !s.knows(Clue.EVACUATION_AND_REPORT);
@@ -140,7 +153,13 @@ public final class FoundationChecks {
         GameState restored = ProgressSnapshot.decode(encoded, "roundtrip");
         assert encoded.equals(ProgressSnapshot.encode(restored)); assert StoryConditions.canPrepareFinal(restored);
         restored.enteredRoom(RoomId.HALLWAY); assert s.room() == RoomId.ROOM_304;
-        rejects(() -> ProgressSnapshot.decode(encoded.replace("\"version\":1", "\"version\":99"), "bad-version"));
+        String current = "\"version\":" + ProgressSnapshot.VERSION;
+        assert encoded.contains(current);
+        rejects(() -> ProgressSnapshot.decode(encoded.replace(current, "\"version\":99"), "bad-version"));
+        // Version 2 handed the batteries over in conversation: a save holding them is migrated to the cabinet route.
+        String v2 = encoded.replace(current, "\"version\":2").replace(",\"BATTERY_CABINET_KNOWN\"", "").replace("\"BATTERY_CABINET_KNOWN\",", "");
+        assert !v2.contains("BATTERY_CABINET_KNOWN") && ProgressSnapshot.decode(v2, "v2-batteries").reached(Event.BATTERY_CABINET_KNOWN);
+        rejects(() -> ProgressSnapshot.decode(encoded.replace(current, "\"version\":3").replace(",\"BATTERY_CABINET_KNOWN\"", "").replace("\"BATTERY_CABINET_KNOWN\",", ""), "v3-batteries-without-cabinet"));
         rejects(() -> ProgressSnapshot.decode("{}", "missing-fields"));
         rejects(() -> ProgressSnapshot.decode(encoded.replace("CASSETTE_CONTENT", "UNKNOWN_CLUE"), "bad-enum"));
         GameState unknown = new GameState(); unknown.completed.add("UNKNOWN_STEP");

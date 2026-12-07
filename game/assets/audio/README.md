@@ -1,22 +1,76 @@
 # Âm thanh
 
-Các thư mục hiện chỉ có `.gitkeep` để Git giữ thư mục trống. Chưa có asset âm thanh.
+Đa số file âm thanh là tùy chọn (`"required": false` trong `config/asset-manifest.json`): thiếu file thì game vẫn chạy và nội dung vẫn đọc được trên màn hình. Hai file của cảnh cassette C4-05 là bắt buộc (`sfx.cassette.jam`, `audio.cassette.recording`). File có mặt nhưng sai định dạng sẽ báo lỗi rõ.
 
-## C0-01: nền trường sau giờ học
+- **Nhạc lobby:** `MenuScreen` phát `audio.menu`.
+- **Âm nền theo phòng:** mục `ambience` trong `config/story-audio.json` gắn mỗi cặp `PHÒNG/HIỆN_TƯỢNG` với một loop. Hiện `ACTIVE` dùng `audio.wind`, các trạng thái khác dùng `audio.school.birds`.
+- **Hiệu ứng trong truyện:** mục `bindings` gắn từng cue (mã dòng thoại) với một asset; `StoryAudio` phát và dừng theo story. Mọi binding đều dùng kênh `fx`; kênh `voice` được hỗ trợ nhưng chưa có lồng tiếng.
+- **Bản ghi băng C4-05:** `cassetteRecording` phát `audio.cassette.recording`; phụ đề cảnh nghe băng chạy theo vị trí của file này.
+- **Gọi từ Java:** tiếng bước chân phát theo quãng đường Linh đi thực tế (`footsteps`). Khi hành lang đang cháy ảo giác (C2-01/C2-02), `StoryAudio` lặp `fireLoop` (`sfx.fire.crackle`); trong minigame dập lửa, giữ Space thì lặp `sprayLoop` (`sfx.extinguisher.spray`).
 
-Thêm hai file OGG Vorbis vào `ambience/` theo đúng tên dưới đây rồi khởi động lại game. `OpeningAmbience` tự nạp từng file nếu tồn tại; thiếu một hoặc cả hai file vẫn chơi được và không báo lỗi.
+Không cần sửa `game/assets/assets.txt` bằng tay: Gradle sinh lại danh sách khi build.
 
-| Đường dẫn tính từ `game/assets/` | Nội dung | Âm lượng trong game |
-| --- | --- | --- |
-| `audio/ambience/school_birds.ogg` | Chim ngoài sân trường, nhẹ, tự nhiên | 15% |
-| `audio/ambience/school_distant_voices.ogg` | Vài người nói chuyện rất xa, không nghe rõ lời | 8% |
+## Nguồn và giấy phép
 
-Cả hai file phát lặp, vào nhẹ trong 2 giây khi chọn **Bắt đầu**, dừng khi rời mở màn để vào cảnh chơi hoặc về menu; pause/resume theo ứng dụng. Âm thanh trong cảnh chơi sẽ được bổ sung ở task sau. Chuẩn bị loop liền mạch, không có khoảng lặng hay tiếng bật ở điểm nối, âm lượng nguồn cân bằng và không clipping. Khi có asset thật, nghe thử rồi chỉnh mức trong `game/core/src/main/java/com/room304/audio/OpeningAmbience.java` nếu cần.
+Mỗi file đưa vào game phải ghi nguồn, giấy phép và credit trong bảng này. Bảng được lập ngày 06/12/2026 từ lịch sử Git, tên file gốc người thêm đã ghi lại, và metadata trong file. **Chưa file nào được xác nhận giấy phép**, trừ hai file tự tạo cho ảo giác cháy (06/12/2026). Người đã thêm file cần điền cột Giấy phép trước khi phát hành bản nộp, hoặc thay file bằng âm thanh có giấy phép rõ.
 
-Không dùng nhạc, tiếng điểm danh, tiếng khóc, tiếng ghế kéo hoặc hội thoại có nghĩa trong C0-01. Nội dung cốt truyện luôn đọc được trên màn hình dù chưa có âm thanh.
+Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay code nào phát file đó.
 
-## Sound effects
+### Nhạc, âm nền và bản ghi
 
-`sfx/` dành cho các hiệu ứng đơn lẻ ở các cảnh sau. C0-01 chưa sử dụng thư mục này. Chỉ thêm asset và nối mã phát khi triển khai cảnh tương ứng; không tự phát tiếng click hoặc hiệu ứng kinh dị ở đoạn mở màn.
+| File (tính từ `game/assets/`) | ID asset | Dùng ở | Thêm bởi | Nguồn | Giấy phép |
+| --- | --- | --- | --- | --- | --- |
+| `audio/ambience/menu.mp3` | `audio.menu` | Nhạc lobby | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/ambience/school_birds.ogg` | `audio.school.birds` | Âm nền mọi phòng khi không có hiện tượng | thangpd2k7 `e20dcc7` | Chưa ghi | Chưa xác nhận |
+| `audio/ambience/wind.ogg` | `audio.wind` | Âm nền mọi phòng khi hiện tượng `ACTIVE` | thangpd2k7 `e20dcc7` | Chưa ghi | Chưa xác nhận |
+| `audio/ambience/school_distant_voices.ogg` | `audio.school.voices` | Chưa dùng (chỉ `OpeningAmbience` nạp, `OpeningScreen` không được runtime khởi tạo) | thangpd2k7 `e20dcc7` | Chưa ghi | Chưa xác nhận |
+| `audio/tape/cassette_record_audio.wav` | `audio.cassette.recording` | Bản ghi băng C4-05 | long `ac7c7e8` | Chưa ghi | Chưa xác nhận |
+| `audio/voice/call.wav` | `audio.voice.call` | Giọng điểm danh: “Nguyễn Thu Nga.” (`C1-04`, `C5-06`, `C6-01`, `B-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/nga_stayed.wav` | `audio.voice.nga_stayed` | Nga: “Thầy bảo em ở lại.” (`C5-04-CONFESS`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/nga_present.wav` | `audio.voice.nga_present` | Nga ở Ending A: “Có.” (`A-01`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/linh_present.wav` | `audio.voice.linh_present` | Linh ở Ending C: “Có.” (`C-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/voice/enough.wav` | `audio.voice.enough` | Giọng điểm danh ở Ending C: “Đủ rồi.” (`C-02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 
-Khi bổ sung asset từ bên ngoài, ghi nguồn, giấy phép và credit ở đây. Không cần sửa `game/assets/assets.txt` bằng tay: Gradle sinh lại danh sách khi build.
+### Hiệu ứng
+
+| File (tính từ `game/assets/`) | ID asset | Dùng ở | Thêm bởi | Nguồn | Giấy phép |
+| --- | --- | --- | --- | --- | --- |
+| `audio/sfx/cassette_ket.wav` | `sfx.cassette.jam` | Băng kẹt khi phát thử (C4-05) | long `ac7c7e8` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/roll_call_bell.mp3` | `sfx.rollcall.bell` | Chuông điểm danh ma (C1-04) | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_school_bell_normal.mp3` | `sfx.school.bell.normal` | Chuông trường (Ending A) | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_chuong_truong_hoc_ngan` | Chưa xác nhận |
+| `audio/sfx/sfx_battery_lid.mp3` | `sfx.battery.lid` | Nắp pin máy cassette | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_button_press.mp3` | `sfx.button.press` | Nút máy cassette, máy ghi | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `tieng_bip_khi_nhan_nut_1_tieng` | Chưa xác nhận |
+| `audio/sfx/sfx_camera.mp3` | `sfx.camera` | Chụp ảnh | thangpd2k7 `694b851` | Tag trong file: TiengDong.com | Chưa xác nhận |
+| `audio/sfx/sfx_chair.mp3` | `sfx.chair` | Ghế kéo | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_chalk.mp3` | `sfx.chalk` | Chưa dùng (bỏ minigame phấn 06/12/2026) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_door_open.wav` | `sfx.door.open` | Mở cửa (C0-03, C2-04) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_footstep.mp3` | `sfx.footstep` | Bước chân Linh, cảnh C-02 | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_footsteps_distant.mp3` | `sfx.footstep.distant` | Chưa dùng (C2-04 viết lại 06/12/2026) | thangpd2k7 `a5a7c24` | File gốc `dragon-studio-footsteps-on-wood-397989` | Chưa xác nhận |
+| `audio/sfx/sfx_gate_open.mp3` | `sfx.gate.open` | Mở cổng (C3-02, Ending B) | thangpd2k7 `ab243ac` | TiengDong.com, 4,5 giây đầu của `tieng_mo_cua_sat_nha_xuong_va_tieng_buoc_chan_di` | Chưa xác nhận |
+| `audio/sfx/sfx_key.wav` | `sfx.key` | Chìa khóa | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_key_insert_turn.mp3` | `sfx.key.insert.turn` | Tra chìa, khóa tủ (C3-02, Ending B) | thangpd2k7 `ec7796f` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
+| `audio/sfx/sfx_key_rattle.wav` | `sfx.key.rattle` | Chùm chìa lắc (Ending B) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_knock_one.mp3` | `sfx.knock.one` | Gõ cửa một tiếng (C3-04) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_message.wav` | `sfx.message` | Tin nhắn điện thoại | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_page_turn.mp3` | `sfx.page.turn` | Lật trang sổ | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `Am_thanh_chuyen_trang` | Chưa xác nhận |
+| `audio/sfx/sfx_paper.mp3` | `sfx.paper` | Giấy tờ | thangpd2k7 `eaccb5e` | Tag trong file: TiengDong.com | Chưa xác nhận |
+| `audio/sfx/sfx_phone.mp3` | `sfx.phone` | Điện thoại (C-02) | thangpd2k7 `eaccb5e` | Tag trong file: TiengDong.com | Chưa xác nhận |
+| `audio/sfx/sfx_unlock.wav` | `sfx.unlock` | Mở khóa (C3-04) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_writing.mp3` | `sfx.writing` | Viết (C5-05) | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `tieng_dung_but_may_viet_cham` | Chưa xác nhận |
+| `audio/sfx/sfx_fire_crackle.wav` | `sfx.fire.crackle` | Lửa ảo giác ở hành lang (C2-01/C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
+| `audio/sfx/sfx_extinguisher_spray.wav` | `sfx.extinguisher.spray` | Giữ Space trong minigame dập lửa (C2-02, lặp) | Claude Code, 06/12/2026 | Tự tạo bằng `game/tools/make-fire-art.py` (nhiễu tổng hợp, không dùng mẫu ngoài) | Của dự án |
+| `audio/sfx/sfx_door_close.wav` | `sfx.door.close` | Chưa dùng | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_knock_three.mp3` | `sfx.knock.three` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_lock_double.mp3` | `sfx.lock.double` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
+| `audio/sfx/sfx_running.mp3` | `sfx.running` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_chay_cham` | Chưa xác nhận |
+| `audio/sfx/sfx_siren.mp3` | `sfx.siren` | Chưa dùng | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_tape_noise.mp3` | `sfx.tape.noise` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_tape_stop.wav` | `sfx.tape.stop` | Chưa dùng | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+
+Các file "Chưa dùng" ở cảnh cassette (`sfx.siren`, `sfx.tape.noise`, `sfx.tape.stop`, `sfx.running`, `sfx.door.close`) từng gắn vào các dòng C4-05 cũ; từ PR #13, cảnh nghe băng phát bản ghi thật nên các binding này đã được bỏ. Có thể xóa file hoặc gắn lại vào cue khác.
+
+## Yêu cầu khi thêm âm thanh
+
+- Loop liền mạch, không có khoảng lặng hay tiếng bật ở điểm nối, âm lượng cân bằng, không clipping.
+- Âm thanh quan trọng với cốt truyện phải có phụ đề hoặc lời dẫn tương ứng, để người chơi tắt tiếng vẫn hiểu.
+- Đăng ký file trong `config/asset-manifest.json`, gắn cue trong `config/story-audio.json`, rồi ghi một dòng vào bảng nguồn ở trên.
