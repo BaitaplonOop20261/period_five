@@ -30,6 +30,8 @@ public final class UiPanel implements Disposable {
     private final Drawable frame, keycap;
     private final ScrollPane.ScrollPaneStyle scrollStyle;
     private final boolean pauseOverlay;
+    /** False while building a panel Esc cannot close (game over), so the footer does not offer it. */
+    private boolean escapeHint=true;
     private final TextButton.TextButtonStyle buttonStyle;
     private final TextButton.TextButtonStyle lobbyButtonStyle;
     private final Skin skin;
@@ -84,6 +86,8 @@ public final class UiPanel implements Disposable {
     public void background(String id){Texture art=assets.optionalTexture(id);hasBackgroundArt=art!=null;root.setBackground(art==null?defaultBackground:new TextureRegionDrawable(art));}
     public BitmapFont font() { return font; }
     public Stage stage() { return stage; }
+    /** A panel that only its own options close: no Esc hint in the footer. */
+    public void showWithoutEscape(String title,String body,List<Option> options) { escapeHint=false; try { show(title,body,options); } finally { escapeHint=true; } }
     public void show(String title,String body,List<Option> options) {
         prepare(options);
         if(hasBackgroundArt) {
@@ -112,7 +116,7 @@ public final class UiPanel implements Disposable {
         Table footer=new Table();footer.setName("menu-footer");
         footer.add(shortcut("↑ ↓","Chọn",26)).padRight(12);
         footer.add(shortcut("Enter","Xác nhận",32));
-        if(pauseOverlay)footer.add(shortcut("Esc","Tiếp tục",24)).padLeft(12);
+        if(pauseOverlay&&escapeHint)footer.add(shortcut("Esc","Tiếp tục",24)).padLeft(12);
         card.add(footer).height(20).row();
         root.add(card).width(panelWidth);
     }

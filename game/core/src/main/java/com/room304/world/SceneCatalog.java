@@ -26,13 +26,16 @@ public final class SceneCatalog {
     /** A stage position; pose "pose.seated" marks a seat at a desk, so it is exempt from the free-floor check. */
     public static final class Placement { public String id, room, event, pose; public Float x,y; }
     public static final String SEATED = "pose.seated";
+    /** An animated flame of the C2 hallucination, drawn only while the fire is active; (x,y) is its base centre. */
+    /** A drawn flame; stairs flames block the stairs and are the ones the C2-02 drill puts out. */
+    public static final class Fire { public float x, y, scale = 1; public String asset; public boolean stairs; }
     /** Source pixels measured from the top-left of a background image. */
     public static final class ImageRegion { public int x,y,width,height; }
     public static final class Scene {
         public String id, name, background, tmx; public float width, height; public HashMap<String,String> backgrounds = new HashMap<>();
         public ImageRegion backgroundRegion; public boolean followCamera;
         public HashMap<String,Point> spawns, npcSlots;
-        public ArrayList<Box> collisions; public ArrayList<ObjectDef> objects;
+        public ArrayList<Box> collisions; public ArrayList<ObjectDef> objects; public ArrayList<Fire> fires = new ArrayList<>();
         public ObjectDef object(String id) { return objects.stream().filter(o -> o.id.equals(id)).findFirst().orElseThrow(() -> new IllegalArgumentException("Missing interaction " + this.id + "/" + id)); }
         public Point spawn(String id) { Point p = spawns.get(id); if (p == null) throw new IllegalArgumentException("Missing spawn " + this.id + "/" + id); return p; }
     }
@@ -82,6 +85,11 @@ public final class SceneCatalog {
                         throw new IllegalArgumentException("Invalid/duplicate interaction " + s.id + "/" + o.id);
                     for(String variant:o.variants.keySet()){if(!Set.of("normal","open","closed","locked","empty","powered","playing","carried","final").contains(variant))throw new IllegalArgumentException("Unknown prop variant "+o.id+"/"+variant);texture(o.variants.get(variant),assets);}
                     if (o.asset != null && !assets.entry(o.asset).type().equals("texture")) throw new IllegalArgumentException("Wrong prop asset " + o.id);
+                }
+                for (Fire f : s.fires) {
+                    if (f.asset == null || !assets.entry(f.asset).type().equals("texture") || assets.entry(f.asset).frameCount() < 1
+                        || !Float.isFinite(f.x) || !Float.isFinite(f.y) || f.x < 0 || f.x > s.width || f.y < 0 || f.y > s.height || !positive(f.scale))
+                        throw new IllegalArgumentException("Invalid fire " + s.id + "/" + f.asset + " at " + f.x + "," + f.y);
                 }
                 for (Point p : s.spawns.values()) if (!catalog.canStand(s,p.x,p.y)) throw new IllegalArgumentException("Blocked/outside spawn " + s.id);
                 for (var slot : s.npcSlots.entrySet()) if (!catalog.npcs.containsKey(slot.getKey()) || !catalog.npcCanStand(s,slot.getKey(),slot.getValue().x,slot.getValue().y)) throw new IllegalArgumentException("Invalid NPC slot " + s.id + "/" + slot.getKey());

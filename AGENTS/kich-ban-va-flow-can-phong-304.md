@@ -3,7 +3,7 @@
 
 ## 1. Phạm vi, giả định thiết kế và trải nghiệm mục tiêu
 
-Game chơi đơn, điều khiển Linh, điều tra và kinh dị tâm lý. Bản chính có A/B; C hoàn chỉnh ở mục 8 nhưng mặc định tắt. Không chiến đấu, đuổi bắt, thanh máu, điểm quan hệ, lựa chọn có hạn giờ, lưu phiên hay checkpoint. Bốn khu vực duy nhất: 304, hành lang tầng ba, phòng bảo vệ kèm lối cổng, lớp học hiện tại của Hùng. Sân chỉ hiện qua cửa sổ và âm nền.
+Game chơi đơn, điều khiển Linh, điều tra và kinh dị tâm lý. Bản chính có A/B; C hoàn chỉnh ở mục 8 nhưng mặc định tắt. Không chiến đấu, đuổi bắt, thanh máu, điểm quan hệ, lựa chọn có hạn giờ, lưu phiên hay checkpoint. Bốn khu vực duy nhất: 304, hành lang tầng ba, phòng bảo vệ kèm lối cổng, lớp học hiện tại của Hùng. Sân chỉ hiện qua cửa sổ và âm nền. Đám cháy ở C2-01/C2-02 là ảo giác chỉ Linh và Trang thấy, dựng trên chính MAP-HALL; không thêm khu vực hay bản đồ cháy riêng.
 
 Mọi sự kiện hiện tại diễn ra trong năm 2025, mở màn khoảng 16:40; không xác định ngày/tháng. Vụ cháy: 11/09/2015. Nga là chị Đức, học 12A3; Đức bảy tuổi khi chị mất. Ảnh có 33 học sinh chỉ xác nhận sĩ số. Sổ bị sửa và ghi 32 cần sơ tán; bà Năm tận mắt đếm 32 người ngoài sân. Báo cáo ghi chập điện hành lang. Hùng giao Nga ở lại cất tư liệu, báo đủ khi chưa kiểm tra Nga, rồi sửa hồ sơ. Nga chưa ra ngoài rồi quay lại. Băng là vật gốc thu hồi có kiểm kê. Không kết luận Nga chắc chắn được cứu nếu báo sớm. Lời thú nhận không miễn trách nhiệm; không buộc Đức hoặc Nga tha thứ.
 
@@ -18,15 +18,15 @@ Mọi sự kiện hiện tại diễn ra trong năm 2025, mở màn khoảng 16:
 
 **Giả định thiết kế được chốt để dựng:**
 
-- G01: 2D nhìn từ trên xuống, mỗi khu vực một màn hình; cửa nối bản đồ bằng mờ chuyển 0,35 giây. Không dựng tầng dưới hoặc sân riêng.
+- G01: 2D nhìn từ trên xuống, mỗi khu vực một màn hình; cửa nối bản đồ bằng mờ chuyển 0,35 giây. Không dựng tầng hai hoặc sân riêng; cầu thang hành lang nối thẳng sảnh tầng trệt.
 - G02: NPC được đặt lại bằng cảnh chuyển có lời dẫn cụ thể; không cần AI đi theo. Vị trí theo bảng mục 2. Không gọi thoại của người ở bản đồ khác.
 - G03: Máy cassette dùng **4 pin AA 1,5 V**, cực pin in trên khay. Đây là chi tiết bổ sung, không lấy từ nguồn. Không chọn loại pin như câu đố; không hết pin trong phiên.
 - G04: Thùng được kiểm kê nhưng còn buộc dây chuyển đồ; chỉ mở lấy băng sau khi nhóm chọn tiếp tục và bà Năm cho xem đồ. Trước đó vẫn xem được nhãn ngoài. Vì vậy băng có thể lấy trước ảnh/bóng và trước bản ghi, nhưng không trước quyết định tiếp tục. Nội san chỉ trở thành tương tác sau khi mở sổ; trước đó chỉ đọc thông báo sửa chữa ở cùng bảng tin.
-- G05: Lối xuống trước nhiệm vụ xong được chặn bằng tự nhắc của Linh, không bằng hiện tượng. Lớp Hùng trước lần thử chỉ cho lời nhắc ngoài cửa; cảnh gặp chính thức là C3-03.
+- G05: Lối xuống trước nhiệm vụ xong được chặn bằng tự nhắc của Linh, không bằng hiện tượng. Sau sổ, lối xuống bị đám lửa ảo giác chặn tới khi người chơi tự dập (C2-02); dập lửa không có hẹn giờ, không có thua. Lớp Hùng trước lần thử chỉ cho lời nhắc ngoài cửa; cảnh gặp chính thức là C3-03.
 - G06: Bản ghi, báo cáo và kiểm kê chỉ hiển thị phần liên quan; các đoạn được chốt đầy đủ ở mục 5. Không chế thêm 32 tên học sinh. Giấy bổ sung ghi năm 2025, không đặt ngày/tháng hiện tại. Chữ ký ghi “Hùng” vì nguồn không cung cấp họ tên đầy đủ.
 - G07: Giữ A hướng tới 15–20 phút trên đường chính; đó là mục tiêu cần đo. Đọc mọi câu hỏi, xem lại tài liệu có thể lâu hơn. Không cắt nội dung hoặc tăng tốc chữ để ép thời lượng.
 - G08: Bỏ qua mở màn chỉ có trong cùng lần chạy ứng dụng sau khi đã hoàn tất một ending. Đây là cờ giao diện trong RAM; không lưu game. “Chơi lại” hỏi xem hoặc bỏ mở màn, luôn khởi tạo phiên mới.
-- G09: Lời gọi cuối B là đoạn cắt cảnh ngoài điều khiển, cho thấy việc khóa chỉ tạm ngừng. Không đặt lại vòng lặp trong phiên đã kết thúc. Ở C, thay tên là chữ của hiện tượng; ảnh chụp và giấy bổ sung không tự đổi.
+- G09: Lời gọi cuối B là đoạn cắt cảnh ngoài điều khiển, cho thấy việc khóa chỉ tạm ngừng. Không đặt lại hiện tượng giữ người trong phiên đã kết thúc. Ở C, thay tên là chữ của hiện tượng; ảnh chụp và giấy bổ sung không tự đổi.
 
 **Điều khiển và nhịp chung:** WASD/↑↓←→ di chuyển chỉ khi EXP; E tương tác chỉ khi EXP và trong tầm. Enter tiếp tục chữ hoặc xác nhận lựa chọn; ↑/↓ chọn nút; N mở/đóng ghi chú chỉ khi EXP; Esc tạm dừng, từ tạm dừng Esc trở lại. E không chuyển thoại, Enter không tương tác thế giới. Chỉ nhận cạnh nhấn mới sau khi nhả phím; khi đổi chế độ xóa đầu vào cũ. Giữ phím không bỏ thoại. Lựa chọn đầu tiên chỉ được tô viền, không tự chọn; xác nhận cần Enter mới. Đọc tài liệu nhiều trang dùng Enter tới trang sau, trang cuối Enter đóng; ghi chú dùng ↑/↓ chọn và Enter mở. Không đặt một lần bấm làm cả đóng hộp và mở đồ vật.
 
@@ -39,7 +39,7 @@ Mọi sự kiện hiện tại diễn ra trong năm 2025, mở màn khoảng 16:
 | Khu vực | Bố cục và tương tác | Lối đi |
 |---|---|---|
 | MAP-304 | Cửa dưới; bàn giáo viên phía trên với sổ; ảnh trên tường trái; máy trên bàn phụ phải; thùng dưới máy; tủ ngăn dưới góc trên phải; bàn cuối gần cửa sổ phải. Đường đi rộng tối thiểu hai ô nhân vật. | Cửa ra hành lang luôn đi qua được khi đang khám phá; không khóa cửa 304 để tạo vòng lặp. |
-| MAP-HALL | 304 giữa; lớp Hùng bên trái; cầu thang đầu trái; khay phấn gần 304; mảng tường cuối phải thành cửa bảo vệ ở C2-04. | Bình thường: cầu thang dẫn thẳng tới phòng bảo vệ bằng cắt cảnh. Hiện tượng: cầu thang trả về vạch phấn; cửa bảo vệ bất thường chỉ mở sau C2-04. |
+| MAP-HALL | 304 giữa; lớp Hùng bên trái; cầu thang đầu trái; tủ bình cứu hỏa cạnh chỗ Trang đứng; điểm tỉnh dậy fire_wake giữa hành lang. Ảo giác cháy (từ C2-01 tới khi duc_met): lửa dọc chân tường, leo lên cửa các lớp và bậu cửa sổ, đám lớn chặn cầu thang, khói đen đặc dưới trần, ánh cam phủ cả khung. Minigame C2-02 chỉ dập đám ở cầu thang; phần còn lại cháy tới khi bà Năm bác bỏ đám cháy. | Cầu thang dẫn thẳng xuống sảnh tầng trệt. Trước fire_out: cầu thang bị chặn (RE-FIRE-STAIRS / C2-02-AIM). Chưa duc_met: cửa 304 dùng RE-FIRE-304. |
 | MAP-GUARD | Sảnh tầng trệt: bảng tin treo trên tường bên phải cửa phòng bảo vệ. Trong phòng: bàn giấy bên trái, bà Năm cạnh bảng chìa, ngăn pin dưới bàn; lối cổng ở dưới, ngưỡng ngoài cổng vẫn trong bản đồ này. | Khi hiện tượng: cổng trả về cửa 304, chỉ một chuyển ngắn + nhắc; không ending. Sau khóa: cổng mở, nhưng chỉ B-01/A-02 mới hoàn tất rời trường. |
 | MAP-HUNG | Hùng bên bàn sách giữa; bàn đối chiếu bên phải; Trang đứng cạnh bàn; lối vào dưới. | Nối hành lang; dùng cùng bản đồ khi đối chất và ký. |
 
@@ -47,8 +47,8 @@ Mọi sự kiện hiện tại diễn ra trong năm 2025, mở màn khoảng 16:
 |---|---|---|---|---|---|---|
 | INTRO | Theo C0 | Cạnh Linh | Chưa hiện | Không hiện | Chỉ qua tin nhắn | Không hiện |
 | INITIAL | Tự đi 304/hành lang | 304 gần bàn phụ | Chưa hiện | Chưa hiện | Sau cửa lớp, chưa tương tác | Không hiện |
-| LOOP | Linh đi; Trang được đặt cùng khi đổi 304/hành lang | Cách Linh một bước tại cửa vào | Hiện cuối hành lang sau C2-01; chưa theo trước C2-02 | Sau cửa khi C2-04 | Lớp bên cạnh | Bóng theo sự kiện |
-| GROUP | Tự đi giữa 304/hành lang/bảo vệ | Cùng bản đồ Linh ở điểm cửa | Cùng bản đồ sau C2-02 | Bảo vệ, rồi cùng nhóm C3-02 | Lớp bên cạnh | Bóng theo sự kiện |
+| FIRE | Tỉnh giữa hành lang sau C1-04 | Hành lang, cạnh tủ bình cứu hỏa; theo Linh khi đổi bản đồ | Phòng bảo vệ, đang nói chuyện với bà Năm | Phòng bảo vệ | Lớp bên cạnh | Không hiện |
+| GROUP | Tự đi giữa 304/hành lang/bảo vệ | Cùng bản đồ Linh ở điểm cửa | Cùng bản đồ sau C2-04 | Bảo vệ, rồi cùng nhóm C3-02 | Lớp bên cạnh | Bóng theo sự kiện |
 | DECISION | C3-03 rồi cả nhóm trước tủ 304 | Cùng nhóm | Cùng nhóm | Cùng nhóm | Cùng nhóm | Không có bóng; gõ tủ một lần |
 | INVESTIGATE | Tự đi bốn vùng | MAP-HUNG | MAP-304 | MAP-GUARD | MAP-HUNG | Chỉ các nhịp chỉ thùng/băng |
 | CONFRONT | Tự đi sau đối chất | MAP-HUNG | MAP-HUNG, giữ tới hết cảnh báo | MAP-GUARD | MAP-HUNG | Bóng ở C5-04 |
@@ -71,10 +71,10 @@ flowchart TD
  P --> X
  R --> X
  X -->|Đúng trang sổ| S[C1-04]
- S --> L[C2-01]
- L --> D[C2-02]
- D --> G[C2-04]
- L -->|Tùy chọn| N[C2-03]
+ S -->|Ngất, tỉnh giữa hành lang cháy| L[C2-01]
+ L -->|Lấy bình ở tủ| D[C2-02 dập lửa]
+ D -->|Xuống sảnh, vào phòng bảo vệ| G[C2-04]
+ D -->|Tùy chọn| N[C2-03]
  N -->|Trở lại EXP theo tiến độ| X2[EXP hiện tượng]
  G --> K[C3-01 → C3-02 → C3-03 → C3-04]
  K -->|Rời trường| B[B-01 → B-02]
@@ -113,13 +113,13 @@ flowchart TD
  E -->|Chơi lại, phiên mới| M
 ```
 
-Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng khi chưa đọc sổ. Trong mọi giai đoạn khác, cùng tương tác trả EXP hiện tại, không đặt lại trạng thái. X2 tiếp tục C2-02 nếu chưa gặp Đức, hoặc C2-04 nếu đã gặp; không đưa ngược về X. C6-01 khi hủy C chỉ mở lại bảng chọn cuối, không chạy lại tập hợp và điểm danh.
+Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng khi chưa đọc sổ. Trong mọi giai đoạn khác, cùng tương tác trả EXP hiện tại, không đặt lại trạng thái. X2 tiếp tục tới phòng bảo vệ (C2-04) nếu chưa gặp Đức; không đưa ngược về X. C6-01 khi hủy C chỉ mở lại bảng chọn cuối, không chạy lại tập hợp và điểm danh.
 
 | Mã đường | Nguồn → đích | Điều kiện và tác dụng |
 |---|---|---|
 | F01 | C1-01 → EXP → C1-02/C1-03/C1-04 | Tự chọn thứ tự; chỉ C1-04 bật hiện tượng. |
-| F02 | C1-04 → EXP → C2-01 | Đi qua cửa vẫn bình thường; chạm lối cầu thang mới thử lặp. |
-| F03 | C2-01 → C2-02 → C2-04 | Hai lần thử trong một cảnh; Đức phải đã gặp. Nội san không phải điều kiện. |
+| F02 | C1-04 → C2-01 | Linh ngất khi thấy bóng Nga, tỉnh giữa hành lang đang cháy; không qua EXP ở 304. |
+| F03 | C2-01 → C2-02 → C2-04 | Lấy bình ở tủ, tự dập lửa ở cầu thang, xuống sảnh rồi vào phòng bảo vệ. Nội san không phải điều kiện. |
 | F04 | C3-01 → C3-02 → C3-03 → C3-04 | Giữ chuỗi bắt buộc, kiểm chứng cổng trước khi hiện B. |
 | F05 | C3-04 → EXP điều tra | Chỉ khi xác nhận mở lại; hủy giữ sổ trong tủ. |
 | F06 | EXP → C3-05/C4-01/C4-02/C1-02 | Không ép thứ tự; C4-01 có thể bỏ. |
@@ -159,7 +159,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C0-01-MAIN-TXT01 | Chữ màn hình | TRƯỜNG THPT AN BÌNH | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C0-01-MAIN-TXT02 |
 | C0-01-MAIN-TXT02 | Chữ màn hình | 16:40 — NĂM 2025 | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C0-01-MAIN-TXT03 |
-| C0-01-MAIN-TXT03 | Chữ màn hình | Khu nhà cũ sẽ được sửa chữa trong thời gian tới. | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C0-01-MAIN-E04 |
+| C0-01-MAIN-TXT03 | Chữ màn hình | Cuối học kỳ này, trường sẽ bị phá dỡ để xây lại. | Chữ giữa khung, đủ tương phản. | Giữ nền hiện tại. | Enter | Không đổi. | C0-01-MAIN-E04 |
 | C0-01-MAIN-E04 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Chữ hiện trong 1 giây, sau đó giữ tới Enter; không giả tiếng người gọi. | Chim và tiếng nói xa không rõ lời. | Enter sau khi đọc | npc_stage=INTRO | C0-02 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
@@ -195,7 +195,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C0-02-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Hiện biểu tượng tin nhắn đã nhận. | `C0-02-MAIN-SFX01`: [Tin nhắn đã nhận từ thầy Hùng.] | 0,3 giây rồi giữ phụ đề tới Enter | message_available=true | C0-02-MAIN-T02 |
 | C0-02-MAIN-T02 | Tài liệu | Hiện nguyên văn các chuỗi `DOC-MSG-01 đến DOC-MSG-03` tại mục 5. | Mở tài liệu trên nền tối vừa; không che chữ. | Tiếng giấy nhỏ; không đọc chồng lời. | Enter | Không đổi. | C0-02-MAIN-D03 |
 | C0-02-MAIN-D03 | Thoại | Trang: Chụp xong trong hôm nay nhé. Tối tớ còn phải chọn ảnh, mai là nộp bản tin rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-02-MAIN-D04 |
-| C0-02-MAIN-D04 | Thoại | Linh: Ừ. Tớ muốn chụp căn phòng lúc còn nguyên. Người ta dọn đi rồi thì chẳng ai nhớ nó trông thế nào nữa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03 |
+| C0-02-MAIN-D04 | Thoại | Linh: Ừ. Tớ muốn chụp căn phòng lúc còn nguyên. Mấy tháng nữa chỗ này thành đống gạch, chẳng ai còn nhớ nó trông thế nào. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
@@ -229,7 +229,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C0-03-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Mờ vào hành lang; giữ rõ biển phòng. | Bước chân của hai bạn dừng; chim xa. | 0,5 giây | Không đổi. | C0-03-MAIN-D02 |
 | C0-03-MAIN-D02 | Thoại | Trang: Trường vắng nhanh thật. Mới nãy dưới sân còn ồn ào lắm mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-D03 |
-| C0-03-MAIN-D03 | Thoại | Linh: Khu nhà cũ thì ai lên làm gì. Ba năm học ở đây, tớ mới lên tầng ba có hai lần. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-D04 |
+| C0-03-MAIN-D03 | Thoại | Linh: Tầng ba toàn phòng bỏ trống, ai lên làm gì. Ba năm học ở đây, tớ mới lên có hai lần. Giờ sắp đập thì lại phải lên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-D04 |
 | C0-03-MAIN-D04 | Thoại | Trang: Thầy dặn chụp xong để nguyên đồ đấy. Cậu đừng thấy cái gì cũ cũ là cầm lên vặn vặn. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-D05 |
 | C0-03-MAIN-D05 | Thoại | Linh: Tớ chỉ mang mỗi cái điện thoại. Muốn tháo cũng chẳng có gì mà tháo. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-D06 |
 | C0-03-MAIN-D06 | Thoại | Trang: Hồi ở phòng thí nghiệm cậu cũng nói y như vậy. Rồi cả nhóm phải ở lại lau sàn. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C0-03-MAIN-E07 |
@@ -454,122 +454,103 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C1-04-HAUNT-D06 | Thoại | Giọng điểm danh: Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C1-04-HAUNT-D12 |
 | C1-04-HAUNT-D12 | Thoại | Linh: …Đó là cái tên ở dòng cuối sổ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C1-04-HAUNT-E07 |
 | C1-04-HAUNT-E07 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Im lặng trước khi bóng xuất hiện. | Không âm bổ sung. | 1 giây | Không đổi. | C1-04-HAUNT-E08 |
-| C1-04-HAUNT-E08 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bóng nữ sinh ngồi hiện trên tường, ghế thật trống; giữ khung rõ rồi mờ. | Không lời Nga. | 1,5 giây | Không đổi. | C1-04-HAUNT-D09 |
-| C1-04-HAUNT-D09 | Thoại | Trang: Linh… mình ra khỏi đây đi. Ngay bây giờ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C1-04-HAUNT-D10 |
-| C1-04-HAUNT-D10 | Thoại | Linh: Ừ. Mang sổ theo. Bà Năm trực trường lâu năm, chắc bà biết chuyện này. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C1-04-HAUNT-E11 |
-| C1-04-HAUNT-E11 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh cầm sổ, Trang theo vị trí chuyển cảnh. | Gió nhỏ. | 0,4 giây | register_location=LINH; npc_stage=LOOP; OBJ-02 | EXP |
+| C1-04-HAUNT-E08 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bóng nữ sinh ngồi hiện trên tường, ghế thật trống; giữ khung rõ rồi mờ. | Không lời Nga. | 1,5 giây | Không đổi. | C1-04-HAUNT-E09 |
+| C1-04-HAUNT-E09 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh nhìn sững vào cái bóng; khung tối dần tới đen hẳn (Linh ngất). Không nháy sáng. | `C1-04-HAUNT-SFX09`: [Tiếng điểm danh kéo dài rồi tắt hẳn.] | 1,2 giây; Enter giữ phụ đề | Không đổi. | C1-04-HAUNT-E11 |
+| C1-04-HAUNT-E11 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Màn hình vẫn đen; Linh vẫn giữ sổ, chuyển ra giữa hành lang. | Không âm bổ sung. | 0,4 giây | register_location=LINH; npc_stage=FIRE; Linh tới HALLWAY điểm fire_wake | C2-01-MAIN |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
 **Lối quay lại và tương tác sau:** Đọc lại ảnh sổ không chạy chuông/bóng nữa. Sổ được Linh mang, bàn còn điểm tương tác chuẩn bị khi investigate.
 
-**Kết quả, đường ra:** register_read=true; hiện tượng ACTIVE; cửa không khóa; ra hành lang, thử cầu thang C2-01.
+**Kết quả, đường ra:** register_read=true; hiện tượng ACTIVE; Linh ngất ngay khi thấy bóng Nga và tỉnh dậy giữa hành lang ở C2-01. Chạm vào sổ không gây ngất.
 
 **Tài nguyên:** PROP-REGISTER, CHAR-NGA, AUD-BELL, AUD-CHAIR, AUD-CALL, AUD-WIND. **Ước tính:** đọc 40–65 giây; khám phá 0; hiệu ứng 7 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
-### C2-01 — Cầu thang đưa về chỗ cũ
+### C2-01 — Hành lang cháy
 
-**Vai trò:** Bắt buộc.
+**Vai trò:** Bắt buộc. Ảo giác: chỉ Linh và Trang thấy lửa, vì cả hai đã chạm vào sổ/ảnh và thấy bóng ở bàn cuối. Không có cháy thật.
 
-**Khu vực và môi trường:** Hành lang lạnh nhạt; cửa 304 mở; cầu thang trả về 304.
+**Khu vực và môi trường:** MAP-HALL phủ lửa động (hoạt ảnh), ánh cam, khói mỏng; một đám lửa lớn chặn kín cầu thang. Không phải bản đồ mới. Lửa không gây sát thương, không đuổi. Thanh oxi 25 giây chạy từ lúc tỉnh giữa lửa tới khi dập xong cụm lửa cuối ở cầu thang; giảm đủ tốc độ khi đang khám phá hành lang hoặc chơi minigame, giảm 1/3 tốc độ khi đọc thoại, xem cận cảnh hay mở ghi chú (trong lúc thoại oxi dừng ở 1 giây, chỉ hết khi người chơi điều khiển lại), dừng hẳn khi tạm dừng. Hết oxi: khung chìm vào khói rồi hiện UI-SUFFOCATE (Thử lại hoặc Về menu); Thử lại giữ mọi thứ đã làm trong lửa (bình đã lấy vẫn trong tay), chết trong minigame thì chơi lại minigame, chết khi đang đi thì tỉnh lại ở điểm fire_wake, oxi đầy lại. Không phải ending, không ghi thành tựu. Tải save giữa lúc cháy thì oxi đầy.
 
-**Nhân vật, đầu → cuối:** Linh và Trang tại cầu thang → trước vạch phấn cạnh 304. Đức hiện cuối hành lang sau cảnh.
+**Nhân vật, đầu → cuối:** Linh nằm giữa hành lang rồi gượng dậy; Trang đứng cạnh tủ bình cứu hỏa (vị trí Trang ở hành lang). Đức, bà Năm ở phòng bảo vệ.
 
-**Điều kiện vào:** register_read=true; loop_verified=false.
+**Điều kiện vào:** register_read=true; fire_woke=false. Tự nối sau C1-04-HAUNT, không cần kích hoạt.
 
-**Kích hoạt:** Linh đi vào vùng cầu thang.
-
-**Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
-
-**Mục tiêu trước:** OBJ-02: “Tìm bà Năm ở phòng bảo vệ.”
-
-**Mục tiêu sau:** OBJ-03: “Nói chuyện với người đang đứng ở hành lang.”
-
-**Khối C2-01-MAIN** — Lần thử đầu
-
-| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-01-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Mờ chuyển, đặt hai bạn lại cửa 304. | Bước chân dừng. | 0,4 giây | Không đổi. | C2-01-MAIN-D02 |
-| C2-01-MAIN-D02 | Thoại | Trang: Sao lại là cửa này? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D03 |
-| C2-01-MAIN-D03 | Thoại | Linh: Mình vừa đi xuống một tầng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D04 |
-| C2-01-MAIN-D04 | Thoại | Trang: Hay có hai phòng cùng số? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-E05 |
-| C2-01-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh lấy phấn từ khay gần cửa, kẻ vạch trắng ngang tầm mắt. | Tiếng phấn nhỏ. | 0,6 giây | chalk_mark=true | C2-01-MAIN-D06 |
-| C2-01-MAIN-D06 | Thoại | Linh: Tớ đánh dấu ở đây. Thử thêm một lần thôi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-E07 |
-| C2-01-MAIN-E07 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Tự đưa hai bạn tới cầu thang, chuyển và về ngay vạch; không yêu cầu người chơi đi lại. | Bước chân ngắn. | 1 giây | Không đổi. | C2-01-MAIN-D08 |
-| C2-01-MAIN-D08 | Thoại | Trang: Hai vạch phấn… vẫn ở đây. Tụi mình vừa đi xuống cơ mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D09 |
-| C2-01-MAIN-D09 | Thoại | Linh: Không phải đi nhầm đâu. Cầu thang cứ đưa mình về đúng chỗ này. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D10 |
-| C2-01-MAIN-D10 | Thoại | Trang: Linh, có người đứng cuối hành lang kìa. Nãy giờ bạn ấy chưa nhúc nhích. Hay… mình hỏi thử? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-E11 |
-| C2-01-MAIN-E11 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trang nhìn về phía Đức. Cậu vẫn chờ ở vị trí cũ từ trước khi hai bạn thử cầu thang. | Gió nhỏ. | 0,3 giây | loop_verified=true; OBJ-03 | EXP |
-
-**Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
-
-**Lối quay lại và tương tác sau:** Cầu thang về sau chỉ RE-STAIR-LOOP; không diễn hai lần nữa.
-
-**Kết quả, đường ra:** loop_verified=true; Đức xuất hiện, C2-02 qua E. Nội san tùy chọn.
-
-**Tài nguyên:** MAP-HALL, PROP-CHALK, CHAR-DUC. **Ước tính:** đọc 25–40 giây; khám phá 5–15 giây trước kích hoạt; hiệu ứng 2 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
-
-### C2-02 — Gặp Đức
-
-**Vai trò:** Bắt buộc; hai câu hỏi là tùy chọn.
-
-**Khu vực và môi trường:** Hành lang bất thường; chưa mở cửa bảo vệ.
-
-**Nhân vật, đầu → cuối:** Linh/Trang tới Đức → ba người cùng vùng; Đức theo bố trí GROUP sau khi đóng hỏi thêm.
-
-**Điều kiện vào:** loop_verified=true; duc_met=false.
-
-**Kích hoạt:** E Đức.
+**Kích hoạt:** Tiếp ngay C1-04-HAUNT-E11 khi màn hình còn đen.
 
 **Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
-**Mục tiêu trước:** OBJ-03: “Nói chuyện với người đang đứng ở hành lang.”
+**Mục tiêu trước:** Không hiển thị (đang ngất).
 
-**Mục tiêu sau:** OBJ-04: “Đến phòng bảo vệ ở sảnh để gặp bà Năm.”
+**Mục tiêu sau:** OBJ-02: “Tới chỗ Trang lấy bình cứu hỏa.”
 
-**Khối C2-02-MAIN** — Lần đầu
-
-| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-02-MAIN-D01 | Thoại | Đức: Hai cậu đi xuống, rồi lại từ trên đi xuống. Ba lần rồi. Có chuyện gì vậy? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D02 |
-| C2-02-MAIN-D02 | Thoại | Linh: Tụi tớ vạch phấn lên tường rồi thử lại. Vẫn là tầng này. Mà sao giờ này cậu còn ở đây? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D03 |
-| C2-02-MAIN-D03 | Thoại | Đức: Tớ hẹn bà Năm sau giờ học, xin một tấm ảnh lớp cũ. Bà bảo đứng đây chờ, bà đi tìm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D04 |
-| C2-02-MAIN-D04 | Thoại | Trang: Tụi tớ cũng lên lấy tư liệu. Lúc nãy… cậu có nghe thấy gì trong phòng 304 không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D05 |
-| C2-02-MAIN-D05 | Thoại | Đức: Có người gọi tên chị tớ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D06 |
-| C2-02-MAIN-D06 | Thoại | Linh: Nguyễn Thu Nga? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D07 |
-| C2-02-MAIN-D07 | Thoại | Đức: …Ừ. Chị tớ học 12A3. Chị mất trong vụ cháy mười năm trước. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D08 |
-| C2-02-MAIN-D08 | Thoại | Linh: Tớ xin lỗi. Tụi tớ vừa thấy tên chị ấy trong sổ điểm danh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D09 |
-| C2-02-MAIN-D09 | Thoại | Đức: Ai cũng bảo chị ra ngoài rồi còn quay vào lấy đồ. Mười năm nay nhà tớ chẳng ai biết chị quay vào lấy cái gì. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D11 |
-| C2-02-MAIN-D11 | Thoại | Đức: Mẹ tớ cứ nghĩ, giá ngày đó dặn chị cẩn thận hơn thì… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-E10 |
-| C2-02-MAIN-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Mở hỏi thêm, không chọn hộ. | Nền gió nhỏ. | Đợi lựa chọn | duc_met=true; thêm NOTE-DUC-01; npc_stage=GROUP | CHOICE |
-
-**Khối C2-02-PHOTO** — Chọn câu hỏi ảnh
+**Khối C2-01-MAIN** — Tỉnh dậy giữa đám cháy
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-02-PHOTO-D01 | Thoại | Đức: Khu này sắp đập rồi. Nhà tớ không còn tấm ảnh lớp nào của chị. Tớ muốn xin một tấm trước khi họ dọn hết. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-PHOTO-D02 |
-| C2-02-PHOTO-D02 | Thoại | Trang: Ảnh lớp còn treo trong 304. Tụi tớ chụp lại cho cậu một bản. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE; đánh dấu asked_duc_photo=true |
+| C2-01-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Mở mắt: đen sáng dần trong 0,4 giây, viền tối thu lại chậm. Linh nằm giữa hành lang, lửa khắp nơi, đám lửa lớn chặn cầu thang. | `C2-01-MAIN-SFX01`: [Tiếng lửa cháy lách tách.] | Âm 1 giây; Enter giữ phụ đề | Không đổi. | C2-01-MAIN-D02 |
+| C2-01-MAIN-D02 | Thoại | Trang: Linh! Linh, dậy đi! Cháy rồi! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D03 |
+| C2-01-MAIN-D03 | Thoại | Linh: Trang? Sao… sao tụi mình lại nằm ngoài này? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D04 |
+| C2-01-MAIN-D04 | Thoại | Trang: Tớ cũng vừa tỉnh. Lửa chặn kín cầu thang rồi, không xuống được đâu! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-D05 |
+| C2-01-MAIN-D05 | Thoại | Trang: Tủ bình cứu hỏa ngay cạnh tớ đây. Lại đây, nhanh lên! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-MAIN-E06 |
+| C2-01-MAIN-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trả điều khiển; tủ bình cứu hỏa cạnh Trang có viền sáng. | Lửa cháy nền. | 0,3 giây | fire_woke=true; OBJ-02 | EXP |
 
-**Khối C2-02-NAM** — Chọn câu hỏi bà Năm
+**Khối C2-01-TAKE** — E tủ bình cứu hỏa khi lửa còn cháy, chưa cầm bình
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-02-NAM-D01 | Thoại | Đức: Bà bảo ảnh cất ở phòng bảo vệ, bà xuống lấy. Đi lâu lắm rồi mà chưa thấy lên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-NAM-D02 |
-| C2-02-NAM-D02 | Thoại | Linh: Cầu thang thì không xuống được. Cậu đi cùng tụi tớ tìm lối khác nhé. Đứng một mình ở đây không ổn đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | CHOICE; đánh dấu asked_duc_nam=true |
+| C2-01-TAKE-D01 | Thoại | Trang: Tớ mở tủ rồi. Cậu cầm bình đi, tay tớ run quá. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-TAKE-D02 |
+| C2-01-TAKE-D02 | Thoại | Linh: Rút chốt, nhắm vào gốc lửa… phải không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-01-TAKE-E03 |
+| C2-01-TAKE-E03 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh nhấc bình cứu hỏa khỏi giá trong tủ. | Tiếng kim loại nhỏ. | 0,3 giây | extinguisher_taken=true; OBJ-03 | EXP |
 
-**Các lựa chọn** — chỉ xuất hiện tại đích CHOICE được chỉ định; hỏi thêm không quyết định kết thúc.
+**Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp.
 
-| Mã | Nhãn nguyên văn | Điều kiện hiển thị | Câu đáp / nhịp đáp | Kết quả | Đích |
-| --- | --- | --- | --- | --- | --- |
-| C2-02-CHOICE01 | Cậu đến lấy ảnh của chị à? | Chưa asked_duc_photo | C2-02-PHOTO | Hỏi thêm; không khóa câu khác | C2-02-PHOTO |
-| C2-02-CHOICE02 | Bà Năm đang ở đâu? | Chưa asked_duc_nam | C2-02-NAM | Hỏi thêm | C2-02-NAM |
-| C2-02-CHOICE03 | Đi cùng tụi tớ tìm lối khác nhé. | Luôn | Không thêm lời; ba người quay về cuối hành lang. | Kết thúc hỏi thêm | C2-04 |
+**Lối quay lại và tương tác sau:** Khi lửa còn cháy: cầu thang chưa có bình dùng RE-FIRE-STAIRS; cửa 304 dùng RE-FIRE-304. Tủ bình cứu hỏa sau khi lấy bình không còn tương tác.
 
-**Lối quay lại và tương tác sau:** Không lặp giới thiệu. Hai câu hỏi đều hỏi được trong cùng menu lần đầu; hỏi câu này không ẩn câu kia. Đóng menu rồi dùng nhắc theo tiến độ; bỏ câu hỏi không khóa A.
+**Kết quả, đường ra:** fire_woke=true; extinguisher_taken=true; E cầu thang chạy C2-02.
 
-**Kết quả, đường ra:** duc_met=true sau phần chính; đóng hỏi thêm chạy C2-04. Không cần hỏi cả hai.
+**Tài nguyên:** MAP-HALL, FX-FIRE-SMALL, FX-FIRE-LARGE, PROP-FIRE-CABINET, AUD-FIRE. **Ước tính:** đọc 20–30 giây; khám phá 5–15 giây; hiệu ứng 1,6 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
-**Tài nguyên:** CHAR-DUC, UI-CHOICE. **Ước tính:** đọc chính 35–55 giây; hỏi thêm 15–25 giây; khám phá 0; hiệu ứng 0,3 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
+### C2-02 — Dập lửa ở cầu thang
+
+**Vai trò:** Bắt buộc. Minigame ngắn, bị giới hạn bởi thanh oxi của hành lang cháy (xem C2-01); hết oxi thì Game Over, Thử lại chơi lại minigame.
+
+**Khu vực và môi trường:** Đầu cầu thang tầng ba; cận cảnh ba cụm lửa trái/giữa/phải chặn bậc xuống.
+
+**Nhân vật, đầu → cuối:** Linh cầm bình; Trang đứng sau Linh.
+
+**Điều kiện vào:** fire_woke; extinguisher_taken; fire_out=false.
+
+**Kích hoạt:** E cầu thang khi đã cầm bình.
+
+**Quyền điều khiển:** Trong minigame: E rút chốt; A/D hoặc ←/→ đưa vòi; giữ Space để xịt. Chỉ xịt đúng gốc cụm lửa mới làm cụm đó nhỏ đi; phải quét qua cả ba cụm. Không giới hạn thời gian, không có thua. Esc không thoát minigame.
+
+**Mục tiêu trước:** OBJ-03: “Dập đám lửa chặn cầu thang.”
+
+**Mục tiêu sau:** OBJ-04: “Xuống phòng bảo vệ báo cháy.”
+
+**Khối C2-02-AIM** — Trước minigame
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C2-02-AIM-D01 | Thoại | Trang: Đứng lùi lại chút. Xịt vào gốc, quét qua lại! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | FIRE-EXTINGUISH |
+
+**Khối C2-02-MAIN** — Sau khi cụm lửa cuối tắt
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C2-02-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Đám lửa chặn cầu thang lụi dần rồi tắt, khói ở đó tan; lửa trên cửa lớp, bậu cửa sổ, dọc hành lang vẫn cháy, khói đen vẫn phủ trần. | `C2-02-MAIN-SFX01`: [Tiếng xịt tắt dần. Đám lửa ở cầu thang lụi xuống.] | Âm 1 giây; Enter giữ phụ đề | Không đổi. | C2-02-MAIN-D02 |
+| C2-02-MAIN-D02 | Thoại | Trang: Cầu thang… thông rồi! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-D03 |
+| C2-02-MAIN-D03 | Thoại | Linh: Lửa vẫn lan khắp hành lang. Xuống báo bà Năm, phải cho mọi người sơ tán! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-02-MAIN-E04 |
+| C2-02-MAIN-E04 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trả điều khiển; cầu thang nhìn thấy bậc xuống. | Gió nhỏ. | 0,3 giây | fire_out=true; thêm NOTE-FIRE-01; OBJ-04 | EXP |
+
+**Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp.
+
+**Lối quay lại và tương tác sau:** Cầu thang từ đây dẫn thẳng xuống sảnh tầng trệt (không qua tầng hai). Cổng vẫn giữ cả nhóm khi hiện tượng ACTIVE (RE-GATE-LOOP).
+
+**Kết quả, đường ra:** fire_out=true; xuống sảnh, E cửa phòng bảo vệ chạy C2-04.
+
+**Tài nguyên:** FX-FIRE-LARGE, PROP-EXTINGUISHER, AUD-SPRAY, UI-MINIGAME. **Ước tính:** minigame 20–40 giây; đọc 10–15 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
 ### C2-03 — Mẩu nội san
 
@@ -579,7 +560,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Nhân vật, đầu → cuối:** Linh ở bảng; Trang/Đức chỉ nói nếu cùng có mặt ở sảnh; cuối giữ nguyên.
 
-**Điều kiện vào:** register_read=true; newsletter_read=false; Linh đang ở sảnh tầng trệt (xuống được sau C2-04). Trước đó bảng chỉ là thông báo sửa chữa.
+**Điều kiện vào:** register_read=true; newsletter_read=false; Linh đang ở sảnh tầng trệt (xuống được sau khi dập lửa ở C2-02). Trước đó bảng chỉ là thông báo sửa chữa. Khối C2-03-DUC chỉ chạy khi Đức đã đi cùng nhóm và có mặt ở sảnh; ở tuyến hiện tại Đức gặp nhóm trong phòng bảo vệ rồi C3-01 khóa các tương tác khác tới lần thử, nên khối này là nhánh phòng hờ.
 
 **Kích hoạt:** E bảng tin.
 
@@ -623,43 +604,50 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Tài nguyên:** PROP-BOARD, UI-DOC. **Ước tính:** đọc 20–40 giây; khám phá 0; hiệu ứng 0,2 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
-### C2-04 — Tiếng gõ ở cuối hành lang
+### C2-04 — Không có đám cháy nào
 
 **Vai trò:** Bắt buộc.
 
-**Khu vực và môi trường:** Cuối hành lang từ mảng tường thành cửa; biển rõ, tay nắm rung, ba vòng sáng nhỏ thay tiếng gõ khi tắt âm.
+**Khu vực và môi trường:** Phòng bảo vệ ánh sáng lạnh nhưng rõ; bảng báo cháy trên tường đèn xanh đều.
 
-**Nhân vật, đầu → cuối:** Ba bạn hướng về cửa; bà Năm chỉ có giọng sau cửa cùng cảnh; Hùng vắng.
+**Nhân vật, đầu → cuối:** Đức đang đứng trước bàn bà Năm xin ảnh chị; Linh/Trang chạy vào cửa → ba bạn và bà Năm cùng phòng; Đức theo bố trí GROUP sau cảnh.
 
-**Điều kiện vào:** loop_verified và duc_met; chưa once.C2-04.
+**Điều kiện vào:** fire_out; duc_met=false; register_location=LINH.
 
-**Kích hoạt:** Đóng menu C2-02; nếu trở lại từ nội san kiểm tra lại hai cờ.
+**Kích hoạt:** E cửa phòng bảo vệ lần đầu.
 
 **Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
-**Mục tiêu trước:** OBJ-03: “Nói chuyện với người đang đứng ở hành lang.”
+**Mục tiêu trước:** OBJ-04: “Xuống phòng bảo vệ báo cháy.”
 
-**Mục tiêu sau:** OBJ-04: “Đến phòng bảo vệ ở sảnh để gặp bà Năm.”
+**Mục tiêu sau:** Nối thẳng C3-01.
 
-**Khối C2-04-MAIN** — Lần đầu đủ hai cờ
+**Khối C2-04-MAIN** — Lần đầu vào phòng bảo vệ
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-04-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nét phấn nối liền tay vịn, lối xuống sáng hơn. | `C2-04-MAIN-SFX01`: [Tiếng bước chân vọng từ tầng dưới.] | Âm 1,5 giây; Enter giữ phụ đề | door_revealed=true | C2-04-MAIN-T02 |
-| C2-04-MAIN-T02 | Tài liệu | Hiện nguyên văn các chuỗi `WORLD-SIGN-GUARD` tại mục 5. | Mở tài liệu trên nền tối vừa; không che chữ. | Tiếng giấy nhỏ; không đọc chồng lời. | Enter | Không đổi. | C2-04-MAIN-D03 |
-| C2-04-MAIN-D03 | Thoại | Đức: Có tiếng chân ở dưới. Lần này là thật. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D04 |
-| C2-04-MAIN-D04 | Thoại | Trang: Lối xuống cũng sáng hơn… Lúc nãy tớ chỉ thấy toàn bóng tối. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D05 |
-| C2-04-MAIN-D05 | Thoại | Linh: Có khi nó chịu cho mình xuống rồi. Đi sát nhau, đừng ai tụt lại. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D06 |
-| C2-04-MAIN-D06 | Thoại | Bà Năm (sau cửa): Bà đây. Mấy đứa còn ở trong trường à? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D07 |
-| C2-04-MAIN-D07 | Thoại | Đức: Tớ đi sau cùng. Hai cậu xuống trước đi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | EXP |
+| C2-04-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh và Trang chạy vào; Đức đang đứng trước bàn bà Năm. | `C2-04-MAIN-SFX01`: [Cửa phòng bảo vệ bật mở.] | Âm 0,5 giây; Enter giữ phụ đề | Không đổi. | C2-04-MAIN-D02 |
+| C2-04-MAIN-D02 | Thoại | Đức: …Bà tìm giúp cháu một tấm thôi ạ. Trường sắp phá rồi, ảnh lớp nào có chị cháu cũng được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D03 |
+| C2-04-MAIN-D03 | Thoại | Linh: Bà Năm ơi! Tầng ba cháy lớn lắm, lửa lan khắp hành lang rồi. Bà gọi mọi người sơ tán ngay đi ạ! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D04 |
+| C2-04-MAIN-D04 | Thoại | Bà Năm: Cháy ở đâu? Con nhìn bảng báo cháy đây này: đèn vẫn xanh hết, còi không kêu, bà cũng chẳng ngửi thấy mùi khét nào. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D05 |
+| C2-04-MAIN-D05 | Thoại | Trang: Không thể nào… Tụi con phải dập lửa ở cầu thang mới xuống được đây. Trên đó khói đen kín cả trần! | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D06 |
+| C2-04-MAIN-D06 | Thoại | Bà Năm: Bà ngồi trực ở đây từ chiều. Tầng ba mà cháy thật thì đứng dưới sân cũng phải thấy khói rồi con ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D07 |
+| C2-04-MAIN-D07 | Thoại | Linh: Không thể nào… lửa còn bén lên tận cửa lớp, tụi con nhìn thấy tận mắt mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D08 |
+| C2-04-MAIN-D08 | Thoại | Đức: Khoan đã. Hai cậu vừa từ tầng ba xuống à? Ở phòng nào? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D09 |
+| C2-04-MAIN-D09 | Thoại | Linh: Phòng 304. Tớ vừa mở cuốn sổ điểm danh lớp 12A3 thì có giọng ai đó đọc tên, rồi một cái bóng hiện ở bàn cuối. Tớ ngất đi, tỉnh dậy đã thấy lửa. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D10 |
+| C2-04-MAIN-D10 | Thoại | Đức: Phòng 304, lớp 12A3… À, tớ nhớ ra rồi, chị tớ ngày trước học đúng lớp đó. Nhưng chị đã mất trong vụ cháy mười năm trước. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D11 |
+| C2-04-MAIN-D11 | Thoại | Trang: Lúc nãy trong lớp học, sau khi chúng tớ mở sổ điểm danh đã xuất hiện một giọng điểm danh cứ gọi đi gọi lại một cái tên… Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D12 |
+| C2-04-MAIN-D12 | Thoại | Đức: …Đó là tên chị tớ. Tớ chỉ đến xin một tấm ảnh của chị trước khi trường bị phá. Cho tớ đi cùng các cậu được không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-D13 |
+| C2-04-MAIN-D13 | Thoại | Linh: Được chứ. Có thêm cậu, tụi tớ cũng đỡ sợ hơn. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C2-04-MAIN-E14 |
+| C2-04-MAIN-E14 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Đức đứng sang cạnh Linh; bà Năm nhìn cuốn sổ Linh đang cầm. | Không âm bổ sung. | 0,3 giây | duc_met=true; thêm NOTE-DUC-01; npc_stage=GROUP | C3-01-MAIN |
 
-**Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
+**Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp.
 
-**Lối quay lại và tương tác sau:** Cửa giữ lại sau khi hiện; không phát lại gõ khi đi gần.
+**Lối quay lại và tương tác sau:** Không lặp. Vào lại phòng bảo vệ sau đó dùng menu bà Năm như cũ.
 
-**Kết quả, đường ra:** door_revealed=true; E cửa vào MAP-GUARD và C3-01.
+**Kết quả, đường ra:** duc_met=true; nối thẳng C3-01 trong cùng phòng.
 
-**Tài nguyên:** MAP-HALL, AUD-KNOCK, UI-SUB. **Ước tính:** đọc 15–25 giây; khám phá 3–8 giây; hiệu ứng 1,5 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
+**Tài nguyên:** MAP-GUARD, CHAR-DUC, CHAR-NAM, PROP-FIRE-PANEL (vẽ trong nền nếu có). **Ước tính:** đọc 40–60 giây; khám phá 0; hiệu ứng 0,3 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
 ### C3-01 — Bà Năm nhận ra cuốn sổ
 
@@ -667,41 +655,59 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Khu vực và môi trường:** Phòng bảo vệ ánh sáng lạnh nhưng rõ; cổng khi hiện tượng trả về hành lang.
 
-**Nhân vật, đầu → cuối:** Linh/Trang/Đức vào cửa; bà Năm cạnh bảng chìa → cả bốn về 304 bằng cảnh chuyển; Hùng còn ở lớp.
+**Nhân vật, đầu → cuối:** Linh/Trang/Đức đã ở trong phòng sau C2-04; bà Năm cạnh bảng chìa → cả nhóm còn trong phòng bảo vệ, Trang, Đức, bà Năm đi theo Linh; Hùng còn ở lớp.
 
-**Điều kiện vào:** door_revealed; register_location=LINH.
+**Điều kiện vào:** duc_met; register_location=LINH.
 
-**Kích hoạt:** E cửa bảo vệ lần đầu.
+**Kích hoạt:** Nối thẳng sau C2-04-MAIN-E14.
 
 **Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
-**Mục tiêu trước:** OBJ-04: “Đến phòng bảo vệ ở sảnh để gặp bà Năm.”
+**Mục tiêu trước:** OBJ-04: “Xuống phòng bảo vệ báo cháy.”
 
-**Mục tiêu sau:** OBJ-05: “Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm.”
+**Mục tiêu sau:** OBJ-05A: “Cùng mọi người lên phòng 304.”
 
 **Khối C3-01-MAIN** — Lần gặp đầu
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C3-01-MAIN-D01 | Thoại | Bà Năm: Nãy giờ bà nghe tiếng chân trên cầu thang mãi, cứ xuống rồi lại lên, chẳng thấy đứa nào ló mặt. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D02 |
-| C3-01-MAIN-D02 | Thoại | Trang: Tụi con xuống bao nhiêu lần cũng quay về tầng ba. Mãi vừa rồi mới xuống được tới đây. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D03 |
+| C3-01-MAIN-D01 | Thoại | Bà Năm: Thôi, đứa nào cũng tái mét cả rồi. Ngồi xuống đây đã. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D02 |
+| C3-01-MAIN-D02 | Thoại | Trang: Tụi con cứ tưởng… lần này chết thật. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D03 |
 | C3-01-MAIN-D03 | Thoại | Bà Năm: Cuốn sổ con đang cầm… sổ ở phòng 304 phải không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D04 |
-| C3-01-MAIN-D04 | Thoại | Linh: Dạ. Con vừa mở trang ngày cháy thì nghe có tiếng điểm danh. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D05 |
-| C3-01-MAIN-D05 | Thoại | Bà Năm: Bà nghe rồi. Mấy lần dọn kho, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D06 |
+| C3-01-MAIN-D04 | Thoại | Linh: Dạ. Từ lúc con mở nó ra, mọi chuyện mới bắt đầu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D05 |
+| C3-01-MAIN-D05 | Thoại | Bà Năm: Cháy thì bà không thấy. Nhưng tiếng gọi ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D06 |
 | C3-01-MAIN-D06 | Thoại | Đức: Bà có nghe tên chị Nga không ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D07 |
 | C3-01-MAIN-D07 | Thoại | Bà Năm: Có. Lần đầu bà còn tưởng đứa nào nghịch, mở máy ghi âm. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D08 |
 | C3-01-MAIN-D08 | Thoại | Linh: Thế bà làm sao cho nó im đi ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D09 |
 | C3-01-MAIN-D09 | Thoại | Bà Năm: Cất sổ về đúng ngăn dưới, khóa lại. Bà không biết vì sao, chỉ biết làm thế thì yên. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D10 |
-| C3-01-MAIN-D10 | Thoại | Bà Năm: Cổng cũng vậy. Bà mở ba lần, bước qua rồi lại thấy mình đứng trong sảnh. Bao nhiêu năm gác trường, bà chưa thấy cả khu bị giữ thế này bao giờ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D11 |
+| C3-01-MAIN-D10 | Thoại | Bà Năm: Còn cái cổng… chiều nay bà ra khóa cổng, bước qua rồi lại thấy mình đứng trong sảnh. Ba lần liền. Bà sợ nói ra người ta cười, nên cứ ngồi im đây. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D11 |
 | C3-01-MAIN-D11 | Thoại | Linh: Bà cho tụi con thử cách đó được không ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D12 |
-| C3-01-MAIN-D12 | Thoại | Bà Năm: Được. Chìa bà giữ đây. Đi theo bà, đừng đứa nào tách ra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-E13 |
-| C3-01-MAIN-E13 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bà Năm trao chìa; cả bốn đi qua hành lang trong mờ chuyển và đứng trước tủ 304. | Tiếng chìa nhỏ. | 0,7 giây | nam_met=true; key_held=true; npc_stage=GROUP; mục tiêu OBJ-05 | C3-02 |
+| C3-01-MAIN-D12 | Thoại | Bà Năm: Được. Chìa bà giữ đây. Cả bọn đi cùng nhau, đừng đứa nào tách ra. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D13 |
+| C3-01-MAIN-D13 | Thoại | Đức: Vậy mình lên 304 cất sổ luôn đi, càng sớm càng tốt. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-D14 |
+| C3-01-MAIN-D14 | Thoại | Linh: Ừ, đi thôi. Mọi người theo sát tớ nhé. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-MAIN-E15 |
+| C3-01-MAIN-E15 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bà Năm trao chìa cho Linh; cả nhóm đứng dậy chờ Linh dẫn đường. Không chuyển cảnh. | Tiếng chìa nhỏ. | 0,7 giây | nam_met=true; key_held=true; npc_stage=GROUP; Trang, Đức, bà Năm đi theo Linh; mục tiêu OBJ-05A | EXP |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
-**Lối quay lại và tương tác sau:** Chuỗi đưa chìa và thử khóa không tách để đi khám phá giữa chừng; trở lại bảo vệ sau quyết định dùng menu bà Năm.
+**Lối quay lại và tương tác sau:** Trả điều khiển trong phòng bảo vệ. Trang, Đức, bà Năm đi theo Linh (bám theo vệt chân Linh, không chặn đường). Chỉ mở đường lên 304: cửa phòng bảo vệ, cầu thang lên, cửa 304, tủ bình cứu hỏa và tủ 304; mọi thứ khác nói RE-TEST-FIRST. Trở lại bảo vệ sau quyết định dùng menu bà Năm.
 
-**Kết quả, đường ra:** nam_met=true; key_held=true; sang C3-02, không tiêu hao chìa.
+**Kết quả, đường ra:** nam_met=true; key_held=true; người chơi dẫn nhóm lên tầng ba (C3-01-HALL) rồi vào 304 (C3-02), không tiêu hao chìa.
+
+**Khối C3-01-HALL** — Lần đầu lên hành lang tầng ba khi dẫn nhóm, chưa fire_disproved
+
+| Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C3-01-HALL-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cả nhóm lên tới đầu cầu thang tầng ba. Hành lang nắng chiều, không lửa, không khói; Trang, Đức, bà Năm đứng cạnh cầu thang. | `C3-01-HALL-SFX01`: [Tiếng sân trường vọng lên, bình thường như mọi chiều.] | Âm 1 giây; Enter giữ phụ đề | Không đổi. | C3-01-HALL-D02 |
+| C3-01-HALL-D02 | Thoại | Trang: Linh… nhìn kìa. Hành lang vẫn y nguyên, không có lấy một vết cháy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-D03 |
+| C3-01-HALL-D03 | Thoại | Linh: Không thể nào. Lúc nãy lửa bén lên tận cửa lớp, khói đen kín cả trần nhà cơ mà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-D04 |
+| C3-01-HALL-D04 | Thoại | Trang: Tường không ám khói, sàn cũng chẳng có tí bột chữa cháy nào… Vậy là bà Năm nói đúng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-D05 |
+| C3-01-HALL-D05 | Thoại | Linh: Khoan, để tớ xem cái tủ bình cứu hỏa đã. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-E06 |
+| C3-01-HALL-E06 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh tự đi tới tủ bình cứu hỏa, dừng bên trái tủ để tủ không bị che; trong tủ bình vẫn nguyên. | `C3-01-HALL-SFX06`: [Tiếng bước chân Linh dọc hành lang, dừng trước tủ bình cứu hỏa.] | Tới nơi; Enter giữ phụ đề | Không đổi. | C3-01-HALL-D07 |
+| C3-01-HALL-D07 | Thoại | Linh: Bình vẫn nằm nguyên trên giá, chốt niêm phong còn chưa đứt. Lúc nãy chính tay tớ rút chốt, xịt gần hết cả bình mà… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-D08 |
+| C3-01-HALL-D08 | Thoại | Linh: Vậy là đúng rồi. Lúc nãy tụi mình thực sự bị ảo giác. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-D09 |
+| C3-01-HALL-D09 | Thoại | Đức: Vậy càng phải cất cuốn sổ đi sớm. Vào 304 thôi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-01-HALL-E10 |
+| C3-01-HALL-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Trả điều khiển; Linh đứng trước tủ, cả nhóm lại đi theo. | Không âm bổ sung. | 0,3 giây | fire_disproved=true; mục tiêu OBJ-05 | EXP |
+
 
 **Tài nguyên:** MAP-GUARD, CHAR-NAM, PROP-KEY. **Ước tính:** đọc 45–65 giây; khám phá 0; hiệu ứng 0,7 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
@@ -715,7 +721,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Điều kiện vào:** key_held; nam_met; chưa lock_verified.
 
-**Kích hoạt:** Sau C3-01 trả di chuyển trong 304 chỉ để E đúng ngăn dưới; các đồ khác chỉ nhắc RE-TEST-FIRST.
+**Kích hoạt:** Sau C3-01-HALL, Linh dẫn nhóm vào 304 và E đúng ngăn dưới; các đồ khác chỉ nhắc RE-TEST-FIRST.
 
 **Quyền điều khiển:** Khóa di chuyển trong bảng nhịp; Enter chuyển từng lượt. Tại bảng lựa chọn dùng ↑/↓ và Enter; không giới hạn thời gian. Chỉ trả di chuyển khi đích là EXP. Esc tạm dừng và trở lại đúng nhịp; không bỏ nhịp, không đóng tài liệu bắt buộc bằng Esc.
 
@@ -727,18 +733,18 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C3-02-MAIN-D01 | Thoại | Bà Năm: Ngăn này. Đặt sổ nằm phẳng, rồi khóa cửa lại. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E02 |
+| C3-02-MAIN-D01 | Thoại | Bà Năm: Ngăn dưới cùng đây con. Đặt sổ nằm phẳng vào trong rồi khóa cửa lại cho bà. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E02 |
 | C3-02-MAIN-E02 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Linh dùng chìa mở ngăn dưới, đặt sổ nằm phẳng, đóng ngăn, xoay khóa; không tạo sổ thứ hai. | `C3-02-MAIN-SFX02`: [Ổ khóa khép lại. Tiếng ghế kéo ngừng.] | 0,8 giây; Enter giữ phụ đề | register_location=CABINET; cabinet_locked=true; book_cover_closed=true; phenomenon suy ra SUSPENDED | C3-02-MAIN-D03 |
-| C3-02-MAIN-D03 | Thoại | Trang: …Cậu có nghe thấy gì không? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D04 |
-| C3-02-MAIN-D04 | Thoại | Linh: Không. Hết tiếng gọi rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E05 |
-| C3-02-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cắt ngắn tới lối cầu thang; nhìn thấy bậc hướng xuống, rồi chuyển đúng phòng bảo vệ. | Nền trường bình thường trở lại. | 0,5 giây | Không đổi. | C3-02-MAIN-D06 |
-| C3-02-MAIN-D06 | Thoại | Đức: Cầu thang cũng khác rồi. Tớ nhìn thấy tận tầng dưới. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D07 |
-| C3-02-MAIN-D07 | Thoại | Bà Năm: Khoan, để bà ra xem cái cổng đã. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E08 |
+| C3-02-MAIN-D03 | Thoại | Trang: …Linh, cậu còn nghe thấy gì không? Tiếng điểm danh ấy. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D04 |
+| C3-02-MAIN-D04 | Thoại | Linh: Không. Im hẳn rồi, cả tiếng ghế kéo ở bàn cuối cũng ngừng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E05 |
+| C3-02-MAIN-E05 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cắt ngắn: cả nhóm xuống cầu thang, qua sảnh, đứng trước cổng trường. | Nền trường bình thường trở lại. | 0,5 giây | Không đổi. | C3-02-MAIN-D06 |
+| C3-02-MAIN-D06 | Thoại | Đức: Nếu lần này cổng chịu mở thì đúng là cuốn sổ đã giữ tụi mình lại trong trường. | Linh, Trang, Đức đứng lùi cách cổng vài bước; bà Năm đứng bên phải nhóm. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D07 |
+| C3-02-MAIN-D07 | Thoại | Bà Năm: Để bà ra mở thử xem. Mấy đứa đứng lùi lại sau bà. | Bà Năm tự đi tới sát cổng, quay lưng về phía bọn trẻ (tạm dùng hình đứng tới khi có sprite quay lưng); câu thoại hiện khi bà tới nơi. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E08 |
 | C3-02-MAIN-E08 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Bà Năm mở cổng; sau cổng là ánh chiều và đường ngoài trường, không phải hành lang. Nhóm đứng bên trong. | `C3-02-MAIN-SFX08`: [Cổng mở ra phía ngoài trường.] | 0,7 giây; Enter giữ phụ đề | lock_verified=true; NOTE-ESCAPE-01 | C3-02-MAIN-D09 |
-| C3-02-MAIN-D09 | Thoại | Bà Năm: Mở rồi. Ra được rồi các con ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D10 |
-| C3-02-MAIN-D10 | Thoại | Trang: Vậy là… cách này có tác dụng thật. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D12 |
+| C3-02-MAIN-D09 | Thoại | Bà Năm: Mở rồi… Ra được thật rồi các con ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D10 |
+| C3-02-MAIN-D10 | Thoại | Trang: Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D12 |
 | C3-02-MAIN-D12 | Thoại | Trang: Về thôi, Linh. Về ngay lúc còn về được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D11 |
-| C3-02-MAIN-D11 | Thoại | Linh: Bà cho con giữ chìa được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa lại được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03 |
+| C3-02-MAIN-D11 | Thoại | Linh: Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
@@ -773,7 +779,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C3-03-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nhóm đi từ cổng lên lớp bên cạnh 304 trong mờ chuyển; Hùng đang thu xếp sách trước khi nghỉ hưu. | Bước chân thường. | 0,7 giây | npc_stage=DECISION | C3-03-MAIN-D02 |
 | C3-03-MAIN-D02 | Thoại | Thầy Hùng: Các em còn ở đây à? Thầy đi hết dãy hành lang mà không thấy cầu thang đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D03 |
 | C3-03-MAIN-D03 | Thoại | Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D04 |
-| C3-03-MAIN-D04 | Thoại | Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi chuyển kho. Chắc thầy quên cất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D05 |
+| C3-03-MAIN-D04 | Thoại | Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D05 |
 | C3-03-MAIN-D05 | Thoại | Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D06 |
 | C3-03-MAIN-D06 | Thoại | Thầy Hùng: Hồ sơ ghi em ấy đã về trước. Chuyện cũng mười năm rồi, các em đừng… | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D07 |
 | C3-03-MAIN-D07 | Thoại | Đức: Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D08 |
@@ -891,7 +897,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C3-05-MAIN-D08 | Thoại | Bà Năm: Thầy báo đủ thì bà tin là đủ. Bà cứ nghĩ thầy đã dò lại danh sách lớp rồi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-05-MAIN-D09 |
 | C3-05-MAIN-D09 | Thoại | Linh: Trước đó bà có thấy Nga đi qua cổng không ạ? | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-05-MAIN-D10 |
 | C3-05-MAIN-D10 | Thoại | Bà Năm: Bà không nhớ thấy con bé. Mà chiều ấy người ra người vào, bà đâu dám nói là đã nhìn hết. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-05-MAIN-D11 |
-| C3-05-MAIN-D11 | Thoại | Bà Năm: Ba mươi hai… Mười năm nay bà vẫn nghĩ về con số ấy. Giá hôm đó bà hỏi lại thầy một câu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-05-HEARD nếu tape_heard; ngược lại C3-05-UNHEARD |
+| C3-05-MAIN-D11 | Thoại | Bà Năm: Ba mươi hai… Mười năm nay bà vẫn nghĩ về con số ấy. Giá hôm đó bà hỏi lại thầy một câu. Giờ trường đập đi, chuyện năm ấy cũng chôn luôn dưới đó. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-05-HEARD nếu tape_heard; ngược lại C3-05-UNHEARD |
 
 **Khối C3-05-UNHEARD** — Chưa nghe băng
 
@@ -1930,6 +1936,10 @@ Chuỗi trong các bảng nhịp mục 4 và 8 là phần của danh mục chữ
 | UI-RESUME | Tiếp tục | Tạm dừng → phiên đang chơi |
 | UI-MENU | Về menu | Tạm dừng → xác nhận; màn kết → menu |
 | UI-PAUSE-TITLE | Tạm dừng | Tiêu đề |
+| UI-OXYGEN | Oxi | Thanh oxi khi hành lang đang cháy (C2-01 → C2-02) |
+| UI-SUFFOCATE-TITLE | Ngạt khói | Tiêu đề màn hết oxi |
+| UI-SUFFOCATE-BODY | Khói đen tràn kín hành lang. Linh và Trang không thở nổi nữa… cả hai không thoát ra được. | Màn hết oxi |
+| UI-RETRY | Thử lại | Màn hết oxi → chơi lại từ minigame hoặc từ điểm tỉnh dậy, oxi đầy |
 | UI-LEAVE-TITLE | Về menu chính? | Xác nhận từ phiên đang chơi |
 | UI-LEAVE-BODY | Tiến độ của phiên đang chơi sẽ mất. Game không lưu phiên này. | Xác nhận |
 | UI-LEAVE-YES | Về menu và bỏ tiến độ phiên | Xóa phiên, UI-MAIN |
@@ -1982,17 +1992,17 @@ Chuỗi trong các bảng nhịp mục 4 và 8 là phần của danh mục chữ
 | UI-SPEAKER-HUNG | Thầy Hùng | Tên hộp thoại |
 | UI-SPEAKER-NGA | Nga | Tên hộp thoại |
 | UI-SPEAKER-CALL | Giọng điểm danh | Tên hộp thoại |
-| UI-SPEAKER-NAM-DOOR | Bà Năm (sau cửa) | C2-04 |
 | UI-SPEAKER-HUNG-TAPE | Thầy Hùng (trên băng) | C4-05/C5-04/bản chép |
 | UI-SPEAKER-NGA-TAPE | Nga (trên băng) | Băng/bản chép |
 | WORLD-SIGN-304 | 304 | Biển cửa |
-| WORLD-SIGN-GUARD | Phòng bảo vệ | Cửa/cuối hành lang |
+| WORLD-SIGN-GUARD | Phòng bảo vệ | Cửa phòng bảo vệ ở sảnh tầng trệt |
 | WORLD-SIGN-HUNG | Phòng giáo viên | Nhãn định vị lối Hùng, không đặt số lớp mới |
 | WORLD-SIGN-STAIR | Cầu thang | Nhãn định vị |
+| WORLD-SIGN-EXTINGUISHER | Bình cứu hỏa | Tủ bình cứu hỏa ở hành lang (C2-01) |
 | WORLD-SIGN-GATE | Cổng trường | Nhãn lối ra |
 | WORLD-CRATE | Thiết bị phát thanh 12A3 | Nhãn thùng |
 | WORLD-KEY | 304 — ngăn dưới | Thẻ chìa; thiết kế bổ sung |
-| WORLD-NOTICE | Khu nhà cũ sắp sửa chữa. Tư liệu và thiết bị sẽ được kiểm kê trước khi chuyển đi. | Bảng tin trước mở sổ |
+| WORLD-NOTICE | Trường sẽ phá dỡ để xây dựng lại. Tư liệu và thiết bị được kiểm kê, chuyển sang kho tạm trước ngày tháo dỡ. | Bảng tin trước mở sổ |
 
 Các con số phần trăm trong màn âm là giá trị của thanh, hiển thị theo mẫu `UI-PERCENT: {n}%`, n nguyên 0–100; mỗi lần ←/→ đổi 5. Mã UI-PERCENT là chuỗi định dạng duy nhất. Tab không dùng; mọi nút đều chọn được bằng phím mũi tên. Chuỗi không tràn hộp: xuống dòng tự nhiên, tối đa khoảng 170 ký tự mỗi lượt; đoạn dài tự chia theo các đơn vị tài liệu đã cấp mã, không cắt giữa một đơn vị.
 
@@ -2001,10 +2011,11 @@ Các con số phần trăm trong màn âm là giá trị của thanh, hiển th�
 | Mã chuỗi | Nội dung nguyên văn | Dùng khi |
 | --- | --- | --- |
 | OBJ-01 | Chụp lại tư liệu trong phòng 304. | INITIAL |
-| OBJ-02 | Tìm bà Năm ở phòng bảo vệ. | Sau C1-04, chưa loop_verified |
-| OBJ-03 | Nói chuyện với người đang đứng ở hành lang. | loop_verified, chưa duc_met |
-| OBJ-04 | Đến phòng bảo vệ ở sảnh để gặp bà Năm. | duc_met, chưa nam_met |
-| OBJ-05 | Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm. | nam_met, chưa lock_verified |
+| OBJ-02 | Tới chỗ Trang lấy bình cứu hỏa. | fire_woke, chưa extinguisher_taken |
+| OBJ-03 | Dập đám lửa chặn cầu thang. | extinguisher_taken, chưa fire_out |
+| OBJ-04 | Xuống phòng bảo vệ báo cháy. | fire_out, chưa nam_met |
+| OBJ-05A | Cùng mọi người lên phòng 304. | nam_met, chưa fire_disproved |
+| OBJ-05 | Cất sổ vào ngăn dưới và khóa tủ cùng bà Năm. | fire_disproved (hoặc save cũ đã ở 304), chưa lock_verified |
 | OBJ-06 | Gặp thầy Hùng ở phòng giáo viên dưới sảnh. | lock_verified, chưa hung_met |
 | OBJ-07 | Quyết định rời trường hoặc tiếp tục tìm hiểu. | C3-04 trước xác nhận |
 | OBJ-08 | Đọc bản ghi sơ tán và báo cáo ở phòng bảo vệ. | Thiếu bản ghi theo bộ chọn |
@@ -2030,7 +2041,7 @@ G06 áp dụng cho cách trình bày các giấy tờ bên dưới. Không giả
 | Mã chuỗi | Nội dung nguyên văn | Dùng khi |
 | --- | --- | --- |
 | DOC-MSG-01 | Thầy Hùng | Người gửi; DOC-MSG |
-| DOC-MSG-02 | Hai em chụp giúp thầy tư liệu trong phòng 304 để làm bản tin về khu nhà cũ nhé. Đồ ở đó sắp chuyển đi. | Tin nhận trước khi mắc kẹt |
+| DOC-MSG-02 | Hai em chụp giúp thầy tư liệu trong phòng 304 để làm số bản tin chia tay trường cũ nhé. Đồ trong đó sắp chuyển đi hết. | Tin nhận trước khi mắc kẹt |
 | DOC-MSG-03 | Thầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh. | Tin nhắn |
 | DOC-PHOTO-01 | LỚP 12A3 — NĂM HỌC 2015–2016 | Dòng in dưới ảnh |
 | DOC-PHOTO-02 | Ảnh chụp 33 học sinh. | Chú giải khi phóng ảnh; không phải xác nhận buổi cháy |
@@ -2102,10 +2113,10 @@ G06 áp dụng cho cách trình bày các giấy tờ bên dưới. Không giả
 | NOTE-REGISTER-TITLE | Trang sổ ngày 11/09/2015 | register_read |
 | NOTE-REGISTER-01 | Sổ ghi 32 học sinh cần sơ tán. Dòng 33, Nguyễn Thu Nga, ban đầu là “có mặt”, bị viết đè thành “vắng”. Tớ đã chụp nguyên trang. Chưa biết ai sửa. | Trước confessed |
 | NOTE-REGISTER-02 | Thầy Hùng nhận chính thầy sửa dòng của Nga từ “có mặt” thành “vắng” sau tai nạn, để che việc báo sai. Trang gốc và ảnh chụp vẫn giữ nguyên. | confessed; thay bản trước |
-| NOTE-LOOP-TITLE | Cầu thang và căn phòng | loop_verified |
-| NOTE-LOOP-01 | Xuống cầu thang ba lần, lần nào cũng về đúng chiếu nghỉ có hai vạch phấn. Cửa 304 vẫn ra vào được. Mọi chuyện bắt đầu từ lúc tớ mở đúng trang sổ đó. | loop_verified |
+| NOTE-FIRE-TITLE | Hành lang cháy | fire_out |
+| NOTE-FIRE-01 | Thấy bóng ở bàn cuối 304 thì tớ ngất. Tỉnh dậy, cả hành lang đang cháy, lửa chặn kín cầu thang. Trang cũng thấy y như tớ. Dập được lửa ở cầu thang, chạy xuống báo sơ tán thì bảng báo cháy vẫn xanh, không ai ngửi thấy mùi khét. Chỉ hai đứa đã chạm vào sổ mới thấy lửa. | fire_out |
 | NOTE-DUC-TITLE | Đức và chị Nga | duc_met |
-| NOTE-DUC-01 | Đức là em trai Nga. Chị học 12A3, mất trong vụ cháy mười năm trước. Đức đến xin ảnh lớp cũ trước đợt sửa chữa. Gia đình cậu ấy nghe lời đồn chị tự quay vào lấy đồ suốt mười năm; chưa có gì chứng minh điều đó. | Trước tape_heard |
+| NOTE-DUC-01 | Đức là em trai Nga. Chị học 12A3, mất trong vụ cháy mười năm trước. Đức đến xin ảnh lớp cũ trước khi trường bị phá dỡ. Gia đình cậu ấy nghe lời đồn chị tự quay vào lấy đồ suốt mười năm; chưa có gì chứng minh điều đó. | Trước tape_heard |
 | NOTE-DUC-02 | Băng ghi lại: lúc báo động, Nga vẫn ở trong lớp vì thầy Hùng giao chị ở lại. Chị chưa hề ra ngoài rồi quay vào. Lời đồn đó sai. | Sau tape_heard, thay đoạn lời đồn ở NOTE-DUC-01; vẫn giữ thông tin quan hệ |
 | NOTE-ESCAPE-TITLE | Cách tạm ngừng tiếng gọi | nam_met |
 | NOTE-ESCAPE-BEFORE | Bà Năm bảo mỗi lần cất sổ về đúng ngăn dưới rồi khóa lại thì tiếng gọi thôi. Chưa thử, chưa biết có ra được không. | nam_met, chưa lock_verified |
@@ -2149,10 +2160,9 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | --- | --- | --- |
 | RE-TRANG-START | Trang: Cậu xem ảnh lớp trên tường chưa? Chụp rồi so với sổ luôn cho tiện. | INITIAL, chưa ảnh |
 | RE-TRANG-START2 | Trang: Sổ ở trên bàn giáo viên ấy. Chụp trang tên lớp xong là mình về được rồi. | INITIAL, đã ảnh |
-| RE-TRANG-LOOP | Trang: Mình phải xuống được tầng dưới. Bà Năm chắc vẫn ở phòng bảo vệ. | Sau sổ, chưa loop_verified |
-| RE-TRANG-DUC | Trang: Bạn đứng cuối hành lang vẫn chưa đi. Cậu hỏi thử đi, tớ không muốn đi qua đó một mình. | loop_verified, chưa duc_met |
-| RE-TRANG-TRACE | Trang: Cái vệt phấn cạnh tay vịn ấy… Nối thử xem. Biết đâu lối xuống ở đó. | duc_met, chưa door_revealed |
-| RE-TRANG-DOOR | Trang: Cầu thang thông rồi. Xuống sảnh tìm bà Năm đi, trước khi nó đổi ý. | door_revealed, chưa nam_met |
+| RE-TRANG-FIRE | Trang: Bình cứu hỏa trong tủ này đây! Nhanh lên Linh, lửa lan tới nơi rồi! | fire_woke, chưa extinguisher_taken |
+| RE-TRANG-SPRAY | Trang: Cầu thang kìa! Xịt vào gốc lửa ấy! | extinguisher_taken, chưa fire_out |
+| RE-TRANG-DOWN | Trang: Cầu thang thông rồi. Xuống báo bà Năm cho mọi người sơ tán đi! | fire_out, chưa nam_met |
 | RE-TRANG-LOCK | Trang: Bà Năm giữ chìa. Làm theo cách của bà trước đã. | nam_met, chưa lock_verified; trong cảnh thử |
 | RE-TRANG-RECORDS | Trang: Bà Năm có tờ đếm người ra sân hôm đó. Cậu phải xem nó. | Thiếu records theo ưu tiên |
 | RE-TRANG-TAPE | Trang: Thầy cứ bảo không nhớ. Hôm đó lớp tập phát thanh mà, xem thùng thiết bị trong 304 đi. | Chưa băng |
@@ -2187,10 +2197,11 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-CABINET-ASK | Linh: Ngăn dưới bị khóa. Phải hỏi bà Năm đã. | Sau sổ, chưa chìa |
 | RE-CAB-UPPER | Linh: Không phải ngăn này. Bà Năm bảo ngăn dưới cơ. | Ngăn trên trong lúc thử/đã biết cách |
 | RE-CAB-UPPER-EARLY | Linh: Ngăn trên chỉ còn mấy bìa hồ sơ rỗng. | Trước biết cách, không cho cất sổ |
-| RE-TEST-FIRST | Linh: Thử cách của bà Năm trước đã. Cất sổ cùng bà. | C3-02 đang chờ E tủ, các đồ khác |
-| RE-STAIR-LOOP | Linh: Lại là lối này. Đi kiểu gì cũng về trước cửa 304. | Đã xác nhận, chưa cửa bảo vệ |
-| RE-STAIR-DOOR | Linh: Lối xuống rõ rồi. Mọi người đi sát nhau nhé. | Đã door_revealed và ACTIVE |
-| RE-GATE-LOOP | Linh bước qua cổng, nhưng lại đứng trong sảnh. Cầu thang đã thông, còn ngôi trường vẫn giữ cả nhóm lại. | Sau investigate, thử cổng ACTIVE |
+| RE-TEST-FIRST | Linh: Lên 304 cất sổ cùng mọi người trước đã. | nam_met, chưa thử cất sổ: mọi đồ/cửa ngoài đường lên 304 và tủ |
+| RE-FIRE-STAIRS | Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa. | Lửa còn cháy, chưa extinguisher_taken |
+| RE-FIRE-304 | Linh: Trong lớp khói đặc rồi, đừng quay vào. | fire_woke, chưa duc_met; cửa 304 |
+| Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa. | fire_disproved; tủ bình cứu hỏa |
+| RE-GATE-LOOP | Linh bước qua cổng, nhưng lại đứng trong sảnh. Lửa đã tắt, còn ngôi trường vẫn giữ cả nhóm lại. | Thử cổng khi ACTIVE |
 | RE-B-WAIT | Trang: Đủ người rồi. Ra cổng thôi, Linh. | B sau khóa: nói với người đang chờ ở cổng sảnh |
 | RE-B-BACK | Linh: Không quay lại nữa. Mọi người đang đợi ở cổng. | B sau khóa: cầu thang, cửa phòng giáo viên/bảo vệ |
 | RE-HUNG-EARLY | Linh: Thầy đang bận thu xếp sách. Chụp xong trang sổ rồi quay lại báo thầy sau. | Trước register_read ở cửa lớp |
@@ -2199,7 +2210,6 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-ENDDESK-HAUNT | Linh: Cái ghế này tự xê dịch. Không ai chạm vào nó cả. | Bàn cuối sau sổ |
 | RE-WINDOW-NORMAL | Linh: Sân trường thưa dần. Mấy bạn cuối cùng đang dắt xe ra cổng. | Cửa sổ trước sổ |
 | RE-WINDOW-HAUNT | Linh: Vẫn thấy sân trường… nhưng không còn nghe thấy tiếng ai nữa. | Cửa sổ ACTIVE |
-| RE-WALL | Linh: Cuối hành lang chỉ có mảng tường cũ. | Trước C2-04, không gọi cửa vô hình |
 | RE-NEWS | Linh: Lời cảnh báo này tớ ghi lại rồi. Không đáp thay tên người khác. | Nội san đã đọc |
 
 ### Nút menu tương tác phụ
@@ -2225,8 +2235,8 @@ E chỉ lấy **một** mục tiêu gần nhất trong vùng nhìn của Linh; h
 
 | Đối tượng | Thứ tự điều kiện → hành vi | Vị trí / quay lại |
 |---|---|---|
-| Trang | warning_seen→RE-TRANG-READY; confessed thiếu ảnh→RE-TRANG-PHOTO; confessed thiếu records→RE-TRANG-RECORDS; confessed→RE-TRANG-SIGN; tape_heard→RE-TRANG-CONFESS; tape_owned→RE-TRANG-UNHEARD; investigate thiếu records→RE-TRANG-RECORDS; investigate→RE-TRANG-TAPE; nam_met chưa thử→RE-TRANG-LOCK; duc_met→RE-TRANG-DOOR; loop_verified→RE-TRANG-DUC; register_read→RE-TRANG-LOOP; thiếu ảnh→RE-TRANG-START; còn lại→RE-TRANG-START2. | Chỉ nếu Trang cùng bản đồ; một câu rồi EXP. Không gọi từ xa; mục tiêu/ghi chú là chỉ dẫn khi vắng. |
-| Đức | Chưa duc_met→C2-02; warning_seen→RE-DUC-READY; tape_heard→RE-DUC-HEARD; family_seen→RE-DUC-FAMILY; còn lại→RE-DUC-START. Sau nhắc mở CHO-DUC-FAMILY nếu hợp lệ, CHO-DUC-LEAVE luôn có. | 304 trong INVESTIGATE; lớp trong CONFRONT/READY. C4-01 có cảnh chuyển cả chiều đi/về. |
+| Trang | warning_seen→RE-TRANG-READY; confessed thiếu ảnh→RE-TRANG-PHOTO; confessed thiếu records→RE-TRANG-RECORDS; confessed→RE-TRANG-SIGN; tape_heard→RE-TRANG-CONFESS; tape_owned→RE-TRANG-UNHEARD; investigate thiếu records→RE-TRANG-RECORDS; investigate→RE-TRANG-TAPE; nam_met chưa thử→RE-TRANG-LOCK; fire_out→RE-TRANG-DOWN; extinguisher_taken→RE-TRANG-SPRAY; register_read→RE-TRANG-FIRE; thiếu ảnh→RE-TRANG-START; còn lại→RE-TRANG-START2. | Chỉ nếu Trang cùng bản đồ; một câu rồi EXP. Không gọi từ xa; mục tiêu/ghi chú là chỉ dẫn khi vắng. |
+| Đức | Chưa duc_met→C2-04 (chỉ ở phòng bảo vệ); warning_seen→RE-DUC-READY; tape_heard→RE-DUC-HEARD; family_seen→RE-DUC-FAMILY; còn lại→RE-DUC-START. Sau nhắc mở CHO-DUC-FAMILY nếu hợp lệ, CHO-DUC-LEAVE luôn có. | 304 trong INVESTIGATE; lớp trong CONFRONT/READY. C4-01 có cảnh chuyển cả chiều đi/về. |
 | Bà Năm | Chưa nam_met→C3-01; warning_seen→RE-NAM-READY; tape_heard→RE-NAM-HEARD; batteries_owned→RE-NAM-BAT; records_read→RE-NAM-RECORDS; còn lại→RE-NAM-KEY. Sau nhắc mở menu giấy/pin/đi tiếp theo điều kiện. | MAP-GUARD sau quyết định; câu nhắc không tự cấp pin/giấy. |
 | Hùng | Chưa hung_met→chỉ vào qua C3-03; sau đó C5-01, ưu tiên signed rồi confessed. | MAP-HUNG; ở chuỗi tập hợp không E thêm. |
 | Ảnh lớp | photo_seen→RE-PHOTO + CHO-OBJECT-READ/BACK; chưa→C1-02. | 304, Trang chỉ nói khi có mặt. |
@@ -2239,8 +2249,9 @@ E chỉ lấy **một** mục tiêu gần nhất trong vùng nhìn của Linh; h
 | Tủ trên | nam_met→RE-CAB-UPPER; còn lại RE-CAB-UPPER-EARLY. | Không cho cất sai rồi tính B. |
 | Bàn giáo viên sau lấy sổ | investigate→C6-01; đang thử→RE-TEST-FIRST; còn lại→RE-DESK-EARLY. | Không làm sổ tự tái xuất trên bàn. |
 | Bảng tin | Chưa register_read→WORLD-NOTICE; newsletter_read→RE-NEWS + menu đọc lại; còn lại→C2-03. | Tài liệu mở khóa theo giai đoạn, không hiện tượng trước sổ. |
-| Cầu thang | Chưa register_read→C1-01-EXIT; ACTIVE chưa loop_verified→C2-01; ACTIVE đã door_revealed→chuyển ngắn về vạch + RE-STAIR-DOOR; ACTIVE chưa cửa→chuyển về vạch + RE-STAIR-LOOP; SUSPENDED/RESOLVED→lối thật trong chuỗi dàn cảnh. | Thử tiếp chỉ chuyển 0,35 giây một lần; không lặp vô hạn tự động. |
-| Cửa bảo vệ | Chưa door_revealed→không có cửa; tường dùng RE-WALL; đã hiện→sang MAP-GUARD; lần đầu C3-01. | Khi SUSPENDED cửa bất thường biến lại tường; lối thật qua cầu thang. Mở lại sổ khôi phục cửa đã biết, không phát C2-04. |
+| Cầu thang | Chưa register_read→C1-01-EXIT; lửa còn cháy, chưa extinguisher_taken→RE-FIRE-STAIRS; lửa còn cháy, đã extinguisher_taken→C2-02-AIM rồi minigame dập lửa; còn lại→xuống thẳng sảnh tầng trệt. | Không qua tầng hai. Lên lại hành lang trước duc_met vẫn thấy lửa (trừ cầu thang); sau duc_met hành lang bình thường. Không phát lại cảnh nào. |
+| Tủ bình cứu hỏa | Lửa còn cháy, chưa extinguisher_taken→C2-01-TAKE; đã cầm bình, chưa duc_met→không có tương tác (tủ trống); fire_disproved→RE-FIRE-CABINET. | MAP-HALL, cạnh chỗ Trang. |
+| Cửa bảo vệ | Sảnh tầng trệt→sang MAP-GUARD; chưa duc_met→C2-04 (Đức đang nói chuyện với bà Năm, nối C3-01). | Lối thật luôn qua cầu thang; không còn cửa bất thường trên hành lang. |
 | Cổng khi điều tra | ACTIVE→chuyển 0,35 giây về 304 và RE-GATE-LOOP; không ending. | Linh tự đi; không kéo NPC đang ở nơi khác theo. NPC theo bảng stage. |
 | Cửa lớp Hùng | Chưa register_read→RE-HUNG-EARLY; chưa lock_verified→RE-HUNG-LOOP; trong chuỗi→C3-03; investigate→vào lớp tự do. | Không tự nói vọng lời Hùng chưa gặp. |
 | Bàn giấy bà Năm | investigate chưa records_read→C3-05; đã records_read→UI-READ các giấy; trước quyết định không khám phá tự do ở đây. | Bản gốc còn bàn tới lúc bà mang đi. |
@@ -2267,9 +2278,11 @@ Khởi tạo toàn bộ cờ bảng này là false. Mở màn bỏ qua chỉ đ�
 | message_available | Khởi tạo phiên hoặc C0-02 | Tin giao việc trong ghi chú | Luôn có; không chặn |
 | photo_seen | C1-02-SAVE hoặc C4-01-COUNT | Bộ tư liệu A, đối chiếu ảnh | C5-05-MISSINGPHOTO / C6-01-MISS-PHOTO |
 | register_read | C1-04 sau chụp trang | Bật hiện tượng; A; hỏi dòng sửa | C1-01-EXIT |
-| loop_verified | C2-01 sau thử hai lần | Hiện Đức, mở C2-04 cùng duc_met | RE-TRANG-LOOP |
-| duc_met | C2-02-MAIN xong | Cửa bảo vệ, Đức tham gia | RE-TRANG-DUC |
-| door_revealed | C2-04 đầu cảnh | Lối bảo vệ khi ACTIVE | RE-WALL |
+| fire_woke | C2-01-MAIN-E06 | Bật ảo giác cháy trên hành lang; mở tủ bình cứu hỏa | — (C2-01 tự chạy sau C1-04) |
+| extinguisher_taken | C2-01-TAKE-E03 | Mở C2-02-AIM ở cầu thang | RE-FIRE-STAIRS |
+| fire_out | C2-02-MAIN-E04 sau minigame | Tắt đám lửa ở cầu thang; cầu thang xuống sảnh (phần còn lại của hành lang cháy tới duc_met) | RE-TRANG-SPRAY |
+| duc_met | C2-04-MAIN-E14 | Đức tham gia, nối C3-01 | RE-TRANG-DOWN |
+| fire_disproved | C3-01-HALL-E10 | Đã thấy hành lang không cháy, tủ còn bình; mở OBJ-05 | OBJ-05A |
 | nam_met | C3-01 nhận chìa | Biết thao tác khóa | RE-CABINET-ASK |
 | lock_verified | C3-02 sau thấy cổng thật | can_retreat; quyết định sớm | RE-TEST-FIRST |
 | hung_met | C3-03 hoàn thành | C3-04; hub Hùng; B | RE-HUNG-EARLY / RE-HUNG-LOOP |
@@ -2309,10 +2322,8 @@ Khởi tạo toàn bộ cờ bảng này là false. Mở màn bỏ qua chỉ đ�
 | ending | NONE; miền NONE, A, B, C | Chỉ đặt tại đoạn chữ kết sau toàn bộ diễn tiến tương ứng. Không đặt khi chỉ hover/chọn ở lại. |
 | ENABLE_C | false; cấu hình bản dựng | Bật chỉ khi nội dung và kiểm chứng phụ lục C hoàn tất. Không tự bật vì đã gặp cảnh báo. |
 | replay_available | false khi mở ứng dụng | Mỗi ending hoàn tất đặt true. Cờ ngoài truyện trong RAM, không là save/checkpoint. |
-| once | Tập mã cảnh/khối đã hoàn tất, ban đầu rỗng | Dùng các mã hiện có: C0-01…C1-01, C1-03, C1-04, C2-01, C2-02-MAIN, C2-04, C3-01…C3-03, C3-04-MAIN/STAY, C4-01, C4-03, C4-05, C5-01-OPEN, C5-04, C5-06. Mỗi lần vào chỉ nhịp chưa hoàn tất hoặc lời nhắc, không phát cả cảnh cũ. |
-| asked_duc_photo, asked_duc_nam | false | Hai cờ độc lập chỉ giấu câu đã hỏi; không dùng mở khóa ending. |
+| once | Tập mã cảnh/khối đã hoàn tất, ban đầu rỗng | Dùng các mã hiện có: C0-01…C1-01, C1-03, C1-04, C2-01, C2-02, C2-04, C3-01…C3-03, C3-04-MAIN/STAY, C4-01, C4-03, C4-05, C5-01-OPEN, C5-04, C5-06. Mỗi lần vào chỉ nhịp chưa hoàn tất hoặc lời nhắc, không phát cả cảnh cũ. |
 | asked_register, asked_register_photo, asked_count | false | Chọn nhắc lại ngắn; confessed ưu tiên cao hơn các cờ hỏi. |
-| chalk_mark | false | C2-01 true; vạch giữ hình trên hành lang cho tới cuối, không vật phải nhặt. |
 | ui_mode, return_context | EXP / vị trí gọi | Chỉ một trong EXP, DIALOG, DOCUMENT, CHOICE, NOTES, PAUSE, END. Pause lưu mode/nhịp hiện tại; trở lại không đọc lại hàng đã xong. |
 
 **Các giá trị suy ra, không lưu thành cờ độc lập:**
@@ -2361,7 +2372,7 @@ Các mã dưới là yêu cầu tạo, không phải khẳng định có sẵn f
 | CHAR-NGA | Bóng | Ngồi trên tường, chỉ thùng, đứng sau kính/Hùng, đi ra | C1-04, C4, C5-04, C6, A | A/B | Tái dùng bóng, không quái vật đuổi |
 | ALL-CHAR | Nhóm tham chiếu | Sáu tài nguyên nhân vật trên | C6 | A/B | Không cần file riêng |
 | FX-MEMORY | Hình ký ức | Vài bóng học sinh trong suốt đi ra; không chân dung/tên riêng | A-01 | A/B | Một sprite với biến thể độ mờ |
-| PROP-DESKS | Đồ nền | Bàn, ghế, bàn phụ, cửa sổ, khay phấn | 304/hành lang | A/B | Ghế dịch theo sự kiện |
+| PROP-DESKS | Đồ nền | Bàn, ghế, bàn phụ, cửa sổ | 304/hành lang | A/B | Ghế dịch theo sự kiện |
 | PROP-BOOKS | Đồ nền | Sách và thùng đóng ở lớp Hùng | C3/C5 | A/B | Không tương tác giả |
 | PROP-REGISTER | Đồ + giấy | Sổ với trang 11/09, hai lớp mực, overlay tên Linh | C1/C3/C5/C6/B/C | A/B | C thêm overlay rõ |
 | PROP-CABINET | Đồ | Ngăn dưới mở/đóng/khóa, ngăn trên | C3/B | A/B | Mọi lần rút lui |
@@ -2377,7 +2388,7 @@ Các mã dưới là yêu cầu tạo, không phải khẳng định có sẵn f
 | PROP-KEY | Đồ | Một chìa có thẻ ngăn dưới | C3/B/A | A/B | Không tiêu hao |
 | PROP-KEYBOARD | Đồ | Bảng treo chìa, móc rung nhẹ | C3/B-02 | A/B | Cùng bản đồ bảo vệ |
 | PROP-BOARD | Đồ + giấy | Bảng tin và nội san, thông báo sửa chữa | C0/C2 | A/B | Cùng vị trí |
-| PROP-CHALK | Đồ/overlay | Mẩu phấn và vạch đánh dấu | C2-01 | A/B | Vạch giữ sau lặp |
+| PROP-FIRE | Đồ/hiệu ứng | Tủ bình cứu hỏa (đầy/trống), bình cứu hỏa, lửa nhỏ và đám lửa lớn có animation | C2-01/C2-02 | A/B | Ảo giác trên MAP-HALL; tạm thời PROPOSED |
 | AUD-SCHOOL | Âm nền | Chim và nói xa không rõ lời | C0/C1 trước sổ | A/B | Trở lại sau khóa |
 | AUD-WIND | Âm nền | Gió nhỏ của không gian bất thường | Sau C1-04 | A/B | Một vòng nền |
 | AUD-MESSAGE | Hiệu ứng | Báo tin ngắn | C0-02 | A/B | C dùng âm cùng loại |
@@ -2389,10 +2400,11 @@ Các mã dưới là yêu cầu tạo, không phải khẳng định có sẵn f
 | AUD-BELL-NORMAL | Hiệu ứng | Chuông trường thường | A-02 | A/B | Âm nối khung ảnh |
 | AUD-CHAIR | Hiệu ứng | Ghế cọ sàn | C1-04/C4-05 | A/B | Đồng bộ ghế |
 | AUD-CALL | Giọng | Nguyễn Thu Nga | C1/C5-06/C6/B | A/B | Cùng clip, ngữ cảnh khác |
-| AUD-KNOCK | Hiệu ứng | Ba gõ cửa, một gõ tủ | C2-04/C3-04 | A/B | Biến thể số nhịp |
+| AUD-KNOCK | Hiệu ứng | Một gõ tủ | C3-04 | A/B | — |
+| AUD-FIRE | Hiệu ứng | Lửa cháy lách tách (lặp), tiếng xịt bình | C2-01/C2-02 | A/B | Chỉ khi lửa ảo giác còn cháy |
 | AUD-LOCK | Hiệu ứng | Mở/khép khóa, chìa móc | C3/B/A | A/B | Dùng lại |
 | AUD-TAPE | Giọng + máy | Ba câu giao việc, hai câu Nga cầu cứu, rè và dừng | C4-05/C5-04 | A/B | Đối chất cắt đoạn đầu; đủ phụ đề |
-| AUD-ALARM | Hiệu ứng | Còi báo động trong băng | C4-05 | A/B | Không báo cháy hiện tại |
+| AUD-ALARM | Hiệu ứng | Còi báo động trong băng | C4-05 | A/B | Đám cháy C2 là ảo giác: không còi, bảng báo cháy vẫn xanh |
 | AUD-RUN | Hiệu ứng | Người chạy ngoài hành lang trên băng | C4-05 | A/B | Không thêm người có tên |
 | AUD-WRITE | Hiệu ứng | Bút viết giấy | C5-05 | A/B | Chữ ký nhìn thấy |
 | UI-DIALOG | Giao diện | Hộp thoại, tên người nói, nút tiếp | Tất cả | A/B | Chung |
@@ -2414,7 +2426,7 @@ Các mã dưới là yêu cầu tạo, không phải khẳng định có sẵn f
 | Bước | Phạm vi | Tiêu chí xong để đi bước kế |
 |---|---|---|
 | 1 | Bốn khu vực bằng hình tạm, Linh, E, Enter, N, Esc; UI-MAIN/PAUSE/READ | Đi qua cửa đúng; một nhấn chỉ làm một việc; tài liệu không tự tắt; menu không lưu phiên. |
-| 2 | C0-01…C2-04, thoại, âm/phụ đề, sự kiện một lần | Trước sổ bình thường; sau sổ đúng thứ tự âm/bóng; cầu thang thử đúng hai lần; Đức/cửa không xuất hiện sớm. |
+| 2 | C0-01…C2-04, thoại, âm/phụ đề, sự kiện một lần | Trước sổ bình thường; sau sổ đúng thứ tự âm/bóng, ngất rồi tỉnh giữa lửa; cầu thang bị chặn tới khi dập lửa; Đức chỉ xuất hiện ở phòng bảo vệ. |
 | 3 | Biến kiến thức/vật lý, ghi chú, mục tiêu và bộ chọn tương tác | Nhặt/đọc/nghe tách bạch; chuyển phòng không mất đồ; không gọi NPC vắng. |
 | 4 | C3-01…04 và B-01/B-02 | Kiểm chứng lối ra trước B; hủy mở lại không thay sổ; B sớm không diễn cất lại; kiểm tra invariant sổ/tủ. |
 | 5 | C3-05, C4-01…05, C5-01…06, C6-01, A-01/A-02 | Đường thường và đảo thứ tự đều tới A; thiếu chứng cứ không có giấy; chữ ký→cảnh báo liên tục; sau thú nhận không chối. |
@@ -2428,7 +2440,7 @@ Các mã dưới là yêu cầu tạo, không phải khẳng định có sẵn f
 
 | # | Đường đi cụ thể | Kết quả mong đợi và kiểm tra |
 |---|---|---|
-| 1 | Menu→C0→C1-01→ảnh→máy→sổ→C2-01→Đức→cửa→C3-01/02/03→ở lại+xác nhận→C3-05→C4-01→băng→máy→pin→nghe→C5-04→C5-05→C5-06→C6 chờ→A | Đạt: đủ chứng cứ, chữ ký, cảnh báo; Nga tự đáp, việc đính chính còn tiếp. |
+| 1 | Menu→C0→C1-01→ảnh→máy→sổ→C2-01 lấy bình→C2-02 dập lửa→phòng bảo vệ C2-04→C3-01/02/03→ở lại+xác nhận→C3-05→C4-01→băng→máy→pin→nghe→C5-04→C5-05→C5-06→C6 chờ→A | Đạt: đủ chứng cứ, chữ ký, cảnh báo; Nga tự đáp, việc đính chính còn tiếp. |
 | 2 | C1-01→sổ trước ảnh→mạch chính→C4-02/03/04/05→đối chất→C5-05 thiếu ảnh→304 ảnh một mình→quay ký→A | Đạt: không cấp ảnh từ sổ/băng; không có thoại Trang ở 304. |
 | 3 | Sau mở lại→thùng C4-02 trước C4-01→máy/pin/nghe | Đạt: băng mở bằng investigate, không cần bóng. C4-01 muộn dùng HEARD. |
 | 4 | Sau mở lại→Hùng hỏi dòng sửa→đọc bản ghi→Hùng hỏi đủ→nghe băng→Hùng đối chất | Đạt: câu né chưa mở signed; băng mở đối chất; không bắt hỏi lại câu cũ. |
@@ -2578,11 +2590,11 @@ Giữ nguyên 34 mã nguồn. Mã khối, nhịp, menu, OBJ, DOC, NOTE và RE l�
 | C1-01 → C1-01 | Vào phòng 304 | Khám phá; thử ra trước chụp | Chưa hiện tượng | C1-02/03/04, EXP | C1-01-*; DOC/NOTE/RE theo mục 5 |
 | C1-02 → C1-02 | Ảnh lớp | Trang có/vắng; sổ đã/chưa đọc | photo_seen | EXP theo giai đoạn | C1-02-*; DOC/NOTE/RE theo mục 5 |
 | C1-03 → C1-03 | Máy ghi âm chưa dùng được | Trang có/vắng; máy có băng chuyển bộ chọn | once máy; không power_known | EXP hoặc C4-03/05 | C1-03-*; DOC/NOTE/RE theo mục 5 |
-| C1-04 → C1-04 | Dòng tên bị sửa | Đã/chưa xem ảnh; hiện tượng một lần | register_read; sổ LINH | EXP→C2-01 | C1-04-*; DOC/NOTE/RE theo mục 5 |
-| C2-01 → C2-01 | Cầu thang đưa về chỗ cũ | Thử hai lần tự dàn; nhắc lại ngắn | loop_verified | EXP→C2-02 | C2-01-*; DOC/NOTE/RE theo mục 5 |
-| C2-02 → C2-02 | Gặp Đức | Hai câu hỏi độc lập và đi tiếp | duc_met | C2-04 | C2-02-*; DOC/NOTE/RE theo mục 5 |
+| C1-04 → C1-04 | Dòng tên bị sửa | Đã/chưa xem ảnh; hiện tượng một lần, ngất khi thấy bóng | register_read; sổ LINH | C2-01 | C1-04-*; DOC/NOTE/RE theo mục 5 |
+| C2-01 → C2-01 | Hành lang cháy | Tỉnh giữa lửa; lấy bình ở tủ cạnh Trang | fire_woke, extinguisher_taken | EXP→C2-02 | C2-01-*; DOC/NOTE/RE theo mục 5 |
+| C2-02 → C2-02 | Dập lửa ở cầu thang | Minigame rút chốt, nhắm gốc, xịt quét ba cụm lửa | fire_out | EXP→C2-04 | C2-02-*; DOC/NOTE/RE theo mục 5 |
 | C2-03 → C2-03 | Mẩu nội san | Trang/Đức có/vắng; đọc lại | newsletter_read, không warning_seen | EXP | C2-03-*; DOC/NOTE/RE theo mục 5 |
-| C2-04 → C2-04 | Tiếng gõ ở cuối hành lang | Đủ vòng lặp và gặp Đức | door_revealed | EXP→C3-01 | C2-04-*; DOC/NOTE/RE theo mục 5 |
+| C2-04 → C2-04 | Không có đám cháy nào | Vào phòng bảo vệ lần đầu; Đức đang ở đó | duc_met | C3-01 | C2-04-*; DOC/NOTE/RE theo mục 5 |
 | C3-01 → C3-01 | Bà Năm nhận ra cuốn sổ | Trao chìa một lần | nam_met,key_held | C3-02 | C3-01-*; DOC/NOTE/RE theo mục 5 |
 | C3-02 → C3-02 | Thử cất sổ và kiểm chứng lối thoát | Đúng ngăn; kiểm chứng cổng | CABINET+khóa; lock_verified | C3-03 | C3-02-*; DOC/NOTE/RE theo mục 5 |
 | C3-03 → C3-03 | Gặp thầy Hùng | Hùng né, chưa thú nhận | hung_met | C3-04 | C3-03-*; DOC/NOTE/RE theo mục 5 |
