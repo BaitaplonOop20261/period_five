@@ -42,6 +42,7 @@ public final class RegressionChecks {
             checkDialogueReferences(Path.of(args[0]));
             com.room304.story.FoundationChecks.run(Path.of(args[0]), Path.of(args[1]));
             com.room304.story.StoryRuntimeChecks.run(Path.of(args[0]), Path.of(args[1]));
+            com.room304.world.FollowerTrailChecks.run();
             System.out.println("Regression checks passed: 9 scenarios (inventory, input, dialogue, speaker/choice references, JSON validation).");
         } finally {
             Gdx.input = previousInput;

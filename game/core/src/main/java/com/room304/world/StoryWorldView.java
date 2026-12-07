@@ -637,7 +637,7 @@ public final class StoryWorldView implements Disposable {
         if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}
         SceneCatalog.Point p=actorPosition(id,session,player);StoryVisuals.Actor a=poses.get(id);
         String seated=id.equals("linh")?null:catalog.npcPose(session.state(),id);
-        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:"idle."+npcFacing(id,session,player)):currentPose(id,a);
+        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:followerWalking(id,session)?"walk."+trail.facing(id):"idle."+npcFacing(id,session,player)):currentPose(id,a);
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
         width*=actorScale(); height*=actorScale();
         float alpha=a==null?(id.equals("nga")?.6f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
@@ -650,6 +650,8 @@ public final class StoryWorldView implements Disposable {
         if(!session.dialogue().isActive()||!id.equals(session.dialogue().getLine().getSpeakerId()))return "down";
         SceneCatalog.Point p=npcPoint(id,session);float dx=player.getX()-p.x,dy=player.getY()-p.y;return Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"up":"down";
     }
+    /** A follower stepping along Linh's trail is drawn walking; standing still (or behind the door) stays idle. */
+    private boolean followerWalking(String id,StorySession session){return session.followers().contains(id)&&trail.walking(id);}
     /** True while a follower has not yet come through the door behind Linh (not drawn). */
     public boolean followerArriving(String id){return trail.waiting(id);}
     /**

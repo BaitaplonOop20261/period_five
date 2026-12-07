@@ -6,7 +6,8 @@ import java.util.*;
 public final class GameState {
     public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR }
     public enum BookLocation { TABLE_304, CARRIED, LOCKED_CABINET, DESK_HUNG, FINAL_TABLE }
-    public enum Item { CABINET_KEY, CASSETTE, BATTERY_PACK }
+    /** SCREWDRIVER and HAIRPIN are bà Năm's, borrowed only to pick the battery cabinet (C4-04). */
+    public enum Item { CABINET_KEY, CASSETTE, BATTERY_PACK, SCREWDRIVER, HAIRPIN }
     public enum Clue { CLASS_PHOTO, ALTERED_REGISTER, EVACUATION_AND_REPORT, CASSETTE_CONTENT, SIGNED_ADDENDUM }
     public enum Event {
         OPENING_DONE, FIRE_WOKE, EXTINGUISHER_TAKEN, FIRE_OUT, DUC_MET, NAM_MET,
@@ -16,7 +17,9 @@ public final class GameState {
         INITIAL_SCENE_DONE, PLAYER_EXAMINED,
         STAY_EXPLAINED, HUNG_MENU_OPENED, ASKED_REGISTER, ASKED_REGISTER_PHOTO, ASKED_COUNT,
         /** C3-01-HALL: back on the third floor with the group, the hallway was never burnt. */
-        FIRE_DISPROVED
+        FIRE_DISPROVED,
+        /** C4-04: bà Năm told Linh the batteries are in her locked filing cabinet, and the key is at her home. */
+        BATTERY_CABINET_KNOWN
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }
@@ -68,6 +71,8 @@ public final class GameState {
     public boolean hallwayBurning() { return reached(Event.FIRE_WOKE) && !reached(Event.DUC_MET); }
     /** From bà Năm's key to the lock trial, Trang, Đức and bà Năm walk behind Linh up to room 304. */
     public boolean escorting() { return reached(Event.NAM_MET) && !reached(Event.RETREAT_TRIAL_DONE); }
+    /** Between bà Năm's directions and opening her cabinet, Linh looks for something to pick the lock with. */
+    public boolean pickingBatteryCabinet() { return reached(Event.BATTERY_CABINET_KNOWN) && !has(Item.BATTERY_PACK); }
     public Phenomenon phenomenon() {
         if (reached(Event.RESOLVED)) return Phenomenon.RESOLVED;
         if (!knows(Clue.ALTERED_REGISTER)) return Phenomenon.NORMAL;

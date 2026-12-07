@@ -36,11 +36,17 @@ public final class StorySession {
     private float registerTilt;
     private TapeRepair tapeRepair;
     private FireExtinguish fireExtinguish;
+    private LockPick lockPick;
     /** Seconds of breath left in the burning hallway; runtime only, a loaded save starts with full breath. */
     public static final float OXYGEN_SECONDS = 25f;
     private float oxygen = OXYGEN_SECONDS;
     private boolean suffocated;
     private boolean ended, notes, gathered, ngaVisible;
+    /** True while the open conversation carries no progress, so Esc may drop it and return to exploring. */
+    private boolean leavable;
+    /** Progress when E started the current interaction; while it still matches, leaving equals never having pressed E. */
+    private String interactionStart;
+    private static final Set<String> LEAVABLE_MENUS = Set.of("OBJECT", "DUC", "NAM", "HUNG-MENU", "NOTES", "BOOK");
     private String overlay="NONE";
     private String playthroughId=UUID.randomUUID().toString();
     public String playthroughId(){return playthroughId;}
@@ -72,7 +78,7 @@ public final class StorySession {
     }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
-    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && !suffocated && !director.blocksExploration() && !ended; }
+    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && lockPick == null && !suffocated && !director.blocksExploration() && !ended; }
     /** Talking, reading a close-up or the notes in the smoke still costs breath, at a third of the walking rate. */
     public static final float OXYGEN_TALK_RATE = 1f / 3;
     /** A talk never ends the run mid-line: breath stops here and runs out only once Linh can move again. */
@@ -148,7 +154,7 @@ public final class StorySession {
     private void play(String id) {
         if (id.equals("C5-05-FULL")) director.begin(SIGN);
         if (CASSETTE_RECORDING.equals(id)) recordingPosition = 0;
-        onBlock.accept(id);block=id; elapsed=0; Dialogue data=content.dialogue(id);
+        onBlock.accept(id);block=id; elapsed=0; leavable=false; Dialogue data=content.dialogue(id);
         dialogue.start(data,choice -> { director.finishedBlock(id); afterBlock(id); });
         enteredLine();
     }
@@ -211,6 +217,16 @@ public final class StorySession {
         play("C2-02-MAIN");
         return true;
     }
+    public LockPick lockPick() { return lockPick; }
+    /** Opened: the batteries are taken in C4-04-OPEN. Broken: the hairpin is gone and Linh fetches another. */
+    public boolean finishLockPick() {
+        if (lockPick == null || lockPick.picking()) return false;
+        boolean opened = lockPick.state() == LockPick.State.OPEN;
+        lockPick = null;
+        if (opened) play("C4-04-OPEN");
+        else { director.breakHairpin(); play("C4-04-BREAK"); }
+        return true;
+    }
     private void finishLine() {
         String finished=dialogue.getLine().getCue();
         if (finished != null) afterBeat(finished);
@@ -235,8 +251,29 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; cue=null; }
-    private void explore() { block=null; cue=null; notes=false; dialogue.close(); }
+    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; cue=null; }
+    private void explore() { block=null; cue=null; notes=false; leavable=false; interactionStart=null; dialogue.close(); }
+    /**
+     * Reminders, documents and menus with a leave option can always be left. A scene opened with E can be left
+     * until it records anything; after that it must play out so progress is never half applied.
+     */
+    public boolean canLeaveConversation() {
+        if (!dialogue.isActive() || director.activeStep() != null || tapeRepair != null || fireExtinguish != null
+            || lockPick != null || suffocated || ended || registerTiltActive() || cassetteRecordingActive()) return false;
+        return leavable || interactionStart != null && interactionStart.equals(progressMark());
+    }
+    /** Everything a scene can change before it ends, including presentation flags set by cues. */
+    private String progressMark() {
+        GameState s = state();
+        if (s.book == BookLocation.DESK_HUNG || s.requestedEnding != Ending.NONE) return null;
+        return ProgressSnapshot.encode(s) + "|" + gathered + "|" + ngaVisible + "|" + overlay;
+    }
+    /** Back to exploring with nothing granted, as if the conversation had been read to its leave option. */
+    public boolean leaveConversation() {
+        if (!canLeaveConversation()) return false;
+        explore();
+        return true;
+    }
     private void afterBeat(String id) {
         director.stageBeat(id);
         switch (id) {
@@ -252,6 +289,7 @@ public final class StorySession {
             case "C3-02-MAIN-E02" -> action(LOCK_REGISTER);
             case "C3-02-MAIN-E05" -> move(RoomId.GROUND_FLOOR,"gate");
             case "C3-02-MAIN-E08" -> action(VERIFY_EXIT);
+            case "C3-02-MAIN-E15" -> move(RoomId.CLASSROOM,"table"); // the caption walks the group from the gate to the teachers' room
             case "C3-03-MAIN-E10" -> action(MEET_HUNG);
             case "C3-04-CONFIRM-E04" -> action(REOPEN_REGISTER);
             case "C3-05-SAVE-E01" -> action(READ_RECORDS);
@@ -259,7 +297,9 @@ public final class StorySession {
             case "C4-01-PLACE-E03" -> action(FAMILY_PHOTO);
             case "C4-02-TAKE-E01" -> action(TAKE_TAPE);
             case "C4-03-END-E01" -> action(CHECK_POWER);
-            case "C4-04-MAIN-E03" -> action(RECEIVE_BATTERIES);
+            case "C4-04-DRAWER-E02" -> director.takeTool(Item.SCREWDRIVER);
+            case "C4-04-HAIRPIN-E02" -> director.takeTool(Item.HAIRPIN);
+            case "C4-04-OPEN-E01" -> action(RECEIVE_BATTERIES);
             case "C4-05-END-E01" -> action(HEAR_TAPE);
             case "C5-04-CONFESS-E16" -> action(CONFESS);
             case "C5-05-FULL-E11" -> action(SIGN);
@@ -287,7 +327,7 @@ public final class StorySession {
             case "C2-03-DOC" -> play(present("trang")?"C2-03-WITH":"C2-03-ALONE");
             case "C2-03-WITH" -> { if (present("duc") && state().reached(Event.DUC_MET)) play("C2-03-DUC"); else explore(); }
             case "C3-01-MAIN" -> explore(); // The test begins only when E targets the lower cabinet.
-            case "C3-02-MAIN" -> { move(RoomId.CLASSROOM,"table"); play("C3-03-MAIN"); }
+            case "C3-02-MAIN" -> play("C3-03-MAIN");
             case "C3-03-MAIN" -> { move(RoomId.ROOM_304,"cabinet"); play("C3-04-MAIN"); }
             case "C3-04-MAIN" -> decision();
             case "C3-04-CONFIRMBOX" -> reopenMenu();
@@ -326,6 +366,11 @@ public final class StorySession {
                         cue = null;
                         fireExtinguish = new FireExtinguish();
                     }
+                    case "LOCK-PICK" -> {
+                        block = target;
+                        cue = null;
+                        lockPick = new LockPick();
+                    }
                     case "RETURN-HUNG" -> hungMenu();
                     case "UI-END" -> { dialogue.close(); block=null; cue=null; ended=true; }
                     case "C5-06" -> play("C5-06-MAIN");
@@ -342,7 +387,7 @@ public final class StorySession {
     }
     private DialogueChoice option(String id) { return new DialogueChoice(id,content.text(id),"END"); }
     private void menu(String id,String heading,List<String> ids,java.util.function.Consumer<String> chosen) {
-        block=id; elapsed=0; cue=null;
+        block=id; elapsed=0; cue=null; leavable=LEAVABLE_MENUS.contains(id);
         dialogue.start(content.menu(id,heading,ids.stream().map(this::option).toList()),chosen);
     }
     private void decision() {
@@ -408,8 +453,10 @@ public final class StorySession {
             }
         });
     }
-    private void say(String id,Runnable after) {
-        block=id; elapsed=0; cue=null;
+    private void say(String id,Runnable after) { say(id,after,false); }
+    /** {@code leavable} only when skipping {@code after} loses nothing: it merely explores or opens a menu that can be left. */
+    private void say(String id,Runnable after,boolean leavable) {
+        block=id; elapsed=0; cue=null; this.leavable=leavable;
         dialogue.start(new Dialogue(id,spokenLines(content.text(id))),c -> after.run());
     }
     /** Splits a reminder string into one line per text line; "Name: text" names a speaker, anything else is narration. */
@@ -423,9 +470,10 @@ public final class StorySession {
         }
         return lines;
     }
-    private void say(String id) { say(id,this::explore); }
+    private void say(String id) { say(id,this::explore,true); }
     private void read(String id,List<String> text,Runnable after) {
-        block=id; cue=null; elapsed=0; dialogue.start(new Dialogue(id,text.stream().map(t -> new DialogueLine(content.documentId(t),"",t,null)).toList()),c -> after.run());
+        // Documents only display pages; every caller continues to exploring or a leavable menu.
+        block=id; cue=null; elapsed=0; leavable=true; dialogue.start(new Dialogue(id,text.stream().map(t -> new DialogueLine(content.documentId(t),"",t,null)).toList()),c -> after.run());
     }
     private List<String> document(String prefix) {
         if(prefix.equals("DOC-MSG")) return List.of(content.text("DOC-MSG-BODY"));
@@ -441,7 +489,7 @@ public final class StorySession {
     }
     private void readDocs(String prefix,Runnable after) { read(prefix,document(prefix),after); }
     private void objectRead(String reminder,List<String> pages) {
-        say(reminder,() -> menu("OBJECT","",List.of("CHO-OBJECT-READ","CHO-OBJECT-BACK"),c -> { if(c.equals("CHO-OBJECT-READ")) read(reminder,pages,this::explore); else explore(); }));
+        say(reminder,() -> menu("OBJECT","",List.of("CHO-OBJECT-READ","CHO-OBJECT-BACK"),c -> { if(c.equals("CHO-OBJECT-READ")) read(reminder,pages,this::explore); else explore(); }),true);
     }
     private void heardCassetteMenu() {
         say("RE-PLAYER-HEARD", () -> menu("OBJECT", "", List.of("CHO-PLAYER-REPLAY", "CHO-PLAYER-TRANSCRIPT", "CHO-OBJECT-BACK"), c -> {
@@ -450,7 +498,7 @@ public final class StorySession {
                 case "CHO-PLAYER-TRANSCRIPT" -> read("RE-PLAYER-HEARD", document("TRANSCRIPT"), this::explore);
                 default -> explore();
             }
-        }));
+        }),true);
     }
     public boolean available(SceneCatalog.ObjectDef object) {
         // While the fire burns: take the extinguisher. Once bà Năm has disproved the fire, the untouched
@@ -460,7 +508,7 @@ public final class StorySession {
         return object.requiredEvent == null || state().reached(Event.valueOf(object.requiredEvent));
     }
     public void interact(String id) {
-        if(!exploring()) return; objectiveOverride=null;
+        if(!exploring()) return; objectiveOverride=null; interactionStart=progressMark();
         if (StoryConditions.leavingForB(state())) { leaveSchool(id); return; }
         if (visibleNpcs().contains(id)) { interactNpc(id); return; }
         SceneCatalog.ObjectDef object=world.scene(state().room()).object(id); // Never execute a remote/unknown object.
@@ -514,6 +562,23 @@ public final class StorySession {
                 else passage("door.hung");
             }
             case "door.hall" -> passage(id);
+            case "guard.drawer" -> {
+                if (!state().pickingBatteryCabinet()) say("RE-GDRAWER-DONE");
+                else if (state().has(Item.SCREWDRIVER)) say("RE-GDRAWER-TAKEN");
+                else play("C4-04-DRAWER");
+            }
+            case "guard.table" -> {
+                if (!state().pickingBatteryCabinet()) say("RE-GTABLE-DONE");
+                else if (state().has(Item.HAIRPIN)) say("RE-GTABLE-TAKEN");
+                else play("C4-04-HAIRPIN");
+            }
+            case "guard.cabinet" -> {
+                if (!state().pickingBatteryCabinet()) say("RE-GCAB-DONE");
+                else if (!state().has(Item.SCREWDRIVER) && !state().has(Item.HAIRPIN)) say("RE-GCAB-NEED-BOTH");
+                else if (!state().has(Item.SCREWDRIVER)) say("RE-GCAB-NEED-SCREWDRIVER");
+                else if (!state().has(Item.HAIRPIN)) say("RE-GCAB-NEED-HAIRPIN");
+                else play("C4-04-PICK");
+            }
             case "records" -> { if(state().reached(Event.INVESTIGATION_STARTED)) inspectRecords(); else say("RE-TEST-FIRST"); }
             case "evidence" -> { if(state().knows(Clue.SIGNED_ADDENDUM)) readDocs("DOC-SIGNED",this::explore); else interactNpc("hung"); }
             case "lastdesk" -> say(state().knows(Clue.ALTERED_REGISTER)?"RE-ENDDESK-HAUNT":"RE-ENDDESK-NORMAL");
@@ -556,8 +621,8 @@ public final class StorySession {
         SceneCatalog.CharacterDef definition=world.npc(id);if(definition.requiredEvent!=null&&!state().reached(Event.valueOf(definition.requiredEvent)))return;
         switch(id) {
             case "trang" -> say(trangReminder());
-            case "duc" -> { if(!state().reached(Event.DUC_MET)) play("C2-04-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu); }
-            case "nam" -> say(state().reached(Event.FINAL_WARNING_DONE)?"RE-NAM-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-NAM-HEARD":state().has(Item.BATTERY_PACK)?"RE-NAM-BAT":state().knows(Clue.EVACUATION_AND_REPORT)?"RE-NAM-RECORDS":"RE-NAM-KEY",this::namMenu);
+            case "duc" -> { if(!state().reached(Event.DUC_MET)) play("C2-04-MAIN"); else say(state().reached(Event.FINAL_WARNING_DONE)?"RE-DUC-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-DUC-HEARD":state().reached(Event.DUC_PHOTO_SEEN)?"RE-DUC-FAMILY":"RE-DUC-START",this::ducMenu,true); }
+            case "nam" -> say(state().reached(Event.FINAL_WARNING_DONE)?"RE-NAM-READY":state().knows(Clue.CASSETTE_CONTENT)?"RE-NAM-HEARD":state().has(Item.BATTERY_PACK)?"RE-NAM-BAT":state().pickingBatteryCabinet()?"RE-NAM-LOCK":state().knows(Clue.EVACUATION_AND_REPORT)?"RE-NAM-RECORDS":"RE-NAM-KEY",this::namMenu,true);
             case "hung" -> {
                 if (state().knows(Clue.SIGNED_ADDENDUM)) play("C5-01-SIGNED");
                 else if (state().reached(Event.HUNG_CONFESSION_DONE)) play("C5-01-AFTER");
@@ -574,7 +639,8 @@ public final class StorySession {
     private void namMenu() {
         List<String> ids = new ArrayList<>();
         if (director.canBegin(READ_RECORDS)) ids.add("CHO-NAM-RECORDS");
-        if (director.canBegin(RECEIVE_BATTERIES)) ids.add("CHO-NAM-BAT");
+        // Asking is enough once: afterwards bà Năm has pointed at her cabinet and the batteries come from picking it.
+        if (state().reached(Event.RECORDER_CHECKED) && !state().reached(Event.BATTERY_CABINET_KNOWN)) ids.add("CHO-NAM-BAT");
         if (ids.isEmpty()) { explore(); return; }
         ids.add("CHO-NAM-LEAVE");
         menu("NAM", "", ids, choice -> {
@@ -611,7 +677,7 @@ public final class StorySession {
         if(s.knows(Clue.ALTERED_REGISTER)) return "RE-TRANG-FIRE";
         return s.knows(Clue.CLASS_PHOTO)?"RE-TRANG-START2":"RE-TRANG-START";
     }
-    private String tapeObjective() { return state().has(Item.BATTERY_PACK)?"OBJ-12":state().reached(Event.RECORDER_CHECKED)?"OBJ-11":state().has(Item.CASSETTE)?"OBJ-10":"OBJ-09"; }
+    private String tapeObjective() { return state().has(Item.BATTERY_PACK)?"OBJ-12":state().pickingBatteryCabinet()?"OBJ-11A":state().reached(Event.RECORDER_CHECKED)?"OBJ-11":state().has(Item.CASSETTE)?"OBJ-10":"OBJ-09"; }
     public String objectiveId() {
         GameState s=state(); if(s.ending()!=Ending.NONE) return null;
         if(s.requestedEnding()!=Ending.NONE) return "OBJ-18";
@@ -659,7 +725,7 @@ public final class StorySession {
             if(s.knows(Clue.CASSETTE_CONTENT)) { text.set(0,content.text("DOC-TAPE-01")); text.add(content.text("DOC-INVENTORY-04"));text.add(content.text("NOTE-TAPE-02")); }
             text.addAll(document("DOC-INVENTORY"));result.add(new Note("TAPE",content.text("NOTE-TAPE-TITLE"),text));
         }
-        addNote(result,s.reached(Event.RECORDER_CHECKED),"POWER",s.knows(Clue.CASSETTE_CONTENT)?"NOTE-POWER-03":s.has(Item.BATTERY_PACK)?"NOTE-POWER-02":"NOTE-POWER-01",null);
+        addNote(result,s.reached(Event.RECORDER_CHECKED),"POWER",s.knows(Clue.CASSETTE_CONTENT)?"NOTE-POWER-03":s.has(Item.BATTERY_PACK)?"NOTE-POWER-02":s.pickingBatteryCabinet()?"NOTE-POWER-01A":"NOTE-POWER-01",null);
         addNote(result,s.knows(Clue.SIGNED_ADDENDUM),"SIGNED","NOTE-SIGNED-01","DOC-SIGNED");
         addNote(result,s.reached(Event.NEWSLETTER_READ)||s.reached(Event.FINAL_WARNING_DONE),"WARNING",s.reached(Event.FINAL_WARNING_DONE)?"NOTE-WARNING-02":"NOTE-WARNING-01",s.reached(Event.NEWSLETTER_READ)?"DOC-NEWS":null);
         if(s.knows(Clue.CASSETTE_CONTENT)) result.add(new Note("TRANSCRIPT",content.text("TRANSCRIPT-TITLE"),document("TRANSCRIPT")));
@@ -688,7 +754,7 @@ public final class StorySession {
         for(Note n:available) options.add(new DialogueChoice(n.id(),n.title(),"END"));
         if(state().book()==BookLocation.CARRIED) options.add(new DialogueChoice("BOOK",content.text("UI-BOOK-ITEM"),"END"));
         options.add(new DialogueChoice("BACK",content.text("UI-BACK"),"END"));
-        block="NOTES";elapsed=0;cue=null;dialogue.start(content.menu("NOTES",content.text("UI-NOTES-TITLE"),options),c -> {
+        block="NOTES";elapsed=0;cue=null;leavable=true;dialogue.start(content.menu("NOTES",content.text("UI-NOTES-TITLE"),options),c -> {
             if(c.equals("BOOK")) bookMenu(); else if(c.equals("BACK")) explore();
             else read(c,available.stream().filter(n->n.id().equals(c)).findFirst().orElseThrow().text(),this::notesMenu);
         });
@@ -699,6 +765,6 @@ public final class StorySession {
                 if(c.equals("CHO-REG-READ")) { director.openBook(); readDocs("DOC-REGISTER",this::bookMenu); }
                 else if(c.equals("CHO-REG-CLOSE")) { director.closeBook(); say(state().reached(Event.NAM_MET)?present("trang")?"RE-CLOSE-KNOWN-WITH":"RE-CLOSE-KNOWN-ALONE":present("trang")?"RE-CLOSE-UNKNOWN-WITH":"RE-CLOSE-UNKNOWN-ALONE"); }
                 else explore();
-            }));
+            }),true);
     }
 }

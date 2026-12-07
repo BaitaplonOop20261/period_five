@@ -4,6 +4,8 @@ Ngày kiểm kê: 11/10/2026. Đây là nguồn chuẩn của ID, đường dẫ
 
 **Đợt nhập thử ngày 13/10/2026:** đã thêm năm ID `char.linh.idle.down`, `char.duc.idle.down`, `char.trang.idle.down`, `char.nam.idle.down`, `char.hung.idle.down` vào manifest và chép ảnh người dùng cung cấp tới các path `idle_down.png` tương ứng. Ảnh thực tế có frame **32×32**: Linh/Đức/Trang có 6 frame, 0,15 s/frame; bà Năm/thầy Hùng là 1 frame tĩnh, 1 s/frame. Đây là ngoại lệ để test, chưa nghiệm thu bộ art sản xuất 32×48/2 frame đề xuất ở bảng dưới. Số lượng và trạng thái MISSING trong danh mục vẫn là checklist sản xuất theo snapshot 11/10, không phải kiểm kê file runtime sau nhập. Chi tiết nguồn, checksum và giới hạn ở [09_IMPORTED_ASSETS_2026-10-13.md](09_IMPORTED_ASSETS_2026-10-13.md).
 
+**Đợt nhập ngày 07/12/2026 — NPC đi bộ:** đã thêm bốn ID `char.nam.walk.down`, `char.duc.walk.down`, `char.hung.walk.down`, `char.trang.walk.down` vào manifest, chép ảnh người dùng gửi ngày 07/12/2026 tới `sprites/<npc>/walk_down.png`. Mỗi ảnh 192×32: 6 frame **32×32**, 0,15 s/frame; khung đầu trùng khung đầu của `idle_down.png`. Chỉ có hướng xuống, nên `walk.up`/`walk.left`/`walk.right` của bốn NPC trong `config/story-world.json` tạm trỏ về ảnh đi xuống. Thay bằng ảnh đúng hướng thì chỉ cần thêm ID và đổi ánh xạ đó. Nguồn gốc và giấy phép của bốn ảnh chưa được xác nhận.
+
 Nền phòng 304 dùng slot hiện có `map.story.room_304` → `maps/room_304.png`, được imagegen vẽ lại theo ảnh nguồn và xuất PNG RGBA kín 640×480 ở 1×, lọc Nearest. Bố cục tám bàn và geometry đã nhập giữ nguyên. Đây là đường PNG thay thế được người dùng giao thực hiện; chưa bổ sung các TMX/tileset trong kế hoạch sản xuất. Checksum, geometry, prompt và công cụ xuất được ghi tại biên bản 09.
 
 | Nhóm | Tổng file | Cần làm | P0 / P1 / P2 |
@@ -150,6 +152,7 @@ CONFIRMED = có căn cứ đang tồn tại; PROPOSED = quy cách sản xuất c
 | prop.fire_cabinet_empty | sprites/props/fire_cabinet_empty.png | P0 | 30×50 PNG RGBA; 1 ảnh | Cùng tủ, đã lấy bình (vẽ lại từ ảnh tủ đầy). Chỉ hiện trong ảo giác. | [x] import-fire-props.py | flow C2-01-TAKE-E03; PROP-FIRE |
 | prop.extinguisher | sprites/props/extinguisher.png | P0 | 40×76 PNG RGBA; 1 ảnh | Bình cứu hỏa dùng trong minigame C2-02. Từ ảnh người dùng gửi 07/12/2026, chưa xác nhận nguồn/giấy phép. | [x] import-fire-props.py | FireExtinguishView; PROP-FIRE |
 | prop.chair | sprites/props/chair.png | P0 | 22×9 PNG RGBA; 1 ảnh — PROPOSED | Ghế thật ở bàn cuối, tách khỏi nền để dịch chuyển. | [ ] MISSING | flow §2/§7.1 PROP-*; PROP |
+| prop.hairpin_box | sprites/props/hairpin_box.png | P1 | 20×14 PNG RGBA, vẽ vào ô 10×7 trên bàn phích (world 594,197) — TẠM | Hộp thiếc đỏ có mấy chiếc kẹp tóc, chỗ Linh lấy kẹp phá khóa (lấy lại được khi gãy). | [x] TẠM (make-lockpick-art.py) | flow C4-04-HAIRPIN; story-world GUARD_ROOM/guard.table |
 
 ## Hiệu ứng
 
@@ -188,6 +191,8 @@ CONFIRMED = có căn cứ đang tồn tại; PROPOSED = quy cách sản xuất c
 | ui.art.button_pressed | ui/source/button_pressed.9.png | P1 | 34×34 PNG RGBA, gồm viền 9-patch 1 px — PROPOSED | Nút đang nhấn; cùng khung nút thường. Không vẽ chữ. | [ ] MISSING | flow UI-DIALOG/CHOICE/HINT/RECORD/PAUSE; SKIN_SOURCE |
 | ui.icon.camera | ui/camera.png | P1 | 16×16 PNG RGBA; 1 ảnh — PROPOSED | Biểu tượng đã chụp, không flash trắng. | [ ] MISSING | flow UI-DIALOG/CHOICE/HINT/RECORD/PAUSE; ICON |
 | ui.icon.record | ui/record.png | P1 | 16×16 PNG RGBA; 1 ảnh — PROPOSED | Biểu tượng ghi âm; dấu đỏ, không chữ. | [ ] MISSING | flow UI-DIALOG/CHOICE/HINT/RECORD/PAUSE; ICON |
+| ui.lockpick.screwdriver | ui/lockpick/screwdriver.png | P1 | 64×12 PNG RGBA, nằm ngang, vẽ ×2; lưỡi dẹt bên phải cắm vào rãnh khóa — TẠM | Tua vít nhỏ làm cần giữ lực trong minigame phá khóa. | [x] TẠM (make-lockpick-art.py) | LockPickView; C4-04 |
+| ui.lockpick.hairpin | ui/lockpick/hairpin.png | P1 | 96×16 PNG RGBA, vẽ ×2; điểm neo là đầu móc (93,1) tính từ góc trên trái — TẠM | Kẹp tóc bẻ thẳng, đầu cong lên nâng chốt; phần móc kéo dài bằng hình khối khi nâng. | [x] TẠM (make-lockpick-art.py) | LockPickView; C4-04 |
 
 ## UI kỹ thuật
 
@@ -270,3 +275,17 @@ CONFIRMED = có căn cứ đang tồn tại; PROPOSED = quy cách sản xuất c
 Các file cấu hình truyện và bộ demo không phải tài nguyên sản xuất: `story.content`, `story.world`, `story.ui.layout`, `story.audio`, `story.visuals`; ảnh bedroom/hall/back_yard, bed/wardrobe, sprites player_* 32×32, npc_trang_idle, interaction_mark, student_placeholder. Giữ nguyên cho regression; không đánh dấu chúng là art cuối.
 
 Tên/ngoại hình chi tiết của sáu nhân vật, đồng phục, bảng màu chính xác, diễn viên và quyền sử dụng nguồn audio: **UNDECIDED**. Không tạo thêm nhân vật/32 nạn nhân, sân riêng, bản đồ cháy hoặc cảnh giải cứu. Ngoại lệ (06/12/2026): lửa ảo giác C2-01/C2-02 vẽ chồng lên MAP-HALL, xem `16_FIRE_HALLUCINATION_2026-12-06.md`; vẫn không có bản đồ cháy riêng. Duyệt silhouette của frame đầu trước khi làm cả bộ.
+
+## Mini game phá khóa: asset tạm (07/12/2026)
+
+Mini game C4-04 chơi được bằng các phần dưới đây. Tất cả là **tạm, có thể thay**: thay file cùng đường dẫn, cùng kích thước và điểm neo thì không cần sửa code. Đổi kích thước thì sửa hằng số trong `LockPickView`.
+
+| Phần | Hiện đang dùng | Muốn thay bằng ảnh |
+| --- | --- | --- |
+| Tua vít, kẹp tóc | `ui/lockpick/screwdriver.png`, `ui/lockpick/hairpin.png` (bảng UI ở trên) | Giữ kích thước/điểm neo, hoặc sửa `TOOL_SCALE`, `HOOK_X`, `HOOK_LEFT`, `HOOK_WIDTH`, `HOOK_FROM_TOP`. |
+| Hộp kẹp trên bàn | `sprites/props/hairpin_box.png` (bảng Đồ vật) | Giữ tỉ lệ 10×7 hoặc sửa ô `guard.table` trong `story-world.json`. |
+| Khung ổ khóa gỗ, 5 ống chốt, lò xo, chốt trên (xám), chốt dưới (vàng), vạch cài | Hình khối vẽ trong `LockPickView.drawLockShapes` | Khung 340×330 tại (150,96) trên sân khấu 640×480; ống chốt rộng 22, cách nhau 52; chốt nâng tối đa 150 px. Có thể thay hàm này bằng texture mà không đổi `LockPick`. |
+| Ảnh cận cảnh ngăn kéo, tủ hồ sơ, hộp kẹp | `ui/inspection/guard_drawer.png`, `guard_cabinet.png`, `hairpin_box.png`: cắt từ `maps/guard_room.png` phóng ×4 | Ảnh cận cảnh vẽ riêng, PNG RGBA, cùng ID `inspection.guard_drawer` / `inspection.guard_cabinet` / `inspection.hairpin_box`. |
+| Âm thanh | Mượn `sfx.key.rattle`, `sfx.key`, `sfx.unlock` cho các nhịp lấy tua vít, lấy kẹp, mở tủ. Lúc phá khóa chưa có tiếng (chỉ có phụ đề trạng thái). | Tiếng cài chốt, tiếng chốt rơi, tiếng kẹp gãy. |
+
+Tạo lại: `python game/tools/make-lockpick-art.py` từ thư mục gốc (Pillow, cho ra cùng kết quả mỗi lần chạy).

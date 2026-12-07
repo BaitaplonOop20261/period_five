@@ -8,8 +8,11 @@ import static com.room304.story.GameState.*;
 /** Versioned progress contract used by SaveStore; transient runtime objects are never serialized. */
 public final class ProgressSnapshot {
     private ProgressSnapshot() {}
-    /** 2: the C2 stairs loop became the hallway fire (FIRE_* events, FIRE stage, no second floor). */
-    public static final int VERSION = 2;
+    /**
+     * 2: the C2 stairs loop became the hallway fire (FIRE_* events, FIRE stage, no second floor).
+     * 3: the C4-04 batteries are picked out of bà Năm's locked cabinet (BATTERY_CABINET_KNOWN, lock tools).
+     */
+    public static final int VERSION = 3;
     public static final class Data {
         public int version;
         public String room, book, ending, requestedEnding, npcStage, tape, battery, records, supplement;
@@ -34,8 +37,9 @@ public final class ProgressSnapshot {
     public static GameState decode(String text, String source) {
         try {
             Data d = new Json().fromJson(Data.class, text);
-            if (d == null || (d.version != 1 && d.version != VERSION)) throw new IllegalArgumentException("Unsupported snapshot version");
+            if (d == null || d.version < 1 || d.version > VERSION) throw new IllegalArgumentException("Unsupported snapshot version");
             if (d.version == 1) migrateLoopToFire(d);
+            if (d.version == 2) migrateBatteryCabinet(d);
             GameState s = new GameState();
             s.room = RoomId.valueOf(d.room); s.book = BookLocation.valueOf(d.book);
             s.ending = Ending.valueOf(d.ending); s.requestedEnding = Ending.valueOf(d.requestedEnding);
@@ -77,7 +81,16 @@ public final class ProgressSnapshot {
         if ("LOOP".equals(d.npcStage)) d.npcStage = "FIRE";
         d.events = events.toArray(String[]::new);
         d.completed = completed.toArray(String[]::new);
-        d.version = VERSION;
+        d.version = 2;
+    }
+    /** Version 2 handed the batteries over in conversation; a run that has them already knows the cabinet. */
+    private static void migrateBatteryCabinet(Data d) {
+        if (d.items != null && d.events != null && Arrays.asList(d.items).contains("BATTERY_PACK")
+            && !Arrays.asList(d.events).contains("BATTERY_CABINET_KNOWN")) {
+            d.events = Arrays.copyOf(d.events, d.events.length + 1);
+            d.events[d.events.length - 1] = "BATTERY_CABINET_KNOWN";
+        }
+        d.version = 3;
     }
     private static <E extends Enum<E>> void readEnums(String[] names, Class<E> type, Set<E> target) {
         if (names == null) throw new IllegalArgumentException("Missing " + type.getSimpleName() + " set");
@@ -125,6 +138,9 @@ public final class ProgressSnapshot {
         require(!s.has(Item.CASSETTE)||s.reached(Event.INVESTIGATION_STARTED),"Tape before investigation");
         require(!s.reached(Event.RECORDER_CHECKED)||s.has(Item.CASSETTE),"Power check without tape");
         require(!s.has(Item.BATTERY_PACK)||s.reached(Event.RECORDER_CHECKED),"Batteries before power check");
+        require(!s.reached(Event.BATTERY_CABINET_KNOWN)||s.reached(Event.RECORDER_CHECKED),"Battery cabinet before power check");
+        require(!s.has(Item.BATTERY_PACK)||s.reached(Event.BATTERY_CABINET_KNOWN),"Batteries without the cabinet");
+        require((!s.has(Item.SCREWDRIVER)&&!s.has(Item.HAIRPIN))||s.pickingBatteryCabinet(),"Lock tools outside the battery cabinet");
         require(!s.knows(Clue.EVACUATION_AND_REPORT)||s.reached(Event.INVESTIGATION_STARTED),"Records before investigation");
         require(!s.reached(Event.DUC_PHOTO_SEEN)||(s.reached(Event.INVESTIGATION_STARTED)&&s.knows(Clue.CLASS_PHOTO)),"Invalid family photo");
         require(!s.reached(Event.FINAL_PREPARED)||(StoryConditions.evidenceComplete(s)&&s.reached(Event.FINAL_WARNING_DONE)&&s.reached(Event.INVESTIGATION_STARTED)),"Prepared without all gates");
