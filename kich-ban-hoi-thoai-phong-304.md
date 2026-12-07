@@ -451,13 +451,17 @@ Sau đó thêm dòng:
 
 **Linh:** Tụi em chưa biết đã xảy ra chuyện gì. Tụi em chỉ muốn hỏi đúng người.
 
-*[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]*
+**Thầy Hùng:** …Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.
+
+**Bà Năm:** Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.
+
+*[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]*
 
 **Kết quả:** Hùng chưa thú nhận. Không ghi vào sổ manh mối rằng Hùng đã sửa sổ; hiện mới biết thầy từng chủ nhiệm và có mặt ở trường.
 
 ### C3-04 — Có thể ra về
 
-**Kích hoạt:** nhóm trở lại gần cửa 304, sổ đã khoá và đường ra đang mở. Đây là điểm kết thúc B sớm nhất.
+**Kích hoạt:** nhóm theo thầy Hùng lên 304 xem tủ; sổ đã khoá và đường ra đang mở. Tiếng gõ vang lên khi thầy đứng sát tủ. Đây là điểm kết thúc B sớm nhất.
 
 *[Một tiếng gõ nhẹ từ ngăn tủ. Phụ đề: “Một tiếng gõ — trong tủ đã khoá”.]*
 

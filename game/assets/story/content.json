@@ -151,8 +151,8 @@
     "NOTE-DUC-TITLE": "Đức và chị Nga",
     "NOTE-DUC-01": "Đức là em trai Nga. Chị học 12A3, mất trong vụ cháy mười năm trước. Đức đến xin ảnh lớp cũ trước khi trường bị phá dỡ. Gia đình cậu ấy nghe lời đồn chị tự quay vào lấy đồ suốt mười năm; chưa có gì chứng minh điều đó.",
     "NOTE-DUC-02": "Băng ghi lại: lúc báo động, Nga vẫn ở trong lớp vì thầy Hùng giao chị ở lại. Chị chưa hề ra ngoài rồi quay vào. Lời đồn đó sai.",
-    "NOTE-ESCAPE-TITLE": "Cách tạm ngừng tiếng gọi",
-    "NOTE-ESCAPE-BEFORE": "Bà Năm bảo mỗi lần cất sổ về đúng ngăn dưới rồi khóa lại thì tiếng gọi thôi. Chưa thử, chưa biết có ra được không.",
+    "NOTE-ESCAPE-TITLE": "Cách làm tiếng điểm danh ngừng",
+    "NOTE-ESCAPE-BEFORE": "Bà Năm bảo mỗi lần cất sổ về đúng ngăn dưới rồi khóa lại thì sẽ không còn nghe tiếng điểm danh nữa. Chưa thử, chưa biết có ra được không.",
     "NOTE-ESCAPE-01": "Đã thử: cất sổ đúng ngăn dưới và khóa tủ thì cầu thang, cổng trở lại bình thường. Chỉ gập sổ thì không đủ. Tớ giữ chìa. Nhưng khóa lại không giúp gì cho Nga, cũng không xóa được những gì mình đã biết.",
     "NOTE-HUNG-TITLE": "Lời thầy Hùng",
     "NOTE-HUNG-01": "Thầy Hùng bảo sáng nay thầy lấy sổ ra rồi quên cất, và hồ sơ ghi Nga về trước. Đó là lời thầy; chưa rõ ai sửa sổ. Lúc nhắc đến Nga, thầy lảng đi.",
@@ -212,8 +212,8 @@
     "RE-REGISTER": "Linh: Trang này tớ chụp rồi. Chữ “vắng” vẫn đè lên dòng tên Nga.",
     "RE-REGISTER-CONFESS": "Linh: Thầy Hùng đã nhận là thầy sửa dòng này. Trang gốc phải giữ nguyên như thế.",
     "RE-REGISTER-WARN": "Linh: Tên tớ đã mờ đi rồi. Trang gốc giữ nguyên, để Nga tự trả lời.",
-    "RE-CLOSE-UNKNOWN-WITH": "Trang: Vẫn còn tiếng gọi… Gập sổ lại cũng chẳng ăn thua.",
-    "RE-CLOSE-UNKNOWN-ALONE": "Linh: Vẫn còn tiếng gọi. Gập sổ lại cũng không làm nó im.",
+    "RE-CLOSE-UNKNOWN-WITH": "Trang: Vẫn còn nghe tiếng điểm danh… Gập sổ lại cũng chẳng ăn thua.",
+    "RE-CLOSE-UNKNOWN-ALONE": "Linh: Vẫn còn nghe tiếng điểm danh. Gập sổ lại cũng không làm nó dừng.",
     "RE-CLOSE-KNOWN-WITH": "Trang: Gập sổ không đủ đâu. Phải cất đúng ngăn dưới rồi khóa lại, như bà Năm làm.",
     "RE-CLOSE-KNOWN-ALONE": "Linh: Gập sổ không đủ. Phải cất đúng ngăn dưới rồi khóa lại.",
     "RE-CABINET-LOCKED": "Linh: Ngăn dưới khóa rồi. Mình không có chìa.",
@@ -331,7 +331,7 @@
     "C3-01-MAIN-D02": "Trang: Tụi con cứ tưởng… lần này chết thật.",
     "C3-01-MAIN-D03": "Bà Năm: Cuốn sổ con đang cầm… sổ ở phòng 304 phải không?",
     "C3-01-MAIN-D04": "Linh: Dạ. Từ lúc con mở nó ra, mọi chuyện mới bắt đầu.",
-    "C3-01-MAIN-D05": "Bà Năm: Cháy thì bà không thấy. Nhưng tiếng gọi ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm.",
+    "C3-01-MAIN-D05": "Bà Năm: Cháy thì bà không thấy. Nhưng tiếng điểm danh ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng nghe tiếng điểm danh. Nói ra người ta lại bảo bà già lẩm cẩm.",
     "C3-01-MAIN-D06": "Đức: Bà có nghe tên chị Nga không ạ?",
     "C3-01-MAIN-D07": "Bà Năm: Có. Lần đầu bà còn tưởng đứa nào nghịch, mở máy ghi âm.",
     "C3-01-MAIN-D08": "Linh: Thế bà làm sao cho nó im đi ạ?",
@@ -364,17 +364,19 @@
     "C3-02-MAIN-D14": "Linh: Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
     "C3-02-MAIN-SFX15": "[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]",
     "C3-03-MAIN-D02": "Thầy Hùng: Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.",
-    "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
-    "C3-03-MAIN-D03": "Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
+    "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]",
+    "C3-03-MAIN-D03": "Trang: Bà Năm bảo phải cất cuốn sổ vào tủ rồi khóa lại thì mọi chuyện sẽ trở lại bình thường. Sau khi tụi em làm xong thì cổng đã mở ra được rồi.",
     "C3-03-MAIN-D04": "Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất.",
     "C3-03-MAIN-D05": "Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga.",
     "C3-03-MAIN-D06": "Thầy Hùng: Hồ sơ ghi em ấy đã về trước. Chuyện cũng mười năm rồi, các em đừng…",
     "C3-03-MAIN-D07": "Đức: Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ.",
     "C3-03-MAIN-D08": "Thầy Hùng: Đức… thầy biết em. Nhưng giờ không phải lúc. Các em nên về đi.",
     "C3-03-MAIN-D09": "Linh: Tụi em chưa biết hôm đó đã xảy ra chuyện gì. Nhưng nếu phải hỏi, tụi em muốn hỏi đúng người.",
+    "C3-03-MAIN-D11": "Thầy Hùng: …Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.",
+    "C3-03-MAIN-D12": "Bà Năm: Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.",
     "C3-04-MAIN-SFX01": "[Một tiếng gõ — trong tủ đã khóa.]",
-    "C3-04-MAIN-D02": "Đức: Khóa lại thì im. Nhưng chị tớ… vẫn ở trong đó à?",
-    "C3-04-MAIN-D03": "Bà Năm: Bà không biết, con ạ. Bà chỉ biết khóa lại thì nó thôi gọi.",
+    "C3-04-MAIN-D02": "Đức: Tủ khóa rồi, không còn nghe tiếng điểm danh nữa… Nhưng như thế chẳng phải chị tớ lại bị nhốt trong đó sao?",
+    "C3-04-MAIN-D03": "Bà Năm: Bà cũng không biết nữa, con ạ. Bao năm nay bà chỉ biết khóa lại thì sẽ không còn nghe tiếng điểm danh đấy nữa… còn con bé có được yên hay không, bà nào dám chắc.",
     "C3-04-MAIN-D04": "Đức: Tụi mình về rồi, mai người ta lại kể chị dại dột quay vào. Như mười năm nay.",
     "C3-04-MAIN-D05": "Trang: Linh… cổng đang mở. Tớ thì muốn về lắm rồi. Nhưng cậu quyết đi.",
     "C3-04-STAY-D01": "Linh: Tớ muốn xem hết giấy tờ còn lại. Nhưng mở sổ ra, có khi mình lại bị giữ trong này.",
@@ -646,7 +648,8 @@
     "LOCK-UI-DROP": "Thả sớm quá — chốt rơi xuống.",
     "LOCK-UI-OPEN": "Ổ khóa xoay. Mở được rồi!",
     "LOCK-UI-BROKEN": "Tách! Kẹp gãy mất rồi.",
-    "LOCK-UI-MISTAKES": "Kẹp cong: {0}/{1}"
+    "LOCK-UI-MISTAKES": "Kẹp cong: {0}/{1}",
+    "C3-03-MAIN-D13": "Trang: Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh."
   },
   "choices": [
     {
@@ -1909,6 +1912,13 @@
           "effect": "Không đổi."
         },
         {
+          "id": "C3-03-MAIN-D13",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
           "id": "C3-03-MAIN-D03",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
@@ -1958,9 +1968,23 @@
           "effect": "Không đổi."
         },
         {
+          "id": "C3-03-MAIN-D11",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C3-03-MAIN-D12",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
           "id": "C3-03-MAIN-E10",
-          "visual": "Hùng rời bàn, đi cùng nhóm về 304 để bàn việc ở lại hay ra về.",
-          "audio": "`C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.] Bước chân ngắn.",
+          "visual": "Hùng rời bàn, đi trước lên 304 xem tủ; cả nhóm theo sau.",
+          "audio": "`C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.] Bước chân ngắn.",
           "wait": "0,5 giây; Enter giữ phụ đề",
           "effect": "hung_met=true; NOTE-HUNG-01"
         }
@@ -1975,7 +1999,7 @@
       "sourceRows": [
         {
           "id": "C3-04-MAIN-E01",
-          "visual": "Khung giữ tủ đóng, một nhịp rung rất nhẹ.",
+          "visual": "Hùng đứng sát tủ đóng; một nhịp rung rất nhẹ, thầy lùi lại một bước.",
           "audio": "`C3-04-MAIN-SFX01`: [Một tiếng gõ — trong tủ đã khóa.]",
           "wait": "0,3 giây; Enter giữ phụ đề",
           "effect": "Không đổi."
@@ -5623,7 +5647,7 @@
         {
           "id": "C3-01-MAIN-D05",
           "speaker": "Bà Năm",
-          "text": "Cháy thì bà không thấy. Nhưng tiếng gọi ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng có tiếng gọi. Nói ra người ta lại bảo bà già lẩm cẩm.",
+          "text": "Cháy thì bà không thấy. Nhưng tiếng điểm danh ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng nghe tiếng điểm danh. Nói ra người ta lại bảo bà già lẩm cẩm.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6001,9 +6025,19 @@
           "expression": "normal"
         },
         {
+          "id": "C3-03-MAIN-D13",
+          "speaker": "Trang",
+          "text": "Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
           "id": "C3-03-MAIN-D03",
           "speaker": "Trang",
-          "text": "Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
+          "text": "Bà Năm bảo phải cất cuốn sổ vào tủ rồi khóa lại thì mọi chuyện sẽ trở lại bình thường. Sau khi tụi em làm xong thì cổng đã mở ra được rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6071,9 +6105,29 @@
           "expression": "normal"
         },
         {
+          "id": "C3-03-MAIN-D11",
+          "speaker": "Thầy Hùng",
+          "text": "…Cuốn sổ đang để ở tủ nào? Thầy phải lên xem tận mắt nó đã khóa chắc chưa.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C3-03-MAIN-D12",
+          "speaker": "Bà Năm",
+          "text": "Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
           "id": "C3-03-MAIN-E10",
           "speaker": "",
-          "text": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
+          "text": "[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]",
           "duration": 0.5,
           "automatic": false,
           "cue": "C3-03-MAIN-E10",
@@ -6095,7 +6149,7 @@
         {
           "id": "C3-04-MAIN-D02",
           "speaker": "Đức",
-          "text": "Khóa lại thì im. Nhưng chị tớ… vẫn ở trong đó à?",
+          "text": "Tủ khóa rồi, không còn nghe tiếng điểm danh nữa… Nhưng như thế chẳng phải chị tớ lại bị nhốt trong đó sao?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6105,7 +6159,7 @@
         {
           "id": "C3-04-MAIN-D03",
           "speaker": "Bà Năm",
-          "text": "Bà không biết, con ạ. Bà chỉ biết khóa lại thì nó thôi gọi.",
+          "text": "Bà cũng không biết nữa, con ạ. Bao năm nay bà chỉ biết khóa lại thì sẽ không còn nghe tiếng điểm danh đấy nữa… còn con bé có được yên hay không, bà nào dám chắc.",
           "duration": 0,
           "automatic": false,
           "cue": null,
