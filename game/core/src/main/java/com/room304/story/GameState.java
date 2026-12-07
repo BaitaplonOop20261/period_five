@@ -5,7 +5,8 @@ import java.util.*;
 /** Progress of ONE playthrough. No textures, UI, timers or duplicated player coordinates. */
 public final class GameState {
     public enum RoomId { ROOM_304, HALLWAY, CLASSROOM, GUARD_ROOM, GROUND_FLOOR }
-    public enum BookLocation { TABLE_304, CARRIED, LOCKED_CABINET, DESK_HUNG, FINAL_TABLE }
+    /** LAST_DESK: ending C, Linh put the register on Nga's last desk for her to read the roll herself. */
+    public enum BookLocation { TABLE_304, CARRIED, LOCKED_CABINET, DESK_HUNG, FINAL_TABLE, LAST_DESK }
     /** SCREWDRIVER and HAIRPIN are bà Năm's, borrowed only to pick the battery cabinet (C4-04). */
     public enum Item { CABINET_KEY, CASSETTE, BATTERY_PACK, SCREWDRIVER, HAIRPIN }
     public enum Clue { CLASS_PHOTO, ALTERED_REGISTER, EVACUATION_AND_REPORT, CASSETTE_CONTENT, SIGNED_ADDENDUM }
@@ -19,11 +20,20 @@ public final class GameState {
         /** C3-01-HALL: back on the third floor with the group, the hallway was never burnt. */
         FIRE_DISPROVED,
         /** C4-04: bà Năm told Linh the batteries are in her locked filing cabinet, and the key is at her home. */
-        BATTERY_CABINET_KNOWN
+        BATTERY_CABINET_KNOWN,
+        /** C4-05, only in a run after A and B: the burnt side of the tape, Hùng on the stairs promising help. */
+        SIDE_B_HEARD,
+        /** C5-05: Hùng admitted side B aloud but refused to write it into the addendum. */
+        HUNG_DENIED_SIDE_B,
+        /** C-04, the escape from the burning school: the extinguisher from the hallway cabinet is in Linh's hands. */
+        ESCAPE_EXTINGUISHER_TAKEN,
+        /** C-04: the fire blocking the stairs is out. */
+        ESCAPE_STAIRS_CLEAR
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }
-    public enum NpcStage { INTRO, INITIAL, FIRE, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, LEAVE_B, EXIT_A, EXIT_B }
+    /** ESCAPE: ending C from the fire on; Trang, Đức and bà Năm follow Linh, Hùng stays at the last desk. */
+    public enum NpcStage { INTRO, INITIAL, FIRE, GROUP, DECISION, INVESTIGATE, CONFRONT, READY, FINAL, LEAVE_B, EXIT_A, EXIT_B, ESCAPE }
     public enum TapeLocation { CRATE, CARRIED, PLAYER, FINAL_TABLE }
     public enum BatteryLocation { GUARD_ROOM, CARRIED, PLAYER }
     public enum RecordsLocation { GUARD_ROOM, FINAL_TABLE, NAM, CARRIED }
@@ -73,6 +83,8 @@ public final class GameState {
     public boolean escorting() { return reached(Event.NAM_MET) && !reached(Event.RETREAT_TRIAL_DONE); }
     /** Between bà Năm's directions and opening her cabinet, Linh looks for something to pick the lock with. */
     public boolean pickingBatteryCabinet() { return reached(Event.BATTERY_CABINET_KNOWN) && !has(Item.BATTERY_PACK); }
+    /** C-04: Linh leads the others out of the school Nga set on fire; Hùng is held at the last desk. */
+    public boolean escaping() { return npcStage == NpcStage.ESCAPE && ending == Ending.NONE; }
     public Phenomenon phenomenon() {
         if (reached(Event.RESOLVED)) return Phenomenon.RESOLVED;
         if (!knows(Clue.ALTERED_REGISTER)) return Phenomenon.NORMAL;

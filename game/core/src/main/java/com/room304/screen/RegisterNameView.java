@@ -15,8 +15,8 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * The phenomenon's layer over the class register: in C5-06 Linh's name shows faintly under line 33 and fades,
- * in C-02 it covers Nga's name on line 33. The page art is never changed; the name is drawn over it in the
+ * The phenomenon's layer over the class register: in C5-06 Linh's name shows faintly under line 33 and fades.
+ * The page art is never changed; the name is drawn over it in the
  * page's own handwriting (documents/register_name_linh.png, built by game/tools/make-register-name.py).
  * Presentation only; borrows both textures, the batch and shapes, so it owns nothing to dispose.
  */
@@ -25,26 +25,21 @@ public final class RegisterNameView {
     private static final Set<String> FAINT_LINES = Set.of("C5-06-MAIN-E02", "C5-06-MAIN-TXT03", "C5-06-MAIN-D04",
         "C5-06-MAIN-D05", "C5-06-MAIN-D06", "C5-06-MAIN-E07");
     private static final String FAINT_FADE_LINE = "C5-06-MAIN-E07";
-    private static final Set<String> CLEAR_LINES = Set.of("C-02-MAIN-E02", "C-02-MAIN-TXT03", "C-02-MAIN-D04", "C-02-MAIN-D05");
     // Source pixels of documents/register_open.png (top-left origin): name column and rows 33/34 between ruled lines.
     // Handwriting sits on the lower ruled line of its row and its tails reach DESCENT pixels below it.
-    private static final int NAME_LEFT = 133, NAME_RIGHT = 334, ROW33_TOP = 185, ROW34_TOP = 208, ROW_HEIGHT = 23;
-    private static final int DESCENT = 12;
-    private static final float RULE_THICKNESS = 2;
+    private static final int NAME_LEFT = 133, NAME_RIGHT = 334, ROW34_TOP = 208, ROW_HEIGHT = 23;
     // The name art starts where the hand-written names start; its ruled line is ART_LINE pixels below its top.
     private static final int ART_LEFT = 139, ART_LINE = 24;
     private static final float MAX_PAGE_WIDTH = 580, TOP_MARGIN = 14, DIALOGUE_GAP = 10;
-    private static final float FADE_SECONDS = .35f, FAINT_SECONDS = .5f, FAINT_OUT_SECONDS = 1.5f, INK_SECONDS = .6f;
-    private static final float FAINT_ALPHA = .5f, WASH_ALPHA = .9f;
+    private static final float FADE_SECONDS = .35f, FAINT_SECONDS = .5f, FAINT_OUT_SECONDS = 1.5f;
+    private static final float FAINT_ALPHA = .5f;
     private static final Color BACKDROP = new Color(.04f, .04f, .05f, .82f);
-    private static final Color PAPER = new Color(.90f, .82f, .72f, 1), RULE = new Color(.74f, .68f, .61f, 1);
 
     private final Texture page, nameArt;
     private final float dialogueClearance;
     private final Rectangle pageBounds = new Rectangle(), nameBounds = new Rectangle();
     private String line;
     private float lineTime, activeTime;
-    private boolean faint;
 
     public RegisterNameView(GameAssets assets, float dialogueClearance) {
         page = Objects.requireNonNull(assets.texture(PAGE), PAGE);
@@ -61,17 +56,14 @@ public final class RegisterNameView {
         boolean wasActive = active();
         if (Objects.equals(current, line)) lineTime += delta;
         else { line = current; lineTime = 0; }
-        if (line != null && FAINT_LINES.contains(line)) faint = true;
-        else if (line != null && CLEAR_LINES.contains(line)) faint = false;
         if (!active()) activeTime = 0;
         else if (wasActive) activeTime += delta;
     }
 
-    public boolean active() { return line != null && (FAINT_LINES.contains(line) || CLEAR_LINES.contains(line)); }
-    public boolean faint() { return faint; }
+    public boolean active() { return line != null && FAINT_LINES.contains(line); }
     /** Last drawn page, in 640 x 480 overlay coordinates. */
     public Rectangle pageBounds(Rectangle out) { return out.set(pageBounds); }
-    /** Last drawn name cell (row 34 when faint, row 33 when clear), in 640 x 480 overlay coordinates. */
+    /** Last drawn name cell (row 34), in 640 x 480 overlay coordinates. */
     public Rectangle nameBounds(Rectangle out) { return out.set(nameBounds); }
 
     public void draw(Viewport viewport, ShapeRenderer shapes, Batch batch) {
@@ -81,7 +73,7 @@ public final class RegisterNameView {
         float left = (640 - width) / 2, bottom = (480 - height) / 2;
         place(left, bottom, width, height);
         float fade = MathUtils.clamp(activeTime / FADE_SECONDS, 0, 1);
-        float nameAlpha = faint ? faintAlpha() : MathUtils.clamp(activeTime / INK_SECONDS, 0, 1);
+        float nameAlpha = faintAlpha();
         float scale = pageBounds.width / page.getWidth();
 
         Gdx.gl.glEnable(GL20.GL_BLEND);
@@ -97,16 +89,6 @@ public final class RegisterNameView {
         batch.draw(page, pageBounds.x, pageBounds.y, pageBounds.width, pageBounds.height);
         batch.setColor(Color.WHITE);
         batch.end();
-        if (!faint) {
-            // The phenomenon sinks Nga's name under the paper, tails included, and keeps the ruled line; the page art is untouched.
-            float wash = WASH_ALPHA * nameAlpha * fade, ruleY = nameBounds.y - RULE_THICKNESS * scale / 2;
-            shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(PAPER.r, PAPER.g, PAPER.b, wash);
-            shapes.rect(nameBounds.x + 2 * scale, nameBounds.y - DESCENT * scale, nameBounds.width - 4 * scale, nameBounds.height - scale + DESCENT * scale);
-            shapes.setColor(RULE.r, RULE.g, RULE.b, wash);
-            shapes.rect(nameBounds.x + 2 * scale, ruleY, nameBounds.width - 4 * scale, RULE_THICKNESS * scale);
-            shapes.end();
-        }
         Gdx.gl.glDisable(GL20.GL_BLEND);
         // Written on the row's lower ruled line, in the same hand as the other names.
         float artWidth = nameArt.getWidth() * scale, artHeight = nameArt.getHeight() * scale;
@@ -132,7 +114,6 @@ public final class RegisterNameView {
         float x = left + (width - pageW) / 2, y = floor + Math.max(0, (top - floor - pageH) / 2);
         pageBounds.set(x, y, pageW, pageH);
         float s = pageW / page.getWidth();
-        int rowTop = faint ? ROW34_TOP : ROW33_TOP;
-        nameBounds.set(x + NAME_LEFT * s, y + pageH - (rowTop + ROW_HEIGHT) * s, (NAME_RIGHT - NAME_LEFT) * s, ROW_HEIGHT * s);
+        nameBounds.set(x + NAME_LEFT * s, y + pageH - (ROW34_TOP + ROW_HEIGHT) * s, (NAME_RIGHT - NAME_LEFT) * s, ROW_HEIGHT * s);
     }
 }

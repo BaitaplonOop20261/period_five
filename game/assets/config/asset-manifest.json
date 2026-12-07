@@ -306,18 +306,6 @@
       "required": false
     },
     {
-      "id": "audio.voice.linh_present",
-      "path": "audio/voice/linh_present.wav",
-      "type": "sound",
-      "required": false
-    },
-    {
-      "id": "audio.voice.enough",
-      "path": "audio/voice/enough.wav",
-      "type": "sound",
-      "required": false
-    },
-    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",
@@ -611,13 +599,6 @@
       "path": "effects/memory.png",
       "type": "texture",
       "required": false
-    },
-    {
-      "id": "document.c_phone",
-      "path": "documents/trang_phone.png",
-      "type": "texture",
-      "required": true,
-      "filter": "Nearest"
     },
     {
       "id": "story.visuals",

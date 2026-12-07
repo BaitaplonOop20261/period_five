@@ -16,7 +16,7 @@ import static com.room304.story.GameState.*;
 
 /** Playable story runtime. Presentation borrows assets; all progress belongs to StorySession. */
 public final class GameScreen extends ScreenAdapter {
-    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, TAPE_REPAIR, FIRE_EXTINGUISH, LOCK_PICK, FADE, PAUSE, GAME_OVER }
+    private enum Mode { EXPLORE, DIALOGUE, REGISTER_TILT, TAPE_REPAIR, FIRE_EXTINGUISH, LOCK_PICK, TAPE_SPLICE, KEY_RING, FADE, PAUSE, GAME_OVER }
 
     private final GameAssets assets;
     private final StoryContent content;
@@ -31,8 +31,11 @@ public final class GameScreen extends ScreenAdapter {
     private TapeRepairView repairView;
     private FireExtinguishView fireView;
     private LockPickView lockView;
+    private TapeSpliceView spliceView;
+    private KeyRingView keyView;
     private EndingBEpilogueView epilogue;
     private EndingAEpilogueView photoEpilogue;
+    private EndingCEpilogueView outsideEpilogue;
     private RegisterNameView registerName;
     private AchievementView achievements;
     private StoryWorldView world;
@@ -56,6 +59,7 @@ public final class GameScreen extends ScreenAdapter {
         world=new StoryWorldView(assets,catalog,content,panel.font(),dialogueUI.worldClearance());
         epilogue=new EndingBEpilogueView(assets,content);
         photoEpilogue=new EndingAEpilogueView(assets,content,dialogueUI.worldClearance());
+        outsideEpilogue=new EndingCEpilogueView(assets);
         registerName=new RegisterNameView(assets,dialogueUI.worldClearance());
         GameState state=saved==null?new GameState():saved.state();world.enter(state.room());
         SceneCatalog.Point initial=world.scene().spawn("entry");player=new Player(assets,initial.x,initial.y,catalog.player());
@@ -82,6 +86,7 @@ public final class GameScreen extends ScreenAdapter {
     public DialogueUI dialogueUI(){return dialogueUI;}
     public EndingBEpilogueView epilogue(){return epilogue;}
     public EndingAEpilogueView epilogueA(){return photoEpilogue;}
+    public EndingCEpilogueView epilogueC(){return outsideEpilogue;}
     public RegisterNameView registerName(){return registerName;}
     public boolean isPaused(){return paused;}
     private Mode currentMode() {
@@ -92,6 +97,8 @@ public final class GameScreen extends ScreenAdapter {
         if (session.tapeRepair() != null) return Mode.TAPE_REPAIR;
         if (session.fireExtinguish() != null) return Mode.FIRE_EXTINGUISH;
         if (session.lockPick() != null) return Mode.LOCK_PICK;
+        if (session.tapeSplice() != null) return Mode.TAPE_SPLICE;
+        if (session.keyRing() != null) return Mode.KEY_RING;
         return session.dialogue().isActive() ? Mode.DIALOGUE : Mode.EXPLORE;
     }
     private void sync() {
@@ -120,6 +127,22 @@ public final class GameScreen extends ScreenAdapter {
             lockView = new LockPickView(assets, panel.font(), content, session.lockPick());
             lockView.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         }
+        if (spliceView != null && session.tapeSplice() == null) {
+            spliceView.dispose();
+            spliceView = null;
+        }
+        if (next == Mode.TAPE_SPLICE && spliceView == null) {
+            spliceView = new TapeSpliceView(assets, panel.font(), content, session.tapeSplice());
+            spliceView.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        }
+        if (keyView != null && session.keyRing() == null) {
+            keyView.dispose();
+            keyView = null;
+        }
+        if (next == Mode.KEY_RING && keyView == null) {
+            keyView = new KeyRingView(assets, panel.font(), content, session.keyRing());
+            keyView.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        }
         if (next != mode) {
             mode = next;
             input.modeChanged();
@@ -146,7 +169,7 @@ public final class GameScreen extends ScreenAdapter {
         String inspection=inspectedObject==null?null:StoryWorldView.inspectionAsset(inspectedObject,session.state(),line);
         String title=inspectedObject==null?null:inspectedObject.name;
         boolean recording = session.cassetteRecordingActive();
-        if (recording || "C4-05-REACTIONS".equals(session.block())) {
+        if (recording || "C4-05-REACTIONS".equals(session.block()) || sideBAtPlayer()) {
             SceneCatalog.ObjectDef cassette = world.scene().object("player");
             inspection = StoryWorldView.inspectionAsset(cassette, session.state(), line);
             title = recording ? session.cassetteRecordingTitle() : cassette.name;
@@ -178,6 +201,10 @@ public final class GameScreen extends ScreenAdapter {
             case null, default -> dialogueUI.setInspectionControls(recording || trial && !StorySession.CASSETTE_REVEAL.equals(line), null, 0, 0);
         }
     }
+    /** Side B plays on the cassette player in 304: its close-up stays up while the spliced tape runs. */
+    private boolean sideBAtPlayer() {
+        return StorySession.SIDE_B_RECORDING.equals(session.block()) && session.state().room() == RoomId.ROOM_304;
+    }
     @Override public void show(){sync();}
     @Override public void render(float delta) {
         float frameDelta = Math.max(0, delta);
@@ -196,6 +223,8 @@ public final class GameScreen extends ScreenAdapter {
         epilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
         photoEpilogue.update(session,paused?0:delta);
         photoEpilogue.draw(fadeViewport,fade,panel.stage().getBatch(),panel.font());
+        outsideEpilogue.update(session,paused?0:delta);
+        outsideEpilogue.draw(fadeViewport,fade,panel.stage().getBatch());
         registerName.update(session,paused?0:delta);
         registerName.draw(fadeViewport,fade,panel.stage().getBatch());
         if (session.registerTiltActive()) {
@@ -207,11 +236,15 @@ public final class GameScreen extends ScreenAdapter {
             fireView.draw(paused ? 0 : delta);
         } else if (lockView != null) {
             lockView.draw(paused ? 0 : delta);
+        } else if (spliceView != null) {
+            spliceView.draw(paused ? 0 : delta);
+        } else if (keyView != null) {
+            keyView.draw(paused ? 0 : delta);
         } else if (!world.staging(session,player)) {
             dialogueUI.draw();
         }
-        if (session.fireActive() && session.state().room() == RoomId.HALLWAY || session.suffocated())
-            oxygenHud.draw(fadeViewport, fade, panel.stage().getBatch(), panel.font(), content.text("UI-OXYGEN"), session.oxygen(), StorySession.OXYGEN_SECONDS);
+        if (session.oxygenShown())
+            oxygenHud.draw(fadeViewport, fade, panel.stage().getBatch(), panel.font(), content.text("UI-OXYGEN"), session.oxygen(), session.oxygenCapacity());
         if (session.suffocated()) {
             gameOverTime += delta;
             oxygenHud.drawGameOver(fadeViewport, fade, gameOverTime);
@@ -235,7 +268,7 @@ public final class GameScreen extends ScreenAdapter {
             fadeRemaining=Math.max(0,fadeRemaining-delta);
         }
         sync();
-        // Record as soon as the story sets the ending (A-02-E08, B-02-E05, C-02-E14), so leaving through the
+        // Record as soon as the story sets the ending (A-02-E08, B-02-E05, C-05-TXT12), so leaving through the
         // pause menu during the closing images still counts. Only the history file is written here.
         Ending reached = session.state().ending();
         if (reached != Ending.NONE && !endingRecorded) {
@@ -278,6 +311,35 @@ public final class GameScreen extends ScreenAdapter {
             drill.aim(input.horizontal(), input.vertical(), delta);
             drill.spray(input.held(Input.Keys.SPACE), delta);
             if (fireView.consumeFinish() && session.finishFireExtinguish()) {
+                world.update(0, session, player);
+                sync();
+            }
+            return;
+        }
+        if (mode == Mode.TAPE_SPLICE) {
+            TapeSplice splice = session.tapeSplice();
+            if (input.pressed(Input.Keys.A) || input.pressed(Input.Keys.LEFT)) splice.select(-1);
+            if (input.pressed(Input.Keys.D) || input.pressed(Input.Keys.RIGHT)) splice.select(1);
+            if (input.pressed(Input.Keys.F)) splice.flip();
+            if (input.pressed(Input.Keys.SPACE)) splice.listen();
+            if (input.pressed(Input.Keys.BACKSPACE)) splice.takeBack();
+            if (input.pressed(Input.Keys.ENTER)) { if (splice.canSplice()) splice.splice(); else splice.place(); }
+            splice.update(delta);
+            if (spliceView.consumeFinish() && session.finishTapeSplice()) {
+                world.update(0, session, player);
+                sync();
+            }
+            return;
+        }
+        if (mode == Mode.KEY_RING) {
+            session.breathe(delta);
+            if (session.suffocated()) { sync(); return; }
+            KeyRing ring = session.keyRing();
+            if (input.pressed(Input.Keys.A) || input.pressed(Input.Keys.LEFT)) ring.select(-1);
+            if (input.pressed(Input.Keys.D) || input.pressed(Input.Keys.RIGHT)) ring.select(1);
+            if (input.pressed(Input.Keys.ENTER) || input.pressed(Input.Keys.E)) ring.tryKey();
+            ring.update(delta);
+            if (keyView.consumeFinish() && session.finishKeyRing()) {
                 world.update(0, session, player);
                 sync();
             }
@@ -391,7 +453,7 @@ public final class GameScreen extends ScreenAdapter {
     }
     private void saveNow(){try{saves.save(session,player.getX(),player.getY(),player.facing(),catalog);pauseMenu("Đã lưu tiến độ.\n"+SaveMenu.summary(saves.load(),content));}catch(RuntimeException e){pauseMenu(e.getMessage());}}
     public void error(String message){paused=true;pauseMenu(message);sync();}
-    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);if(repairView!=null)repairView.resize(w,h);if(fireView!=null)fireView.resize(w,h);if(lockView!=null)lockView.resize(w,h);panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
+    @Override public void resize(int w,int h){world.resize(w,h);dialogueUI.resize(w,h);registerView.resize(w,h);if(repairView!=null)repairView.resize(w,h);if(fireView!=null)fireView.resize(w,h);if(lockView!=null)lockView.resize(w,h);if(spliceView!=null)spliceView.resize(w,h);if(keyView!=null)keyView.resize(w,h);panel.resize(w,h);if(achievements!=null)achievements.resize(w,h);if(w>0&&h>0){fadeViewport.update(w,h,false);fadeViewport.getCamera().position.set(320,240,0);fadeViewport.getCamera().update();}}
     @Override public void pause(){if(!paused)pausePlay();}
     @Override public void hide(){
         InputProcessor processor = Gdx.input.getInputProcessor();
@@ -401,11 +463,13 @@ public final class GameScreen extends ScreenAdapter {
             || (repairView != null && processor == repairView.stage())
             || (fireView != null && processor == fireView.stage())
             || (lockView != null && processor == lockView.stage())
+            || (spliceView != null && processor == spliceView.stage())
+            || (keyView != null && processor == keyView.stage())
             || (achievements != null && processor == achievements.stage())) Gdx.input.setInputProcessor(null);
         if (dialogueUI != null) dialogueUI.clearCommands();
         if (registerView != null) registerView.clearCommands();
         if (repairView != null) repairView.clearCommands();
         if (panel != null) panel.clearCommands();
     }
-    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(repairView!=null)repairView.dispose();if(fireView!=null)fireView.dispose();if(lockView!=null)lockView.dispose();if(achievements!=null)achievements.dispose();if(panel!=null)panel.dispose();fade.dispose();}
+    @Override public void dispose(){hide();if(session!=null)session.close();if(sound!=null)sound.dispose();if(world!=null)world.dispose();if(dialogueUI!=null)dialogueUI.dispose();if(registerView!=null)registerView.dispose();if(repairView!=null)repairView.dispose();if(fireView!=null)fireView.dispose();if(lockView!=null)lockView.dispose();if(spliceView!=null)spliceView.dispose();if(keyView!=null)keyView.dispose();if(achievements!=null)achievements.dispose();if(panel!=null)panel.dispose();fade.dispose();}
 }

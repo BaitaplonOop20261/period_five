@@ -26,6 +26,18 @@ public final class StoryConditions {
         return s.ending() == Ending.NONE && s.requestedEnding() == Ending.NONE && s.room() == RoomId.ROOM_304
             && s.book() == BookLocation.FINAL_TABLE && s.reached(Event.FINAL_PREPARED) && fullReady(s);
     }
+    /**
+     * Ending C, "Đưa sổ cho Nga": the final choice is open, Linh heard the burnt side B of the tape and Hùng refused
+     * to write it down. The run-level gate (A and B already reached) stays with the caller.
+     */
+    public static boolean canGiveRegisterToNga(GameState s) {
+        return canChooseFinalEnding(s) && s.reached(Event.SIDE_B_HEARD) && s.reached(Event.HUNG_DENIED_SIDE_B);
+    }
+    /** C-04 ends at the school gate, once the stairs are clear and bà Năm's key has turned. */
+    public static boolean canExitC(GameState s) {
+        return s.requestedEnding() == Ending.C && s.escaping() && s.reached(Event.ESCAPE_STAIRS_CLEAR)
+            && !s.reached(Event.OUTSIDE_ALL) && s.room() == RoomId.GROUND_FLOOR && s.book() == BookLocation.LAST_DESK;
+    }
     public static boolean canRequestB(GameState s) {
         if (s.reached(Event.INVESTIGATION_STARTED)) return canChooseFinalEnding(s);
         return canRetreat(s) && s.requestedEnding() == Ending.NONE

@@ -38,10 +38,9 @@ public final class StoryWorldView implements Disposable {
     private static final Color KEY_BRASS = new Color(.80f, .64f, .30f, 1), KEY_HOLE = new Color(.20f, .14f, .08f, 1);
     private static final Color KEY_TAG = new Color(.93f, .89f, .78f, 1);
     // Ending C: the closing frame on the last desk (Linh seated, Nga's shadow beside it) after a dip to black.
-    private static final Set<String> LAST_DESK_LINES = Set.of("C-02-MAIN-E16", "C-02-MAIN-TXT17", "C-02-MAIN-TXT18");
-    private static final Set<String> SILENT_WORDS_LINES = Set.of("C-02-MAIN-E11", "C-02-MAIN-D12");
-    private static final float LAST_DESK_DARK_SECONDS = .5f, LAST_DESK_LIGHT_SECONDS = .5f, LAST_DESK_ZOOM = .72f;
-    private static final Set<String> ENDING_C_BLOCKS = Set.of("C-01-MAIN", "CONFIRM-C", "C-02-MAIN");
+    private static final Set<String> ENDING_C_BLOCKS = Set.of("CONFIRM-C", "C-01-MAIN", "C-02-MAIN", "C-03-MAIN");
+    /** C-04: Nga's roll call keeps sounding under the escape; the caption shows for VOICE_ON of every VOICE_PERIOD seconds. */
+    private static final float ESCAPE_VOICE_PERIOD = 9f, ESCAPE_VOICE_ON = 3.2f;
     private static final int VIGNETTE_STEPS = 8;
     private static final float FAINT_SECONDS = 1f, WAKE_SECONDS = 1.6f;
     /**
@@ -56,7 +55,6 @@ public final class StoryWorldView implements Disposable {
     private static final int SMOKE_PUFFS = 3, EMBERS = 4;
     private static final float BIG_FIRE_WIDTH = 150;
     private static final float VIGNETTE_STEP = 11f, VIGNETTE_ALPHA = .07f;
-    private static final Color COLD_TINT = new Color(.05f, .09f, .16f, .28f);
     private final GameAssets assets;
     private final SceneCatalog catalog;
     private final StoryContent content;
@@ -243,7 +241,7 @@ public final class StoryWorldView implements Disposable {
         for(SceneCatalog.ObjectDef o:scene.objects) if(session.available(o)) targets.add(RoomInteractionSystem.Target.logical(o.id,o.type.equals("DOOR")?RoomInteractionSystem.Kind.DOOR:RoomInteractionSystem.Kind.PROP,o.interactionBounds(),feet->(o.usableFrom==null||o.usableFrom.bounds().contains(feet))&&inRange(feet,o.interactionBounds(),o.range,player.facing())));
         // The group walking behind Linh never takes E away from the door she is heading for.
         List<String> followers=session.followers();
-        for(String id:session.visibleNpcs()) if(!id.equals("nga") && !followers.contains(id) && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
+        if(!session.state().escaping()) for(String id:session.visibleNpcs()) if(!id.equals("nga") && !followers.contains(id) && (catalog.npc(id).requiredEvent==null||session.state().reached(Event.valueOf(catalog.npc(id).requiredEvent)))) {
             SceneCatalog.Point p=npcPoint(id,session);Rectangle feet=new Rectangle(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight);
             targets.add(RoomInteractionSystem.Target.logical(id,RoomInteractionSystem.Kind.NPC,feet,b->inRange(b,feet,42,player.facing())));
         }
@@ -263,46 +261,37 @@ public final class StoryWorldView implements Disposable {
         for(String id:session.visibleNpcs()) if(!id.equals("nga")&&!followers.contains(id)) {SceneCatalog.Point p=catalog.npcPosition(session.state(),id);result.add(new Wall(p.x,p.y,catalog.npc(id).footWidth,catalog.npc(id).footHeight));}
         return result;
     }
-    // Ending C, from the confirmation on: everyone in 304 and Nga's last desk stay above the dialogue frame.
+    // Ending C, from the confirmation to the fire: everyone in 304 and Nga stay above the dialogue frame.
     private boolean endingCShot(StorySession session) {
         return session.block() != null && session.state().room() == RoomId.ROOM_304 && ENDING_C_BLOCKS.contains(session.block()) && session.dialogue().isActive();
     }
 
-    /** From the middle of C-02-E16 (under black) the shot keeps only the last desk: Linh seated, Nga beside it. */
-    public boolean lastDeskFramed(StorySession session) {
-        String line = session.dialogue().isActive() ? session.dialogue().getLine().getId() : null;
-        if (line == null || !endingCShot(session) || !LAST_DESK_LINES.contains(line)) return false;
-        return !"C-02-MAIN-E16".equals(line) || time - effectTime >= LAST_DESK_DARK_SECONDS;
-    }
-
     private void frameShot(StorySession session, Player player, boolean includeNga) {
         spriteBounds("linh", session, player, shotBounds);
-        // Nga's shadow is part of the ending C frame: seated at the last desk, then standing beside it.
+        // Nga is part of the ending C frame: she reads the register by the last desk.
         if (includeNga || (endingCShot(session) && (poses.containsKey("nga") || session.visibleNpcs().contains("nga")))) {
             spriteBounds("nga", session, player, ngaBounds);
             shotBounds.merge(ngaBounds);
         }
-        if (!lastDeskFramed(session)) {
-            for (String id : session.visibleNpcs()) {
-                if (!id.equals("nga")) {
-                    spriteBounds(id, session, player, actorBounds);
-                    shotBounds.merge(actorBounds);
-                }
+        for (String id : session.visibleNpcs()) {
+            if (!id.equals("nga")) {
+                spriteBounds(id, session, player, actorBounds);
+                shotBounds.merge(actorBounds);
             }
-            for (var entry : poses.entrySet()) {
-                String id = entry.getKey();
-                if (!id.equals("linh") && !id.equals("nga") && !entry.getValue().hidden()) {
-                    spriteBounds(id, session, player, actorBounds);
-                    shotBounds.merge(actorBounds);
-                }
+        }
+        for (var entry : poses.entrySet()) {
+            String id = entry.getKey();
+            if (!id.equals("linh") && !id.equals("nga") && !entry.getValue().hidden()) {
+                spriteBounds(id, session, player, actorBounds);
+                shotBounds.merge(actorBounds);
             }
         }
         // Reserve the bottom of the projection for the dialogue frame or the silent beat's prompt.
         shotClearance = session.block().equals("C1-04-HAUNT") ? SILENT_SHOT_CLEARANCE : dialogueClearance;
         float viewWidth = viewport.getWorldWidth();
         float viewHeight = viewport.getWorldHeight();
-        // The closing frame may move in closer than the room view; every other shot only widens it.
-        shotZoom = Math.max(lastDeskFramed(session) ? LAST_DESK_ZOOM : 1f, Math.max((shotBounds.width + 2 * SHOT_MARGIN) / viewWidth,
+        // A shot only ever widens the room view.
+        shotZoom = Math.max(1f, Math.max((shotBounds.width + 2 * SHOT_MARGIN) / viewWidth,
             (shotBounds.height + 2 * SHOT_MARGIN) / (viewHeight * (1f - shotClearance))));
         float halfWidth = viewWidth * shotZoom / 2f;
         float height = viewHeight * shotZoom;
@@ -476,17 +465,9 @@ public final class StoryWorldView implements Disposable {
         }
         if(interactionsEnabled && session.exploring()) drawInteractionMark(session, player, hintOffsetY);
         batch.end();hudViewport.apply();
-        if("lastdesk".equals(effect) && endingCShot(session)) drawLastDeskFade();
         if("faint".equals(effect) || "wake".equals(effect)) drawFaint("wake".equals(effect));
         batch.setProjectionMatrix(hudViewport.getCamera().combined);batch.begin();
-        if("phone".equals(effect) && ("C-02-MAIN-E13".equals(line) || "C-02-MAIN-TXT14".equals(line) || "C-02-MAIN-TXT15".equals(line))) {
-            Texture phone=textures.get(effectAsset);
-            if(phone!=null) {
-                float scale=Math.min(180f/phone.getWidth(),245f/phone.getHeight());
-                float width=phone.getWidth()*scale;
-                batch.draw(phone,320-width/2,175,width,phone.getHeight()*scale);
-            }
-        }
+        if(session.escapeBreathing() && session.exploring() && time%ESCAPE_VOICE_PERIOD<ESCAPE_VOICE_ON) drawEscapeVoice();
         if (session.ngaRevealActive() && session.dialogue().getLine().getText().isBlank()) {
             font.setColor(Color.WHITE);
             UiFont.scale(font, .72f);
@@ -535,7 +516,7 @@ public final class StoryWorldView implements Disposable {
     private void updateVisuals(StorySession session,Player player){
         if(!Objects.equals(visualBlock,session.block())){
             // A cutscene that hands control back mid-escort leaves the group where it was staged.
-            for(String id:session.followers())if(poses.containsKey(id)){SceneCatalog.Point p=actorPosition(id,session,player);trail.place(id,p.x,p.y);}
+            for(String id:session.followers())if(poses.containsKey(id)){SceneCatalog.Point p=actorPosition(id,session,player);placeOffTrail(id,p.x,p.y,player);}
             poses.clear();poseTimes.clear();poseStarts.clear();poseDurations.clear();poseFacings.clear();posePaths.clear();recording=false;effect=effectAsset=recordAsset=null;lastVisualLine=null;visualBlock=session.block();}
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
         if(Objects.equals(line,lastVisualLine))return;lastVisualLine=line;
@@ -569,7 +550,7 @@ public final class StoryWorldView implements Disposable {
     public static String propState(String id,GameState state,String line){
         return switch(id){
             case "desk"->line!=null && line.startsWith("B-01-LOCK-E02")?"empty":
-                state.book()==BookLocation.FINAL_TABLE||beatNumber(line,"C6-01-GATHER-")>=4?"final":state.book()!=BookLocation.TABLE_304?"empty":
+                state.book()==BookLocation.FINAL_TABLE||state.book()==BookLocation.LAST_DESK||beatNumber(line,"C6-01-GATHER-")>=4?"final":state.book()!=BookLocation.TABLE_304?"empty":
                 line!=null && line.startsWith("C1-04-READ-")?"open":"normal";
             case "cabinet"->"C3-02-MAIN-E02".equals(line)||"C3-04-CONFIRM-E01".equals(line)||"B-01-LOCK-E02".equals(line)
                 ||!state.cabinetLocked()?"open":"locked";
@@ -583,7 +564,8 @@ public final class StoryWorldView implements Disposable {
             case "evidence"->state.knows(Clue.SIGNED_ADDENDUM)||line!=null && line.startsWith("C5-05-FULL-T08")?"final":"normal";
             case "gate"->state.phenomenon()==Phenomenon.ACTIVE?"closed":"open";
             // Open, then empty, only inside the hallucination; after bà Năm the real cabinet was never touched and stays shut.
-            case "fire.cabinet"->state.reached(Event.EXTINGUISHER_TAKEN)&&!state.reached(Event.DUC_MET)?"empty"
+            case "fire.cabinet"->state.escaping()?state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN)?"empty":"open"
+                :state.reached(Event.EXTINGUISHER_TAKEN)&&!state.reached(Event.DUC_MET)?"empty"
                 :state.fireActive()?"open":"normal";
             default->"normal";
         };
@@ -689,6 +671,14 @@ public final class StoryWorldView implements Disposable {
         if(route.isEmpty())route.add(new float[]{px,py});
         trail.seed(route);
     }
+    /** A follower handed back after a talk walks around the furniture to where Linh stands, then takes her path. */
+    private void placeOffTrail(String id,float x,float y,Player player){
+        float fw=catalog.player().footWidth,fh=catalog.player().footHeight;
+        StagePath.Standable free=(px,py)->catalog.canStand(scene,px,py,fw,fh);
+        List<float[]> route=new ArrayList<>();
+        for(Vector2 v:StagePath.plan(free,scene.width,scene.height,new Vector2(x,y),new Vector2(player.getX(),player.getY())))route.add(new float[]{v.x,v.y});
+        trail.place(id,x,y,route);
+    }
     /** The free spot inside the doorway closest to its middle, stepping into the room until one is found. */
     private Vector2 threshold(SceneCatalog.ObjectDef door,float px,float py,float fw,float fh){
         boolean below=door.y<py;float centre=door.x+(door.width-fw)/2;
@@ -711,7 +701,7 @@ public final class StoryWorldView implements Disposable {
         for(String id:followers){
             if(trail.has(id))continue;
             if(followersEnter){if(!trail.seeded())seedDoorway(player);trail.enterBehind(id);}
-            else{SceneCatalog.Point p=catalog.npcPosition(session.state(),id);trail.place(id,p.x,p.y);}
+            else{SceneCatalog.Point p=catalog.npcPosition(session.state(),id);placeOffTrail(id,p.x,p.y,player);}
         }
         trail.update(player.getX(),player.getY(),followers,delta);
     }
@@ -720,28 +710,21 @@ public final class StoryWorldView implements Disposable {
         if("handoff".equals(effect))drawHandoff(session,player,elapsed);
         if(recording){Texture icon=textures.get(recordAsset);if(icon!=null)batch.draw(icon,420,scene.height-105,icon.getWidth(),icon.getHeight());font.setColor(Color.SALMON);UiFont.scale(font,.8f);font.draw(batch,content.text("UI-RECORD-ICON"),420,scene.height-70);UiFont.scale(font,1);}
         if("memory".equals(effect)){SceneCatalog.ObjectDef door=scene.object("door.hall"),desk=scene.object("lastdesk");Texture art=textures.get(effectAsset);for(int i=0;i<3;i++){float t=Math.min(1,Math.max(0,(elapsed-i*.2f)/2));float x=MathUtils.lerp(desk.x-i*42,door.x+i*12,t),y=MathUtils.lerp(desk.y-28,door.y+32,t);if(art!=null){batch.setColor(1,1,1,.25f*(1-t));batch.draw(art,x,y,art.getWidth(),art.getHeight());batch.setColor(Color.WHITE);}else drawBody(x,y,24,40,"",new Color(.6f,.7f,.8f,.25f*(1-t)),"down");}}
-        String silent=line(session);
-        if(silent!=null && SILENT_WORDS_LINES.contains(silent) && poses.containsKey("linh") && walkProgress("linh",poses.get("linh"))>=1) drawSilentWords(session,player);
         if("camera".equals(effect)&&elapsed<.45f){Texture art=textures.get(effectAsset);if(art!=null)batch.draw(art,470,scene.height-120,art.getWidth(),art.getHeight());font.setColor(Color.WHITE);UiFont.scale(font,.8f);font.draw(batch,"Đã chụp",470,scene.height-95);UiFont.scale(font,1);}
     }
     private static String line(StorySession session) {
         return session.dialogue().isActive() ? session.dialogue().getLine().getId() : null;
     }
-    /** Ending C: Linh's mouth moves but nobody hears her, so only a faint, breathing "…" sits above her. */
-    private void drawSilentWords(StorySession session,Player player){
-        spriteBounds("linh",session,player,actorBounds);
-        float alpha=.35f+.25f*MathUtils.sin(time*2.4f);
-        UiFont.scale(font,.9f);font.setColor(.85f,.88f,.95f,alpha);
-        font.draw(batch,"…",actorBounds.x,actorBounds.y+actorBounds.height+16,actorBounds.width,Align.center,false);
+    /** C-04's background roll call, faded in and out as a caption under the objective card; text, no voice file yet. */
+    private void drawEscapeVoice(){
+        float t=time%ESCAPE_VOICE_PERIOD;
+        float alpha=Math.min(1,Math.min(t,ESCAPE_VOICE_ON-t)/.5f);
+        UiFont.scale(font,.78f);font.setColor(.95f,.82f,.78f,alpha);
+        font.draw(batch,content.text("C-04-VOICE"),0,hudViewport.getWorldHeight()-118,hudViewport.getWorldWidth(),Align.center,false);
         UiFont.scale(font,1);font.setColor(Color.WHITE);
     }
-    /**
-     * Ending C close: the screen dips to black while the shot cuts to the last desk, then opens on it again
-     * under a cold tint with darkened edges that stay until the ending card.
-     */
     private boolean fireShown(StorySession session) {
-        if(!scene.id.equals("HALLWAY") || scene.fires.isEmpty()) return false;
-        return session.fireVisible();
+        return !scene.fires.isEmpty() && session.fireVisible(RoomId.valueOf(scene.id));
     }
     private boolean fireGoingOut() { return "fireout".equals(effect); }
     /** The flame's remaining height and opacity: 1 while burning, falling during the fire-out cue, 0 once out. */
@@ -852,31 +835,6 @@ public final class StoryWorldView implements Disposable {
             float band=VIGNETTE_STEP*i;
             shapes.rect(0,0,w,band);shapes.rect(0,h-band,w,band);
             shapes.rect(0,band,band,h-2*band);shapes.rect(w-band,band,band,h-2*band);
-        }
-        if(dark>0){shapes.setColor(0,0,0,dark);shapes.rect(0,0,w,h);}
-        shapes.end();
-        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA);
-        shapes.setProjectionMatrix(camera.combined);
-    }
-    private void drawLastDeskFade(){
-        float elapsed=time-effectTime;
-        float dark=elapsed<LAST_DESK_DARK_SECONDS?elapsed/LAST_DESK_DARK_SECONDS
-            :1-MathUtils.clamp((elapsed-LAST_DESK_DARK_SECONDS)/LAST_DESK_LIGHT_SECONDS,0,1);
-        float mood=elapsed<LAST_DESK_DARK_SECONDS?0:1-dark;
-        float w=hudViewport.getWorldWidth(),h=hudViewport.getWorldHeight();
-        // Keep the framebuffer opaque: darkening must not turn into transparency in captures.
-        Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFuncSeparate(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA,GL20.GL_ONE,GL20.GL_ONE_MINUS_SRC_ALPHA);
-        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
-        shapes.begin(ShapeRenderer.ShapeType.Filled);
-        if(mood>0){
-            shapes.setColor(COLD_TINT.r,COLD_TINT.g,COLD_TINT.b,COLD_TINT.a*mood);shapes.rect(0,0,w,h);
-            // Stacked translucent frames: the edges get darker the further out they are.
-            shapes.setColor(0,0,0,VIGNETTE_ALPHA*mood);
-            for(int i=1;i<=VIGNETTE_STEPS;i++){
-                float band=VIGNETTE_STEP*i;
-                shapes.rect(0,0,w,band);shapes.rect(0,h-band,w,band);
-                shapes.rect(0,band,band,h-2*band);shapes.rect(w-band,band,band,h-2*band);
-            }
         }
         if(dark>0){shapes.setColor(0,0,0,dark);shapes.rect(0,0,w,h);}
         shapes.end();

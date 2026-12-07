@@ -8,9 +8,10 @@ package com.room304.story;
 public final class FireExtinguish {
     public enum Step { PULL_PIN, SPRAY, COMPLETE }
 
+    /** The C2-02 drill; the C-04 escape uses fewer clusters. */
     public static final int FLAMES = 3;
     /** Horizontal centre of each flame cluster. */
-    private static final float[] CENTERS = { .22f, .5f, .78f };
+    private final float[] centers;
     /** The nozzle must be within this distance of a cluster's centre to reach it. */
     public static final float REACH = .1f;
     /** Anything above this height hits the flames, not their base, and does not put them out. */
@@ -20,16 +21,28 @@ public final class FireExtinguish {
     private static final float PUT_OUT_SECONDS = 1.2f;
 
     private Step step = Step.PULL_PIN;
-    private final float[] intensity = { 1, 1, 1 };
+    private final float[] intensity;
     // Start high, so the first lesson is to lower the nozzle to the base.
     private float nozzleX = .5f, nozzleY = .75f;
     private boolean spraying, missed;
 
+    public FireExtinguish() { this(FLAMES); }
+    /** Clusters spread evenly across the close-up, e.g. 3 → .22/.5/.78 like the original drill. */
+    public FireExtinguish(int flames) {
+        if (flames < 1 || flames > FLAMES) throw new IllegalArgumentException("Flame clusters " + flames);
+        centers = new float[flames];
+        intensity = new float[flames];
+        for (int i = 0; i < flames; i++) {
+            centers[i] = flames == 1 ? .5f : .22f + .56f * i / (flames - 1);
+            intensity[i] = 1;
+        }
+    }
+    public int flames() { return centers.length; }
     public Step step() { return step; }
     public boolean complete() { return step == Step.COMPLETE; }
     public float nozzleX() { return nozzleX; }
     public float nozzleY() { return nozzleY; }
-    public float center(int flame) { return CENTERS[flame]; }
+    public float center(int flame) { return centers[flame]; }
     public float intensity(int flame) { return intensity[flame]; }
     /** True while the last spray frame went out of the nozzle. */
     public boolean spraying() { return spraying; }
@@ -61,8 +74,8 @@ public final class FireExtinguish {
 
     /** The burning cluster under the nozzle, or -1. */
     public int target() {
-        for (int i = 0; i < FLAMES; i++)
-            if (intensity[i] > 0 && Math.abs(nozzleX - CENTERS[i]) <= REACH) return i;
+        for (int i = 0; i < centers.length; i++)
+            if (intensity[i] > 0 && Math.abs(nozzleX - centers[i]) <= REACH) return i;
         return -1;
     }
 
