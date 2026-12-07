@@ -365,7 +365,7 @@
     "C3-02-MAIN-SFX15": "[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]",
     "C3-03-MAIN-D02": "Thầy Hùng: Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.",
     "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, đi trước lên phòng 304. Cả nhóm theo sau.]",
-    "C3-03-MAIN-D03": "Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
+    "C3-03-MAIN-D03": "Trang: Bà Năm bảo phải cất cuốn sổ vào tủ rồi khóa lại thì mọi chuyện sẽ trở lại bình thường. Sau khi tụi em làm xong thì cổng đã mở ra được rồi.",
     "C3-03-MAIN-D04": "Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất.",
     "C3-03-MAIN-D05": "Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga.",
     "C3-03-MAIN-D06": "Thầy Hùng: Hồ sơ ghi em ấy đã về trước. Chuyện cũng mười năm rồi, các em đừng…",
@@ -613,7 +613,8 @@
     "FIRE-UI-AIM": "WASD/phím mũi tên: hạ vòi xuống gốc lửa · giữ Space: xịt",
     "FIRE-UI-MISS": "Xịt vào gốc lửa, không phải ngọn lửa",
     "FIRE-UI-DONE": "Lửa đã tắt",
-    "WORLD-SIGN-EXTINGUISHER": "Bình cứu hỏa"
+    "WORLD-SIGN-EXTINGUISHER": "Bình cứu hỏa",
+    "C3-03-MAIN-D13": "Trang: Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh."
   },
   "choices": [
     {
@@ -1870,6 +1871,13 @@
         },
         {
           "id": "C3-03-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C3-03-MAIN-D13",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
@@ -5842,9 +5850,19 @@
           "expression": "normal"
         },
         {
+          "id": "C3-03-MAIN-D13",
+          "speaker": "Trang",
+          "text": "Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
           "id": "C3-03-MAIN-D03",
           "speaker": "Trang",
-          "text": "Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
+          "text": "Bà Năm bảo phải cất cuốn sổ vào tủ rồi khóa lại thì mọi chuyện sẽ trở lại bình thường. Sau khi tụi em làm xong thì cổng đã mở ra được rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
