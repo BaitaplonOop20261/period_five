@@ -22,7 +22,11 @@
       "id": "trang",
       "name": "Trang",
       "animations": {
-        "idle.down": "char.trang.idle.down"
+        "idle.down": "char.trang.idle.down",
+        "walk.down": "char.trang.walk.down",
+        "walk.up": "char.trang.walk.down",
+        "walk.left": "char.trang.walk.down",
+        "walk.right": "char.trang.walk.down"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -36,7 +40,11 @@
       "id": "duc",
       "name": "Đức",
       "animations": {
-        "idle.down": "char.duc.idle.down"
+        "idle.down": "char.duc.idle.down",
+        "walk.down": "char.duc.walk.down",
+        "walk.up": "char.duc.walk.down",
+        "walk.left": "char.duc.walk.down",
+        "walk.right": "char.duc.walk.down"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -50,7 +58,11 @@
       "id": "nam",
       "name": "Bà Năm",
       "animations": {
-        "idle.down": "char.nam.idle.down"
+        "idle.down": "char.nam.idle.down",
+        "walk.down": "char.nam.walk.down",
+        "walk.up": "char.nam.walk.down",
+        "walk.left": "char.nam.walk.down",
+        "walk.right": "char.nam.walk.down"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -64,7 +76,11 @@
       "id": "hung",
       "name": "Thầy Hùng",
       "animations": {
-        "idle.down": "char.hung.idle.down"
+        "idle.down": "char.hung.idle.down",
+        "walk.down": "char.hung.walk.down",
+        "walk.up": "char.hung.walk.down",
+        "walk.left": "char.hung.walk.down",
+        "walk.right": "char.hung.walk.down"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,

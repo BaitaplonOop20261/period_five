@@ -21,7 +21,8 @@ public final class FollowerTrail {
 
     private static final class Follower {
         float x, y, lag;
-        boolean onTrail, waiting;
+        boolean onTrail, waiting, walking;
+        String facing = "down";
     }
     private final Map<String, Follower> followers = new HashMap<>();
 
@@ -53,6 +54,12 @@ public final class FollowerTrail {
 
     public float y(String id) { return followers.get(id).y; }
 
+    /** True if the follower's feet moved in the last update, so the renderer shows a walk instead of a stand. */
+    public boolean walking(String id) { Follower f = followers.get(id); return f != null && f.walking; }
+
+    /** Direction of the follower's last step: up, down, left or right (y grows upwards). */
+    public String facing(String id) { Follower f = followers.get(id); return f == null ? "down" : f.facing; }
+
     /** Records Linh's feet, then keeps follower k (k+1) spacings behind her along the path. */
     public void update(float px, float py, List<String> ids, float delta) {
         float moved = tracking ? dist(lastX, lastY, px, py) : 0;
@@ -62,14 +69,26 @@ public final class FollowerTrail {
         for (int k = 0; k < ids.size(); k++) {
             Follower f = followers.get(ids.get(k));
             if (f == null) continue;
-            float gap = (k + 1) * SPACING;
-            if (!f.onTrail) { walkToTrail(f, px, py, gap, delta); continue; }
-            // Linh's step keeps the follower on the same spot of the path; then they close in at walking speed.
-            f.lag = Math.min(f.lag + moved, length);
-            if (f.waiting) { if (length < gap) { at(f, px, py); continue; } f.waiting = false; }
-            f.lag = Math.max(Math.min(gap, length), f.lag - SPEED * delta);
-            at(f, px, py);
+            float fromX = f.x, fromY = f.y;
+            move(f, (k + 1) * SPACING, px, py, moved, length, delta);
+            step(f, fromX, fromY);
         }
+    }
+
+    private void move(Follower f, float gap, float px, float py, float moved, float length, float delta) {
+        if (!f.onTrail) { walkToTrail(f, px, py, gap, delta); return; }
+        // Linh's step keeps the follower on the same spot of the path; then they close in at walking speed.
+        f.lag = Math.min(f.lag + moved, length);
+        if (f.waiting) { if (length < gap) { at(f, px, py); return; } f.waiting = false; }
+        f.lag = Math.max(Math.min(gap, length), f.lag - SPEED * delta);
+        at(f, px, py);
+    }
+
+    /** A follower still behind the door, or one who did not move, stands; otherwise they face their step. */
+    private static void step(Follower f, float fromX, float fromY) {
+        float dx = f.x - fromX, dy = f.y - fromY;
+        f.walking = !f.waiting && dx * dx + dy * dy > 1e-4f;
+        if (f.walking) f.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "up" : "down");
     }
 
     private void walkToTrail(Follower f, float px, float py, float gap, float delta) {
