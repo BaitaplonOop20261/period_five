@@ -1276,6 +1276,54 @@
       "path": "audio/sfx/sfx_extinguisher_spray.wav",
       "type": "sound",
       "required": false
+    },
+    {
+      "id": "sfx.lockpick.move",
+      "path": "audio/sfx/sfx_lockpick_move.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.lockpick.set",
+      "path": "audio/sfx/sfx_lockpick_set.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.lockpick.snap",
+      "path": "audio/sfx/sfx_lockpick_snap.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.suffocate.faint",
+      "path": "audio/sfx/sfx_suffocate_faint.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.breath.low",
+      "path": "audio/sfx/sfx_breath_low.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.cut",
+      "path": "audio/sfx/sfx_tape_cut.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.remove",
+      "path": "audio/sfx/sfx_tape_remove.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.splice",
+      "path": "audio/sfx/sfx_tape_splice.wav",
+      "type": "sound",
+      "required": false
     }
   ]
 }

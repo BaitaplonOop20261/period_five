@@ -25,9 +25,16 @@ public final class StoryAudio implements Disposable {
     /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
     private final List<Playing> held=new ArrayList<>();
     private final String cassetteAsset;
-    /** Optional loops tied to story state rather than one line: the hallucinated fire and the extinguisher. */
-    private final String fireAsset, sprayAsset;
-    private Sound fireSound, spraySound; private long fireId = -1, sprayId = -1;
+    /** Optional loops tied to story state rather than one line: the hallucinated fire, extinguisher, and low breath. */
+    private final String fireAsset, sprayAsset, breathAsset, suffocateAsset;
+    private final String lockMoveAsset, lockSetAsset, lockSnapAsset;
+    private final String tapeCutAsset, tapeRemoveAsset, tapeSpliceAsset;
+    private Sound fireSound, spraySound, breathSound; private long fireId = -1, sprayId = -1, breathId = -1;
+    private LockPick lastLock;
+    private int lastPin = -1, lastLockSerial;
+    private boolean wasLifting, wasSuffocated;
+    private TapeRepair lastRepair;
+    private TapeRepair.Step lastRepairStep;
     private String currentLine,currentAmbience,stepAsset;
     private float stepDistance,travel,duck=1;
     private Sound step;private long stepId=-1;
@@ -48,6 +55,22 @@ public final class StoryAudio implements Disposable {
             if (fireAsset != null) type(assets, fireAsset, "sound");
             sprayAsset = data.getString("sprayLoop", null);
             if (sprayAsset != null) type(assets, sprayAsset, "sound");
+            breathAsset = data.getString("breathLoop", null);
+            if (breathAsset != null) type(assets, breathAsset, "sound");
+            suffocateAsset = data.getString("suffocateEffect", null);
+            if (suffocateAsset != null) type(assets, suffocateAsset, "sound");
+            lockMoveAsset = data.getString("lockpickMove", null);
+            if (lockMoveAsset != null) type(assets, lockMoveAsset, "sound");
+            lockSetAsset = data.getString("lockpickSet", null);
+            if (lockSetAsset != null) type(assets, lockSetAsset, "sound");
+            lockSnapAsset = data.getString("lockpickSnap", null);
+            if (lockSnapAsset != null) type(assets, lockSnapAsset, "sound");
+            tapeCutAsset = data.getString("tapeCutEffect", null);
+            if (tapeCutAsset != null) type(assets, tapeCutAsset, "sound");
+            tapeRemoveAsset = data.getString("tapeRemoveEffect", null);
+            if (tapeRemoveAsset != null) type(assets, tapeRemoveAsset, "sound");
+            tapeSpliceAsset = data.getString("tapeSpliceEffect", null);
+            if (tapeSpliceAsset != null) type(assets, tapeSpliceAsset, "sound");
             for(JsonValue v:data.get("ambience")){String[] key=v.name.split("/",-1);if(key.length!=2)throw new IllegalArgumentException("Invalid ambience key "+v.name);GameState.RoomId.valueOf(key[0]);GameState.Phenomenon.valueOf(key[1]);type(assets,v.asString(),"music");ambience.put(v.name,v.asString());}
             for(JsonValue v:data.get("bindings")){
                 String cue=v.getString("cue"),asset=v.getString("asset"),channel=v.getString("channel");type(assets,asset,"sound");
@@ -127,6 +150,13 @@ public final class StoryAudio implements Disposable {
         boolean sprayingNow = drill != null && drill.spraying();
         if (fireAsset != null) { if (fireSound == null && burning) fireSound = sounds.apply(fireAsset); fireId = loopWhile(burning || drill != null, fireSound, fireId, paused); }
         if (sprayAsset != null) { if (spraySound == null && sprayingNow) spraySound = sounds.apply(sprayAsset); sprayId = loopWhile(sprayingNow, spraySound, sprayId, paused); }
+        boolean lowOxygen = !session.suffocated() && session.fireActive() && session.state().room() == GameState.RoomId.HALLWAY && session.oxygen() / StorySession.OXYGEN_SECONDS < 0.30f;
+        if (breathAsset != null) { if (breathSound == null && lowOxygen) breathSound = sounds.apply(breathAsset); breathId = loopWhile(lowOxygen, breathSound, breathId, paused); }
+        boolean suffocatedNow = session.suffocated();
+        if (suffocateAsset != null && !paused && suffocatedNow && !wasSuffocated) playEffect(suffocateAsset);
+        wasSuffocated = suffocatedNow;
+        updateLockPick(session.lockPick(), paused);
+        updateTapeRepair(session.tapeRepair(), paused);
         for(List<Playing> list:List.of(clips,held))for(Playing p:list){p.sound().setVolume(p.id(),volume(p.binding()));if(paused&&!wasPaused)p.sound().pause(p.id());else if(!paused&&wasPaused)p.sound().resume(p.id());}
         if(stepAsset!=null){
             if(!paused&&session.exploring()&&distance>0){travel+=distance;if(travel>=stepDistance){travel%=stepDistance;if(step!=null&&stepId>=0)step.stop(stepId);step=sounds.apply(stepAsset);stepId=step==null?-1:step.play(settings.level("fx")*(.4f+(duck-.25f)*.8f));}}
@@ -134,6 +164,44 @@ public final class StoryAudio implements Disposable {
             if(step!=null&&stepId>=0){step.setVolume(stepId,settings.level("fx")*(.4f+(duck-.25f)*.8f));if(paused&&!wasPaused)step.pause(stepId);else if(!paused&&wasPaused)step.resume(stepId);}
         }
         wasPaused=paused;
+    }
+    private void updateLockPick(LockPick lock, boolean paused) {
+        if (lock != lastLock) {
+            lastLock = lock;
+            lastPin = lock == null ? -1 : lock.selected();
+            lastLockSerial = lock == null ? 0 : lock.feedbackSerial();
+            wasLifting = false;
+            return;
+        }
+        if (lock == null || paused) return;
+        int pin = lock.selected();
+        if (pin != lastPin) {
+            lastPin = pin;
+            if (lockMoveAsset != null) playEffect(lockMoveAsset);
+        }
+        boolean lifting = lock.height(pin) > 0f;
+        if (lifting && !wasLifting && lockMoveAsset != null) playEffect(lockMoveAsset);
+        wasLifting = lifting;
+        if (lock.feedbackSerial() != lastLockSerial) {
+            lastLockSerial = lock.feedbackSerial();
+            if (lock.feedback() == LockPick.Feedback.SET && lockSetAsset != null) playEffect(lockSetAsset);
+            else if (lock.feedback() == LockPick.Feedback.OVERSET && lockSnapAsset != null) playEffect(lockSnapAsset);
+        }
+    }
+    private void updateTapeRepair(TapeRepair repair, boolean paused) {
+        if (repair != lastRepair) {
+            lastRepair = repair;
+            lastRepairStep = repair == null ? null : repair.step();
+            return;
+        }
+        if (repair == null || paused) return;
+        TapeRepair.Step stepNow = repair.step();
+        if (stepNow != lastRepairStep) {
+            if (lastRepairStep == TapeRepair.Step.CUT && stepNow == TapeRepair.Step.REMOVE && tapeCutAsset != null) playEffect(tapeCutAsset);
+            else if (lastRepairStep == TapeRepair.Step.REMOVE && stepNow == TapeRepair.Step.ALIGN && tapeRemoveAsset != null) playEffect(tapeRemoveAsset);
+            else if (lastRepairStep == TapeRepair.Step.ALIGN && stepNow == TapeRepair.Step.COMPLETE && tapeSpliceAsset != null) playEffect(tapeSpliceAsset);
+            lastRepairStep = stepNow;
+        }
     }
     /** Starts, keeps or stops one looping handle; returns the handle (or -1). */
     private long loopWhile(boolean wanted, Sound sound, long id, boolean paused) {
@@ -149,5 +217,5 @@ public final class StoryAudio implements Disposable {
     }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(breathSound!=null&&breathId>=0)breathSound.stop(breathId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
 }
