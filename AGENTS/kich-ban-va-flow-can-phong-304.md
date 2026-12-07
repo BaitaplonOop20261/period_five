@@ -717,7 +717,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Khu vực và môi trường:** 304 còn lạnh trước khóa; khóa xong trở lại nắng chiều. Cầu thang dẫn xuống bảo vệ; cổng nhìn ra ngoài.
 
-**Nhân vật, đầu → cuối:** Bốn người trước tủ → chân cầu thang (hình chuyển) → ngưỡng trong cổng; chưa rời trường.
+**Nhân vật, đầu → cuối:** Bốn người trước tủ → chân cầu thang (hình chuyển) → ngưỡng trong cổng → bà Năm dẫn nhóm vào phòng giáo viên gọi thầy Hùng; chưa rời trường.
 
 **Điều kiện vào:** key_held; nam_met; chưa lock_verified.
 
@@ -744,13 +744,16 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C3-02-MAIN-D09 | Thoại | Bà Năm: Mở rồi… Ra được thật rồi các con ạ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D10 |
 | C3-02-MAIN-D10 | Thoại | Trang: Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D12 |
 | C3-02-MAIN-D12 | Thoại | Trang: Về thôi, Linh. Về ngay lúc còn về được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D11 |
-| C3-02-MAIN-D11 | Thoại | Linh: Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03 |
+| C3-02-MAIN-D11 | Thoại | Linh: Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D13 |
+| C3-02-MAIN-D13 | Thoại | Bà Năm: Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-D14 |
+| C3-02-MAIN-D14 | Thoại | Linh: Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-02-MAIN-E15 |
+| C3-02-MAIN-E15 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Cắt ngắn: bà Năm dẫn cả nhóm từ cổng quay vào sảnh, tới cửa phòng giáo viên. | `C3-02-MAIN-SFX15`: [Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.] Bước chân thường. | 0,5 giây; Enter giữ phụ đề | Chuyển nhóm vào phòng giáo viên. | C3-03 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 
 **Lối quay lại và tương tác sau:** Không chạy lại thử. Kiểm tra ngăn trên dùng RE-CAB-UPPER, đóng bìa không thay khóa. Không chọn ending tại đây.
 
-**Kết quả, đường ra:** Sổ nằm CABINET, cabinet_locked=true; lock_verified chỉ true sau nhìn thấy cổng mở; giữ chìa. Tự chuyển C3-03.
+**Kết quả, đường ra:** Sổ nằm CABINET, cabinet_locked=true; lock_verified chỉ true sau nhìn thấy cổng mở; giữ chìa. Bà Năm cần gọi thầy Hùng ra trước khi khóa cổng, nên nhóm theo bà vào phòng giáo viên (E15); tự chuyển C3-03.
 
 **Tài nguyên:** PROP-CABINET, MAP-GUARD, AUD-LOCK. **Ước tính:** đọc 20–35 giây; khám phá 3–8 giây; hiệu ứng 2 giây. Thời gian đọc là dự kiến, không tự đóng chữ.
 
@@ -758,9 +761,9 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 **Vai trò:** Bắt buộc.
 
-**Khu vực và môi trường:** Lớp hiện tại có sách đóng thùng; ánh chiều bình thường; trường đang tạm yên.
+**Khu vực và môi trường:** Phòng giáo viên dưới sảnh có sách đóng thùng; ánh chiều bình thường; trường đang tạm yên.
 
-**Nhân vật, đầu → cuối:** Chuyển nhóm bốn người từ cổng tới lớp; Hùng cạnh bàn sách → Hùng cùng nhóm về 304 ở đầu C3-04.
+**Nhân vật, đầu → cuối:** Nhóm bốn người theo bà Năm từ cổng vào phòng giáo viên; Hùng cạnh bàn sách → Hùng cùng nhóm về 304 ở đầu C3-04.
 
 **Điều kiện vào:** lock_verified; sổ trong tủ; chưa hung_met.
 
@@ -776,8 +779,8 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C3-03-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Nhóm đi từ cổng lên lớp bên cạnh 304 trong mờ chuyển; Hùng đang thu xếp sách trước khi nghỉ hưu. | Bước chân thường. | 0,7 giây | npc_stage=DECISION | C3-03-MAIN-D02 |
-| C3-03-MAIN-D02 | Thoại | Thầy Hùng: Các em còn ở đây à? Thầy đi hết dãy hành lang mà không thấy cầu thang đâu. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D03 |
+| C3-03-MAIN-E01 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Phòng giáo viên dưới sảnh; Hùng đang thu xếp sách vào thùng trước khi nghỉ hưu, ngẩng lên khi nhóm bước vào. | Bước chân dừng ở cửa. | 0,7 giây | npc_stage=DECISION | C3-03-MAIN-D02 |
+| C3-03-MAIN-D02 | Thoại | Thầy Hùng: Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D03 |
 | C3-03-MAIN-D03 | Thoại | Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D04 |
 | C3-03-MAIN-D04 | Thoại | Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D05 |
 | C3-03-MAIN-D05 | Thoại | Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D06 |
@@ -785,7 +788,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 | C3-03-MAIN-D07 | Thoại | Đức: Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D08 |
 | C3-03-MAIN-D08 | Thoại | Thầy Hùng: Đức… thầy biết em. Nhưng giờ không phải lúc. Các em nên về đi. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-D09 |
 | C3-03-MAIN-D09 | Thoại | Linh: Tụi em chưa biết hôm đó đã xảy ra chuyện gì. Nhưng nếu phải hỏi, tụi em muốn hỏi đúng người. | Giữ khung; người nói hướng về người nghe. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | C3-03-MAIN-E10 |
-| C3-03-MAIN-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Hùng rời bàn, đi cùng nhóm về 304 để bàn việc ở lại hay ra về. | Bước chân ngắn. | 0,5 giây | hung_met=true; NOTE-HUNG-01 | C3-04 |
+| C3-03-MAIN-E10 | Dàn cảnh | Không thêm chữ ngoài phụ đề đã ghi. | Hùng rời bàn, đi cùng nhóm về 304 để bàn việc ở lại hay ra về. | `C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.] Bước chân ngắn. | 0,5 giây; Enter giữ phụ đề | hung_met=true; NOTE-HUNG-01 | C3-04 |
 
 **Lựa chọn:** không có nút quyết định trong cảnh này; Enter đọc tiếp. Các khối điều kiện do trạng thái chọn, không phải câu đố.
 

@@ -360,7 +360,11 @@
     "C3-02-MAIN-D09": "Bà Năm: Mở rồi… Ra được thật rồi các con ạ.",
     "C3-02-MAIN-D10": "Trang: Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng.",
     "C3-02-MAIN-D11": "Linh: Bà cho con giữ chiếc chìa này được không ạ? Lỡ có chuyện gì, tụi con còn tự khóa tủ lại được.",
-    "C3-03-MAIN-D02": "Thầy Hùng: Các em còn ở đây à? Thầy đi hết dãy hành lang mà không thấy cầu thang đâu.",
+    "C3-02-MAIN-D13": "Bà Năm: Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.",
+    "C3-02-MAIN-D14": "Linh: Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
+    "C3-02-MAIN-SFX15": "[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]",
+    "C3-03-MAIN-D02": "Thầy Hùng: Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.",
+    "C3-03-MAIN-SFX10": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
     "C3-03-MAIN-D03": "Trang: Tụi em cũng bị giữ lại. Bà Năm vừa giúp tụi em cất sổ vào tủ.",
     "C3-03-MAIN-D04": "Thầy Hùng: Sổ 12A3? À… sáng nay thầy lấy ra, định… kiểm tra trước khi đóng thùng. Chắc thầy quên cất.",
     "C3-03-MAIN-D05": "Linh: Trang ngày xảy ra cháy có một dòng bị viết đè. Dòng tên Nguyễn Thu Nga.",
@@ -1824,6 +1828,27 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
+        },
+        {
+          "id": "C3-02-MAIN-D13",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C3-02-MAIN-D14",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C3-02-MAIN-E15",
+          "visual": "Cắt ngắn: bà Năm dẫn cả nhóm từ cổng quay vào sảnh, tới cửa phòng giáo viên.",
+          "audio": "`C3-02-MAIN-SFX15`: [Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.] Bước chân thường.",
+          "wait": "0,5 giây; Enter giữ phụ đề",
+          "effect": "Chuyển nhóm vào phòng giáo viên."
         }
       ],
       "targets": [
@@ -1836,8 +1861,8 @@
       "sourceRows": [
         {
           "id": "C3-03-MAIN-E01",
-          "visual": "Nhóm đi từ cổng lên lớp bên cạnh 304 trong mờ chuyển; Hùng đang thu xếp sách trước khi nghỉ hưu.",
-          "audio": "Bước chân thường.",
+          "visual": "Phòng giáo viên dưới sảnh; Hùng đang thu xếp sách vào thùng trước khi nghỉ hưu, ngẩng lên khi nhóm bước vào.",
+          "audio": "Bước chân dừng ở cửa.",
           "wait": "0,7 giây",
           "effect": "npc_stage=DECISION"
         },
@@ -1900,8 +1925,8 @@
         {
           "id": "C3-03-MAIN-E10",
           "visual": "Hùng rời bàn, đi cùng nhóm về 304 để bàn việc ở lại hay ra về.",
-          "audio": "Bước chân ngắn.",
-          "wait": "0,5 giây",
+          "audio": "`C3-03-MAIN-SFX10`: [Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.] Bước chân ngắn.",
+          "wait": "0,5 giây; Enter giữ phụ đề",
           "effect": "hung_met=true; NOTE-HUNG-01"
         }
       ],
@@ -5745,9 +5770,37 @@
           "duration": 0,
           "automatic": false,
           "cue": null,
-          "next": "END",
           "speakerId": "linh",
           "expression": "normal"
+        },
+        {
+          "id": "C3-02-MAIN-D13",
+          "speaker": "Bà Năm",
+          "text": "Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C3-02-MAIN-D14",
+          "speaker": "Linh",
+          "text": "Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C3-02-MAIN-E15",
+          "speaker": "",
+          "text": "[Cả nhóm theo bà Năm quay vào sảnh, tới phòng giáo viên.]",
+          "duration": 0.5,
+          "automatic": false,
+          "cue": "C3-02-MAIN-E15",
+          "next": "END"
         }
       ]
     },
@@ -5765,7 +5818,7 @@
         {
           "id": "C3-03-MAIN-D02",
           "speaker": "Thầy Hùng",
-          "text": "Các em còn ở đây à? Thầy đi hết dãy hành lang mà không thấy cầu thang đâu.",
+          "text": "Các em còn ở đây à? Lúc nãy thầy ra cổng mấy lần, cổng cứ khóa chặt.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5845,9 +5898,9 @@
         {
           "id": "C3-03-MAIN-E10",
           "speaker": "",
-          "text": "",
+          "text": "[Thầy Hùng đặt chồng sách xuống, theo cả nhóm lên lại phòng 304.]",
           "duration": 0.5,
-          "automatic": true,
+          "automatic": false,
           "cue": "C3-03-MAIN-E10",
           "next": "END"
         }
