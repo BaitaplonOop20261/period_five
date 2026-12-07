@@ -1085,6 +1085,66 @@
           "name": "Giấy tờ sơ tán",
           "inBackground": true,
           "inspection": "inspection.papers"
+        },
+        {
+          "id": "guard.drawer",
+          "type": "PROP",
+          "label": "UI-GDRAWER",
+          "name": "Ngăn kéo bàn",
+          "x": 166,
+          "y": 336,
+          "width": 30,
+          "height": 28,
+          "interactionArea": {
+            "x": 167,
+            "y": 331,
+            "width": 30,
+            "height": 12
+          },
+          "range": 44,
+          "inspection": "inspection.guard_drawer",
+          "requiredEvent": "BATTERY_CABINET_KNOWN",
+          "inBackground": true
+        },
+        {
+          "id": "guard.cabinet",
+          "type": "PROP",
+          "label": "UI-GCABINET",
+          "name": "Tủ hồ sơ",
+          "x": 565,
+          "y": 347,
+          "width": 40,
+          "height": 80,
+          "interactionArea": {
+            "x": 566,
+            "y": 333,
+            "width": 30,
+            "height": 12
+          },
+          "range": 44,
+          "inspection": "inspection.guard_cabinet",
+          "requiredEvent": "BATTERY_CABINET_KNOWN",
+          "inBackground": true
+        },
+        {
+          "id": "guard.table",
+          "type": "PROP",
+          "label": "UI-GTABLE",
+          "name": "Hộp kẹp tóc",
+          "x": 594,
+          "y": 197,
+          "width": 10,
+          "height": 7,
+          "asset": "prop.hairpin_box",
+          "interactionArea": {
+            "x": 580,
+            "y": 185,
+            "width": 14,
+            "height": 36
+          },
+          "range": 44,
+          "inspection": "inspection.hairpin_box",
+          "requiredEvent": "BATTERY_CABINET_KNOWN"
         }
       ],
       "npcSlots": {

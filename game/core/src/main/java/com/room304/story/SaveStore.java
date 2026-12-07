@@ -158,7 +158,7 @@ public final class SaveStore {
         if(d.facing==null||!Set.of("up","down","left","right").contains(d.facing))throw new IllegalArgumentException("Hướng nhân vật không hợp lệ");
         if(d.version==1)d.playthroughId=UUID.nameUUIDFromBytes(d.progress.getBytes(StandardCharsets.UTF_8)).toString();
         else{UUID.fromString(d.playthroughId);if(d.savedAt<0)throw new IllegalArgumentException("Thời điểm lưu không hợp lệ");}
-        if(d.objectiveId!=null&&!d.objectiveId.matches("OBJ-(0[1-9]|1[0-8]|05A|SECOND|DESCEND|KNOCK|MARK|STAIRS)"))throw new IllegalArgumentException("Mục tiêu lưu không hợp lệ");
+        if(d.objectiveId!=null&&!d.objectiveId.matches("OBJ-(0[1-9]|1[0-8]|05A|11A|SECOND|DESCEND|KNOCK|MARK|STAIRS)"))throw new IllegalArgumentException("Mục tiêu lưu không hợp lệ");
         return new Loaded(state,d.x,d.y,d.facing,d.playthroughId,d.savedAt,d.objectiveId);
     }
     public static Loaded resolvePosition(Loaded saved, SceneCatalog world) {

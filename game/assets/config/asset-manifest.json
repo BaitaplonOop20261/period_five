@@ -1217,6 +1217,48 @@
       "filter": "Nearest"
     },
     {
+      "id": "prop.hairpin_box",
+      "path": "sprites/props/hairpin_box.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.lockpick.screwdriver",
+      "path": "ui/lockpick/screwdriver.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "ui.lockpick.hairpin",
+      "path": "ui/lockpick/hairpin.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.guard_drawer",
+      "path": "ui/inspection/guard_drawer.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.guard_cabinet",
+      "path": "ui/inspection/guard_cabinet.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
+      "id": "inspection.hairpin_box",
+      "path": "ui/inspection/hairpin_box.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
       "id": "sfx.fire.crackle",
       "path": "audio/sfx/sfx_fire_crackle.wav",
       "type": "sound",
