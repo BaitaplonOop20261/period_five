@@ -68,6 +68,19 @@ public final class StoryFuzzChecks {
                     StoryRuntimeChecks.solveFireExtinguish(s);
                     continue;
                 }
+                if (s.lockPick() != null) {
+                    // Sometimes the hairpin breaks and Linh has to fetch another one before the lock opens.
+                    if (random.nextInt(3) == 0) {
+                        LockPick lock = s.lockPick();
+                        while (lock.picking()) { lock.lift(true, 10f); lock.lift(false, 0); }
+                        trail.addLast("lock-broken");
+                        assert s.finishLockPick();
+                    } else {
+                        trail.addLast("lock-open");
+                        StoryRuntimeChecks.solveLockPick(s);
+                    }
+                    continue;
+                }
                 if (s.dialogue().isActive()) {
                     long revision = s.dialogue().getRevision();
                     var line = s.dialogue().getLine();

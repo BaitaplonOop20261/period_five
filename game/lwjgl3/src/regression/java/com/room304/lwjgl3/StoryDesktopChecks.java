@@ -134,6 +134,10 @@ public final class StoryDesktopChecks {
                 extinguishFire();
                 continue;
             }
+            if(session.lockPick()!=null){
+                pickLock();
+                continue;
+            }
             if(!session.dialogue().isActive()){
                 for(int k=0;k<25;k++)frame();
                 return;
@@ -276,6 +280,34 @@ public final class StoryDesktopChecks {
     private static void hold(int frames,int...held) {
         for(int i=0;i<frames;i++) frame(held);
         frame();
+    }
+    /**
+     * Plays the C4-04 lock with keys only: one deliberate overset (holding W past the band), then every pin is
+     * lifted with W and released inside its band; D moves the hairpin. Linh must not walk meanwhile.
+     */
+    private static void pickLock() {
+        var session=screen.session();var lock=session.lockPick();
+        float x=screen.player().getX(),y=screen.player().getY();
+        check(lock.picking() && lock.selected()==0 && lock.mistakes()==0,"Lock starts at the first pin");
+        hold(5,Input.Keys.D);
+        check(lock.selected()==1,"D moves the hairpin to the next pin");
+        press(Input.Keys.A);
+        check(lock.selected()==0,"A moves it back");
+        for(int k=0;k<400 && lock.mistakes()==0;k++) frame(Input.Keys.W);
+        check(lock.mistakes()==1 && !lock.isSet(0),"Holding W past the band oversets the pin");
+        for(int k=0;k<60;k++) frame(Input.Keys.W);
+        check(lock.mistakes()==1,"Holding on after an overset costs nothing more");
+        frame();
+        while(lock.picking()){
+            for(int k=0;k<400 && !lock.inBand();k++) frame(Input.Keys.W);
+            check(lock.inBand(),"W lifts pin "+lock.selected()+" into its band");
+            if(lock.setCount()==2 && visualChecks.add("lock-pick")) snapshot("lock-pick");
+            frame();
+        }
+        check(lock.state()==LockPick.State.OPEN,"All five pins set open the lock");
+        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk while picking");
+        for(int k=0;k<120 && session.lockPick()!=null;k++) frame();
+        check(session.lockPick()==null && "C4-04-OPEN".equals(session.block()),"Open lock continues in C4-04-OPEN: "+session.block());
     }
     /**
      * Plays the C2-02 drill with keys only: E pulls the pin, S lowers the nozzle to the flames' base, A/D move
@@ -466,8 +498,10 @@ public final class StoryDesktopChecks {
     }
     private static void choice(String id){drain();var options=screen.session().dialogue().getLine().getChoices();int index=-1;for(int i=0;i<options.size();i++)if(options.get(i).getId().equals(id))index=i;check(index>=0,"Choice missing "+id+" / "+screen.session().block());while(!id.equals(screen.dialogueUI().selectedChoiceId()))press(Input.Keys.DOWN);press(Input.Keys.ENTER);drain();}
     private static void walk(String id) {
-        Player player=screen.player();SceneCatalog.Scene scene=screen.world().scene();Rectangle target;
-        if(screen.session().visibleNpcs().contains(id)){SceneCatalog.Point p=world.npcPosition(screen.session().state(),id);target=new Rectangle(p.x,p.y,world.player().footWidth,world.player().footHeight);}else target=scene.object(id).interactionBounds();
+        Player player=screen.player();SceneCatalog.Scene scene=screen.world().scene();Rectangle target;Rectangle usable=null;
+        if(screen.session().visibleNpcs().contains(id)){SceneCatalog.Point p=world.npcPosition(screen.session().state(),id);target=new Rectangle(p.x,p.y,world.player().footWidth,world.player().footHeight);}else{target=scene.object(id).interactionBounds();if(scene.object(id).usableFrom!=null)usable=scene.object(id).usableFrom.bounds();}
+        // The last step towards the target moves the feet a little further, so keep a margin inside usableFrom.
+        Rectangle usableInner=usable==null?null:new Rectangle(usable.x,usable.y+4,usable.width,usable.height-8);
         float sx=player.getX(),sy=player.getY();List<Wall> walls=screen.world().walls(screen.session());boolean approachFromLeft=Set.of("cabinet.upper","player","crate").contains(id),approachFromRight=Set.of("window","desk").contains(id)&&scene.id.equals("ROOM_304"),approachFromAbove=id.equals("door.hall")&&target.y<32;
         record Cell(int x,int y){}ArrayDeque<Cell> queue=new ArrayDeque<>();Map<Cell,Cell> previous=new HashMap<>();Cell start=new Cell(0,0),goal=null;queue.add(start);previous.put(start,null);
         while(!queue.isEmpty()) {
@@ -476,7 +510,7 @@ public final class StoryDesktopChecks {
             boolean left=feet.x+feet.width<=target.x-2 && target.x-feet.x-feet.width<=22 && Math.abs(feet.y+feet.height/2-target.y-target.height/2)<=12;
             boolean above=feet.y>=target.y+target.height+2 && feet.y-target.y-target.height<=22 && feet.x+feet.width>target.x && feet.x<target.x+target.width;
             boolean right=feet.x>=target.x+target.width+2 && feet.x-target.x-target.width<=22 && Math.abs(feet.y+feet.height/2-target.y-target.height/2)<=12;
-            if(approachFromLeft?left:approachFromRight?right:approachFromAbove?above:below){goal=c;break;}
+            if((approachFromLeft?left:approachFromRight?right:approachFromAbove?above:below)&&(usableInner==null||usableInner.contains(feet))){goal=c;break;}
             for(int[] offset:new int[][]{{0,1},{1,0},{0,-1},{-1,0}}){Cell n=new Cell(c.x+offset[0],c.y+offset[1]);if(previous.containsKey(n))continue;float nx=sx+n.x*10,ny=sy+n.y*10;Rectangle nf=new Rectangle(nx,ny,feet.width,feet.height);if(!screen.world().canStand(nx,ny)||walls.stream().anyMatch(w->w.getBounds().overlaps(nf)))continue;previous.put(n,c);queue.add(n);}
         }
         check(goal!=null,"No reachable interaction cell "+scene.id+"/"+id);List<Cell> path=new ArrayList<>();for(Cell c=goal;previous.get(c)!=null;c=previous.get(c))path.add(c);Collections.reverse(path);
@@ -579,7 +613,11 @@ public final class StoryDesktopChecks {
     private static void room(){interact("door.hall");if(screen.session().state().room()==RoomId.GROUND_FLOOR)interact("stairs.up");interact("door.304");}
     private static void ready() throws ReflectiveOperationException {
         investigate();interact("photo");guard();readGuardRecords();room();interact("crate");interact("player");
-        guard();interact("nam");choice("CHO-NAM-BAT");room();
+        guard();interact("nam");choice("CHO-NAM-BAT");
+        check(screen.session().state().pickingBatteryCabinet() && !screen.session().state().has(GameState.Item.BATTERY_PACK),"Bà Năm points at her locked cabinet");
+        interact("guard.drawer");interact("guard.table");interact("guard.cabinet");
+        check(screen.session().state().has(GameState.Item.BATTERY_PACK),"The picked cabinet gives the batteries");
+        room();
         checkCassetteTrial(visualChecks.contains("cassette-sound") && !visualChecks.contains("cassette-muted"));
         interact("door.hall");downstairs();interact("door.hung");interact("hung");
         choice("C5-01-CHOICE03");choice("C5-01-CHOICE04");room();interact("desk");
@@ -928,8 +966,12 @@ public final class StoryDesktopChecks {
         var art=(com.badlogic.gdx.scenes.scene2d.ui.Image)screen.dialogueUI().getStage().getRoot().findActor("inspection-art");
         check(art.isVisible()&&art.getY()>170&&art.getTop()<420,"Close-up fits above the dialogue text");
         int loaded=assets.loadedCount();
-        press(Input.Keys.ESCAPE);frame(Input.Keys.D);check(screen.isPaused(),"Pause remains available over inspection");
-        press(Input.Keys.ESCAPE);frame();check("inspection.window".equals(screen.dialogueUI().inspectionAsset()),"Resume preserves selected object");
+        press(Input.Keys.ESCAPE);frame(Input.Keys.D);
+        check(!screen.isPaused()&&screen.session().exploring()&&screen.dialogueUI().inspectionAsset()==null,"Esc leaves an inspected object instead of pausing");
+        check(progress.equals(ProgressSnapshot.encode(screen.session().state())),"Leaving an inspection with Esc grants nothing");
+        walk("window");press(Input.Keys.E);interactions++;
+        check("inspection.window".equals(screen.dialogueUI().inspectionAsset()),"E reopens the object after Esc");
+        screen.dialogueUI().continueText();frame();
         Gdx.graphics.setWindowedMode(800,600);Gdx.input=scripted;screen.resize(800,600);frame();snapshot("inspection-window-4x3");
         check(art.isVisible(),"Resize preserves close-up");
         Gdx.graphics.setWindowedMode(960,540);Gdx.input=scripted;screen.resize(960,540);frame();
@@ -947,7 +989,7 @@ public final class StoryDesktopChecks {
         walk("trang");press(Input.Keys.E);interactions++;
         check(screen.dialogueUI().inspectionAsset()==null,"NPC dialogue must not reuse object close-up");
         checkDialogueFrame();drain();
-        System.out.println("Inspection UI passed: E/held keys, real dim pixels, movement lock, pause/resume, resize 16:9/4:3, repeat/cache, notes and NPC cleanup.");
+        System.out.println("Inspection UI passed: E/held keys, real dim pixels, movement lock, Esc leave/reopen, resize 16:9/4:3, repeat/cache, notes and NPC cleanup.");
     }
     private static Rectangle actorBounds(com.badlogic.gdx.scenes.scene2d.Actor actor) {
         var position=actor.localToStageCoordinates(new com.badlogic.gdx.math.Vector2());

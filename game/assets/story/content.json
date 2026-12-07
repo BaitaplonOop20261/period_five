@@ -34,7 +34,7 @@
     "UI-HELP-02": "E: tương tác với người hoặc đồ vật ở gần.",
     "UI-HELP-03": "Enter: đọc tiếp hoặc xác nhận. ↑ / ↓: chọn câu trả lời.",
     "UI-HELP-04": "N: mở hoặc đóng ghi chú khi đang khám phá. Esc: tạm dừng.",
-    "UI-HELP-05": "Không có giới hạn thời gian để đọc hoặc chọn. Mọi thông tin cần thiết đều có chữ trên màn hình.",
+    "UI-HELP-05": "Không có giới hạn thời gian để đọc hoặc chọn, trừ thanh oxi khi Linh còn kẹt trong hành lang cháy. Mọi thông tin cần thiết đều có chữ trên màn hình.",
     "UI-AUDIO-TITLE": "Âm thanh",
     "UI-AUDIO-MASTER": "Âm lượng tổng",
     "UI-AUDIO-MUSIC": "Nhạc nền",
@@ -168,7 +168,7 @@
     "NOTE-TAPE-02": "Đã nghe và ghi lại bằng điện thoại: thầy Hùng giao Nga ở lại cất tư liệu, dặn để băng chạy hết rồi cất máy. Khi báo động vang, Nga vẫn trong lớp và gọi người ngoài hành lang. Băng chỉ ghi tiếng, không phải cảnh chị mất. Băng gốc vẫn giữ.",
     "NOTE-POWER-TITLE": "Nguồn điện cho máy cassette",
     "NOTE-POWER-01": "Khay pin trống. Cần bốn viên AA 1,5 V; xuống phòng bảo vệ hỏi bà Năm.",
-    "NOTE-POWER-02": "Bà Năm đưa vỉ 4 pin AA 1,5 V. Mang lên 304 lắp vào máy.",
+    "NOTE-POWER-02": "Lấy được vỉ 4 pin AA 1,5 V trong tủ của bà Năm. Mang lên 304 lắp vào máy.",
     "NOTE-POWER-03": "Đã lắp pin, máy chạy được.",
     "NOTE-SIGNED-TITLE": "Bản bổ sung có chữ ký",
     "NOTE-SIGNED-01": "Thầy Hùng đã viết và ký bản bổ sung năm 2025: 33 em có mặt buổi tập, Nga được giao ở lại, chỉ 32 người được đếm ngoài sân, thầy báo sai rồi sửa hồ sơ. Giữ cả bản gốc lẫn ảnh chụp. Việc nói lại với gia đình Nga và nhà trường vẫn chưa xong.",
@@ -427,7 +427,7 @@
     "C4-03-WITH-D02": "Linh: Ừ. Bốn viên pin AA, loại một phẩy năm vôn. Tớ ghi lại, kẻo xuống tới nơi lại quên.",
     "C4-03-ALONE-D01": "Linh: Bốn viên pin AA, loại một phẩy năm vôn. Phòng bảo vệ chắc có, để tớ xuống hỏi bà Năm.",
     "C4-04-MAIN-D01": "Linh: Bà ơi, bà có bốn viên pin AA loại một phẩy năm vôn không ạ? Tụi con tìm được cuộn băng thu đúng ngày cháy.",
-    "C4-04-MAIN-D02": "Bà Năm: Có. Vỉ mới trong ngăn bên trái ấy. Con cầm cả vỉ đi.",
+    "C4-04-MAIN-D02": "Bà Năm: Có. Vỉ mới bà cất ở ngăn dưới cái tủ hồ sơ góc kia.",
     "C4-04-MAIN-D04": "Linh: Hôm đó lớp 12A3 có tập phát thanh phải không bà?",
     "C4-04-MAIN-D05": "Bà Năm: Ừ, bà nghe có nhạc từ tầng ba vọng xuống. Nhưng bà không ở trên đó, không biết các cháu tập đến lúc nào.",
     "C4-04-MAIN-D06": "Linh: Dạ. Tụi con nghe thử xem băng ghi được gì.",
@@ -614,6 +614,41 @@
     "FIRE-UI-MISS": "Xịt vào gốc lửa, không phải ngọn lửa",
     "FIRE-UI-DONE": "Lửa đã tắt",
     "WORLD-SIGN-EXTINGUISHER": "Bình cứu hỏa",
+    "C4-04-MAIN-D03": "Bà Năm: Ơ… chùm chìa tủ đâu rồi nhỉ? Thôi chết, sáng nay bà để quên ở nhà mất rồi.",
+    "C4-04-MAIN-D07": "Linh: Nhưng phải mở được tủ đã. Bà cho con thử mở nhé?",
+    "C4-04-MAIN-D08": "Bà Năm: Tủ cũ rồi, khóa cũng lỏng. Con tìm quanh đây xem có gì chọc vào được thì cứ thử, nhẹ tay thôi.",
+    "C4-04-MAIN-D09": "Linh: Cần một cái gì mảnh để nâng chốt, với một cái cứng cứng để giữ lực xoay… Con tìm quanh phòng ạ.",
+    "C4-04-DRAWER-D01": "Linh: Ngăn kéo bàn bà Năm… sổ trực, bút bi, mấy con ốc.",
+    "C4-04-DRAWER-D03": "Linh: Tua vít nhỏ. Cắm vào đáy ổ khóa để giữ lực là vừa.",
+    "C4-04-HAIRPIN-D01": "Linh: Hộp kẹp tóc của bà Năm, để ngay cạnh phích nước.",
+    "C4-04-HAIRPIN-D03": "Linh: Con mượn bà một cái nhé. Bẻ thẳng ra là nâng chốt được.",
+    "C4-04-PICK-D01": "Linh: Tua vít giữ lực ở đáy ổ, kẹp nâng từng chốt một… Từ từ thôi.",
+    "C4-04-OPEN-D02": "Linh: Mở được rồi! Vỉ bốn viên AA, còn nguyên.",
+    "C4-04-OPEN-D03": "Bà Năm: Ơ, con mở được thật à. Thôi cầm pin đi, tua vít để lại trên bàn cho bà.",
+    "C4-04-OPEN-D04": "Linh: Dạ, con cảm ơn bà. Con lên 304 lắp pin đây.",
+    "C4-04-BREAK-D01": "Linh: Tách… gãy mất rồi. Phải lấy cái kẹp khác thôi.",
+    "RE-NAM-LOCK": "Bà Năm: Chìa bà để quên ở nhà mất rồi. Con xem có gì chọc được cái khóa thì cứ thử.",
+    "RE-GDRAWER-TAKEN": "Linh: Tua vít lấy rồi. Trong ngăn chỉ còn sổ trực với bút.",
+    "RE-GDRAWER-DONE": "Linh: Ngăn kéo bàn bà Năm. Tua vít đã để lại trên bàn.",
+    "RE-GTABLE-TAKEN": "Linh: Đang cầm một cái kẹp rồi. Có gãy thì quay lại lấy cái khác.",
+    "RE-GTABLE-DONE": "Linh: Phích nước với hộp kẹp tóc của bà Năm.",
+    "RE-GCAB-NEED-BOTH": "Linh: Khóa chặt. Cần một cái gì mảnh để nâng chốt, với một cái cứng để giữ lực xoay.",
+    "RE-GCAB-NEED-SCREWDRIVER": "Linh: Có kẹp rồi, nhưng còn thiếu một cái gì cứng, nhỏ để giữ lực xoay ổ khóa.",
+    "RE-GCAB-NEED-HAIRPIN": "Linh: Có tua vít giữ lực rồi. Giờ cần một cái gì mảnh để nâng chốt.",
+    "RE-GCAB-DONE": "Linh: Tủ hồ sơ của bà Năm. Pin lấy rồi, ngăn dưới đã đóng lại.",
+    "OBJ-11A": "Tìm đồ quanh phòng bảo vệ để mở tủ hồ sơ của bà Năm.",
+    "NOTE-POWER-01A": "Pin ở ngăn dưới tủ hồ sơ của bà Năm, chìa bà để quên ở nhà. Cần một cái kẹp mảnh để nâng chốt và một vật cứng nhỏ để giữ lực xoay.",
+    "UI-GDRAWER": "E — Lục ngăn kéo",
+    "UI-GTABLE": "E — Xem hộp kẹp tóc",
+    "UI-GCABINET": "E — Xem tủ hồ sơ",
+    "LOCK-UI-TITLE": "Mở khóa tủ hồ sơ",
+    "LOCK-UI-HINT": "A/D: chọn chốt · Giữ W/Space: nâng · Thả trong vạch: cài chốt",
+    "LOCK-UI-SET": "Cạch — chốt đã cài.",
+    "LOCK-UI-OVERSET": "Nâng quá tay — chốt rơi, kẹp cong thêm.",
+    "LOCK-UI-DROP": "Thả sớm quá — chốt rơi xuống.",
+    "LOCK-UI-OPEN": "Ổ khóa xoay. Mở được rồi!",
+    "LOCK-UI-BROKEN": "Tách! Kẹp gãy mất rồi.",
+    "LOCK-UI-MISTAKES": "Kẹp cong: {0}/{1}",
     "C3-03-MAIN-D13": "Trang: Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh."
   },
   "choices": [
@@ -2673,11 +2708,11 @@
           "effect": "Không đổi."
         },
         {
-          "id": "C4-04-MAIN-E03",
-          "visual": "Bà Năm trao bộ bốn viên đúng nhãn.",
-          "audio": "Túi giấy nhỏ.",
-          "wait": "0,4 giây",
-          "effect": "batteries_owned=true; battery_location=LINH; NOTE-POWER-02"
+          "id": "C4-04-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
         },
         {
           "id": "C4-04-MAIN-D04",
@@ -2695,6 +2730,146 @@
         },
         {
           "id": "C4-04-MAIN-D06",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-MAIN-D07",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-MAIN-D08",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-MAIN-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-04-DRAWER",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C4-04-DRAWER-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-DRAWER-E02",
+          "visual": "Linh lấy chiếc tua vít đầu dẹt nhỏ trong ngăn kéo.",
+          "audio": "Kim loại lách cách khẽ.",
+          "wait": "0,3 giây",
+          "effect": "screwdriver_held=true"
+        },
+        {
+          "id": "C4-04-DRAWER-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-04-HAIRPIN",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C4-04-HAIRPIN-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-HAIRPIN-E02",
+          "visual": "Linh lấy một chiếc kẹp tóc, bẻ thẳng một đầu.",
+          "audio": "Tiếng kẹp kim loại bật nhẹ.",
+          "wait": "0,3 giây",
+          "effect": "hairpin_held=true"
+        },
+        {
+          "id": "C4-04-HAIRPIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-04-PICK",
+      "next": "LOCK-PICK",
+      "sourceRows": [
+        {
+          "id": "C4-04-PICK-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-04-OPEN",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C4-04-OPEN-E01",
+          "visual": "Ngăn dưới bật mở; Linh lấy vỉ bốn viên pin đúng nhãn, đặt tua vít lại lên bàn.",
+          "audio": "Ổ khóa xoay cạch, ngăn kéo trượt ra.",
+          "wait": "0,4 giây",
+          "effect": "batteries_owned=true; battery_location=LINH; screwdriver_held=false; hairpin_held=false; NOTE-POWER-02; OBJ-12"
+        },
+        {
+          "id": "C4-04-OPEN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-OPEN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-04-OPEN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-04-BREAK",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C4-04-BREAK-D01",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
@@ -4580,7 +4755,7 @@
         {
           "id": "C1-01-MAIN-T06__4",
           "speaker": "",
-          "text": "Không có giới hạn thời gian để đọc hoặc chọn. Mọi thông tin cần thiết đều có chữ trên màn hình.",
+          "text": "Không có giới hạn thời gian để đọc hoặc chọn, trừ thanh oxi khi Linh còn kẹt trong hành lang cháy. Mọi thông tin cần thiết đều có chữ trên màn hình.",
           "cue": "C1-01-MAIN-T06"
         },
         {
@@ -6848,7 +7023,7 @@
         {
           "id": "C4-04-MAIN-D02",
           "speaker": "Bà Năm",
-          "text": "Có. Vỉ mới trong ngăn bên trái ấy. Con cầm cả vỉ đi.",
+          "text": "Có. Vỉ mới bà cất ở ngăn dưới cái tủ hồ sơ góc kia.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6856,12 +7031,14 @@
           "expression": "normal"
         },
         {
-          "id": "C4-04-MAIN-E03",
-          "speaker": "",
-          "text": "",
-          "duration": 0.4,
-          "automatic": true,
-          "cue": "C4-04-MAIN-E03"
+          "id": "C4-04-MAIN-D03",
+          "speaker": "Bà Năm",
+          "text": "Ơ… chùm chìa tủ đâu rồi nhỉ? Thôi chết, sáng nay bà để quên ở nhà mất rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
         },
         {
           "id": "C4-04-MAIN-D04",
@@ -6887,6 +7064,180 @@
           "id": "C4-04-MAIN-D06",
           "speaker": "Linh",
           "text": "Dạ. Tụi con nghe thử xem băng ghi được gì.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-MAIN-D07",
+          "speaker": "Linh",
+          "text": "Nhưng phải mở được tủ đã. Bà cho con thử mở nhé?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-MAIN-D08",
+          "speaker": "Bà Năm",
+          "text": "Tủ cũ rồi, khóa cũng lỏng. Con tìm quanh đây xem có gì chọc vào được thì cứ thử, nhẹ tay thôi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-MAIN-D09",
+          "speaker": "Linh",
+          "text": "Cần một cái gì mảnh để nâng chốt, với một cái cứng cứng để giữ lực xoay… Con tìm quanh phòng ạ.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "next": "END",
+          "speakerId": "linh",
+          "expression": "normal"
+        }
+      ]
+    },
+    {
+      "id": "C4-04-DRAWER",
+      "lines": [
+        {
+          "id": "C4-04-DRAWER-D01",
+          "speaker": "Linh",
+          "text": "Ngăn kéo bàn bà Năm… sổ trực, bút bi, mấy con ốc.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-DRAWER-E02",
+          "speaker": "",
+          "text": "",
+          "duration": 0.3,
+          "automatic": true,
+          "cue": "C4-04-DRAWER-E02"
+        },
+        {
+          "id": "C4-04-DRAWER-D03",
+          "speaker": "Linh",
+          "text": "Tua vít nhỏ. Cắm vào đáy ổ khóa để giữ lực là vừa.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "next": "END",
+          "speakerId": "linh",
+          "expression": "normal"
+        }
+      ]
+    },
+    {
+      "id": "C4-04-HAIRPIN",
+      "lines": [
+        {
+          "id": "C4-04-HAIRPIN-D01",
+          "speaker": "Linh",
+          "text": "Hộp kẹp tóc của bà Năm, để ngay cạnh phích nước.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-HAIRPIN-E02",
+          "speaker": "",
+          "text": "",
+          "duration": 0.3,
+          "automatic": true,
+          "cue": "C4-04-HAIRPIN-E02"
+        },
+        {
+          "id": "C4-04-HAIRPIN-D03",
+          "speaker": "Linh",
+          "text": "Con mượn bà một cái nhé. Bẻ thẳng ra là nâng chốt được.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "next": "END",
+          "speakerId": "linh",
+          "expression": "normal"
+        }
+      ]
+    },
+    {
+      "id": "C4-04-PICK",
+      "lines": [
+        {
+          "id": "C4-04-PICK-D01",
+          "speaker": "Linh",
+          "text": "Tua vít giữ lực ở đáy ổ, kẹp nâng từng chốt một… Từ từ thôi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "next": "END",
+          "speakerId": "linh",
+          "expression": "normal"
+        }
+      ]
+    },
+    {
+      "id": "C4-04-OPEN",
+      "lines": [
+        {
+          "id": "C4-04-OPEN-E01",
+          "speaker": "",
+          "text": "",
+          "duration": 0.4,
+          "automatic": true,
+          "cue": "C4-04-OPEN-E01"
+        },
+        {
+          "id": "C4-04-OPEN-D02",
+          "speaker": "Linh",
+          "text": "Mở được rồi! Vỉ bốn viên AA, còn nguyên.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-OPEN-D03",
+          "speaker": "Bà Năm",
+          "text": "Ơ, con mở được thật à. Thôi cầm pin đi, tua vít để lại trên bàn cho bà.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-04-OPEN-D04",
+          "speaker": "Linh",
+          "text": "Dạ, con cảm ơn bà. Con lên 304 lắp pin đây.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "next": "END",
+          "speakerId": "linh",
+          "expression": "normal"
+        }
+      ]
+    },
+    {
+      "id": "C4-04-BREAK",
+      "lines": [
+        {
+          "id": "C4-04-BREAK-D01",
+          "speaker": "Linh",
+          "text": "Tách… gãy mất rồi. Phải lấy cái kẹp khác thôi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
