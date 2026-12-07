@@ -101,6 +101,11 @@ public final class StoryDesktopChecks {
                 var door = screen.world().scene().object("door.hall");
                 check(walkingLines.contains(id) && position.x >= door.x && position.x < door.x + door.width
                     && position.y >= door.y && position.y < door.y + door.height, "Đức starts walking at the teacher's room doorway");
+                String pose = screen.world().pose("duc");
+                String walkAsset = world.npc("duc").animations.get(pose);
+                var walkAnimation = walkAsset == null ? null : assets.animation(walkAsset);
+                check(pose.startsWith("walk.") && walkAnimation != null && walkAnimation.getKeyFrames().length > 1,
+                    "Đức's staged entrance uses an animated walk sprite");
                 snapshot("duc-enters");
             }
         }
