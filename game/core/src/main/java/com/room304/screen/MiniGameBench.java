@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -31,6 +32,7 @@ final class MiniGameBench implements Disposable {
 
     private final Stage stage;
     private final Texture pixel;
+    private final TextureRegion pixelRegion;
     private final Color tint = new Color();
 
     MiniGameBench(Stage stage) {
@@ -40,7 +42,11 @@ final class MiniGameBench implements Disposable {
         white.fill();
         pixel = new Texture(white);
         white.dispose();
+        pixelRegion = new TextureRegion(pixel);
     }
+
+    /** The white pixel as a region, for drawables such as button frames; owned by this bench. */
+    TextureRegion pixelRegion() { return pixelRegion; }
 
     Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
         Label label = new Label(text, new Label.LabelStyle(font, color));
@@ -104,7 +110,11 @@ final class MiniGameBench implements Disposable {
 
     /** Vignette, scanlines and a rare dim flicker keep the close-up feeling like a dark room at night. */
     void atmosphere(Batch batch, float time) {
-        float sx = -stage.getRoot().getX(), sy = -stage.getRoot().getY(), sw = stage.getWidth(), sh = stage.getHeight();
+        atmosphere(batch, time, -stage.getRoot().getX(), -stage.getRoot().getY(), stage.getWidth(), stage.getHeight());
+    }
+
+    /** The same overlay limited to one rectangle, for screens whose outer backdrop must stay a flat colour. */
+    void atmosphere(Batch batch, float time, float sx, float sy, float sw, float sh) {
         for (float y = sy; y < sy + sh; y += 3) fade(batch, sx, y, sw, 1, Color.BLACK, .1f);
         for (int i = 0; i < 6; i++) {
             float inset = i * 10, a = .11f * (6 - i) / 6f;
@@ -166,7 +176,9 @@ final class MiniGameBench implements Disposable {
             float cursor = x;
             GlyphLayout layout = new GlyphLayout();
             for (String part : parts) {
-                String[] split = part.trim().split("\\s+", 2);
+                // "A/D  Chọn chốt" separates key and words by two spaces, so a key may hold a space ("Giữ W/Space").
+                String trimmed = part.trim();
+                String[] split = trimmed.contains("  ") ? trimmed.split("\\s{2,}", 2) : trimmed.split("\\s+", 2);
                 String key = split[0], desc = split.length > 1 ? split[1] : "";
                 float keyW = measure(font, layout, key, fit) + 10;
                 caps.add(new float[] {cursor, y + 2, keyW, 17});
