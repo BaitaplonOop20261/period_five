@@ -211,6 +211,20 @@ public final class StoryDesktopChecks {
                 checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-give");
                 continue;
             }
+            if ("C-03-MAIN-E01".equals(lineId) && visualChecks.add("c-fire-start")) {
+                frame();
+                float early=screen.world().fireSpread();
+                check(early<.2f,"The classroom fire starts small at the door, not all at once: "+early);
+                for(int k=0;k<90;k++)frame();
+                check(screen.world().fireSpread()>early,"The fire keeps spreading while the flare line shows");
+                snapshot("ending-c-fire-start");
+                continue;
+            }
+            if ("C-03-MAIN-D05".equals(lineId) && visualChecks.add("c-fire-spread")) {
+                for(int k=0;k<4;k++)tick();
+                snapshot("ending-c-fire-spread");
+                continue;
+            }
             if ("C-03-MAIN-E10".equals(lineId) && visualChecks.add("c-hung-shot")) {
                 checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
                 check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
