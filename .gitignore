@@ -168,6 +168,7 @@ Thumbs.db
 
 ## Repository layout:
 /game/**/build/
+/game/**/build-temp/
 /game/**/bin/
 .gradle-user/
 /docs/
