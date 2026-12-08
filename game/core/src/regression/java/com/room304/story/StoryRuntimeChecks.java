@@ -175,24 +175,18 @@ public final class StoryRuntimeChecks {
         assert s.exploring() && s.state().room() == RoomId.GROUND_FLOOR : "The guard room burns";
         s.interact("gate");
         assert "C-04-GATE".equals(s.block()) : s.block();
-        for (int i = 0; i < 20 && s.keyRing() == null; i++) { s.update(5); s.advance(); }
-        KeyRing ring = s.keyRing();
+        for (int i = 0; i < 20 && s.gateLock() == null; i++) { s.update(5); s.advance(); }
+        GateLock ring = s.gateLock();
         assert ring != null && s.oxygenRate() == 1 && !s.canSave() : "Breath keeps falling at the gate";
         float before = s.oxygen();
         s.breathe(1);
         assert s.oxygen() < before;
-        while (ring.selected() != 0) ring.select(1);
-        ring.tryKey();
-        ring.select(1);
-        ring.tryKey();
-        assert ring.trying() == 0 : "Holding the key never starts a second try";
-        ring.update(KeyRing.TRY_SECONDS);
-        assert ring.feedback() == KeyRing.Feedback.WRONG && ring.tried(0) && !s.finishKeyRing();
-        while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
-        ring.tryKey();
-        ring.update(KeyRing.TRY_SECONDS);
+        ring.move(-1, 0, .38f);
+        assert ring.upperAligned() && !ring.lowerAligned();
+        assert !ring.move(0, 0, 1) && ring.cleared() == 0 && !s.finishGateLock();
+        solveGate(ring);
         assert ring.open() && !s.state().reached(Event.OUTSIDE_ALL);
-        assert s.finishKeyRing() && !s.finishKeyRing() : "The gate opens once";
+        assert s.finishGateLock() && !s.finishGateLock() : "The gate opens once";
         assert "C-05-MAIN".equals(s.block()) && s.state().reached(Event.OUTSIDE_ALL) && !s.oxygenShown();
         boolean cut = false;
         for (int i = 0; i < 40 && s.dialogue().isActive(); i++) {
@@ -210,6 +204,17 @@ public final class StoryRuntimeChecks {
         assert decoded.ending() == Ending.C;
         visited.addAll(List.of("C-04-HALL", "C-04-STAIRS", "C-04-LOBBY", "C-04-GATE", "C-05-MAIN"));
     }
+    static void solveGate(GateLock gate) {
+        int clicks = 0;
+        for (int i = 0; i < 600 && !gate.open(); i++) {
+            float h = gate.upperAligned() ? 0 : Math.signum(gate.upperMark() - gate.upper());
+            float v = gate.lowerAligned() ? 0 : Math.signum(gate.lowerMark() - gate.lower());
+            if (gate.move(h, v, 1f / 60)) clicks++;
+        }
+        assert gate.open() && clicks == 3;
+        assert !gate.move(0, 0, 1);
+    }
+
     private static void assertGroupFollows(StorySession s) {
         assert s.followers().size() == 3 && s.followers().containsAll(List.of("trang", "duc", "nam")) : s.followers();
     }
@@ -726,12 +731,10 @@ public final class StoryRuntimeChecks {
                 solveTapeSplice(s);
                 continue;
             }
-            if (s.keyRing() != null) {
-                KeyRing ring = s.keyRing();
-                while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
-                ring.tryKey();
-                ring.update(KeyRing.TRY_SECONDS);
-                s.finishKeyRing();
+            if (s.gateLock() != null) {
+                GateLock ring = s.gateLock();
+                solveGate(ring);
+                s.finishGateLock();
                 continue;
             }
             if (!s.dialogue().isActive()) return;

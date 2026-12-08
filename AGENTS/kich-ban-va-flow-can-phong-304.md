@@ -2763,9 +2763,9 @@ Kết thúc C mở ở lượt chơi đã đạt A và B, khi đã nghe mặt B 
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C-04-GATE-D01 | Thoại | Bà Năm: Cổng khóa rồi! Chìa… chìa nào đây… | Bà Năm tháo chùm chìa ở thắt lưng, tay run. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | KEY-RING |
+| C-04-GATE-D01 | Thoại | Bà Năm: Đúng chìa cổng rồi, mà nó kẹt cứng! Linh, con thử xoay xem. | Bà Năm tháo chùm chìa ở thắt lưng, tay run. | Nền giảm theo MIX-01; chữ luôn hiển thị. | Enter | Không đổi. | KEY-RING |
 
-**Minigame KEY-RING — Chùm chìa.** Bà Năm tháo chùm chìa ở thắt lưng nhưng không nhớ chìa nào. ←/→ chọn chìa, Enter thử vào ổ; chìa sai bị đánh dấu đã thử. Gợi ý chỉ bằng hình: ổ khóa cổng vẽ hình răng và cỡ chìa đúng. Oxi vẫn giảm. Đúng chìa thì ghi outside_all và vào C-05.
+**Minigame KEY-RING — Ổ khoá cổng trường.** Linh dùng A/D chỉnh chìa trên và W/S chỉnh chìa dưới. Đưa cả hai cán đến vạch cùng màu rồi thả phím. Mỗi nấc phát một tiếng cạch và bật một đèn. Đủ ba đèn thì cổng mở. Oxi vẫn giảm trong lúc thử.
 
 ### C-05 — Ngoài cổng
 

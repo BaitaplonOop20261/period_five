@@ -189,7 +189,7 @@ public final class StoryDesktopChecks {
                 spliceTape();
                 continue;
             }
-            if(session.keyRing()!=null){
+            if(session.gateLock()!=null){
                 turnGateKey();
                 continue;
             }
@@ -2054,7 +2054,7 @@ public final class StoryDesktopChecks {
         check(state.room()==RoomId.GROUND_FLOOR,"The cleared stairs lead down to the lobby");
         checkEscapeGroup("C-04 lobby");
         interact("gate");
-        check(visualChecks.containsAll(Set.of("key-ring","c-facade","c-window","c-card")),"Key ring, C-05 facade, window and card shown: "+visualChecks);
+        check(visualChecks.containsAll(Set.of("gate-lock","c-facade","c-window","c-card")),"Key ring, C-05 facade, window and card shown: "+visualChecks);
         check(session.ended() && state.ending()==Ending.C,"C runtime ending");
         check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded once the last card is read");
     }
@@ -2094,6 +2094,7 @@ public final class StoryDesktopChecks {
         check(screen.player().getX()==x && screen.player().getY()==y && !session.isNotes() && session.tapeSplice()==splice,"Movement and notes are blocked behind the splice board");
         press(Input.Keys.SPACE);
         check(splice.listening()==splice.selectedPiece(),"Space lays the selected piece on the head");
+        snapshot("tape-splice-listen");
         for(int i=0;i<TapeSplice.PIECES;i++)press(Input.Keys.ENTER);
         check(splice.canSplice(),"Enter places every piece");
         press(Input.Keys.ENTER);
@@ -2122,24 +2123,25 @@ public final class StoryDesktopChecks {
     }
     /** C-04 gate, "Chùm chìa": a wrong key sticks, holding E never starts a second try, the gate key opens. */
     private static void turnGateKey(){
-        var session=screen.session();var ring=session.keyRing();
+        var session=screen.session();var ring=session.gateLock();
         float x=screen.player().getX(),y=screen.player().getY(),breath=session.oxygen();
-        check(!session.exploring() && !session.canSave() && ring.selected()==0 && session.oxygenShown(),"The gate opens the key ring with the breath bar");
-        frame(Input.Keys.E);
-        check(ring.trying()==0,"E puts the selected key in the lock");
-        for(int k=0;k<10;k++){frame(Input.Keys.E);check(ring.trying()==0 && ring.triedCount()==0,"Holding E keeps one try");}
-        frame();
-        for(int k=0;k<120 && ring.feedback()==KeyRing.Feedback.NONE;k++)frame();
-        check(ring.feedback()==KeyRing.Feedback.WRONG && ring.tried(0) && !ring.open(),"A wrong key sticks");
-        check(session.oxygen()<breath,"Breath keeps falling at the gate");
-        while(ring.selected()!=KeyRing.GATE_KEY)press(Input.Keys.D);
-        press(Input.Keys.A);check(ring.selected()==KeyRing.GATE_KEY-1,"A moves back along the ring");press(Input.Keys.D);
-        if(visualChecks.add("key-ring"))snapshot("key-ring");
-        press(Input.Keys.ENTER);
-        for(int k=0;k<300 && session.keyRing()!=null;k++)frame();
-        check(session.keyRing()==null && "C-05-MAIN".equals(session.block()) && session.state().reached(Event.OUTSIDE_ALL),"The gate key opens and C-05 plays outside: "+session.block());
+        check(!session.exploring() && !session.canSave() && session.oxygenShown(),"Gate puzzle keeps the escape HUD");
+        for (int k = 0; k < 20; k++) frame(Input.Keys.ENTER);
+        check(ring.cleared() == 0 && ring.upper() == 0 && ring.lower() == 0, "Enter cannot open a catch");
+        for (int k = 0; k < 600 && !ring.open(); k++) {
+            int horizontal = ring.upperMark() > ring.upper() ? Input.Keys.D : Input.Keys.A;
+            int vertical = ring.lowerMark() > ring.lower() ? Input.Keys.W : Input.Keys.S;
+            if (ring.upperAligned() && ring.lowerAligned()) frame();
+            else if (ring.upperAligned()) frame(vertical);
+            else if (ring.lowerAligned()) frame(horizontal);
+            else frame(horizontal, vertical);
+            if (ring.cleared() == 2 && visualChecks.add("gate-lock")) snapshot("gate-lock");
+        }
+        check(ring.cleared() == 3 && ring.open() && session.oxygen() < breath, "Three WASD catches open the gate while oxygen falls");
+        for(int k=0;k<300 && session.gateLock()!=null;k++)frame();
+        check(session.gateLock()==null && "C-05-MAIN".equals(session.block()) && session.state().reached(Event.OUTSIDE_ALL),"The gate key opens and C-05 plays outside: "+session.block());
         check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded when the gate opens");
-        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk while trying keys");
+        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk while turning the gate key");
     }
 
     private static void appPress(Room304Game app,int key){keys=Set.of(key);app.render();keys=Set.of();app.render();}

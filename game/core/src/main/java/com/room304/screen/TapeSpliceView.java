@@ -31,14 +31,15 @@ final class TapeSpliceView implements Disposable {
     private static final Color ERROR = Color.valueOf("d77b68"), SUCCESS = Color.valueOf("b7c58f");
     private static final Color TAPE = Color.valueOf("5a3a22"), TAPE_SHINE = Color.valueOf("8a5f3a"), TAPE_BACK = Color.valueOf("2c2723");
     private static final Color BURNT = Color.valueOf("15100d"), HEAD = Color.valueOf("8d9096"), HEAD_DARK = Color.valueOf("4b4d52");
-    private static final float PIECE_WIDTH = 104, PIECE_HEIGHT = 18, TRAY_Y = 300, SLOT_Y = 112, HEAD_Y = 214;
+    private static final Color DECK = Color.valueOf("344440"), RIM = Color.valueOf("78847a");
+    private static final float PIECE_WIDTH = 98, PIECE_HEIGHT = 20;
     private static final float FEEDBACK_SECONDS = 2.4f, FINISH_HOLD_SECONDS = 1.2f;
 
     private final TapeSplice splice;
     private final StoryContent content;
     private final Stage stage = new Stage(new ExtendViewport(640, 480));
     private final Texture pixel;
-    private final Label caption, status, hint;
+    private final Label caption, status, hint, progress, trayEmpty;
     private final Map<Piece, String> pieceText = new EnumMap<>(Piece.class);
     private float time, doneTime = -1, feedbackTime = -1;
     private int seenFeedback;
@@ -60,13 +61,21 @@ final class TapeSpliceView implements Disposable {
         board.setName("tape-splice-board");
         board.setTouchable(Touchable.disabled);
         stage.addActor(board);
-        label(font, content.text("SPLICE-UI-TITLE"), 64, 424, 200, 30, .95f, CREAM, Align.left);
-        caption = label(font, "", 80, HEAD_Y - 52, 480, 44, .82f, CREAM, Align.center);
+        label(font, content.text("SPLICE-UI-SIDE"), 52, 440, 250, 22, .74f, BRASS, Align.left);
+        label(font, content.text("SPLICE-UI-TITLE"), 52, 401, 360, 42, 1.16f, CREAM, Align.left);
+        progress = label(font, "", 395, 405, 193, 34, .86f, BRASS, Align.right);
+        label(font, content.text("SPLICE-UI-TRAY"), 52, 367, 200, 28, .8f, CREAM, Align.left);
+        trayEmpty = label(font, content.text("SPLICE-UI-EMPTY"), 52, 308, 536, 52, .8f, BRASS, Align.center);
+        label(font, content.text("SPLICE-UI-HEAD"), 258, 261, 306, 23, .74f, BRASS, Align.left);
+        caption = label(font, "", 258, 195, 307, 64, .88f, CREAM, Align.left);
         caption.setWrap(true);
-        status = label(font, "", 72, 54, 496, 40, .8f, CREAM, Align.center);
+        label(font, content.text("SPLICE-UI-ORDER"), 52, 148, 300, 28, .8f, CREAM, Align.left);
+        for (int i = 0; i < TapeSplice.PIECES; i++)
+            label(font, Integer.toString(i + 1), cellX(i), 103, 24, 27, .72f, BRASS, Align.center);
+        status = label(font, "", 52, 50, 536, 42, .81f, CREAM, Align.center);
         status.setWrap(true);
-        hint = label(font, "", 40, 5, 450, 28, .7f, CREAM, Align.center);
-        label(font, "Esc · Tạm dừng", 490, 5, 100, 28, .72f, BRASS, Align.right);
+        hint = label(font, "", 52, 12, 448, 32, .76f, CREAM, Align.left);
+        label(font, "Esc · Tạm dừng", 498, 12, 90, 32, .72f, BRASS, Align.right);
     }
 
     private Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
@@ -81,30 +90,59 @@ final class TapeSpliceView implements Disposable {
 
     private void drawBoard(Batch batch) {
         fill(batch, -stage.getRoot().getX(), -stage.getRoot().getY(), stage.getWidth(), stage.getHeight(), DARK);
-        fill(batch, 50, 20, 540, 440, PANEL_EDGE);
-        fill(batch, 54, 24, 532, 432, PANEL);
-        outline(batch, 50, 20, 540, 440, BRASS_DIM);
-        fill(batch, 68, 418, 504, 1, BRASS);
-        // Tray: the loose pieces, the selected one raised and framed.
-        for (int i = 0; i < splice.tray().size(); i++) {
-            Piece piece = splice.tray().get(i);
-            float x = trayX(i), y = TRAY_Y + (i == splice.selected() ? 10 : 0);
-            if (i == splice.selected()) outline(batch, x - 6, y - 6, PIECE_WIDTH + 12, PIECE_HEIGHT + 12, BRASS);
-            drawPiece(batch, piece, x, y, piece == splice.listening());
-        }
-        // Playback head between tray and slots; the playing piece is drawn across it.
-        fill(batch, 270, HEAD_Y, 100, 30, HEAD_DARK);
-        fill(batch, 276, HEAD_Y + 6, 88, 18, HEAD);
-        fill(batch, 316, HEAD_Y + 30, 8, 8, HEAD_DARK);
-        if (splice.listening() != null) drawPiece(batch, splice.listening(), 268, HEAD_Y + 38, true);
-        // Slots, numbered in recording order.
+        fill(batch, 32, 8, 576, 464, PANEL);
+        outline(batch, 32, 8, 576, 464, BRASS_DIM);
+        fill(batch, 52, 399, 536, 1, BRASS_DIM);
+        fill(batch, 52, 49, 536, 1, PANEL_EDGE);
+
         for (int i = 0; i < TapeSplice.PIECES; i++) {
-            float x = slotX(i);
-            outline(batch, x - 4, SLOT_Y - 6, PIECE_WIDTH + 8, PIECE_HEIGHT + 12, BRASS_DIM);
-            fill(batch, x + PIECE_WIDTH / 2 - 1, SLOT_Y - 16, 2, 6, BRASS_DIM);
-            if (i < splice.slots().size()) drawPiece(batch, splice.slots().get(i), x, SLOT_Y, false);
+            float x = cellX(i);
+            boolean selected = splice.selected() == i;
+            fill(batch, x, 309, 128, 54, selected ? DECK : DARK);
+            outline(batch, x, 309, 128, 54, selected ? BRASS : PANEL_EDGE);
+            if (selected) fill(batch, x + 1, 310, 126, 3, BRASS);
+            if (i < splice.tray().size()) {
+                Piece piece = splice.tray().get(i);
+                drawPiece(batch, piece, x + 15, 327, piece == splice.listening());
+            }
+            boolean next = i == splice.slots().size();
+            fill(batch, x, 95, 128, 48, DARK);
+            outline(batch, x, 95, 128, 48, next ? BRASS : BRASS_DIM);
+            if (next) fill(batch, x + 25, 116, 90, 2, BRASS_DIM);
+            if (i < splice.slots().size()) drawPiece(batch, splice.slots().get(i), x + 25, 107, false);
         }
+
+        if (splice.tray().isEmpty()) {
+            fill(batch, 52, 309, 536, 54, DARK);
+            outline(batch, 52, 309, 536, 54, PANEL_EDGE);
+        }
+
+        // The cassette window and subtitle display share the same transport state.
+        fill(batch, 52, 181, 536, 114, DECK);
+        outline(batch, 52, 181, 536, 114, RIM);
+        fill(batch, 66, 198, 166, 79, DARK);
+        outline(batch, 66, 198, 166, 79, BRASS_DIM);
+        fill(batch, 101, 217, 96, 3, TAPE_SHINE);
+        fill(batch, 101, 256, 96, 3, TAPE_SHINE);
+        drawReel(batch, 102, 238);
+        drawReel(batch, 196, 238);
+        fill(batch, 245, 190, 332, 96, DARK);
+        fill(batch, 258, 196, 306, 2, PANEL_EDGE);
+        if (splice.listening() != null)
+            fill(batch, 258, 196, 306 * (1 - splice.listenLeft() / TapeSplice.LISTEN_SECONDS), 2, SUCCESS);
         batch.setColor(Color.WHITE);
+    }
+
+    private void drawReel(Batch batch, float x, float y) {
+        fill(batch, x - 22, y - 15, 44, 30, TAPE_SHINE);
+        fill(batch, x - 16, y - 21, 32, 42, TAPE_SHINE);
+        fill(batch, x - 13, y - 13, 26, 26, HEAD);
+        float rotation = splice.listening() == null ? 0 : (TapeSplice.LISTEN_SECONDS - splice.listenLeft()) * 180;
+        for (int tooth = 0; tooth < 3; tooth++) {
+            float angle = rotation + tooth * 120;
+            fill(batch, x + MathUtils.cosDeg(angle) * 8 - 2, y + MathUtils.sinDeg(angle) * 8 - 2, 5, 5, HEAD_DARK);
+        }
+        fill(batch, x - 3, y - 3, 6, 6, DARK);
     }
 
     /** A curled, scorched strip: shiny brown on the recorded side, dull grey-black wrong side up. */
@@ -112,6 +150,9 @@ final class TapeSpliceView implements Disposable {
         boolean back = splice.flipped(piece);
         float wobble = playing ? MathUtils.sin(time * 18) : 0;
         fill(batch, x, y + wobble, PIECE_WIDTH, PIECE_HEIGHT, back ? TAPE_BACK : TAPE);
+        if (back) {
+            for (int i = 0; i < 5; i++) fill(batch, x + 9 + i * 17, y + 6, 6, 8, HEAD_DARK);
+        }
         if (!back) fill(batch, x + 4, y + PIECE_HEIGHT - 5 + wobble, PIECE_WIDTH - 8, 2, TAPE_SHINE);
         // Burnt, uneven ends differ per piece so they can be told apart.
         int seed = piece.ordinal() * 7 + 3;
@@ -123,8 +164,7 @@ final class TapeSpliceView implements Disposable {
         fill(batch, x + 20 + piece.ordinal() * 14, y + 3, 10, 4, BURNT);
     }
 
-    private static float trayX(int index) { return 92 + index * 120; }
-    private static float slotX(int index) { return 92 + index * 120; }
+    private static float cellX(int index) { return 52 + index * 136; }
 
     private void refresh() {
         if (splice.feedbackSerial() != seenFeedback) {
@@ -133,7 +173,11 @@ final class TapeSpliceView implements Disposable {
         }
         Piece playing = splice.listening();
         if (playing != null) caption.setText(splice.flipped(playing) ? content.text("SPLICE-UI-NOISE") : pieceText.get(playing));
-        else caption.setText("");
+        else if (splice.complete()) caption.setText("");
+        else caption.setText(content.text(splice.canSplice() ? "SPLICE-UI-READY" : "SPLICE-UI-LISTEN"));
+        trayEmpty.setVisible(splice.tray().isEmpty());
+        progress.setText(content.text("SPLICE-UI-PROGRESS").replace("{0}", Integer.toString(splice.slots().size()))
+            .replace("{1}", Integer.toString(TapeSplice.PIECES)));
         boolean recent = feedbackTime >= 0 && time - feedbackTime <= FEEDBACK_SECONDS;
         switch (splice.feedback()) {
             case COMPLETE -> show(content.text("SPLICE-UI-DONE"), SUCCESS);
