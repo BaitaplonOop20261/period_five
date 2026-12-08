@@ -170,6 +170,8 @@
     "NOTE-POWER-01": "Khay pin trống. Cần bốn viên AA 1,5 V; xuống phòng bảo vệ hỏi bà Năm.",
     "NOTE-POWER-02": "Lấy được vỉ 4 pin AA 1,5 V trong tủ của bà Năm. Mang lên 304 lắp vào máy.",
     "NOTE-POWER-03": "Đã lắp pin, máy chạy được.",
+    "NOTE-SIDEB-TITLE": "Mặt B",
+    "NOTE-SIDEB-01": "Mặt B: sau còi báo động, thầy Hùng lên tới đầu hành lang tầng ba nhưng lửa chắn đường. Thầy dặn Nga ở yên, hứa xuống gọi người lên cứu. Bốn phút sau, tới lúc hết băng, không ai quay lại. Báo cáo không nhắc tới chuyện này.",
     "NOTE-SIGNED-TITLE": "Bản bổ sung có chữ ký",
     "NOTE-SIGNED-01": "Thầy Hùng đã viết và ký bản bổ sung năm 2025: 33 em có mặt buổi tập, Nga được giao ở lại, chỉ 32 người được đếm ngoài sân, thầy báo sai rồi sửa hồ sơ. Giữ cả bản gốc lẫn ảnh chụp. Việc nói lại với gia đình Nga và nhà trường vẫn chưa xong.",
     "NOTE-WARNING-TITLE": "Không trả lời thay",
@@ -254,9 +256,10 @@
     "C5-01-CHOICE06": "Để em kiểm tra thêm.",
     "C6-01-CHOICE03": "Im lặng, chờ Nga tự trả lời.",
     "C6-01-CHOICE04": "Cất sổ, khóa tủ và rời trường.",
-    "C6-01-CHOICE05": "Trả lời ‘Có’ thay Nga — chấp nhận nguy cơ bị giữ lại.",
-    "C-01-CHOICE01": "Vẫn trả lời ‘Có’ thay Nga.",
-    "C-01-CHOICE02": "Không trả lời thay. Quay lại.",
+    "C6-01-CHOICE06": "Đưa sổ cho Nga.",
+    "C6-01-GIVE-TXT01": "Nga sẽ tự đọc buổi điểm danh. Bạn không biết em sẽ gọi tên ai.",
+    "C6-01-GIVE-CHOICE01": "Đặt sổ lên bàn cuối.",
+    "C6-01-GIVE-CHOICE02": "Quay lại.",
     "C0-01-MAIN-TXT01": "TRƯỜNG THPT AN BÌNH",
     "C0-01-MAIN-TXT02": "16:40 — NĂM 2025",
     "C0-01-MAIN-TXT03": "Cuối học kỳ này, trường sẽ bị phá dỡ để xây lại.",
@@ -450,6 +453,25 @@
     "C4-05-MAIN-D15": "Đức: Chị gọi… Chị gọi mà không ai nghe thấy.",
     "C4-05-MAIN-D16": "Linh: Lúc còi hú, chị ấy vẫn ở đây. Đang làm đúng việc thầy Hùng giao.",
     "C4-05-MAIN-D17": "Đức: Vậy chị đâu có quay vào. Chị chưa bao giờ ra khỏi phòng này.",
+    "C4-05-SIDEB-D01": "Linh: Khoan đã. Lúc nãy máy kẹt, tớ kéo ra được một đoạn băng bị cháy đen rồi cắt bỏ đi cho máy chạy được.",
+    "C4-05-SIDEB-D02": "Trang: Ừ, thì sao?",
+    "C4-05-SIDEB-D03": "Linh: Đoạn đó nằm ngay sau tiếng còi. Cháy đen một mặt thôi, biết đâu mặt kia vẫn còn ghi được gì. Để tớ nối lại thử.",
+    "C4-05-SIDEB-TAPE-SFX01": "[Băng rè. Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa. Từ phía đầu hành lang, có tiếng gọi vọng lại.]",
+    "C4-05-SIDEB-TAPE-D02": "Thầy Hùng (trên băng): Nga ơi! Nga, em còn ở trong lớp không?",
+    "C4-05-SIDEB-TAPE-D03": "Nga (trên băng): Thầy ơi! Ngoài cửa cháy hết rồi, em không ra được…",
+    "C4-05-SIDEB-TAPE-D04": "Thầy Hùng (trên băng): Thầy không qua được, lửa chắn hết rồi! Em đóng cửa lại, ra chỗ cửa sổ mà ngồi, đừng lao ra hành lang. Thầy xuống gọi người lên cứu em!",
+    "C4-05-SIDEB-TAPE-SFX05": "[Tiếng bước chân xa dần.]",
+    "C4-05-SIDEB-TAPE-SFX06": "[Băng vẫn chạy. Tiếng lửa lách tách, còi báo động xa dần. Máy đếm băng trên màn hình nhảy từng phút.]",
+    "C4-05-SIDEB-TAPE-D07": "Nga (trên băng): Thầy ơi?… Thầy lên chưa ạ?",
+    "C4-05-SIDEB-TAPE-SFX08": "[Một lúc lâu. Chỉ có tiếng lửa và tiếng ho.]",
+    "C4-05-SIDEB-TAPE-D09": "Nga (trên băng): Thầy bảo em ở yên mà… tại sao thầy không quay lại…",
+    "C4-05-SIDEB-TAPE-SFX10": "[Không có tiếng bước chân nào quay lại. Băng rè rồi tắt hẳn.]",
+    "C4-05-SIDEB-REACT-D01": "Đức: …Đó là giọng thầy Hùng.",
+    "C4-05-SIDEB-REACT-D02": "Linh: Từ lúc thầy đi cho tới khi hết băng là gần bốn phút, vậy mà chẳng có ai lên cả.",
+    "C4-05-SIDEB-REACT-D03": "Trang: Nhưng thầy biết rõ chị Nga còn ở trên đấy, thế thì sao báo cáo lại ghi là lớp đủ?",
+    "C4-05-SIDEB-REACT-D04": "Linh: Tớ đoán là thầy xuống dưới rồi nhưng chẳng nói với ai cả. Chứ nếu thầy báo thì kiểu gì cũng phải có người lên.",
+    "C4-05-SIDEB-REACT-D05": "Đức: Còn chị tớ thì đã ở đó đợi thầy đến cứu. Rốt cuộc vì sao thầy không quay lại.",
+    "C4-05-SIDEB-REACT-D06": "Linh: Chuyện này thì phải hỏi thẳng thầy thôi. Hôm ấy thầy đã lên tới tận nơi rồi, thế tại sao thầy đi xuống rồi không quay lại nữa?",
     "C4-05-RECORDS-D01": "Linh: Phải cho thầy Hùng nghe đoạn này. Thầy ghi “đã đủ” trong khi chị ấy còn ở trong phòng.",
     "C4-05-NORECORDS-D01": "Linh: Phải cho thầy Hùng nghe đoạn này. Chính thầy nhờ chị ấy ở lại, vậy mà hồ sơ lại ghi chị đã về.",
     "C5-01-OPEN-D01": "Thầy Hùng: Các em… tìm được gì rồi?",
@@ -500,6 +522,25 @@
     "C5-05-FULL-D03": "Thầy Hùng: Hôm đó lớp có đủ ba mươi ba em. Thầy điểm danh trước giờ tập phát thanh.",
     "C5-05-FULL-D04": "Linh: Nhưng ngoài sân chỉ đếm được ba mươi hai. Lúc còi hú, Nga vẫn ở trong phòng.",
     "C5-05-FULL-D05": "Thầy Hùng: Phải. Thầy báo lớp đủ là sai. Còn dòng điểm danh của Nga, thầy biết em ấy có mặt mà vẫn sửa lại thành \"vắng\".",
+    "C5-05-DENY-D01": "Linh: Thầy ơi, cuộn băng này vẫn còn một đoạn nữa ạ. Thầy nghe giúp em một chút được không ạ?",
+    "C5-05-DENY-SFX02": "[Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.]",
+    "C5-05-DENY-D03": "Thầy Hùng: …Băng cũ, lại cháy mất một nửa. Nghe giọng ai mà chẳng giống.",
+    "C5-05-DENY-D04": "Đức: Đấy đúng là giọng thầy ạ. Ban nãy nghe mặt trước, chính thầy cũng đã nhận ra giọng mình rồi mà.",
+    "C5-05-DENY-SFX05": "[Thầy Hùng im lặng rất lâu.]",
+    "C5-05-DENY-D06": "Thầy Hùng: …Đúng. Thầy lúc đấy có lên.",
+    "C5-05-DENY-D07": "Thầy Hùng: Hôm đó tập phát thanh xong, thầy cho cả lớp xuống sân sinh hoạt, chỉ nhờ Nga ở lại cất máy với tư liệu giúp thầy. Lúc ấy chưa có gì cả, thầy đi xuống văn phòng như mọi ngày.",
+    "C5-05-DENY-D08": "Thầy Hùng: Phòng 304 không có ổ cắm gần bàn máy, nên thầy kéo một cái ổ cắm kéo dài từ ngoài hành lang vào, cắm cả âm ly, loa lẫn máy ghi âm. Trường cấm kéo điện kiểu đó, thầy biết chứ. Thầy mới đi được mấy phút thì nó quá tải, bén sang mấy thùng bìa để sát chân tường, rồi còi báo cháy hú lên.",
+    "C5-05-DENY-D09": "Thầy Hùng: Thầy chạy ngược lên tầng ba. Nhưng lên tới đầu hành lang thì lửa đã lan rất lớn rồi, chắn kín cả đoạn từ cầu thang tới cửa 304. Thầy gọi, Nga trả lời từ trong lớp. Thầy không qua được, nên thầy dặn em ở yên rồi chạy xuống gọi người.",
+    "C5-05-DENY-D10": "Linh: Nhưng thầy ơi, đã xuống tới sân rồi thì sao thầy lại không báo là Nga vẫn còn ở trên đó ạ?",
+    "C5-05-DENY-D11": "Thầy Hùng: Vì xuống tới sân thì thầy mới nghĩ ra. Lửa bắt từ cái ổ cắm của thầy. Nếu thầy báo còn Nga ở trên, lính cứu hỏa sẽ lên thẳng 304, sẽ thấy sợi dây, rồi người ta sẽ hỏi vì sao thầy giữ một học sinh ở lại. Đúng lúc ấy có một em trong lớp bảo Nga về rồi… thế là thầy bám lấy câu đó, báo với nhà trường là lớp đã đủ.",
+    "C5-05-DENY-D12": "Thầy Hùng: Thầy cứ tự nhủ là thế nào lính cứu hỏa cũng kiểm tra hết các tầng. Nhưng không ai biết còn người ở trên, nên họ chỉ dập lửa ngoài hành lang thôi…",
+    "C5-05-DENY-D13": "Đức: Thế nên sau đấy thầy mới sửa tên chị em thành \"vắng\", rồi ghi là chị đã về trước lúc có báo động… Thầy làm vậy để không ai lần ra cái ổ cắm ấy, phải không ạ?",
+    "C5-05-DENY-D14": "Thầy Hùng: …Phải.",
+    "C5-05-DENY-D15": "Trang: Thầy đã kể ra hết rồi thì em nghĩ thầy nên ghi luôn vào bản bổ sung ạ, cả chuyện thầy lên tới tầng ba lẫn chuyện sợi dây điện nữa.",
+    "C5-05-DENY-D16": "Thầy Hùng: Không được. Nếu ghi chuyện đó ra thì đâu còn là chuyện sửa hồ sơ nữa, mà là chính thầy gây ra đám cháy. Thầy sẽ chỉ viết những gì thầy đã nhận thôi: thầy bảo Nga ở lại, thầy báo lớp đủ, rồi thầy sửa sổ. Như thế là đủ rồi.",
+    "C5-05-DENY-SFX17": "[Đèn chớp một nhịp. Từ phía 304 vọng sang tiếng ghế kéo ở bàn cuối.]",
+    "C5-05-DENY-D18": "Đức: Thầy ạ… thầy lại vừa nói \"đủ\" rồi. Y như mười năm trước.",
+    "C5-05-DENY-D19": "Linh: Vậy em vẫn xin phép chụp lại bản thầy ký ạ. Còn cuộn băng mặt B thì em xin được giữ lại.",
     "C5-05-FULL-D06": "Trang: Thầy đừng sửa gì vào trang cũ. Thầy viết bản bổ sung, ghi năm 2025, ký tên, nói rõ chỗ nào cần đính chính.",
     "C5-05-FULL-SFX07": "[Tiếng bút viết trên giấy.]",
     "C5-05-FULL-D09": "Linh: Em chụp lại bản này. Băng với trang sổ gốc cũng phải giữ nguyên.",
@@ -512,6 +553,10 @@
     "C5-06-MAIN-D08": "Linh: …Mờ đi rồi. Mất rồi.",
     "C5-06-MAIN-D09": "Trang: Cậu thấy chưa? Nó chỉ cần một người đáp. Ai đáp, người đó ngồi vào chỗ ấy.",
     "C5-06-MAIN-D10": "Thầy Hùng: Năm đó thầy báo \"đủ\" khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy vậy. Lần này thầy sẽ im lặng, để em ấy tự đáp lại.",
+    "C5-06-RULE-D01": "Thầy Hùng: Lần này thầy sẽ im lặng. Để em ấy tự đáp.",
+    "C5-06-RULE-D02": "Đức: Nhưng năm đó thầy đâu có im lặng ạ. Lúc thầy báo \"đủ\", tức là thầy đã đáp thay chị em rồi.",
+    "C5-06-RULE-D03": "Trang: Nếu luật đúng là như thế… thì cái chỗ ở bàn cuối ấy, ngay từ đầu đã không phải là chỗ của Linh rồi.",
+    "C5-06-RULE-SFX04": "[Thầy Hùng không trả lời. Cuốn sổ tự lật thêm một trang về phía cuối.]",
     "C6-01-MISS-PHOTO-D01": "Linh: Tớ còn chưa đối chiếu sĩ số. Ảnh lớp vẫn treo trên tường 304.",
     "C6-01-MISS-RECORDS-D01": "Linh: Còn thiếu bản ghi ở cổng với báo cáo hôm đó. Bà Năm giữ ở phòng bảo vệ.",
     "C6-01-MISS-TAPE-D01": "Linh: Mình chưa nghe cuộn băng ngày 11/09. Nó phải nằm đâu đó trong thùng thiết bị phòng này.",
@@ -527,6 +572,56 @@
     "C6-01-GATHER-SFX10": "[Tiếng lật sổ dừng ở tên cuối.]",
     "C6-01-GATHER-D11": "Giọng điểm danh: Nguyễn Thu Nga.",
     "C6-01-FINALMENU-TXT01": "Tên vừa được gọi: Nguyễn Thu Nga.",
+    "C-01-MAIN-SFX01": "[Linh đặt sổ lên bàn cuối. Giọng điểm danh tắt. Bóng Nga đứng dậy, cầm sổ lên.]",
+    "C-01-MAIN-D02": "Linh: Sổ của chị đây ạ. Lần này không ai đáp thay chị nữa, chị tự đọc đi.",
+    "C-01-MAIN-D03": "Nga: Lớp 12A3, buổi điểm danh ngày 11 tháng 9. Sĩ số lớp là ba mươi ba.",
+    "C-01-MAIN-D04": "Nga: Nguyễn Thu Nga. Có mặt. Suốt mười năm nay em vẫn ngồi ở đây, chưa đi đâu cả, thầy ạ.",
+    "C-01-MAIN-D05": "Nga: Giáo viên phụ trách lớp. Thầy Hùng.",
+    "C-01-MAIN-SFX06": "[Thầy Hùng nhìn quanh. Không ai lên tiếng.]",
+    "C-01-MAIN-D07": "Thầy Hùng: …Có.",
+    "C-01-MAIN-D08": "Nga: Hôm ấy đứng ngoài sân, thầy đếm được bao nhiêu người?",
+    "C-01-MAIN-D09": "Thầy Hùng: Ba mươi hai.",
+    "C-01-MAIN-D10": "Nga: Thế mà lúc báo với nhà trường, thầy nói là bao nhiêu?",
+    "C-01-MAIN-D11": "Thầy Hùng: …Thầy báo đủ.",
+    "C-02-MAIN-D01": "Nga: Hôm ấy thầy bảo em ở lại cất tư liệu, nên em ở lại.",
+    "C-02-MAIN-D02": "Nga: Lúc lửa bùng lên, thầy chạy lên và nghe thấy em gọi. Thầy bảo em cứ ở yên, thầy xuống gọi người lên cứu em. Em tin thầy, nên em ngồi yên một chỗ, không dám đi đâu.",
+    "C-02-MAIN-D03": "Nga: Nhưng thầy có gọi ai đâu! Thầy báo với cả trường là lớp đủ, rồi còn viết rằng em tự chạy vào! Thầy có biết suốt mười năm nay mẹ em đã khóc bao nhiêu lần, chỉ vì tin là con mình dại dột không?!",
+    "C-02-MAIN-D04": "Nga: Thầy thấy cái ổ cắm kéo dài của thầy đang cháy, đúng không?! Thầy sợ người ta hỏi vì sao em còn ở lại, vì sao lửa lại bắt từ cửa lớp mình. Thế nên thầy chọn bỏ em lại trên đó, chỉ để giữ cho cái tên của thầy được sạch sẽ!",
+    "C-02-MAIN-D05": "Nga: Đến hôm nay thầy đã nhận hết rồi, vậy mà thầy vẫn không chịu ghi vào giấy! Mười năm rồi, thầy vẫn chỉ lo giữ thân mình thôi sao?!",
+    "C-02-MAIN-D06": "Thầy Hùng: Nga, thầy… thầy đã định gọi người. Thầy chỉ sợ…",
+    "C-02-MAIN-D07": "Nga: Thầy im đi! Năm đó thầy đã trả lời thay em, thì bây giờ chỗ này phải là của thầy!",
+    "C-03-MAIN-SFX01": "[Nga khép sổ. Đèn tắt phụt. Ngoài hành lang, tia lửa bắn ra từ đúng chỗ cái ổ cắm kéo dài năm ấy. Lửa liếm vào khung cửa rồi lan lên trần. Qua cửa sổ, các tầng dưới cũng đỏ rực.]",
+    "C-03-MAIN-D02": "Nga: Thầy có muốn biết hôm ấy em đã phải nhìn thấy những gì không?",
+    "C-03-MAIN-D03": "Nga: Thầy bây giờ hãy nhìn cho kỹ đi!",
+    "C-03-MAIN-D04": "Bà Năm: Cháy, cháy rồi… y hệt năm ấy. Cả phòng học cháy rồi!",
+    "C-03-MAIN-D05": "Trang: Linh ơi, lần này không phải ảo giác đâu, lửa nóng thật đấy!",
+    "C-03-MAIN-D06": "Linh: Thầy ơi, thầy đứng dậy đi, thầy phải ra cùng bọn em chứ!",
+    "C-03-MAIN-SFX07": "[Linh nắm tay thầy Hùng kéo về phía cửa. Thầy không nhúc nhích được, như bị ghim xuống sàn. Ghế ở bàn cuối tự kéo ra.]",
+    "C-03-MAIN-D08": "Thầy Hùng: Nga… thầy xin em…",
+    "C-03-MAIN-D09": "Nga: Ngày ấy thầy bảo em ở yên, thì bây giờ đến lượt thầy ở yên đấy.",
+    "C-03-MAIN-SFX10": "[Thầy Hùng bị kéo ngồi xuống bàn cuối, đúng chỗ của Nga năm đó.]",
+    "C-03-MAIN-D11": "Linh: Thầy ơi!",
+    "C-03-MAIN-D12": "Đức: Linh, buông ra đi! Chị tớ giữ thầy lại rồi, cậu có kéo thế nào cũng không được đâu!",
+    "C-03-MAIN-D13": "Bà Năm: Đi thôi con! Thầy bị giữ lại rồi. Mình còn đứng đây thì ở lại hết cả lũ!",
+    "C-03-MAIN-D14": "Trang: Linh, nhìn tớ này! Bọn mình phải ra khỏi đây ngay, không thì chẳng ai thoát được đâu. Đi thôi!",
+    "C-03-MAIN-SFX15": "[Linh buông tay.]",
+    "C-04-HALL-D01": "Trang: Mọi người cúi thấp xuống, khói bắt đầu tràn xuống tới đầu rồi đấy!",
+    "C-04-STAIRS-D01": "Linh: Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!",
+    "C-04-LOBBY-D01": "Đức: Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!",
+    "C-04-GATE-D01": "Bà Năm: Cổng khóa rồi! Chìa… chìa nào đây…",
+    "C-05-MAIN-SFX01": "[Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]",
+    "C-05-MAIN-D02": "Bà Năm: Bà đếm rồi. Bốn người. Thiếu thầy Hùng.",
+    "C-05-MAIN-D03": "Bà Năm: Năm ấy bà cũng đếm thiếu một đứa, rồi tin lời người ta bảo là đủ. Lần này bà báo đúng.",
+    "C-05-MAIN-D04": "Đức: Tớ chỉ mong thầy tự đến nói với mẹ tớ một lần thôi. Vậy mà giờ thì… chẳng còn ai để nói nữa rồi.",
+    "C-05-MAIN-D05": "Trang: Sổ gốc với bản xác nhận vẫn còn để ở trên đấy, chắc giờ cũng cháy hết rồi.",
+    "C-05-MAIN-D06": "Linh: Ảnh chụp với đoạn ghi âm cả hai mặt thì vẫn còn trong điện thoại tớ. Có điều, phần thầy cố giấu đi, giờ chỉ còn cuộn băng kể lại thay thầy thôi.",
+    "C-05-MAIN-SFX07": "[Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]",
+    "C-05-MAIN-SFX08": "[Cắt về 304 đang cháy. Thầy Hùng ngồi ở bàn cuối giữa khói.]",
+    "C-05-MAIN-D09": "Giọng điểm danh: Giáo viên phụ trách lớp 12A3.",
+    "C-05-MAIN-SFX10": "[Không có tiếng trả lời.]",
+    "C-05-MAIN-TXT11": "ĐIỂM DANH NGƯỢC",
+    "C-05-MAIN-TXT12": "Nga đã tự đáp tên mình. Người vắng mặt bây giờ là thầy.",
+    "C-04-VOICE": "Giọng điểm danh: Giáo viên phụ trách lớp 12A3.",
     "A-01-MAIN-D02": "Nga: Có.",
     "A-01-MAIN-SFX03": "[Tiếng lật sổ ngừng hẳn.]",
     "A-01-MAIN-D04": "Đức: Chị… Chị Nga.",
@@ -557,27 +652,6 @@
     "B-02-MAIN-D04": "Giọng điểm danh: Nguyễn Thu Nga.",
     "B-02-MAIN-TXT07": "CĂN PHÒNG TIẾP TỤC ĐÓNG",
     "B-02-MAIN-TXT08": "Mọi người đã ra ngoài. Buổi điểm danh còn thiếu một người.",
-    "C-01-MAIN-SFX01": "[Sổ khẽ lật ngược một trang.]",
-    "C-01-MAIN-D02": "Linh: Chị ấy không trả lời… Nếu lần này lại không ai đáp, chị ấy lại bị bỏ trống như năm đó.",
-    "C-01-MAIN-D03": "Trang: Linh. Cậu thấy tên cậu hiện lên rồi mà. Ai đáp thay thì người đó phải ngồi vào chỗ ấy. Đừng.",
-    "C-01-MAIN-D04": "Linh: Chỉ một tiếng “có” thôi. Như điểm danh hộ bạn ấy mà.",
-    "C-01-MAIN-TXT05": "Trả lời thay Nga, tên Linh sẽ thế vào dòng 33.",
-    "C-02-MAIN-D01": "Linh: Có.",
-    "C-02-MAIN-TXT03": "33. Linh",
-    "C-02-MAIN-D04": "Giọng điểm danh: Đủ rồi.",
-    "C-02-MAIN-D05": "Thầy Hùng: \"Đủ rồi\"… Năm đó thầy cũng nói thế khi còn chưa thấy Nga đâu. Linh, em vừa đáp thay Nga rồi.",
-    "C-02-MAIN-SFX06": "[Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
-    "C-02-MAIN-D07": "Trang: Linh, đi thôi!",
-    "C-02-MAIN-D08": "Linh: Tớ… không bước qua được, Trang.",
-    "C-02-MAIN-D09": "Bà Năm: Bà đếm rồi, con ạ. Ngoài này có bốn người, thiếu con. Năm ấy bà cũng đếm thiếu một đứa mà vẫn tin người ta bảo “đủ”.",
-    "C-02-MAIN-D10": "Đức: Tên Linh… nằm ở chỗ tên chị. Chị vẫn ngồi đó… mà không ai gọi tên chị nữa.",
-    "C-02-MAIN-SFX11": "[Không nghe được tiếng Linh.]",
-    "C-02-MAIN-D12": "Trang: Linh! Nhìn tớ này! Linh!",
-    "C-02-MAIN-SFX13": "[Điện thoại Trang nhận tin nhắn.]",
-    "C-02-MAIN-TXT14": "Linh",
-    "C-02-MAIN-TXT15": "Nếu nghe gọi tên tớ, đừng ai trả lời thay. Để tớ tự trả lời.",
-    "C-02-MAIN-TXT17": "NGƯỜI TRẢ LỜI THAY",
-    "C-02-MAIN-TXT18": "Sổ đã đủ ba mươi ba. Nga vẫn chưa tự trả lời, và Linh ở lại.",
     "DOC-MSG-BODY": "Hai em chụp giúp thầy tư liệu trong phòng 304 để làm số bản tin chia tay trường cũ nhé. Đồ trong đó sắp chuyển đi hết.\n\nThầy để sổ lớp cũ trên bàn. Chụp cả trang tên lớp; chụp xong cứ để nguyên đồ. Thầy đang thu xếp sách ở phòng giáo viên dưới sảnh.",
     "RE-CABINET-INVESTIGATE": "Linh: Lần này tớ giữ sổ bên mình. Còn phải đối chiếu.",
     "C1-04-HAUNT-D12": "Linh: …Đó là cái tên ở dòng cuối sổ.",
@@ -649,13 +723,29 @@
     "LOCK-UI-OPEN": "Ổ khóa xoay. Mở được rồi!",
     "LOCK-UI-BROKEN": "Tách! Kẹp gãy mất rồi.",
     "LOCK-UI-MISTAKES": "Kẹp cong: {0}/{1}",
+    "SPLICE-UI-TITLE": "Ghép băng cháy",
+    "SPLICE-UI-PIECE-SIREN": "[Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa.]",
+    "SPLICE-UI-PIECE-CALL": "Thầy Hùng (trên băng): Nga ơi! Nga, em còn ở trong lớp không?",
+    "SPLICE-UI-PIECE-REPLY": "Nga (trên băng): Thầy ơi! Ngoài cửa cháy hết rồi, em không ra được…",
+    "SPLICE-UI-PIECE-STEPS": "[Tiếng bước chân xa dần.]",
+    "SPLICE-UI-NOISE": "[Tiếng rè méo.]",
+    "SPLICE-UI-FLIPPED": "Có mẩu đang ngược mặt. Lật lại rồi dán.",
+    "SPLICE-UI-JUMBLED": "[Băng phát ra lộn xộn.]",
+    "SPLICE-UI-HINT-TRANG": "Trang: Còi phải hú trước chứ",
+    "SPLICE-UI-DONE": "Đã nối đủ bốn mẩu.",
+    "SPLICE-UI-HINT": "A/D chọn · Space nghe · F lật · Enter đặt · Backspace gỡ",
+    "SPLICE-UI-SPLICE": "Enter dán băng · Backspace gỡ mẩu cuối",
+    "KEY-UI-TITLE": "Chùm chìa",
+    "KEY-UI-HINT": "A/D chọn chìa · Enter thử vào ổ",
+    "KEY-UI-WRONG": "Không vừa. Thử chìa khác.",
+    "KEY-UI-OPEN": "Cạch. Cổng mở rồi!",
     "C3-03-MAIN-D13": "Trang: Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh.",
     "UI-ACHIEVEMENT-SUFFOCATION": "Ngạt khí",
     "UI-ACHIEVEMENT-ANNOTATION-SUFFOCATION": "Khói tràn kín hành lang. Linh không thở nổi nữa.",
     "UI-ACHIEVEMENT-SUMMARY-SUFFOCATION": "Linh lên phòng 304 tìm sổ đầu bài theo lời thầy Hùng. Vừa mở sổ, cô nghe một giọng lạ gọi tên Nguyễn Thu Nga rồi ngất đi. Khi tỉnh lại, Linh thấy lửa đã chặn kín cầu thang. Cô gục xuống giữa hành lang vì ngạt khói và không tỉnh lại nữa.",
     "UI-ACHIEVEMENT-SUMMARY-A": "Cuộn băng cũ còn giữ giọng Nga khi còi báo cháy vang lên được tìm thấy. Mười năm sau, khi tên mình được gọi, Nga tự đáp một tiếng “Có”. Tiếng lật sổ ngừng hẳn. Cả nhóm mang cuộn băng ra khỏi trường, hẹn sáng mai đem bằng chứng về sự thật động trời đến trình nhà trường.",
     "UI-ACHIEVEMENT-SUMMARY-B": "Linh khóa sổ vào tủ rồi cùng mọi người rời trường an toàn. Bà Năm vừa treo chìa khóa lên bảng thì trong phòng 304, giọng điểm danh lại gọi tên Nguyễn Thu Nga, nhưng vẫn chẳng có tiếng đáp. Mọi chuyện trong căn phòng ấy cứ thế bị bỏ ngỏ.",
-    "UI-ACHIEVEMENT-SUMMARY-C": "Mười năm trước, vào ngày xảy ra vụ cháy, thầy Hùng báo lớp đã đủ người khi Nga vẫn còn trong phòng. Nhưng lần này, Linh đáp “Có” thay Nga. Giọng điểm danh nói “Đủ rồi”, và trên dòng số 33 hiện ra tên Linh. Cửa mở. Từ ngoài nhìn vào, Trang thấy Linh vẫn ngồi ở bàn cuối, mãi mãi ở lại nơi lạnh lẽo này."
+    "UI-ACHIEVEMENT-SUMMARY-C": "Nga tự cầm sổ điểm danh, gọi tên thầy Hùng và kể lại những gì thầy đã làm. Nga làm cả trường bốc cháy như mười năm trước và giữ thầy lại ở bàn cuối. Linh dẫn mọi người thoát khỏi trường, còn thầy ở lại trong 304 đang cháy."
   },
   "choices": [
     {
@@ -725,20 +815,20 @@
       "target": "B-01"
     },
     {
-      "id": "C6-01-CHOICE05",
-      "text": "Trả lời ‘Có’ thay Nga — chấp nhận nguy cơ bị giữ lại.",
-      "sourceCondition": "Nhóm FINAL; full_ready và ENABLE_C",
+      "id": "C6-01-CHOICE06",
+      "text": "Đưa sổ cho Nga.",
+      "sourceCondition": "Nhóm FINAL; đã đạt A và B, side_b_heard và hung_denied_side_b",
+      "target": "C6-01-GIVE"
+    },
+    {
+      "id": "C6-01-GIVE-CHOICE01",
+      "text": "Đặt sổ lên bàn cuối.",
+      "sourceCondition": "Đang xác nhận; điều kiện C vẫn đủ",
       "target": "C-01"
     },
     {
-      "id": "C-01-CHOICE01",
-      "text": "Vẫn trả lời ‘Có’ thay Nga.",
-      "sourceCondition": "Đang xác nhận; điều kiện C vẫn đủ",
-      "target": "C-02"
-    },
-    {
-      "id": "C-01-CHOICE02",
-      "text": "Không trả lời thay. Quay lại.",
+      "id": "C6-01-GIVE-CHOICE02",
+      "text": "Quay lại.",
       "sourceCondition": "Đang xác nhận",
       "target": "C6-01-FINALMENU"
     }
@@ -3001,7 +3091,7 @@
     },
     {
       "id": "C4-05-REACTIONS",
-      "next": "C4-05-RECORDS nếu records_read; ngược lại C4-05-NORECORDS",
+      "next": "C4-05-SIDEB nếu mở C và chưa nghe mặt B; ngược lại C4-05-RECORDS nếu records_read; ngược lại C4-05-NORECORDS",
       "sourceRows": [
         {
           "id": "C4-05-MAIN-E14",
@@ -3040,6 +3130,166 @@
         },
         {
           "id": "C4-05-MAIN-D19",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C4-05-SIDEB",
+        "C4-05-RECORDS",
+        "C4-05-NORECORDS"
+      ]
+    },
+    {
+      "id": "C4-05-SIDEB",
+      "next": "TAPE-SPLICE",
+      "sourceRows": [
+        {
+          "id": "C4-05-SIDEB-D01",
+          "visual": "Trang bước vào 304 từ cửa, tới đứng cạnh máy cassette.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C4-05-SIDEB-TAPE",
+      "next": "C4-05-SIDEB-REACT",
+      "sourceRows": [
+        {
+          "id": "C4-05-SIDEB-TAPE-E01",
+          "visual": "Ảnh cận máy cassette; cuộn băng vừa nối chạy qua đầu đọc.",
+          "audio": "`C4-05-SIDEB-TAPE-SFX01`: [Băng rè. Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa. Từ phía đầu hành lang, có tiếng gọi vọng lại.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D02",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): trên băng; giọng xa, vọng từ đầu hành lang, hổn hển vì chạy cầu thang, hét to qua tiếng còi và tiếng lửa, hoảng hốt thật sự.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D03",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): trên băng; gần mic, giọng con gái 17 tuổi vỡ ra vì sợ, nửa mừng vì nghe thấy thầy, nửa hoảng loạn; ho một tiếng giữa câu.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D04",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): trên băng; vẫn xa, giọng gấp và quả quyết như đang ra lệnh để trấn an; câu cuối hét to, dứt khoát, nghe như một lời hứa.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E05",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "`C4-05-SIDEB-TAPE-SFX05`: [Tiếng bước chân xa dần.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E06",
+          "visual": "Bộ đếm băng trên ảnh máy nhảy từng phút.",
+          "audio": "`C4-05-SIDEB-TAPE-SFX06`: [Băng vẫn chạy. Tiếng lửa lách tách, còi báo động xa dần. Máy đếm băng trên màn hình nhảy từng phút.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D07",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): trên băng; nhỏ hơn, khàn vì khói, cố gọi to nhưng hụt hơi; còn chút hy vọng.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E08",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "`C4-05-SIDEB-TAPE-SFX08`: [Một lúc lâu. Chỉ có tiếng lửa và tiếng ho.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D09",
+          "visual": "Giữ cận cảnh máy và hiện phụ đề.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): trên băng; thì thầm, đứt quãng, khóc không thành tiếng; không trách móc, chỉ ngơ ngác và cô đơn; câu cuối tắt dần vào tiếng rè.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E10",
+          "visual": "Máy dừng; bộ đếm đứng yên.",
+          "audio": "`C4-05-SIDEB-TAPE-SFX10`: [Không có tiếng bước chân nào quay lại. Băng rè rồi tắt hẳn.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "side_b_heard=true; NOTE-SIDEB-01"
+        }
+      ],
+      "targets": [
+        "C4-05-SIDEB-REACT"
+      ]
+    },
+    {
+      "id": "C4-05-SIDEB-REACT",
+      "next": "C4-05-RECORDS nếu records_read; ngược lại C4-05-NORECORDS",
+      "sourceRows": [
+        {
+          "id": "C4-05-SIDEB-REACT-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D05",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D06",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
@@ -3569,7 +3819,7 @@
     },
     {
       "id": "C5-05-FULL",
-      "next": "C5-06",
+      "next": "C5-05-DENY nếu side_b_heard; ngược lại C5-05-SIGN",
       "sourceRows": [
         {
           "id": "C5-05-FULL-E01",
@@ -3605,7 +3855,159 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C5-05-DENY",
+        "C5-05-SIGN"
+      ]
+    },
+    {
+      "id": "C5-05-DENY",
+      "next": "C5-05-SIGN",
+      "sourceRows": [
+        {
+          "id": "C5-05-DENY-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
         },
+        {
+          "id": "C5-05-DENY-E02",
+          "visual": "Linh mở bản ghi mặt B trên điện thoại, đặt trước mặt thầy.",
+          "audio": "`C5-05-DENY-SFX02`: [Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.] Bản rút gọn của mặt B; chưa có file.",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-E05",
+          "visual": "Thầy Hùng cúi nhìn bàn, không ai cử động.",
+          "audio": "`C5-05-DENY-SFX05`: [Thầy Hùng im lặng rất lâu.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D06",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D07",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D08",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D10",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D11",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D12",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D13",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D14",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D15",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D16",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-E17",
+          "visual": "Đèn phòng giáo viên chớp một nhịp.",
+          "audio": "`C5-05-DENY-SFX17`: [Đèn chớp một nhịp. Từ phía 304 vọng sang tiếng ghế kéo ở bàn cuối.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D18",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-05-DENY-D19",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Hết khối: hung_denied_side_b=true"
+        }
+      ],
+      "targets": [
+        "C5-05-SIGN"
+      ]
+    },
+    {
+      "id": "C5-05-SIGN",
+      "next": "C5-06",
+      "sourceRows": [
         {
           "id": "C5-05-FULL-D06",
           "visual": "Giữ khung; người nói hướng về người nghe.",
@@ -3655,7 +4057,7 @@
     },
     {
       "id": "C5-06-MAIN",
-      "next": "EXP",
+      "next": "C5-06-RULE nếu hung_denied_side_b; ngược lại C5-06-HUNG",
       "sourceRows": [
         {
           "id": "C5-06-MAIN-D01",
@@ -3719,14 +4121,70 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
-        },
+        }
+      ],
+      "targets": [
+        "C5-06-RULE",
+        "C5-06-HUNG"
+      ]
+    },
+    {
+      "id": "C5-06-HUNG",
+      "next": "C5-06-END",
+      "sourceRows": [
         {
           "id": "C5-06-MAIN-D10",
           "visual": "Giữ khung; người nói hướng về người nghe.",
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C5-06-END"
+      ]
+    },
+    {
+      "id": "C5-06-RULE",
+      "next": "C5-06-END",
+      "sourceRows": [
+        {
+          "id": "C5-06-RULE-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
         },
+        {
+          "id": "C5-06-RULE-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-06-RULE-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C5-06-RULE-E04",
+          "visual": "Cuốn sổ trên bàn tự lật thêm một trang về phía cuối.",
+          "audio": "`C5-06-RULE-SFX04`: [Thầy Hùng không trả lời. Cuốn sổ tự lật thêm một trang về phía cuối.]",
+          "wait": "0,8 giây; Enter giữ phụ đề",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C5-06-END"
+      ]
+    },
+    {
+      "id": "C5-06-END",
+      "next": "EXP",
+      "sourceRows": [
         {
           "id": "C5-06-MAIN-E11",
           "visual": "Linh cầm sổ, bản ký và băng; Trang/Đức/Hùng giữ lớp.",
@@ -4287,181 +4745,6 @@
       "targets": []
     },
     {
-      "id": "C-01-MAIN",
-      "next": "CHOICE",
-      "sourceRows": [
-        {
-          "id": "C-01-MAIN-E01",
-          "visual": "Im lặng kéo dài sau tên Nga. Bóng Nga ngồi yên ở bàn cuối, không ngẩng lên. Cuốn sổ khẽ lật ngược một trang rồi dừng.",
-          "audio": "`C-01-MAIN-SFX01`: [Sổ khẽ lật ngược một trang.]",
-          "wait": "1,5 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-01-MAIN-D02",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-01-MAIN-D03",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-01-MAIN-D04",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-01-MAIN-TXT05",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": []
-    },
-    {
-      "id": "C-02-MAIN",
-      "next": "UI-END",
-      "sourceRows": [
-        {
-          "id": "C-02-MAIN-D01",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E02",
-          "visual": "Tiếng lật sổ ngừng. Trên trang sổ, tên Nga ở dòng 33 chìm xuống; chữ Linh hiện rõ trên lớp hình của hiện tượng. Trang gốc, bản chụp và bản ký không đổi.",
-          "audio": "Tiếng mực sột nhẹ có thể bỏ; hình đủ rõ.",
-          "wait": "0,6 giây",
-          "effect": "overlay_name=CLEAR_LINH"
-        },
-        {
-          "id": "C-02-MAIN-TXT03",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D04",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D05",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E06",
-          "visual": "Cửa 304 bật mở, ánh hành lang bình thường hắt vào. Bóng Nga đứng dậy khỏi bàn cuối, đứng cạnh bàn như người chưa được gọi. Trang chạy ra giữa ngưỡng cửa; bà Năm đứng bên trái, Đức và thầy Hùng đứng bên phải Trang, cả bốn thành một hàng dọc tường phía cửa. Linh bước theo nhưng dừng ngay bên trong, ở lối đi giữa hai bàn đầu dãy.",
-          "audio": "`C-02-MAIN-SFX06`: [Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
-          "wait": "0,8 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D07",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D08",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D09",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D10",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E11",
-          "visual": "Khung nhìn từ ngưỡng cửa phía Trang hướng vào lớp. Linh tự đi về bàn cuối rồi ngồi xuống, miệng mấp máy không ra tiếng. Bóng Nga đứng cạnh bàn, không ngồi lại được chỗ cũ. Không cho người chơi điều khiển Trang.",
-          "audio": "`C-02-MAIN-SFX11`: [Không nghe được tiếng Linh.]",
-          "wait": "1 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-D12",
-          "visual": "Giữ khung; người nói hướng về người nghe.",
-          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E13",
-          "visual": "Cắt sang điện thoại Trang; một tin nhắn từ Linh xuất hiện.",
-          "audio": "`C-02-MAIN-SFX13`: [Điện thoại Trang nhận tin nhắn.]",
-          "wait": "0,4 giây; Enter giữ phụ đề",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-TXT14",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-TXT15",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-E16",
-          "visual": "Giữ tin tới Enter, rồi mờ vào khung bàn cuối: Linh ngồi, bóng Nga đứng cạnh, cửa mở phía trước. Không hiện báo tử hoặc cứu thoát.",
-          "audio": "Nền lặng.",
-          "wait": "1 giây",
-          "effect": "ending=C; replay_available=true"
-        },
-        {
-          "id": "C-02-MAIN-TXT17",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        },
-        {
-          "id": "C-02-MAIN-TXT18",
-          "visual": "Chữ giữa khung, đủ tương phản.",
-          "audio": "Giữ nền hiện tại.",
-          "wait": "Enter",
-          "effect": "Không đổi."
-        }
-      ],
-      "targets": []
-    },
-    {
       "id": "C2-01-TAKE",
       "next": "EXP",
       "sourceRows": [
@@ -4499,6 +4782,409 @@
           "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-01-MAIN",
+      "next": "C-02-MAIN",
+      "sourceRows": [
+        {
+          "id": "C-01-MAIN-E01",
+          "visual": "Linh đặt sổ lên bàn cuối. Bóng Nga đứng dậy cạnh bàn, cầm sổ.",
+          "audio": "`C-01-MAIN-SFX01`: [Linh đặt sổ lên bàn cuối. Giọng điểm danh tắt. Bóng Nga đứng dậy, cầm sổ lên.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "register_location=LAST_DESK; ending_requested=C"
+        },
+        {
+          "id": "C-01-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): giọng bình thản đến lạnh người, đều đều như lớp trưởng đọc sổ, hơi vang như trong phòng trống.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): vẫn đều giọng; riêng chữ \"Có mặt\" nói chậm, rõ từng tiếng; câu sau run nhẹ lần đầu.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D05",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): ngừng một nhịp trước tên thầy; đọc tên chậm, lạnh, như gọi một học sinh vắng mặt.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-E06",
+          "visual": "Thầy Hùng nhìn quanh; cả nhóm đứng yên.",
+          "audio": "`C-01-MAIN-SFX06`: [Thầy Hùng nhìn quanh. Không ai lên tiếng.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D07",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): khàn, gần như không thành tiếng, như bị ép phải đáp.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D08",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): nhỏ, rời rạc, không dám nhìn lên.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D10",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-01-MAIN-D11",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): thều thào, vỡ giọng ở giữa chữ, xấu hổ tột cùng.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C-02-MAIN"
+      ]
+    },
+    {
+      "id": "C-02-MAIN",
+      "next": "C-03-MAIN",
+      "sourceRows": [
+        {
+          "id": "C-02-MAIN-D01",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): kể lại chậm rãi, giọng trầm, còn kiềm chế.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): giọng bắt đầu run; \"Em tin thầy\" nghẹn lại, đầy tổn thương.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): giận dữ dội dâng lên, to dần từng câu; câu về mẹ vỡ ra thành tiếng nấc, bi thương nhất cả cảnh.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): gằn từng chữ rồi gào lên, phẫn uất như muốn xé toạc lời nói dối; câu cuối hét đến vỡ giọng.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D05",
+          "visual": "Giữ khung; đèn và lửa chớp theo từng câu.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): phẫn nộ lên tới đỉnh, giọng run bần bật vì giận, vừa gào vừa nghẹn.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D06",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): lắp bắp, van nài, bị cắt ngang giữa câu.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-02-MAIN-D07",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): dứt khoát, vang dội khắp phòng, như một lời phán quyết.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": [
+        "C-03-MAIN"
+      ]
+    },
+    {
+      "id": "C-03-MAIN",
+      "next": "EXP: C-04",
+      "sourceRows": [
+        {
+          "id": "C-03-MAIN-E01",
+          "visual": "Đèn tắt; lửa và khói của C2 hiện trong 304, hành lang và sảnh.",
+          "audio": "`C-03-MAIN-SFX01`: [Nga khép sổ. Đèn tắt phụt. Ngoài hành lang, tia lửa bắn ra từ đúng chỗ cái ổ cắm kéo dài năm ấy. Lửa liếm vào khung cửa rồi lan lên trần. Qua cửa sổ, các tầng dưới cũng đỏ rực.] Dùng lại tiếng lửa của C2.",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): thì thầm sát tai thầy, giọng ngọt nhưng rợn người.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): hét lên, giọng méo đi và chồng nhiều lớp như tiếng vọng, đúng lúc lửa bùng lên.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D05",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D06",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-E07",
+          "visual": "Linh kéo thầy Hùng về phía cửa; thầy đứng yên. Ghế bàn cuối tự kéo ra.",
+          "audio": "`C-03-MAIN-SFX07`: [Linh nắm tay thầy Hùng kéo về phía cửa. Thầy không nhúc nhích được, như bị ghim xuống sàn. Ghế ở bàn cuối tự kéo ra.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D08",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): khóc, van xin, giọng nghẹt vì khói.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): êm, chậm, không chút thương xót; lặp lại đúng nhịp câu thầy nói trên băng.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-E10",
+          "visual": "Thầy Hùng bị kéo về ngồi ở bàn cuối.",
+          "audio": "`C-03-MAIN-SFX10`: [Thầy Hùng bị kéo ngồi xuống bàn cuối, đúng chỗ của Nga năm đó.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D11",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D12",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D13",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-D14",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-03-MAIN-E15",
+          "visual": "Linh buông tay thầy Hùng; Trang, Đức và bà Năm đứng sau Linh.",
+          "audio": "`C-03-MAIN-SFX15`: [Linh buông tay.]",
+          "wait": "Enter",
+          "effect": "npc_stage=ESCAPE; trả điều khiển; OBJ-18"
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-04-HALL",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C-04-HALL-D01",
+          "visual": "Lần đầu ra hành lang tầng ba trong lượt thoát.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-04-STAIRS",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C-04-STAIRS-D01",
+          "visual": "Linh dừng trước lửa ở cầu thang khi chưa có bình.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "OBJ-03"
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-04-LOBBY",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C-04-LOBBY-D01",
+          "visual": "Lần đầu xuống sảnh trong lượt thoát.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-04-GATE",
+      "next": "KEY-RING",
+      "sourceRows": [
+        {
+          "id": "C-04-GATE-D01",
+          "visual": "Bà Năm tháo chùm chìa ở thắt lưng, tay run.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C-05-MAIN",
+      "next": "UI-END",
+      "sourceRows": [
+        {
+          "id": "C-05-MAIN-E01",
+          "visual": "Mặt tiền trường nhìn từ ngoài cổng; cửa sổ 304 đỏ lửa.",
+          "audio": "`C-05-MAIN-SFX01`: [Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "outside_all=true"
+        },
+        {
+          "id": "C-05-MAIN-D02",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-D03",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-D04",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-D05",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-D06",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Nền giảm theo MIX-01; chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-E07",
+          "visual": "Bóng Nga hiện ở cửa sổ 304 giữa ánh lửa rồi khuất.",
+          "audio": "`C-05-MAIN-SFX07`: [Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-E08",
+          "visual": "Cắt vào 304 đang cháy; thầy Hùng ngồi ở bàn cuối, không có Linh.",
+          "audio": "`C-05-MAIN-SFX08`: [Cắt về 304 đang cháy. Thầy Hùng ngồi ở bàn cuối giữa khói.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-D09",
+          "visual": "Giữ khung; người nói hướng về người nghe.",
+          "audio": "Lồng tiếng (chưa có file, hiện phụ đề): giọng Nga; xa xăm, vọng qua tiếng lửa, đều đều vô cảm như sẽ còn gọi mãi.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-E10",
+          "visual": "Giữ khung thầy Hùng ở bàn cuối.",
+          "audio": "`C-05-MAIN-SFX10`: [Không có tiếng trả lời.]",
+          "wait": "Enter giữ phụ đề",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-TXT11",
+          "visual": "Chữ giữa khung, đủ tương phản.",
+          "audio": "Giữ nền hiện tại.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C-05-MAIN-TXT12",
+          "visual": "Chữ giữa khung, đủ tương phản.",
+          "audio": "Giữ nền hiện tại.",
+          "wait": "Enter",
+          "effect": "ending=C; replay_available=true"
         }
       ],
       "targets": []
@@ -7488,6 +8174,204 @@
       ]
     },
     {
+      "id": "C4-05-SIDEB",
+      "lines": [
+        {
+          "id": "C4-05-SIDEB-D01",
+          "speaker": "Linh",
+          "text": "Khoan đã. Lúc nãy máy kẹt, tớ kéo ra được một đoạn băng bị cháy đen rồi cắt bỏ đi cho máy chạy được.",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-D01",
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-D02",
+          "speaker": "Trang",
+          "text": "Ừ, thì sao?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-D03",
+          "speaker": "Linh",
+          "text": "Đoạn đó nằm ngay sau tiếng còi. Cháy đen một mặt thôi, biết đâu mặt kia vẫn còn ghi được gì. Để tớ nối lại thử.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C4-05-SIDEB-TAPE",
+      "lines": [
+        {
+          "id": "C4-05-SIDEB-TAPE-E01",
+          "speaker": "",
+          "text": "[Băng rè. Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa. Từ phía đầu hành lang, có tiếng gọi vọng lại.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-TAPE-E01"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D02",
+          "speaker": "Thầy Hùng (trên băng)",
+          "text": "Nga ơi! Nga, em còn ở trong lớp không?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung_tape",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D03",
+          "speaker": "Nga (trên băng)",
+          "text": "Thầy ơi! Ngoài cửa cháy hết rồi, em không ra được…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga_tape",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D04",
+          "speaker": "Thầy Hùng (trên băng)",
+          "text": "Thầy không qua được, lửa chắn hết rồi! Em đóng cửa lại, ra chỗ cửa sổ mà ngồi, đừng lao ra hành lang. Thầy xuống gọi người lên cứu em!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung_tape",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E05",
+          "speaker": "",
+          "text": "[Tiếng bước chân xa dần.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-TAPE-E05"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E06",
+          "speaker": "",
+          "text": "[Băng vẫn chạy. Tiếng lửa lách tách, còi báo động xa dần. Máy đếm băng trên màn hình nhảy từng phút.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-TAPE-E06"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D07",
+          "speaker": "Nga (trên băng)",
+          "text": "Thầy ơi?… Thầy lên chưa ạ?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga_tape",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E08",
+          "speaker": "",
+          "text": "[Một lúc lâu. Chỉ có tiếng lửa và tiếng ho.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-TAPE-E08"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-D09",
+          "speaker": "Nga (trên băng)",
+          "text": "Thầy bảo em ở yên mà… tại sao thầy không quay lại…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga_tape",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-TAPE-E10",
+          "speaker": "",
+          "text": "[Không có tiếng bước chân nào quay lại. Băng rè rồi tắt hẳn.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C4-05-SIDEB-TAPE-E10",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C4-05-SIDEB-REACT",
+      "lines": [
+        {
+          "id": "C4-05-SIDEB-REACT-D01",
+          "speaker": "Đức",
+          "text": "…Đó là giọng thầy Hùng.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D02",
+          "speaker": "Linh",
+          "text": "Từ lúc thầy đi cho tới khi hết băng là gần bốn phút, vậy mà chẳng có ai lên cả.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D03",
+          "speaker": "Trang",
+          "text": "Nhưng thầy biết rõ chị Nga còn ở trên đấy, thế thì sao báo cáo lại ghi là lớp đủ?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D04",
+          "speaker": "Linh",
+          "text": "Tớ đoán là thầy xuống dưới rồi nhưng chẳng nói với ai cả. Chứ nếu thầy báo thì kiểu gì cũng phải có người lên.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D05",
+          "speaker": "Đức",
+          "text": "Còn chị tớ thì đã ở đó đợi thầy đến cứu. Rốt cuộc vì sao thầy không quay lại.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C4-05-SIDEB-REACT-D06",
+          "speaker": "Linh",
+          "text": "Chuyện này thì phải hỏi thẳng thầy thôi. Hôm ấy thầy đã lên tới tận nơi rồi, thế tại sao thầy đi xuống rồi không quay lại nữa?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
       "id": "C4-05-RECORDS",
       "lines": [
         {
@@ -8162,8 +9046,204 @@
           "automatic": false,
           "cue": null,
           "speakerId": "hung",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C5-05-DENY",
+      "lines": [
+        {
+          "id": "C5-05-DENY-D01",
+          "speaker": "Linh",
+          "text": "Thầy ơi, cuộn băng này vẫn còn một đoạn nữa ạ. Thầy nghe giúp em một chút được không ạ?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
           "expression": "normal"
         },
+        {
+          "id": "C5-05-DENY-E02",
+          "speaker": "",
+          "text": "[Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C5-05-DENY-E02"
+        },
+        {
+          "id": "C5-05-DENY-D03",
+          "speaker": "Thầy Hùng",
+          "text": "…Băng cũ, lại cháy mất một nửa. Nghe giọng ai mà chẳng giống.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D04",
+          "speaker": "Đức",
+          "text": "Đấy đúng là giọng thầy ạ. Ban nãy nghe mặt trước, chính thầy cũng đã nhận ra giọng mình rồi mà.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-E05",
+          "speaker": "",
+          "text": "[Thầy Hùng im lặng rất lâu.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C5-05-DENY-E05"
+        },
+        {
+          "id": "C5-05-DENY-D06",
+          "speaker": "Thầy Hùng",
+          "text": "…Đúng. Thầy lúc đấy có lên.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D07",
+          "speaker": "Thầy Hùng",
+          "text": "Hôm đó tập phát thanh xong, thầy cho cả lớp xuống sân sinh hoạt, chỉ nhờ Nga ở lại cất máy với tư liệu giúp thầy. Lúc ấy chưa có gì cả, thầy đi xuống văn phòng như mọi ngày.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D08",
+          "speaker": "Thầy Hùng",
+          "text": "Phòng 304 không có ổ cắm gần bàn máy, nên thầy kéo một cái ổ cắm kéo dài từ ngoài hành lang vào, cắm cả âm ly, loa lẫn máy ghi âm. Trường cấm kéo điện kiểu đó, thầy biết chứ. Thầy mới đi được mấy phút thì nó quá tải, bén sang mấy thùng bìa để sát chân tường, rồi còi báo cháy hú lên.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D09",
+          "speaker": "Thầy Hùng",
+          "text": "Thầy chạy ngược lên tầng ba. Nhưng lên tới đầu hành lang thì lửa đã lan rất lớn rồi, chắn kín cả đoạn từ cầu thang tới cửa 304. Thầy gọi, Nga trả lời từ trong lớp. Thầy không qua được, nên thầy dặn em ở yên rồi chạy xuống gọi người.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D10",
+          "speaker": "Linh",
+          "text": "Nhưng thầy ơi, đã xuống tới sân rồi thì sao thầy lại không báo là Nga vẫn còn ở trên đó ạ?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D11",
+          "speaker": "Thầy Hùng",
+          "text": "Vì xuống tới sân thì thầy mới nghĩ ra. Lửa bắt từ cái ổ cắm của thầy. Nếu thầy báo còn Nga ở trên, lính cứu hỏa sẽ lên thẳng 304, sẽ thấy sợi dây, rồi người ta sẽ hỏi vì sao thầy giữ một học sinh ở lại. Đúng lúc ấy có một em trong lớp bảo Nga về rồi… thế là thầy bám lấy câu đó, báo với nhà trường là lớp đã đủ.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D12",
+          "speaker": "Thầy Hùng",
+          "text": "Thầy cứ tự nhủ là thế nào lính cứu hỏa cũng kiểm tra hết các tầng. Nhưng không ai biết còn người ở trên, nên họ chỉ dập lửa ngoài hành lang thôi…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D13",
+          "speaker": "Đức",
+          "text": "Thế nên sau đấy thầy mới sửa tên chị em thành \"vắng\", rồi ghi là chị đã về trước lúc có báo động… Thầy làm vậy để không ai lần ra cái ổ cắm ấy, phải không ạ?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D14",
+          "speaker": "Thầy Hùng",
+          "text": "…Phải.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D15",
+          "speaker": "Trang",
+          "text": "Thầy đã kể ra hết rồi thì em nghĩ thầy nên ghi luôn vào bản bổ sung ạ, cả chuyện thầy lên tới tầng ba lẫn chuyện sợi dây điện nữa.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D16",
+          "speaker": "Thầy Hùng",
+          "text": "Không được. Nếu ghi chuyện đó ra thì đâu còn là chuyện sửa hồ sơ nữa, mà là chính thầy gây ra đám cháy. Thầy sẽ chỉ viết những gì thầy đã nhận thôi: thầy bảo Nga ở lại, thầy báo lớp đủ, rồi thầy sửa sổ. Như thế là đủ rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-E17",
+          "speaker": "",
+          "text": "[Đèn chớp một nhịp. Từ phía 304 vọng sang tiếng ghế kéo ở bàn cuối.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C5-05-DENY-E17"
+        },
+        {
+          "id": "C5-05-DENY-D18",
+          "speaker": "Đức",
+          "text": "Thầy ạ… thầy lại vừa nói \"đủ\" rồi. Y như mười năm trước.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-05-DENY-D19",
+          "speaker": "Linh",
+          "text": "Vậy em vẫn xin phép chụp lại bản thầy ký ạ. Còn cuộn băng mặt B thì em xin được giữ lại.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C5-05-SIGN",
+      "lines": [
         {
           "id": "C5-05-FULL-D06",
           "speaker": "Trang",
@@ -8340,8 +9420,14 @@
           "automatic": false,
           "cue": null,
           "speakerId": "trang",
-          "expression": "normal"
-        },
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C5-06-HUNG",
+      "lines": [
         {
           "id": "C5-06-MAIN-D10",
           "speaker": "Thầy Hùng",
@@ -8350,8 +9436,58 @@
           "automatic": false,
           "cue": null,
           "speakerId": "hung",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C5-06-RULE",
+      "lines": [
+        {
+          "id": "C5-06-RULE-D01",
+          "speaker": "Thầy Hùng",
+          "text": "Lần này thầy sẽ im lặng. Để em ấy tự đáp.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
           "expression": "normal"
         },
+        {
+          "id": "C5-06-RULE-D02",
+          "speaker": "Đức",
+          "text": "Nhưng năm đó thầy đâu có im lặng ạ. Lúc thầy báo \"đủ\", tức là thầy đã đáp thay chị em rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-06-RULE-D03",
+          "speaker": "Trang",
+          "text": "Nếu luật đúng là như thế… thì cái chỗ ở bàn cuối ấy, ngay từ đầu đã không phải là chỗ của Linh rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C5-06-RULE-E04",
+          "speaker": "",
+          "text": "[Thầy Hùng không trả lời. Cuốn sổ tự lật thêm một trang về phía cuối.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C5-06-RULE-E04",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C5-06-END",
+      "lines": [
         {
           "id": "C5-06-MAIN-E11",
           "speaker": "",
@@ -9008,224 +10144,6 @@
       ]
     },
     {
-      "id": "C-01-MAIN",
-      "lines": [
-        {
-          "id": "C-01-MAIN-E01",
-          "speaker": "",
-          "text": "[Sổ khẽ lật ngược một trang.]",
-          "duration": 1.5,
-          "automatic": false,
-          "cue": "C-01-MAIN-E01"
-        },
-        {
-          "id": "C-01-MAIN-D02",
-          "speaker": "Linh",
-          "text": "Chị ấy không trả lời… Nếu lần này lại không ai đáp, chị ấy lại bị bỏ trống như năm đó.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C-01-MAIN-D03",
-          "speaker": "Trang",
-          "text": "Linh. Cậu thấy tên cậu hiện lên rồi mà. Ai đáp thay thì người đó phải ngồi vào chỗ ấy. Đừng.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "trang",
-          "expression": "normal"
-        },
-        {
-          "id": "C-01-MAIN-D04",
-          "speaker": "Linh",
-          "text": "Chỉ một tiếng “có” thôi. Như điểm danh hộ bạn ấy mà.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C-01-MAIN-TXT05",
-          "speaker": "",
-          "text": "Trả lời thay Nga, tên Linh sẽ thế vào dòng 33.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END"
-        }
-      ]
-    },
-    {
-      "id": "C-02-MAIN",
-      "lines": [
-        {
-          "id": "C-02-MAIN-D01",
-          "speaker": "Linh",
-          "text": "Có.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-E02",
-          "speaker": "",
-          "text": "",
-          "duration": 0.6,
-          "automatic": true,
-          "cue": "C-02-MAIN-E02"
-        },
-        {
-          "id": "C-02-MAIN-TXT03",
-          "speaker": "",
-          "text": "33. Linh",
-          "duration": 0,
-          "automatic": false,
-          "cue": null
-        },
-        {
-          "id": "C-02-MAIN-D04",
-          "speaker": "Giọng điểm danh",
-          "text": "Đủ rồi.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "call",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-D05",
-          "speaker": "Thầy Hùng",
-          "text": "\"Đủ rồi\"… Năm đó thầy cũng nói thế khi còn chưa thấy Nga đâu. Linh, em vừa đáp thay Nga rồi.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "hung",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-E06",
-          "speaker": "",
-          "text": "[Cửa mở. Bước chân Linh dừng trước ngưỡng.]",
-          "duration": 0.8,
-          "automatic": false,
-          "cue": "C-02-MAIN-E06"
-        },
-        {
-          "id": "C-02-MAIN-D07",
-          "speaker": "Trang",
-          "text": "Linh, đi thôi!",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "trang",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-D08",
-          "speaker": "Linh",
-          "text": "Tớ… không bước qua được, Trang.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "linh",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-D09",
-          "speaker": "Bà Năm",
-          "text": "Bà đếm rồi, con ạ. Ngoài này có bốn người, thiếu con. Năm ấy bà cũng đếm thiếu một đứa mà vẫn tin người ta bảo “đủ”.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "nam",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-D10",
-          "speaker": "Đức",
-          "text": "Tên Linh… nằm ở chỗ tên chị. Chị vẫn ngồi đó… mà không ai gọi tên chị nữa.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "duc",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-E11",
-          "speaker": "",
-          "text": "[Không nghe được tiếng Linh.]",
-          "duration": 1,
-          "automatic": false,
-          "cue": "C-02-MAIN-E11"
-        },
-        {
-          "id": "C-02-MAIN-D12",
-          "speaker": "Trang",
-          "text": "Linh! Nhìn tớ này! Linh!",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "speakerId": "trang",
-          "expression": "normal"
-        },
-        {
-          "id": "C-02-MAIN-E13",
-          "speaker": "",
-          "text": "[Điện thoại Trang nhận tin nhắn.]",
-          "duration": 0.4,
-          "automatic": false,
-          "cue": "C-02-MAIN-E13"
-        },
-        {
-          "id": "C-02-MAIN-TXT14",
-          "speaker": "",
-          "text": "Linh",
-          "duration": 0,
-          "automatic": false,
-          "cue": null
-        },
-        {
-          "id": "C-02-MAIN-TXT15",
-          "speaker": "",
-          "text": "Nếu nghe gọi tên tớ, đừng ai trả lời thay. Để tớ tự trả lời.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null
-        },
-        {
-          "id": "C-02-MAIN-E16",
-          "speaker": "",
-          "text": "",
-          "duration": 1,
-          "automatic": true,
-          "cue": "C-02-MAIN-E16"
-        },
-        {
-          "id": "C-02-MAIN-TXT17",
-          "speaker": "",
-          "text": "NGƯỜI TRẢ LỜI THAY",
-          "duration": 0,
-          "automatic": false,
-          "cue": null
-        },
-        {
-          "id": "C-02-MAIN-TXT18",
-          "speaker": "",
-          "text": "Sổ đã đủ ba mươi ba. Nga vẫn chưa tự trả lời, và Linh ở lại.",
-          "duration": 0,
-          "automatic": false,
-          "cue": null,
-          "next": "END"
-        }
-      ]
-    },
-    {
       "id": "C2-01-TAKE",
       "lines": [
         {
@@ -9271,6 +10189,520 @@
           "cue": null,
           "speakerId": "trang",
           "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-01-MAIN",
+      "lines": [
+        {
+          "id": "C-01-MAIN-E01",
+          "speaker": "",
+          "text": "[Linh đặt sổ lên bàn cuối. Giọng điểm danh tắt. Bóng Nga đứng dậy, cầm sổ lên.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-01-MAIN-E01"
+        },
+        {
+          "id": "C-01-MAIN-D02",
+          "speaker": "Linh",
+          "text": "Sổ của chị đây ạ. Lần này không ai đáp thay chị nữa, chị tự đọc đi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D03",
+          "speaker": "Nga",
+          "text": "Lớp 12A3, buổi điểm danh ngày 11 tháng 9. Sĩ số lớp là ba mươi ba.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D04",
+          "speaker": "Nga",
+          "text": "Nguyễn Thu Nga. Có mặt. Suốt mười năm nay em vẫn ngồi ở đây, chưa đi đâu cả, thầy ạ.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D05",
+          "speaker": "Nga",
+          "text": "Giáo viên phụ trách lớp. Thầy Hùng.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-E06",
+          "speaker": "",
+          "text": "[Thầy Hùng nhìn quanh. Không ai lên tiếng.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-01-MAIN-E06"
+        },
+        {
+          "id": "C-01-MAIN-D07",
+          "speaker": "Thầy Hùng",
+          "text": "…Có.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D08",
+          "speaker": "Nga",
+          "text": "Hôm ấy đứng ngoài sân, thầy đếm được bao nhiêu người?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D09",
+          "speaker": "Thầy Hùng",
+          "text": "Ba mươi hai.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D10",
+          "speaker": "Nga",
+          "text": "Thế mà lúc báo với nhà trường, thầy nói là bao nhiêu?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-01-MAIN-D11",
+          "speaker": "Thầy Hùng",
+          "text": "…Thầy báo đủ.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-02-MAIN",
+      "lines": [
+        {
+          "id": "C-02-MAIN-D01",
+          "speaker": "Nga",
+          "text": "Hôm ấy thầy bảo em ở lại cất tư liệu, nên em ở lại.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D02",
+          "speaker": "Nga",
+          "text": "Lúc lửa bùng lên, thầy chạy lên và nghe thấy em gọi. Thầy bảo em cứ ở yên, thầy xuống gọi người lên cứu em. Em tin thầy, nên em ngồi yên một chỗ, không dám đi đâu.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D03",
+          "speaker": "Nga",
+          "text": "Nhưng thầy có gọi ai đâu! Thầy báo với cả trường là lớp đủ, rồi còn viết rằng em tự chạy vào! Thầy có biết suốt mười năm nay mẹ em đã khóc bao nhiêu lần, chỉ vì tin là con mình dại dột không?!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D04",
+          "speaker": "Nga",
+          "text": "Thầy thấy cái ổ cắm kéo dài của thầy đang cháy, đúng không?! Thầy sợ người ta hỏi vì sao em còn ở lại, vì sao lửa lại bắt từ cửa lớp mình. Thế nên thầy chọn bỏ em lại trên đó, chỉ để giữ cho cái tên của thầy được sạch sẽ!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D05",
+          "speaker": "Nga",
+          "text": "Đến hôm nay thầy đã nhận hết rồi, vậy mà thầy vẫn không chịu ghi vào giấy! Mười năm rồi, thầy vẫn chỉ lo giữ thân mình thôi sao?!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D06",
+          "speaker": "Thầy Hùng",
+          "text": "Nga, thầy… thầy đã định gọi người. Thầy chỉ sợ…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C-02-MAIN-D07",
+          "speaker": "Nga",
+          "text": "Thầy im đi! Năm đó thầy đã trả lời thay em, thì bây giờ chỗ này phải là của thầy!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-03-MAIN",
+      "lines": [
+        {
+          "id": "C-03-MAIN-E01",
+          "speaker": "",
+          "text": "[Nga khép sổ. Đèn tắt phụt. Ngoài hành lang, tia lửa bắn ra từ đúng chỗ cái ổ cắm kéo dài năm ấy. Lửa liếm vào khung cửa rồi lan lên trần. Qua cửa sổ, các tầng dưới cũng đỏ rực.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-03-MAIN-E01"
+        },
+        {
+          "id": "C-03-MAIN-D02",
+          "speaker": "Nga",
+          "text": "Thầy có muốn biết hôm ấy em đã phải nhìn thấy những gì không?",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D03",
+          "speaker": "Nga",
+          "text": "Thầy bây giờ hãy nhìn cho kỹ đi!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D04",
+          "speaker": "Bà Năm",
+          "text": "Cháy, cháy rồi… y hệt năm ấy. Cả phòng học cháy rồi!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D05",
+          "speaker": "Trang",
+          "text": "Linh ơi, lần này không phải ảo giác đâu, lửa nóng thật đấy!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D06",
+          "speaker": "Linh",
+          "text": "Thầy ơi, thầy đứng dậy đi, thầy phải ra cùng bọn em chứ!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-E07",
+          "speaker": "",
+          "text": "[Linh nắm tay thầy Hùng kéo về phía cửa. Thầy không nhúc nhích được, như bị ghim xuống sàn. Ghế ở bàn cuối tự kéo ra.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-03-MAIN-E07"
+        },
+        {
+          "id": "C-03-MAIN-D08",
+          "speaker": "Thầy Hùng",
+          "text": "Nga… thầy xin em…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "hung",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D09",
+          "speaker": "Nga",
+          "text": "Ngày ấy thầy bảo em ở yên, thì bây giờ đến lượt thầy ở yên đấy.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nga",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-E10",
+          "speaker": "",
+          "text": "[Thầy Hùng bị kéo ngồi xuống bàn cuối, đúng chỗ của Nga năm đó.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-03-MAIN-E10"
+        },
+        {
+          "id": "C-03-MAIN-D11",
+          "speaker": "Linh",
+          "text": "Thầy ơi!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D12",
+          "speaker": "Đức",
+          "text": "Linh, buông ra đi! Chị tớ giữ thầy lại rồi, cậu có kéo thế nào cũng không được đâu!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D13",
+          "speaker": "Bà Năm",
+          "text": "Đi thôi con! Thầy bị giữ lại rồi. Mình còn đứng đây thì ở lại hết cả lũ!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-D14",
+          "speaker": "Trang",
+          "text": "Linh, nhìn tớ này! Bọn mình phải ra khỏi đây ngay, không thì chẳng ai thoát được đâu. Đi thôi!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C-03-MAIN-E15",
+          "speaker": "",
+          "text": "[Linh buông tay.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-03-MAIN-E15",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-04-HALL",
+      "lines": [
+        {
+          "id": "C-04-HALL-D01",
+          "speaker": "Trang",
+          "text": "Mọi người cúi thấp xuống, khói bắt đầu tràn xuống tới đầu rồi đấy!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-04-STAIRS",
+      "lines": [
+        {
+          "id": "C-04-STAIRS-D01",
+          "speaker": "Linh",
+          "text": "Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-04-LOBBY",
+      "lines": [
+        {
+          "id": "C-04-LOBBY-D01",
+          "speaker": "Đức",
+          "text": "Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-04-GATE",
+      "lines": [
+        {
+          "id": "C-04-GATE-D01",
+          "speaker": "Bà Năm",
+          "text": "Cổng khóa rồi! Chìa… chìa nào đây…",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C-05-MAIN",
+      "lines": [
+        {
+          "id": "C-05-MAIN-E01",
+          "speaker": "",
+          "text": "[Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-05-MAIN-E01"
+        },
+        {
+          "id": "C-05-MAIN-D02",
+          "speaker": "Bà Năm",
+          "text": "Bà đếm rồi. Bốn người. Thiếu thầy Hùng.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-D03",
+          "speaker": "Bà Năm",
+          "text": "Năm ấy bà cũng đếm thiếu một đứa, rồi tin lời người ta bảo là đủ. Lần này bà báo đúng.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "nam",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-D04",
+          "speaker": "Đức",
+          "text": "Tớ chỉ mong thầy tự đến nói với mẹ tớ một lần thôi. Vậy mà giờ thì… chẳng còn ai để nói nữa rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "duc",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-D05",
+          "speaker": "Trang",
+          "text": "Sổ gốc với bản xác nhận vẫn còn để ở trên đấy, chắc giờ cũng cháy hết rồi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "trang",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-D06",
+          "speaker": "Linh",
+          "text": "Ảnh chụp với đoạn ghi âm cả hai mặt thì vẫn còn trong điện thoại tớ. Có điều, phần thầy cố giấu đi, giờ chỉ còn cuộn băng kể lại thay thầy thôi.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "linh",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-E07",
+          "speaker": "",
+          "text": "[Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-05-MAIN-E07"
+        },
+        {
+          "id": "C-05-MAIN-E08",
+          "speaker": "",
+          "text": "[Cắt về 304 đang cháy. Thầy Hùng ngồi ở bàn cuối giữa khói.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-05-MAIN-E08"
+        },
+        {
+          "id": "C-05-MAIN-D09",
+          "speaker": "Giọng điểm danh",
+          "text": "Giáo viên phụ trách lớp 12A3.",
+          "duration": 0,
+          "automatic": false,
+          "cue": null,
+          "speakerId": "call",
+          "expression": "normal"
+        },
+        {
+          "id": "C-05-MAIN-E10",
+          "speaker": "",
+          "text": "[Không có tiếng trả lời.]",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-05-MAIN-E10"
+        },
+        {
+          "id": "C-05-MAIN-TXT11",
+          "speaker": "",
+          "text": "ĐIỂM DANH NGƯỢC",
+          "duration": 0,
+          "automatic": false,
+          "cue": null
+        },
+        {
+          "id": "C-05-MAIN-TXT12",
+          "speaker": "",
+          "text": "Nga đã tự đáp tên mình. Người vắng mặt bây giờ là thầy.",
+          "duration": 0,
+          "automatic": false,
+          "cue": "C-05-MAIN-TXT12",
           "next": "END"
         }
       ]

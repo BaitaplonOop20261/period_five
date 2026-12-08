@@ -19,8 +19,12 @@ public final class ProgressSnapshot {
         public boolean cabinetLocked, bookCoverClosed;
         public String[] items, clues, events, completed;
     }
+    /**
+     * Stable points only: exploring, a finished ending, or walking out of the burning school in C-04. A save
+     * from before ending C simply has no SIDE_B_HEARD/HUNG_DENIED_SIDE_B/ESCAPE_* events, read as not reached.
+     */
     public static String encode(GameState s) {
-        if (s.book == BookLocation.DESK_HUNG || (s.requestedEnding != Ending.NONE && s.ending == Ending.NONE))
+        if (s.book == BookLocation.DESK_HUNG || (s.requestedEnding != Ending.NONE && s.ending == Ending.NONE && !s.escaping()))
             throw new IllegalStateException("Snapshot requires a stable exploration/ending boundary");
         Data d = new Data();
         d.version = VERSION; d.room = s.room.name(); d.book = s.book.name(); d.ending = s.ending.name();
@@ -100,6 +104,7 @@ public final class ProgressSnapshot {
     /** Stronger than a general snapshot: a fresh session must resume without a missing callback. */
     public static void validateForResume(GameState s) {
         validate(s);
+        if (s.escaping()) { validateEscape(s); return; }
         require(s.ending==Ending.NONE&&s.requestedEnding==Ending.NONE&&s.reached(Event.INITIAL_SCENE_DONE),"File lưu không nằm ở mốc khám phá");
         require(!s.reached(Event.RETREAT_TRIAL_DONE)||s.reached(Event.HUNG_INTRO_DONE),"Chưa hoàn tất cảnh gặp thầy Hùng");
         require(!s.knows(Clue.SIGNED_ADDENDUM)||s.reached(Event.FINAL_WARNING_DONE),"Chưa hoàn tất cảnh cảnh báo");
@@ -123,11 +128,24 @@ public final class ProgressSnapshot {
             if(effect!=null)require(effect==s.completed.contains(action.contentId()),"Tiến độ không khớp bước "+action.contentId());
         }
     }
+    /** C-04: the register stays with Nga, the evidence burns on the teacher's table; only the walk out remains. */
+    private static void validateEscape(GameState s) {
+        require(s.requestedEnding==Ending.C&&s.completed.contains(StoryDirector.Action.ESCAPE_C.contentId())
+            &&!s.completed.contains(StoryDirector.Action.EXIT_C.contentId())&&!s.reached(Event.OUTSIDE_ALL),"File lưu không nằm trong đoạn thoát khỏi trường");
+        require(s.room==RoomId.ROOM_304||s.room==RoomId.HALLWAY||s.room==RoomId.GROUND_FLOOR,"Vị trí không thuộc đường thoát khỏi trường");
+        require(s.tape==TapeLocation.FINAL_TABLE&&s.records==RecordsLocation.FINAL_TABLE&&s.supplement==SupplementLocation.FINAL_TABLE
+            &&s.battery==BatteryLocation.PLAYER,"Tư liệu không còn trên bàn cuối");
+    }
     private static void validate(GameState s) {
-        require(s.book != BookLocation.DESK_HUNG && (s.requestedEnding == Ending.NONE || s.ending != Ending.NONE), "Unstable scene boundary");
+        require(s.book != BookLocation.DESK_HUNG && (s.requestedEnding == Ending.NONE || s.ending != Ending.NONE || s.escaping()), "Unstable scene boundary");
         require(!s.reached(Event.INITIAL_SCENE_DONE)||s.reached(Event.OPENING_DONE),"Initial room before opening");
         require(s.knows(Clue.ALTERED_REGISTER)==(s.book!=BookLocation.TABLE_304),"Register knowledge/location conflict");
         require(s.ending!=Ending.NONE||(!s.reached(Event.OUTSIDE_ALL)&&!s.reached(Event.RESOLVED)),"Exit/resolution without completed ending");
+        require(!s.reached(Event.SIDE_B_HEARD)||(s.has(Item.CASSETTE)&&s.has(Item.BATTERY_PACK)),"Side B without tape/batteries");
+        require(!s.reached(Event.HUNG_DENIED_SIDE_B)||(s.reached(Event.SIDE_B_HEARD)&&s.knows(Clue.SIGNED_ADDENDUM)),"Denial without side B/signing");
+        require((!s.reached(Event.ESCAPE_EXTINGUISHER_TAKEN)&&!s.reached(Event.ESCAPE_STAIRS_CLEAR))||s.npcStage==NpcStage.ESCAPE,"Escape progress outside the escape");
+        require(!s.reached(Event.ESCAPE_STAIRS_CLEAR)||s.reached(Event.ESCAPE_EXTINGUISHER_TAKEN),"Stairs cleared without extinguisher");
+        require((s.book==BookLocation.LAST_DESK)==(s.requestedEnding==Ending.C),"Register on the last desk outside ending C");
         require(s.supplement!=SupplementLocation.DESK_HUNG,"Unfinished signed document handover");
         require(!s.reached(Event.FIRE_WOKE)||s.knows(Clue.ALTERED_REGISTER),"Fire without register");
         require(!s.reached(Event.EXTINGUISHER_TAKEN)||s.reached(Event.FIRE_WOKE),"Extinguisher before fire");
@@ -145,7 +163,7 @@ public final class ProgressSnapshot {
         require(!s.reached(Event.DUC_PHOTO_SEEN)||(s.reached(Event.INVESTIGATION_STARTED)&&s.knows(Clue.CLASS_PHOTO)),"Invalid family photo");
         require(!s.reached(Event.FINAL_PREPARED)||(StoryConditions.evidenceComplete(s)&&s.reached(Event.FINAL_WARNING_DONE)&&s.reached(Event.INVESTIGATION_STARTED)),"Prepared without all gates");
         require(s.has(Item.CABINET_KEY)==(s.reached(Event.NAM_MET)&&(s.ending==Ending.NONE||s.ending==Ending.C)),"Key ownership conflicts with progress");
-        NpcStage expected=s.reached(Event.OUTSIDE_ALL)?s.requestedEnding==Ending.A?NpcStage.EXIT_A:NpcStage.EXIT_B:
+        NpcStage expected=s.completed.contains(StoryDirector.Action.ESCAPE_C.contentId())?NpcStage.ESCAPE:s.reached(Event.OUTSIDE_ALL)?s.requestedEnding==Ending.A?NpcStage.EXIT_A:NpcStage.EXIT_B:
             s.requestedEnding==Ending.B&&s.completed.contains(StoryDirector.Action.LOCK_FOR_B.contentId())?NpcStage.LEAVE_B:
             s.reached(Event.FINAL_PREPARED)||s.requestedEnding==Ending.B?NpcStage.FINAL:s.reached(Event.FINAL_WARNING_DONE)?NpcStage.READY:
             s.reached(Event.HUNG_CONFESSION_DONE)?NpcStage.CONFRONT:s.reached(Event.INVESTIGATION_STARTED)?NpcStage.INVESTIGATE:
@@ -163,7 +181,9 @@ public final class ProgressSnapshot {
                 case SIGN->s.knows(Clue.SIGNED_ADDENDUM);case WARNING->s.reached(Event.FINAL_WARNING_DONE);case PREPARE_FINAL->s.reached(Event.FINAL_PREPARED);
                 case REQUEST_A->s.requestedEnding==Ending.A;case RESOLVE_A->s.reached(Event.RESOLVED);case EXIT_A->s.reached(Event.OUTSIDE_ALL)&&s.requestedEnding==Ending.A;case FINISH_A->s.ending==Ending.A;
                 case REQUEST_B,LOCK_FOR_B->s.requestedEnding==Ending.B;case EXIT_B->s.reached(Event.OUTSIDE_ALL)&&s.requestedEnding==Ending.B;case FINISH_B->s.ending==Ending.B;
-                case REQUEST_C->s.requestedEnding==Ending.C;case FINISH_C->s.ending==Ending.C;
+                case HEAR_SIDE_B->s.reached(Event.SIDE_B_HEARD);
+                case REQUEST_C->s.requestedEnding==Ending.C&&s.book==BookLocation.LAST_DESK;case ESCAPE_C->s.npcStage==NpcStage.ESCAPE;
+                case EXIT_C->s.reached(Event.OUTSIDE_ALL)&&s.requestedEnding==Ending.C;case FINISH_C->s.ending==Ending.C;
             };require(applied,"Completed action without its effect: "+action.contentId());
         }
         require(!s.knows(Clue.CASSETTE_CONTENT) || (s.has(Item.CASSETTE) && s.has(Item.BATTERY_PACK)), "Heard tape without tape/batteries");
@@ -181,9 +201,10 @@ public final class ProgressSnapshot {
         require(s.ending == Ending.NONE || s.ending == Ending.C || (s.ending == s.requestedEnding && s.reached(Event.OUTSIDE_ALL)
             && (s.room == RoomId.GROUND_FLOOR || s.room == RoomId.GUARD_ROOM) && !s.has(Item.CABINET_KEY)), "Ending without exit/key return");
         require(s.ending != Ending.A || (s.reached(Event.RESOLVED) && s.clues.size() == Clue.values().length && s.book == BookLocation.CARRIED), "Incomplete A");
-        require(s.ending != Ending.C || (s.requestedEnding == Ending.C && StoryConditions.fullReady(s)
-            && s.reached(Event.FINAL_PREPARED) && s.book == BookLocation.FINAL_TABLE
-            && s.room == RoomId.ROOM_304 && !s.reached(Event.OUTSIDE_ALL) && !s.reached(Event.RESOLVED)), "Incomplete C");
+        require(s.requestedEnding != Ending.C || (StoryConditions.fullReady(s) && s.reached(Event.FINAL_PREPARED)
+            && s.reached(Event.SIDE_B_HEARD) && s.reached(Event.HUNG_DENIED_SIDE_B) && !s.reached(Event.RESOLVED)), "Ending C without its gates");
+        require(s.ending != Ending.C || (s.npcStage == NpcStage.ESCAPE && s.reached(Event.ESCAPE_STAIRS_CLEAR)
+            && s.reached(Event.OUTSIDE_ALL)), "Incomplete C");
         require(s.ending != Ending.B || (s.book == BookLocation.LOCKED_CABINET
             && s.knows(Clue.ALTERED_REGISTER) && s.reached(Event.NAM_MET)
             && s.reached(Event.RETREAT_TRIAL_DONE) && s.reached(Event.HUNG_INTRO_DONE)

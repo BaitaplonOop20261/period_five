@@ -16,14 +16,16 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==103;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==117;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
         StorySession immediate=toDecision();choice(immediate,"C3-04-CHOICE01");walkOutB(immediate,false);assert immediate.ended() && immediate.state().ending()==Ending.B;
         checkGateOpen();
         checkRetreatDuringInvestigation();
-        StorySession a=ready(false);a.interact("desk");drain(a);finishA(a);
+        StorySession a=ready(false);assert !a.state().reached(Event.SIDE_B_HEARD)&&!a.state().reached(Event.HUNG_DENIED_SIDE_B):"No side B before A and B";
+        assert visited.contains("C5-06-HUNG")&&!a.state().events().contains(Event.HUNG_DENIED_SIDE_B);
+        a.interact("desk");drain(a);assertChoices(a,"C6-01-CHOICE03","C6-01-CHOICE04");finishA(a);
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
@@ -51,19 +53,9 @@ public final class StoryRuntimeChecks {
         endings.recordCompletedEnding(a.state().ending());
         endings.recordCompletedEnding(a.state().ending());
         endings.delete(false);
-        cc = finalWithHistory(new SaveStore(slot));
-        assertChoices(cc, "C6-01-CHOICE03", "C6-01-CHOICE04", "C6-01-CHOICE05");
-        choice(cc, "C6-01-CHOICE05");
-        assert cc.block().equals("CONFIRM-C");
-        assertChoices(cc, "C-01-CHOICE02", "C-01-CHOICE01");
-        choice(cc, "C-01-CHOICE02");
-        assert cc.block().equals("FINAL") && !cc.ended();
-        choice(cc, "C6-01-CHOICE05");
-        choice(cc, "C-01-CHOICE01");
-        assert cc.ended() && cc.state().ending() == Ending.C && !cc.state().reached(Event.OUTSIDE_ALL)
-            && cc.state().has(Item.CABINET_KEY);
-        GameState decoded = ProgressSnapshot.decode(ProgressSnapshot.encode(cc.state()), "C ending");
-        assert decoded.ending() == Ending.C;
+        // A and B done, but this run never heard side B: still no C.
+        checkLockedC(finalWithHistory(new SaveStore(slot)));
+        checkEndingC(new SaveStore(slot));
 
         Path disabledFile = Files.createTempFile(fixtures, "world-without-c-", ".json");
         SceneCatalog original = world;
@@ -71,9 +63,15 @@ public final class StoryRuntimeChecks {
             String worldJson = Files.readString(assets.resolve(catalog.path("story.world")));
             Files.writeString(disabledFile, worldJson.replace("\"enableC\": true", "\"enableC\": false"));
             world = SceneCatalog.load(new FileHandle(disabledFile.toFile()), catalog);
-            checkLockedC(finalWithHistory(endings));
+            history = endings::hasCompletedRequiredEndings;
+            StorySession off = ready(false);
+            assert !off.state().reached(Event.SIDE_B_HEARD) : "No side B while C is disabled";
+            off.interact("desk");
+            drain(off);
+            checkLockedC(off);
         } finally {
             world = original;
+            history = () -> false;
             Files.deleteIfExists(disabledFile);
             try (var files = Files.list(endingsFolder)) {
                 for (Path file : files.toList()) Files.delete(file);
@@ -96,8 +94,131 @@ public final class StoryRuntimeChecks {
 
     private static void checkLockedC(StorySession session) {
         assertChoices(session, "C6-01-CHOICE03", "C6-01-CHOICE04");
-        rejectMenuChoice(session, "C6-01-CHOICE05");
+        rejectMenuChoice(session, "C6-01-CHOICE06");
         assert !session.director().canBegin(StoryDirector.Action.REQUEST_C);
+    }
+    /** The run itself unlocks C: side B is heard in C4-05, thầy Hùng denies it in C5-05, then C6-01 offers the register to Nga. */
+    private static void checkEndingC(SaveStore endings) {
+        history = endings::hasCompletedRequiredEndings;
+        StorySession s;
+        try { s = ready(false); } finally { history = () -> false; }
+        assert s.state().reached(Event.SIDE_B_HEARD) && s.state().reached(Event.HUNG_DENIED_SIDE_B) : s.state().events();
+        assert visited.containsAll(List.of("C4-05-SIDEB", "C4-05-SIDEB-TAPE", "C4-05-SIDEB-REACT", "C5-05-DENY", "C5-05-SIGN", "C5-06-RULE"));
+        assert s.state().knows(Clue.CASSETTE_CONTENT) && s.state().knows(Clue.SIGNED_ADDENDUM);
+
+        // Heard but not denied: no C.
+        String snapshot = ProgressSnapshot.encode(s.state());
+        GameState undenied = ProgressSnapshot.decode(snapshot.replace(",\"HUNG_DENIED_SIDE_B\"", "").replace("\"HUNG_DENIED_SIDE_B\",", ""), "undenied");
+        assert undenied.reached(Event.SIDE_B_HEARD) && !undenied.reached(Event.HUNG_DENIED_SIDE_B);
+        StorySession locked = new StorySession(content, world, undenied, (room, spawn) -> world.scene(room).spawn(spawn), visited::add, () -> true);
+        locked.interact("desk");
+        drain(locked);
+        checkLockedC(locked);
+
+        s.interact("desk");
+        drain(s);
+        assertChoices(s, "C6-01-CHOICE03", "C6-01-CHOICE04", "C6-01-CHOICE06");
+        s.choose("C6-01-CHOICE06");
+        assert "CONFIRM-C".equals(s.block()) && s.dialogue().getLine().getText().equals(content.text("C6-01-GIVE-TXT01"));
+        assertChoices(s, "C6-01-GIVE-CHOICE01", "C6-01-GIVE-CHOICE02");
+        choice(s, "C6-01-GIVE-CHOICE02");
+        assert "FINAL".equals(s.block()) && !s.ended() && s.state().book() == BookLocation.FINAL_TABLE
+            && s.state().requestedEnding() == Ending.NONE : "Quay lại leaves the register where it was";
+        s.choose("C6-01-CHOICE06");
+        s.choose("C6-01-GIVE-CHOICE01");
+        assert "C-01-MAIN".equals(s.block()) && s.state().book() == BookLocation.LAST_DESK && s.state().requestedEnding() == Ending.C;
+        drain(s);
+
+        // C-04: control returns in the burning 304, the group follows Linh, Hùng stays at the last desk.
+        assert s.exploring() && s.state().escaping() && s.state().room() == RoomId.ROOM_304 && s.state().npcStage() == NpcStage.ESCAPE;
+        assert s.state().ending() == Ending.NONE && s.fireVisible() && s.oxygenShown() && s.oxygenCapacity() == 60 && s.oxygen() == 60 : s.state().ending() + " / " + s.oxygen();
+        assertGroupFollows(s);
+        assert s.present("hung") && s.canSave() && "OBJ-18".equals(s.objectiveId());
+        s.interact("hung");
+        assert s.exploring() : "Nobody stops to talk during the escape";
+        resumes(s);
+
+        // Out of oxygen: the whole escape starts again from 304.
+        s.interact("door.hall");
+        assert "C-04-HALL".equals(s.block()) && s.state().room() == RoomId.HALLWAY : s.block();
+        drain(s);
+        assertGroupFollows(s);
+        s.interact("stairs");
+        assert "C-04-STAIRS".equals(s.block()) : s.block();
+        drain(s);
+        assert "OBJ-18".equals(s.objectiveId()) || "OBJ-03".equals(s.objectiveId());
+        s.interact("fire.cabinet");
+        assert s.state().reached(Event.ESCAPE_EXTINGUISHER_TAKEN) && "OBJ-03".equals(s.objectiveId());
+        resumes(s);
+        s.breathe(s.oxygen() + 1);
+        assert s.suffocated() && !s.canSave();
+        s.retryAfterSuffocation();
+        assert s.exploring() && s.state().room() == RoomId.ROOM_304 && s.oxygen() == s.oxygenCapacity()
+            && !s.state().reached(Event.ESCAPE_EXTINGUISHER_TAKEN) && !s.stairsFireOut() : "Retry starts C-04 over";
+
+        // The run: hallway, extinguisher, a smaller stairs drill that burns breath faster, lobby, key ring.
+        s.interact("door.hall");
+        assert "C-04-HALL".equals(s.block()) : "Each attempt replays its spoken beats";
+        drain(s);
+        s.interact("fire.cabinet");
+        s.interact("stairs");
+        FireExtinguish drill = s.fireExtinguish();
+        assert drill != null && drill.flames() < FireExtinguish.FLAMES && s.oxygenRate() > 1 : "Fewer flames, faster breath";
+        drain(s);
+        assert s.exploring() && s.state().reached(Event.ESCAPE_STAIRS_CLEAR) && s.stairsFireOut() && s.fireVisible();
+        resumes(s);
+        s.interact("stairs");
+        assert s.state().room() == RoomId.GROUND_FLOOR && "C-04-LOBBY".equals(s.block()) : s.block();
+        drain(s);
+        assertGroupFollows(s);
+        s.interact("guard.door");
+        assert s.exploring() && s.state().room() == RoomId.GROUND_FLOOR : "The guard room burns";
+        s.interact("gate");
+        assert "C-04-GATE".equals(s.block()) : s.block();
+        for (int i = 0; i < 20 && s.keyRing() == null; i++) { s.update(5); s.advance(); }
+        KeyRing ring = s.keyRing();
+        assert ring != null && s.oxygenRate() == 1 && !s.canSave() : "Breath keeps falling at the gate";
+        float before = s.oxygen();
+        s.breathe(1);
+        assert s.oxygen() < before;
+        while (ring.selected() != 0) ring.select(1);
+        ring.tryKey();
+        ring.select(1);
+        ring.tryKey();
+        assert ring.trying() == 0 : "Holding the key never starts a second try";
+        ring.update(KeyRing.TRY_SECONDS);
+        assert ring.feedback() == KeyRing.Feedback.WRONG && ring.tried(0) && !s.finishKeyRing();
+        while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
+        ring.tryKey();
+        ring.update(KeyRing.TRY_SECONDS);
+        assert ring.open() && !s.state().reached(Event.OUTSIDE_ALL);
+        assert s.finishKeyRing() && !s.finishKeyRing() : "The gate opens once";
+        assert "C-05-MAIN".equals(s.block()) && s.state().reached(Event.OUTSIDE_ALL) && !s.oxygenShown();
+        boolean cut = false;
+        for (int i = 0; i < 40 && s.dialogue().isActive(); i++) {
+            String line = s.dialogue().getLine().getId();
+            if ("C-05-MAIN-E08".equals(line)) {
+                cut = true;
+                assert s.state().room() == RoomId.ROOM_304 && s.present("hung") && s.fireVisible() : "Cut back into the burning 304";
+            }
+            assert s.state().ending() == Ending.NONE : "Ending C is recorded only at the end of C-05, not at " + line;
+            s.update(5);
+            s.advance();
+        }
+        assert cut && s.ended() && s.state().ending() == Ending.C && s.state().reached(Event.OUTSIDE_ALL);
+        GameState decoded = ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "C ending");
+        assert decoded.ending() == Ending.C;
+        visited.addAll(List.of("C-04-HALL", "C-04-STAIRS", "C-04-LOBBY", "C-04-GATE", "C-05-MAIN"));
+    }
+    private static void assertGroupFollows(StorySession s) {
+        assert s.followers().size() == 3 && s.followers().containsAll(List.of("trang", "duc", "nam")) : s.followers();
+    }
+    /** Saving mid C-04 and loading keeps every escape milestone. */
+    private static void resumes(StorySession s) {
+        assert s.canSave();
+        GameState loaded = ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "mid escape");
+        ProgressSnapshot.validateForResume(loaded);
+        assert loaded.events().equals(s.state().events()) && loaded.escaping() && loaded.book() == BookLocation.LAST_DESK;
     }
     private static void checkRegisterTilt(boolean classPhotoFirst) {
         StorySession session = newGame();
@@ -593,6 +714,18 @@ public final class StoryRuntimeChecks {
                 solveLockPick(s);
                 continue;
             }
+            if (s.tapeSplice() != null) {
+                solveTapeSplice(s);
+                continue;
+            }
+            if (s.keyRing() != null) {
+                KeyRing ring = s.keyRing();
+                while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
+                ring.tryKey();
+                ring.update(KeyRing.TRY_SECONDS);
+                s.finishKeyRing();
+                continue;
+            }
             if (!s.dialogue().isActive()) return;
             if(content.blockIds().contains(s.block()))visited.add(s.block());
             if(!s.dialogue().getLine().getChoices().isEmpty()) return;
@@ -651,7 +784,9 @@ public final class StoryRuntimeChecks {
     // Trang's reminder must point at what is actually open: the cabinet, the fire at the stairs, then the guard room.
     static void trangSays(StorySession s,String id) { assert s.exploring()&&s.present("trang"):"Trang must be available for "+id; s.interact("trang"); assert id.equals(s.block()):"Trang reminder "+s.block()+" instead of "+id; drain(s); }
     public static void go(StorySession s,RoomId room) { assert s.exploring();s.state().enteredRoom(room); }
-    public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add);s.start(false);drain(s);assert s.exploring();return s; }
+    /** Whether the player has already reached A and B; true only while a test plays an ending C run. */
+    static java.util.function.BooleanSupplier history=()->false;
+    public static StorySession newGame() { StorySession s=new StorySession(content,world,new GameState(),(room,spawn)->world.scene(room).spawn(spawn),visited::add,history);s.start(false);drain(s);assert s.exploring();return s; }
     /** The gate shows open from bà Năm's test until the register is taken out again; choosing B keeps it open. */
     private static void checkGateOpen() {
         assert !newGame().state().gateOpen() : "Gate starts shut";
@@ -714,14 +849,14 @@ public final class StoryRuntimeChecks {
         FireExtinguish drill = session.fireExtinguish();
         assert !session.exploring() && !session.canSave() && !session.finishFireExtinguish();
         drill.spray(true, 1f);
-        assert !drill.spraying() && drill.burning() == FireExtinguish.FLAMES : "No spray before the pin";
+        assert !drill.spraying() && drill.burning() == drill.flames() : "No spray before the pin";
         drill.aim(-1, -1, 1f);
         assert drill.nozzleX() == .5f && drill.nozzleY() == .75f : "No aiming before the pin";
         drill.pullPin();
         drill.spray(true, 1f);
         assert drill.spraying() && drill.missed() && drill.intensity(1) == 1 : "Spraying the tips does nothing";
         drill.aim(0, -1, 1f);
-        for (int i = 0; i < FireExtinguish.FLAMES; i++) {
+        for (int i = 0; i < drill.flames(); i++) {
             float dx = drill.center(i) - drill.nozzleX();
             drill.aim(Math.signum(dx), 0, Math.abs(dx) / .8f);
             assert drill.target() == i : "Aim at flame " + i + " ended at " + drill.nozzleX();
@@ -730,12 +865,45 @@ public final class StoryRuntimeChecks {
             drill.spray(true, 1f);
             assert drill.intensity(i) == 0;
         }
-        assert drill.complete() && !drill.spraying() && !session.state().reached(Event.FIRE_OUT);
+        assert drill.complete() && !drill.spraying() && (session.state().escaping() || !session.state().reached(Event.FIRE_OUT));
         if (!session.finishFireExtinguish()) throw new AssertionError("Extinguished fire did not continue the scene");
+        if (session.state().escaping()) {
+            assert session.exploring() && session.state().reached(Event.ESCAPE_STAIRS_CLEAR) && session.fireExtinguish() == null;
+            return;
+        }
         assert "C2-02-MAIN".equals(session.block()) && session.fireExtinguish() == null;
         assert session.stairsFireOut() && session.fireVisible() : "The drill clears the stairs only; the hallway keeps burning";
     }
 
+    /** Listen, try the pieces wrong side up and in the wrong order, then splice them in time order. */
+    static void solveTapeSplice(StorySession session) {
+        TapeSplice splice = session.tapeSplice();
+        assert !session.exploring() && !session.canSave() && !session.finishTapeSplice();
+        assert splice.tray().size() == TapeSplice.PIECES && splice.slots().isEmpty();
+        splice.listen();
+        assert splice.listening() == splice.selectedPiece();
+        splice.update(TapeSplice.LISTEN_SECONDS);
+        assert splice.listening() == null;
+        for (int i = 0; i < TapeSplice.PIECES; i++) splice.place();
+        assert splice.canSplice();
+        splice.splice();
+        assert splice.feedback() == TapeSplice.Feedback.FLIPPED_IN_SLOT && splice.slots().size() == TapeSplice.PIECES : "A flipped piece only gives noise";
+        for (int i = 0; i < TapeSplice.PIECES; i++) splice.takeBack();
+        for (TapeSplice.Piece piece : TapeSplice.Piece.values()) if (splice.flipped(piece)) { pick(splice, piece); splice.flip(); }
+        // Wrong order: steps before the siren plays jumbled and the pieces go back to the tray.
+        for (TapeSplice.Piece piece : List.of(TapeSplice.Piece.STEPS, TapeSplice.Piece.SIREN, TapeSplice.Piece.CALL, TapeSplice.Piece.REPLY)) { pick(splice, piece); splice.place(); }
+        splice.splice();
+        assert splice.feedback() == TapeSplice.Feedback.JUMBLED && splice.slots().isEmpty() && !splice.complete();
+        for (TapeSplice.Piece piece : TapeSplice.Piece.values()) { pick(splice, piece); splice.place(); }
+        splice.splice();
+        assert splice.complete() && !session.state().reached(Event.SIDE_B_HEARD) : "Side B counts only after the whole tape plays";
+        assert session.finishTapeSplice() && !session.finishTapeSplice() : "A held key never splices twice";
+        assert StorySession.SIDE_B_RECORDING.equals(session.block());
+    }
+    private static void pick(TapeSplice splice, TapeSplice.Piece piece) {
+        for (int i = 0; i < TapeSplice.PIECES && splice.selectedPiece() != piece; i++) splice.select(1);
+        assert splice.selectedPiece() == piece : piece;
+    }
     static void solveCassetteRepair(StorySession session) {
         TapeRepair repair = session.tapeRepair();
         assert !session.exploring() && !session.canSave();

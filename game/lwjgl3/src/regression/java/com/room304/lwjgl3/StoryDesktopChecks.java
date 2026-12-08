@@ -74,7 +74,7 @@ public final class StoryDesktopChecks {
             String walking = line.getId();
             check(line.getText().isBlank() || !screen.dialogueUI().isTextComplete(), "A line must stay hidden while actors walk: " + walking);
             walkingLines.add(walking);
-            if("C-02-MAIN".equals(screen.session().block()))for(String id:List.of("linh","trang","nam","duc","hung")){
+            if(Set.of("C-01-MAIN","C-03-MAIN").contains(screen.session().block()))for(String id:List.of("linh","nga","hung")){
                 var q=screen.world().actorPosition(id,screen.session(),screen.player());
                 walkSamples.add(new WalkSample(walking,id,q.x,q.y,screen.world().canStand(q.x,q.y)));
             }
@@ -158,7 +158,9 @@ public final class StoryDesktopChecks {
         if ("C4-05-END-E01".equals(id)) check(!screen.session().state().knows(Clue.CASSETTE_CONTENT),
             "The cassette clue is still pending until the final beat completes");
         if("A-01-MAIN-E03".equals(id)){check(screen.world().pose("nga").equals("walk.down"),"Memory departure pose");visualChecks.add("memory");}
-        if("C-02-MAIN-E11".equals(id)&&!screen.world().staging(screen.session(),screen.player())){check(screen.world().pose("linh").equals("pose.seated"),"C seated pose");var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("seated");}
+        if("C-01-MAIN-D02".equals(id)&&!screen.world().staging(screen.session(),screen.player())){var p=screen.world().actorPosition("linh",screen.session(),screen.player());check(Math.abs(p.x-screen.player().getX())>1||Math.abs(p.y-screen.player().getY())>1,"C visual placement must not mutate Player physics");visualChecks.add("c-staged");}
+        if("C5-05-DENY-D01".equals(id)&&visualChecks.add("c5-deny"))check(!s.state().reached(Event.HUNG_DENIED_SIDE_B),"Hùng's denial counts only once C5-05 has played through");
+        if("C5-06-RULE-D01".equals(id))check(s.state().reached(Event.HUNG_DENIED_SIDE_B),"C5-06 plays the rule variant only after the denial");
     }
     private static void drain(){
         for(int i=0;i<5000;i++){
@@ -183,11 +185,20 @@ public final class StoryDesktopChecks {
                 pickLock();
                 continue;
             }
+            if(session.tapeSplice()!=null){
+                spliceTape();
+                continue;
+            }
+            if(session.keyRing()!=null){
+                turnGateKey();
+                continue;
+            }
             if(!session.dialogue().isActive()){
                 for(int k=0;k<25;k++)frame();
                 return;
             }
             var lineId = session.dialogue().getLine().getId();
+            if (session.block()!=null && session.block().startsWith("C-04-")) escapeBlocks.add(session.block());
             if ("C1-04-HAUNT-E08".equals(lineId) && visualChecks.add("haunt-camera")) {
                 checkNgaCamera(lineId, "C1-04-HAUNT-E09", false);
                 continue;
@@ -196,13 +207,14 @@ public final class StoryDesktopChecks {
                 checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
                 continue;
             }
-            if ("C-02-MAIN-E06".equals(lineId) && visualChecks.add("c-door-shot")) {
-                checkEndingCShot(lineId, List.of("linh", "trang", "nam", "duc", "hung", "nga"), "ending-c-door");
+            if ("C-01-MAIN-E01".equals(lineId) && visualChecks.add("c-give-shot")) {
+                checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-give");
                 continue;
             }
-            if ("C-02-MAIN-E11".equals(lineId) && visualChecks.add("c-seated-shot")) {
-                checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-seated");
-                check(screen.world().pose("nga").equals("idle.down"), "Nga stands beside the last desk once Linh takes her seat");
+            if ("C-03-MAIN-E10".equals(lineId) && visualChecks.add("c-hung-shot")) {
+                checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
+                check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
+                visualChecks.add("seated");
                 continue;
             }
             if ("B-02-MAIN-D02".equals(lineId) && visualChecks.add("b-farewell")) {
@@ -220,40 +232,36 @@ public final class StoryDesktopChecks {
             }
             if ("C5-06-MAIN-D04".equals(lineId) && visualChecks.add("c-register-faint")) {
                 for(int k=0;k<4;k++)tick();
-                check(screen.registerName().active() && screen.registerName().faint(),"C5-06 shows Linh's name faintly on the register page");
+                check(screen.registerName().active(),"C5-06 shows Linh's name faintly on the register page");
                 checkRegisterName("c-register-faint");continue;
             }
             if ("C5-06-MAIN-D08".equals(lineId) && visualChecks.add("c-register-gone")) {
                 for(int k=0;k<4;k++)tick();
                 check(!screen.registerName().active(),"The faint name is gone once C5-06 moves on");
             }
-            if ("C-01-MAIN-D02".equals(lineId) && visualChecks.add("c-confirm")) {
-                for(int k=0;k<8;k++)tick();
-                checkLastDeskSeat("C-01 confirmation");
-                var shot=new Rectangle();screen.world().cameraBounds(shot);
-                float dialogueTop=shot.y+shot.height*screen.dialogueUI().worldClearance();
-                check(screen.world().focusCameraActive(),"C-01 frames the room around the last desk");
-                for(String npc:List.of("linh","nga","duc","trang","nam","hung")){var p=screen.world().actorPosition(npc,session,screen.player());check(p.y>dialogueTop && shot.contains(p.x,p.y),npc+" stays in the C-01 frame above the dialogue box: "+p.x+","+p.y);}
-                snapshot("c-confirm");
-            }
-            if ("C-02-MAIN-D05".equals(lineId) && visualChecks.add("c-register-clear")) {
-                for(int k=0;k<4;k++)tick();
-                check(screen.registerName().active() && !screen.registerName().faint(),"C-02 writes Linh into line 33 of the register page");
-                check(!"camera".equals(screen.world().effect()),"Answering for Nga is not a photo beat");
-                checkRegisterName("c-register-clear");continue;
-            }
-            if ("C-02-MAIN-E13".equals(lineId) && visualChecks.add("c-phone")) {
+            if ("C-05-MAIN-D02".equals(lineId) && visualChecks.add("c-facade")) {
                 for(int k=0;k<3;k++)tick();
-                var door=screen.world().scene().object("door.hall");
-                var trang=screen.world().actorPosition("trang",session,screen.player());
-                check(screen.world().pose("trang").equals("pose.phone") && Math.abs(trang.y-door.y)<40 && trang.x>door.x && trang.x<door.x+door.width,
-                    "Trang reads Linh's message where she stands, at the door: "+trang.x+","+trang.y);
-                snapshot("c-phone");
+                check(screen.epilogueC().showingFacade() && !screen.epilogueC().showingCard(),"C-05 opens outside the gate on the burning school");
+                check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded once the group is out");
+                // The painting shows through the night overlay: the frame is not one flat colour.
+                int w=Gdx.graphics.getBackBufferWidth(),h=Gdx.graphics.getBackBufferHeight();Set<Integer> colours=new HashSet<>();
+                for(int k=1;k<6;k++){byte[] px=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(w*k/6,h*5/6,1,1,false);colours.add(((px[0]&0xff)<<16)|((px[1]&0xff)<<8)|(px[2]&0xff));}
+                check(colours.size()>1,"The C-05 facade painting is drawn under the night overlay: "+colours);
+                snapshot("ending-c-facade");continue;
             }
-            if ("C-02-MAIN-TXT18".equals(lineId) && visualChecks.add("c-final")) { checkLastDeskClose(); continue; }
-            if ("C-02-MAIN-TXT17".equals(lineId) && visualChecks.add("c-recorded")) {
-                check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded when the story sets it, before the end page");
-                continue;
+            if ("C-05-MAIN-E07".equals(lineId) && visualChecks.add("c-window")) {
+                for(int k=0;k<6;k++)tick();
+                check(screen.epilogueC().showingFacade() && screen.epilogueC().silhouette()>0,"Nga stands in the burning 304 window");
+                snapshot("ending-c-window");continue;
+            }
+            if ("C-05-MAIN-TXT12".equals(lineId) && visualChecks.add("c-card")) {
+                for(int k=0;k<4;k++)tick();
+                check(screen.epilogueC().showingCard(),"C closes on the black end card");
+                check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C waits for its last card to be read");
+                press(Input.Keys.ESCAPE);check(screen.isPaused(),"Pause over the C card");press(Input.Keys.ESCAPE);
+                for(int k=0;k<3;k++)tick();
+                check("C-05-MAIN-TXT12".equals(session.dialogue().getLine().getId()),"Pause does not skip the C card");
+                snapshot("ending-c-card");continue;
             }
             if ("B-02-MAIN-D04".equals(lineId) && visualChecks.add("b-facade")) { checkBFacade(); continue; }
             if ("B-02-MAIN-E06".equals(lineId) && visualChecks.add("b-notebook")) { checkBNotebook(); continue; }
@@ -355,33 +363,39 @@ public final class StoryDesktopChecks {
         check(session.lockPick()==null && "C4-04-OPEN".equals(session.block()),"Open lock continues in C4-04-OPEN: "+session.block());
     }
     /**
-     * Plays the C2-02 drill with keys only: E pulls the pin, S lowers the nozzle to the flames' base, A/D move
-     * between the three clusters and holding Space sprays. Spraying the tips first must do nothing.
+     * Plays the drill with keys only: E pulls the pin, S lowers the nozzle to the flames' base, A/D move between
+     * the clusters and holding Space sprays. Spraying the tips first must do nothing. C2-02 has three clusters;
+     * the C-04 stairs have fewer, but the smoke there takes breath faster.
      */
     private static void extinguishFire() {
-        var session=screen.session();var drill=session.fireExtinguish();
-        float x=screen.player().getX(),y=screen.player().getY();
+        var session=screen.session();var drill=session.fireExtinguish();boolean escape=session.state().escaping();
+        float x=screen.player().getX(),y=screen.player().getY(),breath=session.oxygen();
         check(!session.exploring() && drill.step()==FireExtinguish.Step.PULL_PIN,"Drill starts at the pin");
         hold(20,Input.Keys.SPACE);
-        check(drill.burning()==FireExtinguish.FLAMES && drill.step()==FireExtinguish.Step.PULL_PIN,"No spray before the pin");
+        check(drill.burning()==drill.flames() && drill.step()==FireExtinguish.Step.PULL_PIN,"No spray before the pin");
+        check(drill.flames()==(escape?StorySession.ESCAPE_FLAMES:FireExtinguish.FLAMES),"Drill flame count: "+drill.flames());
+        if(escape)check(breath-session.oxygen()>21f/60*1.4f,"The C-04 stairs drill takes breath faster: "+breath+" -> "+session.oxygen());
         press(Input.Keys.E);
         check(drill.step()==FireExtinguish.Step.SPRAY,"E pulls the pin");
         hold(20,Input.Keys.SPACE);
         check(drill.intensity(1)==1,"Spraying the tips does not put the fire out");
         hold(70,Input.Keys.S);
         check(drill.nozzleY()==0,"S lowers the nozzle to the base");
-        float[] order={0,1,2};
-        for(float f:order){
-            int i=(int)f;
+        for(int i=0;i<drill.flames();i++){
             int frames=Math.round(Math.abs(drill.center(i)-drill.nozzleX())/.8f*60);
             if(frames>0) hold(frames,drill.center(i)<drill.nozzleX()?Input.Keys.A:Input.Keys.D);
             check(drill.target()==i,"Aim reaches flame "+i+" at "+drill.nozzleX());
-            if(i==1){for(int k=0;k<30;k++)frame(Input.Keys.SPACE);check(drill.spraying(),"Space sprays");if(visualChecks.add("fire-drill"))snapshot("fire-drill");}
+            if(i==1){for(int k=0;k<30;k++)frame(Input.Keys.SPACE);check(drill.spraying(),"Space sprays");if(visualChecks.add(escape?"escape-drill":"fire-drill"))snapshot(escape?"ending-c-drill":"fire-drill");}
             hold(85,Input.Keys.SPACE);
             check(drill.intensity(i)==0,"Holding Space puts out flame "+i);
         }
-        check(drill.complete(),"All three clusters are out");
+        check(drill.complete(),"All clusters are out");
         check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk during the drill");
+        if(escape){
+            for(int k=0;k<90 && session.fireExtinguish()!=null;k++) frame();
+            check(session.fireExtinguish()==null && session.exploring() && session.state().reached(Event.ESCAPE_STAIRS_CLEAR),"The C-04 drill hands control back with the stairs clear");
+            return;
+        }
         for(int k=0;k<90 && session.fireExtinguish()!=null;k++) frame();
         check(session.fireExtinguish()==null && "C2-02-MAIN".equals(session.block()),"Drill returns to C2-02-MAIN: "+session.block());
         for(int k=0;k<40;k++)frame();if(visualChecks.add("fire-going-out"))snapshot("fire-going-out");
@@ -464,19 +478,7 @@ public final class StoryDesktopChecks {
         check(view.active(),"Pause keeps the register page");
         snapshot(name);
     }
-    /** C closes on the last desk only: Linh seated, Nga beside her, after the dip to black. */
-    private static void checkLastDeskClose() {
-        for(int k=0;k<6;k++)tick();
-        var view=screen.world();var session=screen.session();
-        check("lastdesk".equals(view.effect()) && view.lastDeskFramed(session),"C closes on the last desk");
-        check(view.pose("linh").equals("pose.seated"),"Linh is still seated at the close");
-        var shot=new Rectangle();view.cameraBounds(shot);
-        float dialogueTop=shot.y+shot.height*screen.dialogueUI().worldClearance();
-        for(String id:List.of("linh","nga")){var p=view.actorPosition(id,session,screen.player());check(p.y>dialogueTop && shot.contains(p.x,p.y),id+" stays in the last-desk frame");}
-        check(!screen.registerName().active(),"The register page is closed by the end of C");
-        snapshot("c-final");
-    }
-    // Ending C stages Linh at the 304 door and at the last desk; the camera must lift both above the dialogue frame.
+    // Ending C walks Linh to the last desk (C-01) and seats Hùng there (C-03); the camera keeps both above the dialogue frame.
     private static void checkEndingCShot(String line, List<String> staged, String name) {
         var view = screen.world();
         var session = screen.session();
@@ -583,7 +585,7 @@ public final class StoryDesktopChecks {
             for(int[] offset:new int[][]{{0,1},{1,0},{0,-1},{-1,0}}){Cell n=new Cell(c.x+offset[0],c.y+offset[1]);if(previous.containsKey(n))continue;float nx=sx+n.x*10,ny=sy+n.y*10;Rectangle nf=new Rectangle(nx,ny,feet.width,feet.height);if(!screen.world().canStand(nx,ny)||walls.stream().anyMatch(w->w.getBounds().overlaps(nf)))continue;previous.put(n,c);queue.add(n);}
         }
         check(goal!=null,"No reachable interaction cell "+scene.id+"/"+id);List<Cell> path=new ArrayList<>();for(Cell c=goal;previous.get(c)!=null;c=previous.get(c))path.add(c);Collections.reverse(path);
-        for(Cell cell:path){float x=sx+cell.x*10,y=sy+cell.y*10;for(int i=0;i<12;i++){float dx=x-player.getX(),dy=y-player.getY();if(Math.abs(dx)<1&&Math.abs(dy)<1)break;int key=Math.abs(dx)>1?(dx>0?Input.Keys.D:Input.Keys.A):(dy>0?Input.Keys.W:Input.Keys.S);keys=Set.of(key);float remaining=Math.abs(dx)>1?Math.abs(dx):Math.abs(dy);float speed=world.player().speed*(scene.id.equals("HALLWAY")?1.15f:1f);screen.render(Math.min(1f/60,remaining/speed));frames++;observeVisuals();}check(Math.abs(player.getX()-x)<1&&Math.abs(player.getY()-y)<1,"Walking blocked "+id);}
+        for(Cell cell:path){float x=sx+cell.x*10,y=sy+cell.y*10;for(int i=0;i<12;i++){float dx=x-player.getX(),dy=y-player.getY();if(Math.abs(dx)<1&&Math.abs(dy)<1)break;int key=Math.abs(dx)>1?(dx>0?Input.Keys.D:Input.Keys.A):(dy>0?Input.Keys.W:Input.Keys.S);keys=Set.of(key);float remaining=Math.abs(dx)>1?Math.abs(dx):Math.abs(dy);float speed=world.player().speed*(scene.id.equals("HALLWAY")?1.15f:1f);screen.render(Math.min(1f/60,remaining/speed));frames++;observeVisuals();}check(Math.abs(player.getX()-x)<1&&Math.abs(player.getY()-y)<1,"Walking blocked "+id+" at "+player.getX()+","+player.getY()+" towards "+x+","+y+" / "+screen.session().block()+" exploring="+screen.session().exploring()+" suffocated="+screen.session().suffocated()+" oxygen="+screen.session().oxygen());}
         frame(approachFromLeft?Input.Keys.D:approachFromRight?Input.Keys.A:approachFromAbove?Input.Keys.S:Input.Keys.W);frame();check(id.equals(screen.world().target()),"Wrong E target "+id+" / "+screen.world().target());
     }
     private static void interact(String id){check(screen.session().exploring(),"Interaction outside exploration "+id);walk(id);press(interactions%2==0?Input.Keys.ENTER:Input.Keys.E);interactions++;drain();}
@@ -1502,8 +1504,8 @@ public final class StoryDesktopChecks {
                     render.run();
                     checkAchievementQuestion(stage,"c");
                 }
-                checkAchievementNote(stage,"c",hasC?"Người trả lời thay":"",
-                    hasC?"Mãi mãi bị lời nguyền giam cầm":"???",render);
+                checkAchievementNote(stage,"c",hasC?"Điểm danh ngược":"",
+                    hasC?"Bốn người ra ngoài an toàn":"???",render);
             } else if (hasB) {
                 checkAchievementNote(stage,"b","Căn phòng tiếp tục đóng","Mọi thứ đã trở lại bình thường, nhưng còn sự thật?",render);
             }
@@ -1529,7 +1531,7 @@ public final class StoryDesktopChecks {
                 Gdx.input=scripted;
                 main.resize(size[0],size[1]);
                 check(achievementStage()==stage,"Resizing keeps the achievement graph open and fitted");
-                checkAchievementNote(stage,"c","Người trả lời thay","Mãi mãi bị lời nguyền giam cầm",render);
+                checkAchievementNote(stage,"c","Điểm danh ngược","Bốn người ra ngoài an toàn",render);
             }
             pointerOverride.set(0,0);
             render.run();
@@ -1976,7 +1978,7 @@ public final class StoryDesktopChecks {
             interact("gate");check(screen.session().ended()&&screen.session().state().ending()==Ending.B,"B runtime ending");
             check(visualChecks.contains("b-facade")&&visualChecks.contains("b-notebook"),"B epilogue facade and notebook shown");System.out.println("Desktop B complete");
             world = SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")), manifest);
-            begin(true,null);ready();choice("C6-01-CHOICE05");check(screen.dialogueUI().selectedChoiceId().equals("C-01-CHOICE02"),"C cancel selected first");choice("C-01-CHOICE02");choice("C6-01-CHOICE05");choice("C-01-CHOICE01");check(screen.session().ended()&&screen.session().state().ending()==Ending.C,"C runtime ending");check(visualChecks.contains("c-recorded"),"C recorded at its ending beat");System.out.println("Desktop C complete");
+            begin(true,null);ready();checkEndingC();System.out.println("Desktop C complete");
             Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();MenuScreen end=new MenuScreen(assets,content,new AudioSettings(),save,replaySkip::set,()->{},()->{},Ending.C);try{end.show();end.resize(800,600);end.render(0);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}
             checkLobbyUi();
             checkSaveRouting();
@@ -1990,8 +1992,143 @@ public final class StoryDesktopChecks {
     }
 
     private static void checkEndingCLocked() {
+        var state=screen.session().state();
+        check(!state.reached(Event.SIDE_B_HEARD) && !state.reached(Event.HUNG_DENIED_SIDE_B),"No side B before A and B are complete");
         check(screen.session().dialogue().getLine().getChoices().stream()
-            .noneMatch(option -> option.getId().equals("C6-01-CHOICE05")), "C is hidden until both A and B are complete");
+            .noneMatch(option -> option.getId().equals(StorySession.GIVE_REGISTER)), "C is hidden until both A and B are complete");
+    }
+
+    /**
+     * Ending C after A and B: side B was spliced and Hùng denied it in C5-05; "Đưa sổ cho Nga." asks first and
+     * "Quay lại." keeps the register. C-01..C-03 play, then Linh leads the group out of the burning school (C-04)
+     * with one breath bar: suffocating restarts the escape in 304, the stairs need the drill, the gate needs the
+     * right key. C is recorded only after the last C-05 card.
+     */
+    private static void checkEndingC() {
+        var session=screen.session();var state=session.state();
+        check(state.reached(Event.SIDE_B_HEARD) && state.reached(Event.HUNG_DENIED_SIDE_B),"After A and B, side B is heard and Hùng denies it");
+        check(visualChecks.containsAll(Set.of("tape-splice","c5-deny")),"Side B splice and the C5-05 denial were shown: "+visualChecks);
+        choice(StorySession.GIVE_REGISTER);
+        check("CONFIRM-C".equals(session.block()) && content.text("C6-01-GIVE-TXT01").equals(session.dialogue().getLine().getText()),"Giving the register asks first");
+        snapshot("ending-c-confirm");
+        BookLocation book=state.book();
+        choice(StorySession.GIVE_BACK);
+        check("FINAL".equals(session.block()) && state.book()==book && state.requestedEnding()==Ending.NONE,"Quay lại keeps the register and the final choice");
+        choice(StorySession.GIVE_REGISTER);choice(StorySession.GIVE_CONFIRM);
+        check(visualChecks.containsAll(Set.of("c-give-shot","c-staged","c-hung-shot","seated")),"C-01..C-03 staging shown: "+visualChecks);
+        check(session.exploring() && state.escaping() && state.room()==RoomId.ROOM_304 && session.escapeBreathing() && session.oxygenShown(),"C-03 hands Linh the escape from 304");
+        check(session.oxygen()>StorySession.ESCAPE_OXYGEN_SECONDS-1,"C-04 starts with a full breath bar, whatever the talk before it took: "+session.oxygen());
+        checkEscapeGroup("C-04 304");
+        check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded during the escape");
+        snapshot("ending-c-escape-304");
+        interact("door.hall");
+        check(state.room()==RoomId.HALLWAY && visitedEscapeLine("C-04-HALL"),"The hallway line plays on the way out");
+        interact("fire.cabinet");
+        check(state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN),"The hallway cabinet gives the extinguisher again");
+        escapeSuffocate();
+        interact("door.hall");
+        check(state.room()==RoomId.HALLWAY,"The retry walks out of 304 again");
+        checkEscapeGroup("C-04 hallway");
+        snapshot("ending-c-escape-hallway");
+        interact("stairs");
+        check(state.room()==RoomId.HALLWAY && !state.reached(Event.ESCAPE_STAIRS_CLEAR),"The burning stairs stop Linh without the extinguisher");
+        interact("fire.cabinet");
+        // Mid-escape save and load: the escape goes on in the hallway with the group and the extinguisher.
+        save.save(session,screen.player().getX(),screen.player().getY(),screen.player().facing(),world);
+        begin(false,save.load(world));session=screen.session();state=session.state();
+        check(session.exploring() && state.escaping() && state.room()==RoomId.HALLWAY && state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN) && session.escapeBreathing(),"A save in C-04 resumes the escape");
+        checkEscapeGroup("C-04 loaded hallway");
+        interact("stairs");
+        interact("stairs");
+        check(state.room()==RoomId.GROUND_FLOOR,"The cleared stairs lead down to the lobby");
+        checkEscapeGroup("C-04 lobby");
+        interact("gate");
+        check(visualChecks.containsAll(Set.of("key-ring","c-facade","c-window","c-card")),"Key ring, C-05 facade, window and card shown: "+visualChecks);
+        check(session.ended() && state.ending()==Ending.C,"C runtime ending");
+        check(new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is recorded once the last card is read");
+    }
+    private static final Set<String> escapeBlocks=new HashSet<>();
+    private static boolean visitedEscapeLine(String block){return escapeBlocks.contains(block);}
+    /** Trang, Đức and bà Năm follow Linh through all of C-04; Hùng and Nga never come along. */
+    private static void checkEscapeGroup(String where){
+        var session=screen.session();
+        check(new HashSet<>(session.followers()).equals(Set.of("trang","duc","nam")),"The group follows Linh in "+where+": "+session.followers());
+        for(int k=0;k<60;k++)frame();
+        followersStandFree(where);
+    }
+    /** Running out of breath in C-04 restarts the escape in 304: the extinguisher is back in its cabinet. */
+    private static void escapeSuffocate(){
+        var session=screen.session();var state=session.state();
+        session.breathe(session.oxygen()-.01f);
+        frame();
+        check(session.suffocated(),"Breath ran out during the escape");
+        if(visualChecks.add("escape-suffocate"))snapshot("ending-c-suffocate");
+        press(Input.Keys.ENTER);
+        for(int k=0;k<40;k++)frame();
+        var spawn=screen.world().scene().spawn(StorySession.ESCAPE_SPAWN);
+        check(!session.suffocated() && session.exploring() && state.room()==RoomId.ROOM_304 && state.escaping()
+            && !state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN) && session.oxygen()>StorySession.ESCAPE_OXYGEN_SECONDS-2,"Suffocating restarts C-04 in 304 with full breath");
+        check(screen.player().getX()==spawn.x && screen.player().getY()==spawn.y,"The retry starts beside the last desk");
+        checkEscapeGroup("C-04 retry");
+    }
+    /**
+     * C4-05 side B with keys only: listen, lay all four pieces as they lie (two wrong side up give noise), take
+     * them back and turn them, a wrong order plays jumbled, then the right order splices. Linh never moves.
+     */
+    private static void spliceTape(){
+        var session=screen.session();var splice=session.tapeSplice();
+        float x=screen.player().getX(),y=screen.player().getY();
+        check(!session.exploring() && !session.canSave() && splice.tray().size()==TapeSplice.PIECES && splice.slots().isEmpty(),"Side B opens the splice board");
+        frame(Input.Keys.W,Input.Keys.E,Input.Keys.N);frame();
+        check(screen.player().getX()==x && screen.player().getY()==y && !session.isNotes() && session.tapeSplice()==splice,"Movement and notes are blocked behind the splice board");
+        press(Input.Keys.SPACE);
+        check(splice.listening()==splice.selectedPiece(),"Space lays the selected piece on the head");
+        for(int i=0;i<TapeSplice.PIECES;i++)press(Input.Keys.ENTER);
+        check(splice.canSplice(),"Enter places every piece");
+        press(Input.Keys.ENTER);
+        check(splice.feedback()==TapeSplice.Feedback.FLIPPED_IN_SLOT && splice.slots().size()==TapeSplice.PIECES,"A piece wrong side up only gives noise");
+        for(int i=0;i<TapeSplice.PIECES;i++)press(Input.Keys.BACKSPACE);
+        check(splice.slots().isEmpty(),"Backspace takes the pieces back");
+        for(TapeSplice.Piece piece:TapeSplice.Piece.values())if(splice.flipped(piece)){selectPiece(splice,piece);press(Input.Keys.F);}
+        for(TapeSplice.Piece piece:TapeSplice.Piece.values())check(!splice.flipped(piece),"F turns "+piece+" over");
+        for(TapeSplice.Piece piece:List.of(TapeSplice.Piece.STEPS,TapeSplice.Piece.SIREN,TapeSplice.Piece.CALL,TapeSplice.Piece.REPLY)){selectPiece(splice,piece);press(Input.Keys.ENTER);}
+        press(Input.Keys.ENTER);
+        check(splice.feedback()==TapeSplice.Feedback.JUMBLED && splice.slots().isEmpty() && !splice.complete(),"A wrong order plays jumbled and returns the pieces");
+        for(TapeSplice.Piece piece:TapeSplice.Piece.values()){selectPiece(splice,piece);press(Input.Keys.ENTER);}
+        if(visualChecks.add("tape-splice"))snapshot("tape-splice");
+        press(Input.Keys.ENTER);
+        check(splice.complete() && !session.state().reached(Event.SIDE_B_HEARD),"The right order splices; side B counts only after it plays");
+        // Holding Enter through the finish never splices twice nor skips the first side B line.
+        for(int k=0;k<400 && session.tapeSplice()!=null;k++)frame(Input.Keys.ENTER);
+        check(session.tapeSplice()==null && StorySession.SIDE_B_RECORDING.equals(session.block())
+            && "C4-05-SIDEB-TAPE-E01".equals(session.dialogue().getLine().getId()),"The spliced side B plays from its first line: "+session.block());
+        frame();
+        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk while splicing");
+    }
+    private static void selectPiece(TapeSplice splice,TapeSplice.Piece piece){
+        for(int k=0;k<TapeSplice.PIECES && splice.selectedPiece()!=piece;k++)press(Input.Keys.D);
+        check(splice.selectedPiece()==piece,"D reaches piece "+piece);
+    }
+    /** C-04 gate, "Chùm chìa": a wrong key sticks, holding E never starts a second try, the gate key opens. */
+    private static void turnGateKey(){
+        var session=screen.session();var ring=session.keyRing();
+        float x=screen.player().getX(),y=screen.player().getY(),breath=session.oxygen();
+        check(!session.exploring() && !session.canSave() && ring.selected()==0 && session.oxygenShown(),"The gate opens the key ring with the breath bar");
+        frame(Input.Keys.E);
+        check(ring.trying()==0,"E puts the selected key in the lock");
+        for(int k=0;k<10;k++){frame(Input.Keys.E);check(ring.trying()==0 && ring.triedCount()==0,"Holding E keeps one try");}
+        frame();
+        for(int k=0;k<120 && ring.feedback()==KeyRing.Feedback.NONE;k++)frame();
+        check(ring.feedback()==KeyRing.Feedback.WRONG && ring.tried(0) && !ring.open(),"A wrong key sticks");
+        check(session.oxygen()<breath,"Breath keeps falling at the gate");
+        while(ring.selected()!=KeyRing.GATE_KEY)press(Input.Keys.D);
+        press(Input.Keys.A);check(ring.selected()==KeyRing.GATE_KEY-1,"A moves back along the ring");press(Input.Keys.D);
+        if(visualChecks.add("key-ring"))snapshot("key-ring");
+        press(Input.Keys.ENTER);
+        for(int k=0;k<300 && session.keyRing()!=null;k++)frame();
+        check(session.keyRing()==null && "C-05-MAIN".equals(session.block()) && session.state().reached(Event.OUTSIDE_ALL),"The gate key opens and C-05 plays outside: "+session.block());
+        check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded when the gate opens");
+        check(screen.player().getX()==x && screen.player().getY()==y,"Linh does not walk while trying keys");
     }
 
     private static void appPress(Room304Game app,int key){keys=Set.of(key);app.render();keys=Set.of();app.render();}

@@ -10,11 +10,22 @@ final class SaveChecks {
     private static void reject(Runnable action){
         try{action.run();throw new AssertionError("Invalid save accepted");}catch(IllegalArgumentException|IllegalStateException expected){}
     }
+    /** Saves from before ending C "Điểm danh ngược" carry no side B events and still load; C can't be faked. */
+    private static void checkEndingCSnapshots(){
+        GameState ready=StoryRuntimeChecks.ready(false).state();
+        String old=ProgressSnapshot.encode(ready);
+        assert !old.contains("SIDE_B")&&!old.contains("ESCAPE") : "A run without A and B never records side B";
+        GameState loaded=ProgressSnapshot.decode(old,"pre-C save");ProgressSnapshot.validateForResume(loaded);
+        assert !loaded.reached(Event.SIDE_B_HEARD)&&!loaded.reached(Event.HUNG_DENIED_SIDE_B);
+        reject(()->ProgressSnapshot.decode(old.replace("\"events\":[","\"events\":[\"HUNG_DENIED_SIDE_B\","),"denial without side B"));
+        reject(()->ProgressSnapshot.decode(old.replace("\"requestedEnding\":\"NONE\"","\"requestedEnding\":\"C\"").replace("\"book\":\"FINAL_TABLE\"","\"book\":\"LAST_DESK\""),"C without side B"));
+    }
     static void run(Path fixtures)throws Exception{
         var world=StoryRuntimeChecks.world;
         checkLoopSnapshotMigration();
         checkStairsFireSavePosition();
         checkEscortSnapshots();
+        checkEndingCSnapshots();
         Path dir=Files.createTempDirectory(fixtures,"save-v2-");
         SaveStore store=new SaveStore(dir.resolve("room304.json"));
         try{

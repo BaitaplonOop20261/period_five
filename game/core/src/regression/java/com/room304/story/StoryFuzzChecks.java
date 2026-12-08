@@ -81,6 +81,23 @@ public final class StoryFuzzChecks {
                     }
                     continue;
                 }
+                if (s.tapeSplice() != null) {
+                    trail.addLast("splice");
+                    StoryRuntimeChecks.solveTapeSplice(s);
+                    continue;
+                }
+                if (s.keyRing() != null) {
+                    KeyRing ring = s.keyRing();
+                    if (ring.trying() >= 0) ring.update(KeyRing.TRY_SECONDS);
+                    else if (ring.open()) { trail.addLast("gate-open"); assert s.finishKeyRing(); }
+                    else { ring.select(random.nextBoolean() ? 1 : -1); ring.tryKey(); }
+                    continue;
+                }
+                if (s.suffocated()) {
+                    trail.addLast("retry");
+                    s.retryAfterSuffocation();
+                    continue;
+                }
                 if (s.dialogue().isActive()) {
                     long revision = s.dialogue().getRevision();
                     var line = s.dialogue().getLine();
@@ -126,6 +143,8 @@ public final class StoryFuzzChecks {
                     }
                 }
                 if (random.nextInt(20) == 0) { trail.addLast("notes"); s.toggleNotes(); continue; }
+                // Now and then the escape runs out of breath and starts over in 304.
+                if (s.state().escaping() && random.nextInt(60) == 0) { trail.addLast("suffocate"); s.breathe(s.oxygen() + 1); continue; }
                 List<String> targets = targets(s, world);
                 if (targets.isEmpty()) throw new AssertionError("No interaction in " + s.state().room());
                 String target = targets.get(random.nextInt(targets.size()));
@@ -138,10 +157,11 @@ public final class StoryFuzzChecks {
         }
     }
 
-    /** Same filter as StoryWorldView.update: available objects and visible, unlocked NPCs except Nga. */
+    /** Same filter as StoryWorldView.update: available objects and visible, unlocked NPCs except Nga (none while escaping). */
     private static List<String> targets(StorySession s, SceneCatalog world) {
         List<String> result = new ArrayList<>();
         for (SceneCatalog.ObjectDef o : world.scene(s.state().room()).objects) if (s.available(o)) result.add(o.id);
+        if (s.state().escaping()) return result; // StoryWorldView offers no one to talk to during C-04
         for (String id : s.visibleNpcs()) {
             String required = world.npc(id).requiredEvent;
             if (!id.equals("nga") && (required == null || s.state().reached(Event.valueOf(required)))) result.add(id);
