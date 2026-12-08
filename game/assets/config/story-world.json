@@ -24,9 +24,9 @@
       "animations": {
         "idle.down": "char.trang.idle.down",
         "walk.down": "char.trang.walk.down",
-        "walk.up": "char.trang.walk.down",
-        "walk.left": "char.trang.walk.down",
-        "walk.right": "char.trang.walk.down"
+        "walk.up": "char.trang.walk.up",
+        "walk.left": "char.trang.walk.left",
+        "walk.right": "char.trang.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -42,9 +42,9 @@
       "animations": {
         "idle.down": "char.duc.idle.down",
         "walk.down": "char.duc.walk.down",
-        "walk.up": "char.duc.walk.down",
-        "walk.left": "char.duc.walk.down",
-        "walk.right": "char.duc.walk.down"
+        "walk.up": "char.duc.walk.up",
+        "walk.left": "char.duc.walk.left",
+        "walk.right": "char.duc.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -60,9 +60,9 @@
       "animations": {
         "idle.down": "char.nam.idle.down",
         "walk.down": "char.nam.walk.down",
-        "walk.up": "char.nam.walk.down",
-        "walk.left": "char.nam.walk.down",
-        "walk.right": "char.nam.walk.down"
+        "walk.up": "char.nam.walk.up",
+        "walk.left": "char.nam.walk.left",
+        "walk.right": "char.nam.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -78,9 +78,9 @@
       "animations": {
         "idle.down": "char.hung.idle.down",
         "walk.down": "char.hung.walk.down",
-        "walk.up": "char.hung.walk.down",
-        "walk.left": "char.hung.walk.down",
-        "walk.right": "char.hung.walk.down"
+        "walk.up": "char.hung.walk.up",
+        "walk.left": "char.hung.walk.left",
+        "walk.right": "char.hung.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,

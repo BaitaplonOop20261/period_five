@@ -24,6 +24,39 @@
       "frameDuration": 0.15
     },
     {
+      "id": "char.trang.walk.up",
+      "path": "sprites/trang/walk_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.trang.walk.left",
+      "path": "sprites/trang/walk_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.trang.walk.right",
+      "path": "sprites/trang/walk_right.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
       "id": "map.demo.room",
       "path": "maps/bedroom_background.png",
       "type": "texture",
@@ -720,6 +753,39 @@
       "frameDuration": 0.15
     },
     {
+      "id": "char.hung.walk.up",
+      "path": "sprites/hung/walk_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.walk.left",
+      "path": "sprites/hung/walk_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.walk.right",
+      "path": "sprites/hung/walk_right.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
       "id": "char.linh.walk.side",
       "path": "sprites/linh/walk_side.png",
       "type": "texture",
@@ -753,6 +819,39 @@
       "frameDuration": 0.15
     },
     {
+      "id": "char.duc.walk.up",
+      "path": "sprites/duc/walk_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.duc.walk.left",
+      "path": "sprites/duc/walk_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.duc.walk.right",
+      "path": "sprites/duc/walk_right.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
       "id": "char.nam.idle.down",
       "path": "sprites/nam/idle_down.png",
       "type": "texture",
@@ -766,6 +865,39 @@
     {
       "id": "char.nam.walk.down",
       "path": "sprites/nam/walk_down.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nam.walk.up",
+      "path": "sprites/nam/walk_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nam.walk.left",
+      "path": "sprites/nam/walk_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nam.walk.right",
+      "path": "sprites/nam/walk_right.png",
       "type": "texture",
       "required": true,
       "filter": "Nearest",
