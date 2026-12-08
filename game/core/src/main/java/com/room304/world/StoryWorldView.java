@@ -54,6 +54,13 @@ public final class StoryWorldView implements Disposable {
     /** Smoke puffs and embers per flame; a flame drawn at least BIG_FIRE_WIDTH wide (the stairs fire) gets more. */
     private static final int SMOKE_PUFFS = 3, EMBERS = 4;
     private static final float BIG_FIRE_WIDTH = 150;
+    /**
+     * Ending C: the classroom catches from the door, where the extension cord was. A flame catches once the fire
+     * has crept to it (SPREAD_SPEED world units a second, a little jitter so neighbours never catch together),
+     * then grows from a small tongue to full size over FLAME_GROW_SECONDS. The glow and the ceiling smoke thicken
+     * over FIRE_BUILD_SECONDS.
+     */
+    private static final float SPREAD_SPEED = 42, SPREAD_JITTER = .7f, FLAME_GROW_SECONDS = 2.6f, FIRE_BUILD_SECONDS = 10;
     private static final float VIGNETTE_STEP = 11f, VIGNETTE_ALPHA = .07f;
     private final GameAssets assets;
     private final SceneCatalog catalog;
@@ -89,6 +96,10 @@ public final class StoryWorldView implements Disposable {
     private List<Wall> walls=List.of();
     private Wall stairsFireWall;
     private float time,effectTime;
+    /** When the classroom fire started spreading; NaN while no fire is shown. Presentation only. */
+    private float fireStart=Float.NaN;
+    /** Seconds after fireStart each flame of the scene catches; null when everything burns at once. */
+    private float[] fireDelays;
     private final StoryVisuals visuals;
     private final Map<String,StoryVisuals.Actor> poses=new HashMap<>();
     private final Map<String,Float> poseTimes=new HashMap<>();
@@ -410,16 +421,19 @@ public final class StoryWorldView implements Disposable {
             else depthDraws.add(new DepthDraw(o.depthSortY,draw));
         }
         stairsFireOut=session.stairsFireOut();
+        trackFireSpread(session,line);
         if(fireShown(session)) for(int i=0;i<scene.fires.size();i++) {
             SceneCatalog.Fire f=scene.fires.get(i);
             Animation<TextureRegion> anim=fireAnimations.get(f.asset);
-            float strength=flameStrength(i);
-            if(anim==null || strength<=0) continue;
+            float strength=flameStrength(i),grow=flameGrowth(i);
+            if(anim==null || strength<=0 || grow<=0) continue;
             // Base-centred, sorted with actors by its base line; offset phases so flames never pulse together.
             TextureRegion frame=anim.getKeyFrame(time+(f.x*.013f)%1,true);
             // Going out, a flame keeps its base and width, sinks towards the floor and fades.
-            float width=frame.getRegionWidth()*f.scale*(.7f+.3f*strength),height=frame.getRegionHeight()*f.scale*strength;
-            depthDraws.add(new DepthDraw(f.y,()->{batch.setColor(1,1,1,Math.min(1,strength*1.6f));batch.draw(frame,f.x-width/2,f.y,width,height);batch.setColor(Color.WHITE);}));
+            // Catching, it starts as a thin low tongue and widens as it grows.
+            float width=frame.getRegionWidth()*f.scale*(.7f+.3f*strength)*(.3f+.7f*grow),height=frame.getRegionHeight()*f.scale*strength*grow;
+            float alpha=Math.min(1,strength*grow*1.6f);
+            depthDraws.add(new DepthDraw(f.y,()->{batch.setColor(1,1,1,alpha);batch.draw(frame,f.x-width/2,f.y,width,height);batch.setColor(Color.WHITE);}));
         }
         List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)?poses.get(id).hidden():trail.waiting(id));actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
         if (session.ngaRevealActive() && !ngaClearOfDialogue()) actors.remove("nga");
@@ -727,6 +741,35 @@ public final class StoryWorldView implements Disposable {
         return !scene.fires.isEmpty() && session.fireVisible(RoomId.valueOf(scene.id));
     }
     private boolean fireGoingOut() { return "fireout".equals(effect); }
+    /**
+     * Starts the clock of the classroom fire. On the C-03 flare line it spreads from the door; a fire that is
+     * already burning when Linh arrives (another room, a retry, a loaded save, the C2 hallway) is shown whole.
+     */
+    private void trackFireSpread(StorySession session,String line){
+        if(!fireShown(session)){fireStart=Float.NaN;fireDelays=null;return;}
+        if(!Float.isNaN(fireStart))return;
+        fireStart=time;fireDelays=null;
+        SceneCatalog.ObjectDef door=scene.objects.stream().filter(o->o.id.equals("door.hall")).findFirst().orElse(null);
+        if(!StorySession.FIRE_FLARE.equals(line) || door==null)return;
+        float ox=door.x+door.width/2,oy=door.y+door.height;
+        fireDelays=new float[scene.fires.size()];
+        for(int i=0;i<fireDelays.length;i++){
+            SceneCatalog.Fire f=scene.fires.get(i);
+            float jitter=SPREAD_JITTER*(.5f+.5f*MathUtils.sin(f.x*12.9898f+f.y*78.233f));
+            fireDelays[i]=Vector2.dst(ox,oy,f.x,f.y)/SPREAD_SPEED+jitter;
+        }
+    }
+    /** How far a flame has grown since it caught: 0 before, rising to 1. Always 1 when the fire is not spreading. */
+    private float flameGrowth(int index){
+        if(fireDelays==null||index>=fireDelays.length)return 1;
+        float t=time-fireStart-fireDelays[index];
+        return t<=0?0:Interpolation.pow2Out.apply(Math.min(1,t/FLAME_GROW_SECONDS));
+    }
+    /** How thick the room's glow and ceiling smoke are: rising from 0 while the fire spreads, else 1. */
+    public float fireSpread(){
+        if(fireDelays==null)return Float.isNaN(fireStart)?0:1;
+        return Interpolation.pow2Out.apply(MathUtils.clamp((time-fireStart)/FIRE_BUILD_SECONDS,0,1));
+    }
     /** The flame's remaining height and opacity: 1 while burning, falling during the fire-out cue, 0 once out. */
     private float flameStrength(int index) {
         SceneCatalog.Fire f=scene.fires.get(index);
@@ -749,13 +792,13 @@ public final class StoryWorldView implements Disposable {
     private void drawFireSmoke() {
         for(int i=0;i<scene.fires.size();i++) {
             SceneCatalog.Fire f=scene.fires.get(i);
-            float left=smokeLeft(f);
+            float grow=flameGrowth(i),left=smokeLeft(f)*grow;
             if(left<=0) continue;
             boolean big=bigFire(f);
             int puffs=big?SMOKE_PUFFS*3:SMOKE_PUFFS;
             float flameHeight=fireAnimations.get(f.asset).getKeyFrames()[0].getRegionHeight()*f.scale;
             // Puffs leave from the upper half of the flame, so they stay inside a 480-high frame.
-            float flameTop=f.y+flameHeight*.45f*Math.max(.35f,flameStrength(i));
+            float flameTop=f.y+flameHeight*.45f*Math.max(.35f,flameStrength(i)*grow);
             float rise=big?180:90,seed=f.x*.37f;
             for(int k=0;k<puffs;k++) {
                 float t=(time*(big?.16f:.22f)+k/(float)puffs+seed)%1f;
@@ -783,7 +826,7 @@ public final class StoryWorldView implements Disposable {
             float x=t*span-120;
             float y=CEILING_SMOKE_BOTTOM+40+row*34+MathUtils.sin(time*.45f+k*1.3f)*8;
             float size=110+36*MathUtils.sin(k*2.7f);
-            batch.setColor(.07f,.06f,.06f,.62f+.12f*row);
+            batch.setColor(.07f,.06f,.06f,(.62f+.12f*row)*fireSpread());
             batch.draw(smokePuffs[k%smokePuffs.length],x-size/2,y-size/2,size,size);
         }
     }
@@ -792,16 +835,16 @@ public final class StoryWorldView implements Disposable {
         batch.end();
         Gdx.gl.glEnable(GL20.GL_BLEND);Gdx.gl.glBlendFuncSeparate(GL20.GL_SRC_ALPHA,GL20.GL_ONE_MINUS_SRC_ALPHA,GL20.GL_ONE,GL20.GL_ONE_MINUS_SRC_ALPHA);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
-        float pulse=.5f+.5f*MathUtils.sin(time*1.1f);
-        shapes.setColor(.95f,.38f,.08f,.15f+.05f*pulse);shapes.rect(0,0,scene.width,scene.height);
+        float pulse=.5f+.5f*MathUtils.sin(time*1.1f),build=fireSpread();
+        shapes.setColor(.95f,.38f,.08f,(.15f+.05f*pulse)*build);shapes.rect(0,0,scene.width,scene.height);
         // Dense black smoke fills the top of the hallway and thins towards the doors.
-        smokeClear.set(.05f,.04f,.04f,0);smokeMid.set(.05f,.04f,.04f,.7f);smokeTop.set(.04f,.03f,.03f,.93f);
+        smokeClear.set(.05f,.04f,.04f,0);smokeMid.set(.05f,.04f,.04f,.7f*build);smokeTop.set(.04f,.03f,.03f,.93f*build);
         shapes.rect(0,CEILING_SMOKE_BOTTOM,scene.width,CEILING_SMOKE_DENSE-CEILING_SMOKE_BOTTOM,smokeClear,smokeClear,smokeMid,smokeMid);
         shapes.rect(0,CEILING_SMOKE_DENSE,scene.width,scene.height-CEILING_SMOKE_DENSE,smokeMid,smokeMid,smokeTop,smokeTop);
         // Embers float up from each flame and die out on the way; they stop with the flames.
         for(int i=0;i<scene.fires.size();i++) {
             SceneCatalog.Fire f=scene.fires.get(i);
-            float strength=flameStrength(i);
+            float strength=flameStrength(i)*flameGrowth(i);
             if(strength<=0) continue;
             boolean big=bigFire(f);
             int embers=big?EMBERS*4:EMBERS;
