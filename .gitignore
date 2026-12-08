@@ -172,6 +172,8 @@ Thumbs.db
 /game/**/bin/
 .gradle-user/
 /docs/
+/tmp/
+/for_human.txt
 
 /game/assets/saves/
 
