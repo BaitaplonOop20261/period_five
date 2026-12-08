@@ -213,6 +213,12 @@
       "required": false
     },
     {
+      "id": "sfx.siren.loop",
+      "path": "audio/sfx/sfx_siren_loop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.paper",
       "path": "audio/sfx/sfx_paper.mp3",
       "type": "sound",
@@ -335,6 +341,66 @@
     {
       "id": "audio.voice.nga_present",
       "path": "audio/voice/nga_present.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.tape.sideb_d02",
+      "path": "audio/tape/sideb_d02_hung_call.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.tape.sideb_d03",
+      "path": "audio/tape/sideb_d03_nga_reply.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.tape.sideb_d04",
+      "path": "audio/tape/sideb_d04_hung_promise.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.tape.sideb_d07",
+      "path": "audio/tape/sideb_d07_nga_wait.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "audio.tape.sideb_d09",
+      "path": "audio/tape/sideb_d09_nga_last.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.sideb.tape_loop",
+      "path": "audio/sfx/sfx_sideb_tape_loop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.sideb.fire_cough",
+      "path": "audio/sfx/sfx_sideb_fire_cough.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.fire.real",
+      "path": "audio/sfx/sfx_fire_real.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.sideb.fire_door",
+      "path": "audio/sfx/sfx_sideb_fire_door.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.head_loop",
+      "path": "audio/sfx/sfx_tape_head_loop.wav",
       "type": "sound",
       "required": false
     },
