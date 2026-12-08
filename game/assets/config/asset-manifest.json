@@ -1048,7 +1048,7 @@
       "filter": "Nearest",
       "frameWidth": 32,
       "frameHeight": 32,
-      "frameCount": 1,
+      "frameCount": 6,
       "frameDuration": 0.15
     },
     {
