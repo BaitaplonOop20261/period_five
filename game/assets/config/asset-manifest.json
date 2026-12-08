@@ -348,6 +348,24 @@
       "required": false
     },
     {
+      "id": "sfx.fire.real",
+      "path": "audio/sfx/sfx_fire_real.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.sideb.fire_door",
+      "path": "audio/sfx/sfx_sideb_fire_door.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
+      "id": "sfx.tape.head_loop",
+      "path": "audio/sfx/sfx_tape_head_loop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "player.idle",
       "path": "sprites/player_idle.png",
       "type": "texture",

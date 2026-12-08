@@ -81,6 +81,9 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_tape_stop.wav` | `sfx.tape.stop` | Băng tắt hẳn ở cuối mặt B (C4-05-SIDEB-TAPE-E10) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_sideb_tape_loop.wav` | `sfx.sideb.tape_loop` | Nền băng lúc đồng hồ đếm nhảy phút mặt B (`C4-05-SIDEB-TAPE-E06`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
 | `audio/sfx/sfx_sideb_fire_cough.wav` | `sfx.sideb.fire_cough` | Nền lửa âm ỉ + rè băng kết hợp tiếng Nga ho ở 1,2–3,0 s (`C4-05-SIDEB-TAPE-E08`) | Người dùng cung cấp | Mix từ 2 lớp của nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_fire_real.wav` | `sfx.fire.real` | Nền đám cháy lớn thật cho Ending C (`C-03` đến `C-05`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_sideb_fire_door.wav` | `sfx.sideb.fire_door` | Nền lửa ngoài cửa + rè băng cho đầu Mặt B (`C4-05-SIDEB-TAPE-E01`..`E05`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_tape_head_loop.wav` | `sfx.tape.head_loop` | Nền đầu từ quay trong minigame ghép băng (`TAPE-SPLICE`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
 
 Các file "Chưa dùng" ở cảnh cassette (`sfx.tape.noise`, `sfx.running`, `sfx.door.close`) từng gắn vào các dòng C4-05 cũ; từ PR #13, cảnh nghe băng phát bản ghi thật nên các binding này đã được bỏ. `sfx.siren` và `sfx.tape.stop` được gắn lại cho mặt B và ending C (08/12/2026).
 
