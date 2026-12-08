@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /** A shared, read-only achievement chart for the lobby and pause menu. */
@@ -242,17 +241,6 @@ public final class AchievementView implements Disposable {
         return label.isVisible() ? (float)Math.ceil(label.getPrefHeight()) : 0;
     }
 
-    private String earnedTitle(Node node) {
-        String titleId = switch (node.ending()) {
-            case A -> "A-02-MAIN-TXT10";
-            case B -> "B-02-MAIN-TXT07";
-            case C -> "C-05-MAIN-TXT11";
-            case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
-        };
-        String text = content.text(titleId).toLowerCase(Locale.forLanguageTag("vi"));
-        return Character.toUpperCase(text.charAt(0)) + text.substring(1);
-    }
-
     private Tooltip tooltip(Node node) {
         if (node == INITIAL) return new Tooltip("", "Có lẽ hôm nay là một ngày bình thường thôi", "");
         if (node == SUFFOCATION) {
@@ -261,14 +249,9 @@ public final class AchievementView implements Disposable {
                 : new Tooltip("", "???", "");
         }
         if (!earned(node)) return node == C ? new Tooltip("", "???", "") : null;
-        String annotation = switch (node.ending()) {
-            case A -> "Sự thật động trời";
-            case B -> "Mọi thứ đã trở lại bình thường, nhưng còn sự thật?";
-            case C -> "Bốn người ra ngoài an toàn";
-            case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
-        };
-        String summary = content.text("UI-ACHIEVEMENT-SUMMARY-" + node.ending().name());
-        return new Tooltip(earnedTitle(node), annotation, summary);
+        String ending = node.ending().name();
+        return new Tooltip(content.text("UI-ACHIEVEMENT-TITLE-" + ending),
+            content.text("UI-ACHIEVEMENT-ANNOTATION-" + ending), content.text("UI-ACHIEVEMENT-SUMMARY-" + ending));
     }
 
     private PixelFrame frame(Color fill, Color border, boolean decorated) {
