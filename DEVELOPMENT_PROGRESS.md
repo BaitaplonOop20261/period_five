@@ -4,6 +4,15 @@
 
 Đánh giá trên `main` sau PR #13 (minigame sửa băng) và #14 (âm thanh), commit `d3e55b3`, chạy bằng Oracle JDK 21.0.11. `build` (gồm core regression), `:lwjgl3:desktopRegressionTest`, `:lwjgl3:storyDesktopTest` và `node game/tools/check-story-source.mjs` đều trả mã 0.
 
+**Đồng bộ thoại 09/12/2026, nhánh `codex/ending-c-diem-danh-nguoc` (PR #45):**
+- Đợt sửa thoại PR #31/#34/#41 chỉ đổi mục `strings` trong `content.json`. Vì vậy 118 câu trong `dialogues` (bản game hiện ra) vẫn là câu cũ, và 134 ô của `AGENTS/kich-ban-va-flow-can-phong-304.md` lệch với game.
+- Đã lấy `strings` (bản đã rà soát) làm chuẩn để chép sang cả hai nơi. Riêng `C5-05-DENY-E02` dùng chuỗi `C5-05-DENY-SFX02`.
+- Kết quả kiểm tra:
+  - Parity trả mã 0 (646 chuỗi, 487 nhịp, 471 câu, 118 khối).
+  - `build` trả mã 0.
+  - `:lwjgl3:storyDesktopTest` trả mã 0 (A/B/C, 159 tương tác).
+  - `:lwjgl3:desktopRegressionTest` trả mã 0.
+
 **Cập nhật 06/12/2026, nhánh `codex/ao-giac-chay` (chưa merge):** đoạn đầu thay vòng lặp cầu thang bằng ảo giác cháy. Ở C1-04, Linh ngất khi thấy bóng Nga, tỉnh giữa hành lang đang cháy (C2-01), lấy bình ở tủ cạnh Trang, dập lửa ở cầu thang bằng minigame (C2-02), xuống thẳng sảnh và gặp Đức cùng bà Năm trong phòng bảo vệ (C2-04 → C3-01). Đã bỏ tầng hai, minigame phấn/tay vịn và các event vòng lặp. Save lên snapshot v2; save v1 cũ tự chuyển (đang giữa vòng lặp thì về hành lang và phát lại cảnh tỉnh dậy, đã gặp Đức thì coi như đã dập lửa). Trên nhánh này cả năm lệnh kiểm tra đều trả mã 0: parity 539 chuỗi, 383 nhịp, 97 khối; core regression 97/97 khối, fuzz 200 lượt (A 85, B 101, C 14, 1.589 lần lưu/tải); story desktop 122 tương tác, 39.123 frame, có chơi minigame bằng phím thật. Dập xong thì lửa tắt dần theo nhịp C2-02-MAIN-E01 (đám lớn tắt trước, khói tan sau). Đã xem ảnh `game/lwjgl3/build/story-hallway-fire.png`, `story-fire-wake.png`, `story-fire-drill.png`, `story-fire-going-out.png`, `story-fire-out.png`.
 
 **Cập nhật 07/12/2026, cùng nhánh:** tủ và bình cứu hỏa dùng ảnh người dùng gửi (qua `game/tools/import-fire-props.py`). Lửa to hơn, thêm ba đám lửa; khói bốc từ từng ngọn (`fx.smoke`), tàn lửa bay lên và lớp khói dưới trần dày hơn, tất cả tan theo hoạt ảnh tắt lửa. Tủ chỉ trống trong ảo giác; sau C2-04 tủ hiện lại bình nguyên, nhấn E mở C2-05-MAIN (Linh nhận ra mình bị ảo giác, không đổi tiến độ). Parity 542 chuỗi, 386 nhịp, 98 khối; build/core regression 98/98 khối; story desktop 124 tương tác, 39.869 frame; desktop regression trả mã 0. Đã xem `story-hallway-fire.png`, `story-fire-drill.png`, `story-fire-going-out.png`, `story-cabinet-after-fire.png`.

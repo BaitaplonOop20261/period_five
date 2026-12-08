@@ -5293,7 +5293,7 @@
         {
           "id": "C0-02-MAIN-D03",
           "speaker": "Trang",
-          "text": "Chụp xong trong hôm nay nhé. Tối tớ còn phải chọn ảnh, mai là nộp bản tin rồi.",
+          "text": "Chụp xong trong hôm nay nhé. Tối tớ còn phải chọn ảnh, mai là hạn nộp bản tin rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5303,7 +5303,7 @@
         {
           "id": "C0-02-MAIN-D04",
           "speaker": "Linh",
-          "text": "Ừ. Tớ muốn chụp căn phòng lúc còn nguyên. Mấy tháng nữa chỗ này thành đống gạch, chẳng ai còn nhớ nó trông thế nào.",
+          "text": "Được thôi. Tớ cũng muốn chụp căn phòng lúc còn nguyên. Mấy tháng nữa là nơi này thành đống gạch vụn rồi, sẽ chẳng còn ai nhớ nó trông thế nào nữa.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5327,7 +5327,7 @@
         {
           "id": "C0-03-MAIN-D02",
           "speaker": "Trang",
-          "text": "Trường vắng nhanh thật. Mới nãy dưới sân còn ồn ào lắm mà.",
+          "text": "Trường vắng nhanh thật, mới nãy dưới sân còn ồn ào lắm kia mà.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5337,7 +5337,7 @@
         {
           "id": "C0-03-MAIN-D03",
           "speaker": "Linh",
-          "text": "Tầng ba toàn phòng bỏ trống, ai lên làm gì. Ba năm học ở đây, tớ mới lên có hai lần. Giờ sắp đập thì lại phải lên.",
+          "text": "Tầng ba toàn phòng bỏ trống, ai lên làm gì. Ba năm học ở đây, tớ mới lên có đúng hai lần. Giờ người ta sắp đập thì lại phải lên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5347,7 +5347,7 @@
         {
           "id": "C0-03-MAIN-D04",
           "speaker": "Trang",
-          "text": "Thầy dặn chụp xong để nguyên đồ đấy. Cậu đừng thấy cái gì cũ cũ là cầm lên vặn vặn.",
+          "text": "Thầy dặn chụp xong để nguyên đồ đấy. Cậu đừng có thấy cái gì cũ cũ là cũng cầm lên vặn vặn.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5385,7 +5385,7 @@
         {
           "id": "C0-03-MAIN-D08",
           "speaker": "Trang",
-          "text": "Đây rồi, 304. Sao cửa phòng này trông cũ hơn hẳn mấy phòng bên cạnh nhỉ.",
+          "text": "Đây rồi, 304. Sao cửa phòng này trông cũ hơn hẳn mấy phòng bên cạnh nhỉ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5417,7 +5417,7 @@
         {
           "id": "C1-01-MAIN-D01",
           "speaker": "Trang",
-          "text": "Chụp ảnh, ghi tên đồ, rồi về. Tớ hứa với mẹ là về kịp bữa tối đấy.",
+          "text": "Mình chỉ chụp ảnh, ghi tên đồ rồi về. Tớ đã hứa với mẹ là về kịp bữa tối rồi đấy.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5427,7 +5427,7 @@
         {
           "id": "C1-01-MAIN-D02",
           "speaker": "Linh",
-          "text": "Phòng kho thôi mà. Mười phút là xong.",
+          "text": "Chúng ta chỉ xem phòng kho thôi mà. Mười phút là xong.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5457,7 +5457,7 @@
         {
           "id": "C1-01-MAIN-D05",
           "speaker": "Trang",
-          "text": "Ừ. Cậu lo cái sổ, tớ đi một vòng xem còn món nào chưa có trong danh sách.",
+          "text": "Uhm. Cậu lo cái sổ, tớ đi một vòng xem còn món nào chưa có trong danh sách.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5511,7 +5511,7 @@
         {
           "id": "C1-01-EXIT-D01",
           "speaker": "Linh",
-          "text": "Chưa chụp được trang tên lớp đã về thì mai lấy gì mà đăng.",
+          "text": "Chưa chụp được trang tên lớp thì mai lấy gì mà đăng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5545,7 +5545,7 @@
         {
           "id": "C1-02-WITH-D02",
           "speaker": "Linh",
-          "text": "12A3… năm học 2015–2016. Mười năm rồi.",
+          "text": "Lớp 12A3… năm học 2015–2016. Cái này cũng đã mười năm rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5555,7 +5555,7 @@
         {
           "id": "C1-02-WITH-D03",
           "speaker": "Trang",
-          "text": "Ba mươi ba người. Tớ đếm hai lần, tính cả hàng cuối.",
+          "text": "Ba mươi ba người. Tớ đếm hai lần rồi, tính cả hàng cuối.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5565,7 +5565,7 @@
         {
           "id": "C1-02-WITH-D04",
           "speaker": "Linh",
-          "text": "Dưới ảnh có ghi tên không?",
+          "text": "Cậu xem dưới ảnh có ghi tên không?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5575,7 +5575,7 @@
         {
           "id": "C1-02-WITH-D05",
           "speaker": "Trang",
-          "text": "Mép giấy bong mất một đoạn. Tên mấy người hàng cuối chỉ còn nửa chữ.",
+          "text": "Mép giấy bong đã mất một đoạn. Tên mấy người hàng cuối thì chỉ còn nửa chữ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5585,7 +5585,7 @@
         {
           "id": "C1-02-WITH-D06",
           "speaker": "Linh",
-          "text": "Chụp lại đã. Lát xem sổ có khớp không.",
+          "text": "Để tớ chụp lại đã, lát mình đối chiếu với sổ có khớp không.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5601,7 +5601,7 @@
         {
           "id": "C1-02-WITHREAD-D01",
           "speaker": "Trang",
-          "text": "Khoan. Trong sổ ghi ba mươi hai người cần sơ tán mà?",
+          "text": "Khoan. Tớ thấy trong sổ ghi ba mươi hai người cần sơ tán mà?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5611,7 +5611,7 @@
         {
           "id": "C1-02-WITHREAD-D02",
           "speaker": "Linh",
-          "text": "Ảnh chỉ cho biết lớp có ba mươi ba người. Còn hôm đó ai đi học, ai nghỉ, ảnh đâu nói được.",
+          "text": "Ảnh chỉ cho biết lớp có ba mươi ba người; còn ta đâu biết hôm đó ai đi học, ai nghỉ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5645,7 +5645,7 @@
         {
           "id": "C1-02-ALONE-D02",
           "speaker": "Linh",
-          "text": "12A3, năm học 2015–2016. Ba mươi ba người, đứng chen nhau mà cười.",
+          "text": "Lớp 12A3, năm học 2015–2016. Ba mươi ba học sinh, đứng ở giữa là thầy Hùng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5655,7 +5655,7 @@
         {
           "id": "C1-02-ALONE-D03",
           "speaker": "Linh",
-          "text": "Chụp một tấm đã. Lát còn so với sổ lớp.",
+          "text": "Chụp một tấm đã. Lát mình còn so với sổ lớp.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5671,7 +5671,7 @@
         {
           "id": "C1-02-ALONEREAD-D01",
           "speaker": "Linh",
-          "text": "Sổ ghi ba mươi hai người cần sơ tán, ảnh thì có ba mươi ba. Có thể hôm đó một bạn nghỉ… nhưng vẫn thấy lạ.",
+          "text": "Sổ ghi ba mươi hai người cần sơ tán, ảnh thì có ba mươi ba. Có thể hôm đó một bạn nghỉ… nhưng tớ vẫn thấy rất lạ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5701,7 +5701,7 @@
         {
           "id": "C1-03-WITH-D01",
           "speaker": "Linh",
-          "text": "Máy cassette. Ngăn băng trống trơn.",
+          "text": "Có máy cassette, nhưng ngăn băng trống trơn.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5721,7 +5721,7 @@
         {
           "id": "C1-03-WITH-D03",
           "speaker": "Linh",
-          "text": "Thôi để sau. Giờ có tìm ra băng cũng chẳng biết nên nghe cuộn nào.",
+          "text": "Thôi để sau đi. Giờ chúng ta có tìm ra băng cũng chẳng biết nên nghe cuộn nào.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5795,7 +5795,7 @@
         {
           "id": "C1-04-READ-D03",
           "speaker": "Linh",
-          "text": "Ngày mười một tháng chín. “Số học sinh cần sơ tán: ba mươi hai.” Sơ tán vì chuyện gì nhỉ?",
+          "text": "Ngày mười một tháng chín. “Số học sinh cần sơ tán: ba mươi hai.” Họ sơ tán vì chuyện gì nhỉ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5805,7 +5805,7 @@
         {
           "id": "C1-04-READ-D04",
           "speaker": "Trang",
-          "text": "Linh, nhìn dòng cuối kìa.",
+          "text": "Linh. Nhìn dòng cuối kìa!",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5835,7 +5835,7 @@
         {
           "id": "C1-04-READ-D08",
           "speaker": "Trang",
-          "text": "Chụp nguyên trang luôn đi. Đừng tẩy đừng sửa gì, đồ của trường đấy.",
+          "text": "Chụp nguyên trang luôn đi. Đừng tẩy sửa gì, đồ của trường đấy.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5858,7 +5858,7 @@
         {
           "id": "C1-04-READ-D07",
           "speaker": "Linh",
-          "text": "Ban đầu ghi là “có mặt”… rồi có người viết đè thành “vắng”. Ai lại đi sửa điểm danh của đúng ngày hôm đó?",
+          "text": "Ban đầu nó ghi là “có mặt”… rồi có người viết đè thành “vắng”. Ai lại đi sửa điểm danh của đúng ngày hôm đó cơ chứ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5874,7 +5874,7 @@
         {
           "id": "C1-04-READ-D10",
           "speaker": "Trang",
-          "text": "Giữ tấm ảnh đó nhé. Lát gặp bà Năm mình hỏi thử, bà làm ở trường lâu nhất.",
+          "text": "Cậu giữ tấm ảnh đó nhé. Lát gặp bà Năm mình hỏi thử, bà làm ở trường lâu nhất.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5889,7 +5889,7 @@
         {
           "id": "C1-04-PHOTO-D01",
           "speaker": "Linh",
-          "text": "Lớp có ba mươi ba người, sổ chỉ tính ba mươi hai. Có thể một bạn nghỉ thật… nhưng sao phải viết đè lên chữ cũ?",
+          "text": "Lớp có ba mươi ba người, sổ chỉ tính ba mươi hai. Có thể một bạn nghỉ thật… nhưng sao lại phải viết đè lên chữ cũ nhỉ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -5939,7 +5939,7 @@
         {
           "id": "C1-04-HAUNT-D05",
           "speaker": "Linh",
-          "text": "Tớ đứng ngay đây mà. Cách cái bàn đó cả chục bước.",
+          "text": "Tớ đứng ngay đây mà. Cái bàn đó cách tớ cả chục bước.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6209,7 +6209,7 @@
         {
           "id": "C2-04-MAIN-D02",
           "speaker": "Đức",
-          "text": "…Bà tìm giúp cháu một tấm thôi ạ. Trường sắp phá rồi, ảnh lớp nào có chị cháu cũng được.",
+          "text": "…Bà tìm giúp cháu một tấm thôi ạ. Trường sắp bị phá rồi, ảnh lớp nào có chị cháu cũng được.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6309,7 +6309,7 @@
         {
           "id": "C2-04-MAIN-D12",
           "speaker": "Đức",
-          "text": "…Đó là tên chị tớ. Tớ chỉ đến xin một tấm ảnh của chị trước khi trường bị phá. Cho tớ đi cùng các cậu được không?",
+          "text": "Đ…Đó là tên chị tớ. Tớ chỉ đến xin một tấm ảnh của chị trước khi trường bị phá. Cho tớ đi cùng các cậu được không?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6343,7 +6343,7 @@
         {
           "id": "C3-01-MAIN-D01",
           "speaker": "Bà Năm",
-          "text": "Thôi, đứa nào cũng tái mét cả rồi. Ngồi xuống đây đã.",
+          "text": "Thôi, đứa nào mặt cũng tái mét cả rồi. Ngồi xuống đây đã các cháu.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6373,7 +6373,7 @@
         {
           "id": "C3-01-MAIN-D04",
           "speaker": "Linh",
-          "text": "Dạ. Từ lúc con mở nó ra, mọi chuyện mới bắt đầu.",
+          "text": "Dạ. Từ lúc con mở nó ra, mấy chuyện kì lạ mới bắt đầu.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6383,7 +6383,7 @@
         {
           "id": "C3-01-MAIN-D05",
           "speaker": "Bà Năm",
-          "text": "Cháy thì bà không thấy. Nhưng tiếng điểm danh ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thế nào cũng nghe tiếng điểm danh. Nói ra người ta lại bảo bà già lẩm cẩm.",
+          "text": "Cháy thì bà không thấy. Nhưng tiếng điểm danh ấy thì bà nghe rồi. Mấy lần dọn lớp, đứa nào để cuốn sổ ấy nằm ngoài tủ là tối đó thể nào cũng nghe tiếng điểm danh. Nói ra người ta lại bảo bà già lẩm cẩm.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6423,7 +6423,7 @@
         {
           "id": "C3-01-MAIN-D09",
           "speaker": "Bà Năm",
-          "text": "Cất sổ về đúng ngăn dưới, khóa lại. Bà không biết vì sao, chỉ biết làm thế thì yên.",
+          "text": "Cất sổ về đúng ngăn dưới, khóa lại. Bà không biết vì sao, chỉ biết làm thế thì nó yên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6681,7 +6681,7 @@
         {
           "id": "C3-02-MAIN-D10",
           "speaker": "Trang",
-          "text": "Vậy là cất sổ vào tủ thì yên thật. Cách của bà có tác dụng.",
+          "text": "Vậy là cất sổ vào tủ thì yên thật. Cách của bà đã có tác dụng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6711,7 +6711,7 @@
         {
           "id": "C3-02-MAIN-D13",
           "speaker": "Bà Năm",
-          "text": "Ừ, con cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.",
+          "text": "Ừ, con cứ cầm lấy. Mà thầy Hùng vẫn còn ở phòng giáo viên ngoài sảnh. Bà phải gọi thầy ra đã rồi mới khóa cổng được.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6721,7 +6721,7 @@
         {
           "id": "C3-02-MAIN-D14",
           "speaker": "Linh",
-          "text": "Tụi con đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
+          "text": "Tụi con sẽ đi cùng bà ạ. Trang sổ hôm cháy bị viết đè, con muốn hỏi thầy trước khi về.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6803,7 +6803,7 @@
         {
           "id": "C3-03-MAIN-D06",
           "speaker": "Thầy Hùng",
-          "text": "Hồ sơ ghi em ấy đã về trước. Chuyện cũng hơn mười năm rồi, các em đừng…",
+          "text": "Hồ sơ ghi về em ấy đã lâu lắm rồi. Chuyện cũng hơn mười năm rồi, các em đừng…",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6813,7 +6813,7 @@
         {
           "id": "C3-03-MAIN-D07",
           "speaker": "Đức",
-          "text": "Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị tự quay vào lấy đồ.",
+          "text": "Em là em trai chị Nga. Mười năm nay nhà em chỉ được nghe một câu: chị đã tự quay vào lấy đồ lúc trường bốc cháy.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6823,7 +6823,7 @@
         {
           "id": "C3-03-MAIN-D08",
           "speaker": "Thầy Hùng",
-          "text": "Đức… thầy biết em. Nhưng giờ không phải lúc. Các em nên về đi.",
+          "text": "Đức… thầy biết em. Nhưng giờ không phải lúc nói đến chuyện này. Các em nên về đi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6853,7 +6853,7 @@
         {
           "id": "C3-03-MAIN-D12",
           "speaker": "Bà Năm",
-          "text": "Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên thì lên mà xem.",
+          "text": "Ngăn dưới cùng phòng 304, con bé khóa rồi. Thầy không yên tâm thì lên mà xem.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6895,7 +6895,7 @@
         {
           "id": "C3-04-MAIN-D03",
           "speaker": "Bà Năm",
-          "text": "Bà cũng không biết nữa, con ạ. Bao năm nay bà chỉ biết khóa lại thì sẽ không còn nghe tiếng điểm danh đấy nữa… còn con bé có được yên hay không, bà nào dám chắc.",
+          "text": "Bà cũng không biết nữa, con ạ. Bao năm nay bà chỉ biết khóa lại thì sẽ không còn nghe tiếng điểm danh đấy nữa… còn con bé có được yên hay không, bà không dám chắc.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6905,7 +6905,7 @@
         {
           "id": "C3-04-MAIN-D04",
           "speaker": "Đức",
-          "text": "Tụi mình về rồi, mai người ta lại kể chị dại dột quay vào. Như mười năm nay.",
+          "text": "Nếu tụi mình quay về lúc, người ta vẫn sẽ kể lại chuyện chị dại dột tự đâm đầu vào chỗ chết. Như mười năm nay.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6915,7 +6915,7 @@
         {
           "id": "C3-04-MAIN-D05",
           "speaker": "Trang",
-          "text": "Linh… cổng đang mở. Tớ thì muốn về lắm rồi. Nhưng cậu quyết đi.",
+          "text": "Linh… cổng đang mở. Tớ thì muốn về lắm rồi. Nhưng nếu cậu quyết tâm đi..",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6951,7 +6951,7 @@
         {
           "id": "C3-04-STAY-D03",
           "speaker": "Đức",
-          "text": "Tớ cũng ở lại. Tớ phải biết hôm đó chị ở đâu.",
+          "text": "Tớ cũng ở lại. Tớ phải biết được hôm đó chị đã ở đâu.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -6961,7 +6961,7 @@
         {
           "id": "C3-04-STAY-D04",
           "speaker": "Bà Năm",
-          "text": "Sổ thì lúc nào cũng cất về ngăn này được. Còn giấy tờ cũ hồi đó, bà lấy cho các con xem.",
+          "text": "Sổ thì lúc nào cũng cất về ngăn này được. Còn giấy tờ cũ hồi đó, để bà lấy cho các con xem.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7009,7 +7009,7 @@
         {
           "id": "C3-04-CONFIRM-D02",
           "speaker": "Trang",
-          "text": "Tớ xuống phòng giáo viên ngồi cùng thầy. Thầy mà giấu gì, tớ sẽ thấy. Có gì cậu xuống đó tìm tớ.",
+          "text": "Tớ xuống phòng giáo viên ngồi cùng thầy. Thầy mà giấu gì, tớ sẽ thấy. Có chuyện gì cậu cứ xuống đó tìm tớ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7019,7 +7019,7 @@
         {
           "id": "C3-04-CONFIRM-D03",
           "speaker": "Bà Năm",
-          "text": "Bà về phòng bảo vệ lục lại bản ghi hôm ấy. Đứa nào muốn xem thì sang bàn bà.",
+          "text": "Bà về phòng bảo vệ lục lại bản ghi hôm ấy. Đứa nào muốn xem thì sang phòng bà.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7147,7 +7147,7 @@
         {
           "id": "C3-05-MAIN-D07",
           "speaker": "Linh",
-          "text": "Nguyên nhân ghi chập điện ở hành lang. Vậy lửa không bắt đầu trong lớp.",
+          "text": "Nguyên nhân ghi là chập điện ở hành lang. Vậy lửa không bắt đầu trong lớp.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7187,7 +7187,7 @@
         {
           "id": "C3-05-MAIN-D11",
           "speaker": "Bà Năm",
-          "text": "Ba mươi hai… Mười năm nay bà vẫn nghĩ về con số ấy. Giá hôm đó bà hỏi lại thầy một câu. Giờ trường đập đi, chuyện năm ấy cũng chôn luôn dưới đó.",
+          "text": "Ba mươi hai… Mười năm nay bà vẫn nghĩ về con số ấy. Giá như hôm đó bà hỏi lại thầy một câu. Giờ trường đập đi, chuyện năm ấy cũng chôn luôn cùng nó.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7203,7 +7203,7 @@
         {
           "id": "C3-05-UNHEARD-D01",
           "speaker": "Linh",
-          "text": "Vậy ngoài sân chỉ có ba mươi hai người. Còn Nga ở đâu thì phải tìm thứ khác chứng minh.",
+          "text": "Vậy ngoài sân chỉ có ba mươi hai người. Còn Nga ở đâu thì phải tìm cách khác chứng minh.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7213,7 +7213,7 @@
         {
           "id": "C3-05-UNHEARD-D02",
           "speaker": "Bà Năm",
-          "text": "Phải. Cái gì bà không thấy, bà không dám nói là thấy.",
+          "text": "Phải. Cái gì bà không thấy, bà không dám nói là thật.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7319,7 +7319,7 @@
         {
           "id": "C4-01-MAIN-D04",
           "speaker": "Đức",
-          "text": "Ừ. Năm đó tớ bảy tuổi. Tớ chỉ nhớ chị hay đèo tớ đi học…",
+          "text": "Đúng rồi. Năm đó tớ bảy tuổi. Tớ chỉ nhớ chị hay đèo tớ đi học…",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7383,7 +7383,7 @@
         {
           "id": "C4-01-COUNT-D03",
           "speaker": "Linh",
-          "text": "Hôm cháy có những ai ở đây thì nhìn ảnh đâu biết được.",
+          "text": "Hôm cháy có những ai ở đây thì không thể nhìn mỗi ảnh để đoán được.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7417,7 +7417,7 @@
         {
           "id": "C4-01-PLACE-D02",
           "speaker": "Đức",
-          "text": "Ừ… Tớ muốn chị biết là tớ vẫn nhận ra chị.",
+          "text": "Được… Tớ muốn chị biết là tớ vẫn nhận ra chị.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7591,7 +7591,7 @@
         {
           "id": "C4-02-LABEL-D01",
           "speaker": "Linh",
-          "text": "Bên dưới có giấy kiểm kê: “Băng lấy từ máy ghi âm thu hồi tại phòng 304.”",
+          "text": "Bên dưới có giấy kiểm kê này: “Băng lấy từ máy ghi âm thu hồi tại phòng 304.”",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7607,7 +7607,7 @@
         {
           "id": "C4-02-DUC2-D01",
           "speaker": "Đức",
-          "text": "Vậy là cuộn băng nằm đây từ hồi dọn phòng. Mười năm rồi chả có ai nghe cả.",
+          "text": "Vậy là cuộn băng đã nằm đây từ hồi dọn phòng. Mười năm rồi chả có ai nghe cả.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7671,7 +7671,7 @@
         {
           "id": "C4-03-MAIN-D02",
           "speaker": "Linh",
-          "text": "Nguồn không sáng… À, trong máy có pin đâu.",
+          "text": "Nguồn không sáng… À, trong máy không có pin",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7693,7 +7693,7 @@
         {
           "id": "C4-03-WITH-D01",
           "speaker": "Đức",
-          "text": "Hay hỏi bà Năm đi. Mấy thứ lặt vặt của trường bà cất hết ở phòng bảo vệ.",
+          "text": "Hay ta thử hỏi bà Năm đi. Mấy thứ lặt vặt của trường bà cất hết ở phòng bảo vệ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7703,7 +7703,7 @@
         {
           "id": "C4-03-WITH-D02",
           "speaker": "Linh",
-          "text": "Ừ. Bốn viên AA một phẩy năm vôn… Để tớ ghi lại cho khỏi quên.",
+          "text": "Oke. Bốn viên AA một phẩy năm vôn… Để tớ ghi lại cho khỏi quên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7759,7 +7759,7 @@
         {
           "id": "C4-04-MAIN-D02",
           "speaker": "Bà Năm",
-          "text": "Có. Vỉ mới bà cất ở ngăn dưới cái tủ hồ sơ góc kia.",
+          "text": "Bà có. Vỉ mới bà cất ở ngăn dưới cái tủ hồ sơ góc kia.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7789,7 +7789,7 @@
         {
           "id": "C4-04-MAIN-D05",
           "speaker": "Bà Năm",
-          "text": "Ừ. Hôm đó bà nghe tiếng nhạc trên tầng ba. Bà ở dưới nên cũng chẳng biết các cháu tập đến lúc nào.",
+          "text": "Ừm. Hôm đó bà nghe tiếng nhạc trên tầng ba. Bà ở dưới nên cũng chẳng biết các cháu tập đến lúc nào.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7799,7 +7799,7 @@
         {
           "id": "C4-04-MAIN-D06",
           "speaker": "Linh",
-          "text": "Dạ. Tụi con nghe thử xem băng ghi được gì.",
+          "text": "Dạ. Để tụi con nghe thử xem băng ghi được gì.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -7829,7 +7829,7 @@
         {
           "id": "C4-04-MAIN-D09",
           "speaker": "Linh",
-          "text": "Dạ, mẹ m… Con cần một cái mảnh để nâng chốt, với một cái cứng để xoay ổ khóa. Để con tìm quanh đây xem có gì dùng được ạ.",
+          "text": "Dạ, mẹo m… Con cần một cái mảnh để nâng chốt, với một cái cứng để xoay ổ khóa. Để con tìm quanh đây xem có gì dùng được ạ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8047,7 +8047,7 @@
         {
           "id": "C4-05-MAIN-D02",
           "speaker": "Linh",
-          "text": "Máy lên nguồn rồi. Tớ ghi lại đoạn phát bằng điện thoại, để còn đối chiếu.",
+          "text": "Máy lên nguồn rồi. Để tớ ghi lại đoạn phát bằng điện thoại, sau còn đối chiếu.",
           "duration": 3,
           "automatic": true,
           "cue": null,
@@ -8167,7 +8167,7 @@
         {
           "id": "C4-05-MAIN-D15",
           "speaker": "Đức",
-          "text": "Chị gọi… Nhưng mà không ai nghe thấy cả!",
+          "text": "Vậy là… chị gọi… Nhưng mà không ai nghe thấy cả!",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8197,7 +8197,7 @@
         {
           "id": "C4-05-MAIN-D19",
           "speaker": "Linh",
-          "text": "Đây rõ ràng không phải lỗi của chị ấy. Giờ mình có băng rồi, Đức.",
+          "text": "Đây rõ ràng không phải lỗi của chị ấy. Giờ mình có đoạn băng rồi, Đức.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8223,7 +8223,7 @@
         {
           "id": "C4-05-SIDEB-D02",
           "speaker": "Trang",
-          "text": "Ừ, thì sao?",
+          "text": "Ý cậu là sao?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8345,7 +8345,7 @@
         {
           "id": "C4-05-SIDEB-REACT-D01",
           "speaker": "Đức",
-          "text": "Giọng đó… của thầy Hùng.",
+          "text": "Giọng nói đó… Đó là của thầy Hùng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8365,7 +8365,7 @@
         {
           "id": "C4-05-SIDEB-REACT-D03",
           "speaker": "Trang",
-          "text": "Nhưng thầy biết rõ chị Nga còn ở trên đấy, thế thì sao báo cáo lại ghi là lớp đủ?",
+          "text": "Nhưng thầy biết rõ chị Nga vẫn còn ở trên đấy, thế thì sao báo cáo lại ghi là lớp đủ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8385,7 +8385,7 @@
         {
           "id": "C4-05-SIDEB-REACT-D05",
           "speaker": "Đức",
-          "text": "Còn chị tớ bị nhốt ở đó đợi thầy đến cứu. Rốt cuộc vì sao thầy không quay lại.",
+          "text": "Vậy còn chị tớ bị nhốt ở đó, đợi thầy đến cứu. Rốt cuộc vì sao thầy lại không quay lại!??",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8411,7 +8411,7 @@
         {
           "id": "C4-05-RECORDS-D01",
           "speaker": "Linh",
-          "text": "Phải cho thầy Hùng nghe đoạn này. Thầy ghi “đã đủ” trong khi chị ấy còn ở trong phòng.",
+          "text": "Phải cho thầy Hùng nghe đoạn băng này. Thầy ghi “đã đủ” trong khi chị ấy còn ở trong phòng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8427,7 +8427,7 @@
         {
           "id": "C4-05-NORECORDS-D01",
           "speaker": "Linh",
-          "text": "Phải cho thầy Hùng nghe đoạn này. Thầy đã nhờ chị ấy ở lại nhưng chính thầy ghi trong hồ sơ là chị đã về rồi?",
+          "text": "Phải cho thầy Hùng nghe đoạn băng này. Thầy kêu chị ấy ở lại nhưng chính thầy ghi trong hồ sơ là chị đã về rồi?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8467,7 +8467,7 @@
         {
           "id": "C5-01-OPEN-D02",
           "speaker": "Linh",
-          "text": "Có mấy chỗ trong hồ sơ không khớp. Em muốn hỏi thầy từng chuyện một.",
+          "text": "Có mấy chỗ… bọn em thấy trong hồ sơ không khớp. Em muốn hỏi thầy từng chuyện một.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8515,7 +8515,7 @@
         {
           "id": "C5-02-DENY-D01",
           "speaker": "Linh",
-          "text": "Dòng tên Nga bị viết đè từ “có mặt” thành “vắng”. Ai đã sửa ạ?",
+          "text": "Dòng tên Nga bị viết đè từ “có mặt” thành “vắng”. Vậy ai đã sửa ạ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8525,7 +8525,7 @@
         {
           "id": "C5-02-DENY-D02",
           "speaker": "Thầy Hùng",
-          "text": "Sau vụ cháy năm đó, sổ sách đều được rà lại cả. Có người bảo Nga về trước rồi nên thầy đã sửa.",
+          "text": "Sau vụ cháy năm đó, tất cả sổ sách đều được rà soát lại. Có người bảo Nga về trước rồi nên thầy đã sửa.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8597,7 +8597,7 @@
         {
           "id": "C5-02-HINT-D01",
           "speaker": "Trang",
-          "text": "Trong danh sách kiểm kê có thiết bị phát thanh của lớp. Hôm đó lớp tập phát thanh… biết đâu máy ghi được gì.",
+          "text": "Trong danh sách kiểm kê có thiết bị phát thanh của lớp. Hôm đó lớp tập phát thanh… biết đâu máy ghi lại được gì đó quan trọng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8643,7 +8643,7 @@
         {
           "id": "C5-03-DENY-D04",
           "speaker": "Thầy Hùng",
-          "text": "Không. Lúc đó khói lửa, còi báo động, còn học sinh thì chạy khắp nơi… Các em không biết lúc đó thế nào đâu.",
+          "text": "Không. Lúc đó khói lửa, còi báo động, còn học sinh thì chạy khắp nơi… Các em không biết lúc đó hỗn loạn thế nào đâu.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8663,7 +8663,7 @@
         {
           "id": "C5-03-DENY-D06",
           "speaker": "Thầy Hùng",
-          "text": "Mười năm rồi. Thầy không còn nhớ rõ từng việc nữa.",
+          "text": "Mười năm rồi. Thầy không còn nhớ rõ từng chi tiết nữa.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8679,7 +8679,7 @@
         {
           "id": "C5-03-UNHEARD-D01",
           "speaker": "Trang",
-          "text": "Giữ cả hai tờ đã. Mấu chốt là lúc còi hú, Nga đang ở đâu.",
+          "text": "Giữ cả hai tờ đã. Mấu chốt là lúc còi hú, chị Nga đang ở đâu?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8767,7 +8767,7 @@
         {
           "id": "C5-04-MAIN-D07",
           "speaker": "Linh",
-          "text": "Chính thầy nhờ chị ấy ở lại. Rồi lúc còi hú, băng vẫn còn ghi được tiếng chị ấy gọi người.",
+          "text": "Chính thầy đã nhờ chị ấy ở lại. Rồi lúc còi hú, băng vẫn còn ghi được cả tiếng chị ấy gọi người.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8777,7 +8777,7 @@
         {
           "id": "C5-04-MAIN-D08",
           "speaker": "Thầy Hùng",
-          "text": "Giọng Nga…",
+          "text": "Giọng Nga…?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8861,7 +8861,7 @@
         {
           "id": "C5-04-CONFESS-D05",
           "speaker": "Thầy Hùng",
-          "text": "Xuống tới sân, thầy chỉ đếm được ba mươi hai bạn. Nhưng có em bảo rằng Nga về rồi, nên thầy mới báo là lớp đã đủ.",
+          "text": "Xuống tới sân, thầy chỉ đếm được ba mươi hai bạn. Nhưng có em bảo rằng Nga đã về rồi, nên thầy mới báo là lớp đã đủ.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8901,7 +8901,7 @@
         {
           "id": "C5-04-CONFESS-D09",
           "speaker": "Thầy Hùng",
-          "text": "Đúng… Là thầy sửa. Lúc đó thầy sợ phải thừa nhận rằng mình đã báo sai.",
+          "text": "Đúng… Là thầy đã sửa, tại lúc đó thầy sợ phải thừa nhận rằng mình đã báo sai.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8921,7 +8921,7 @@
         {
           "id": "C5-04-CONFESS-D11",
           "speaker": "Đức",
-          "text": "Mười năm. Mười năm nhà em nghe người ta bảo chị dại, tự chạy vào chỗ cháy.",
+          "text": "MƯỜI NĂM. Mười năm qua gia đình em đã tin khi nghe người ta đồn rằng chị tự chạy vào chỗ chết.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8931,7 +8931,7 @@
         {
           "id": "C5-04-CONFESS-D12",
           "speaker": "Thầy Hùng",
-          "text": "Thầy biết người ta nói vậy, thầy biết chứ, nhưng suốt chừng ấy năm, thầy vẫn cứ che giấu. Thầy xin lỗi, Đức.",
+          "text": "Thầy biết người ta nói vậy, thầy biết chứ, nhưng suốt chừng ấy năm, thầy vẫn cứ phải che giấu. Thầy xin lỗi, Đức.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -8971,7 +8971,7 @@
         {
           "id": "C5-04-CONFESS-D14",
           "speaker": "Linh",
-          "text": "Không ai biết nếu báo sớm hơn thì chị ấy có kịp ra không. Nhưng việc bỏ sót chị, rồi sửa hồ sơ, phải được ghi lại đúng như nó đã xảy ra.",
+          "text": "Chuyện cũng đã qua, chị Nga cũng không thể trở lại được nữa. Nhưng việc thầy bỏ sót chị, rồi sửa hồ sơ, phải được ghi lại đúng như nó đã xảy ra.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9005,7 +9005,7 @@
         {
           "id": "C5-05-MISSINGPHOTO-D01",
           "speaker": "Trang",
-          "text": "Còn thiếu ảnh lớp để đối chiếu sĩ số. Ảnh vẫn treo trên tường 304.",
+          "text": "Còn thiếu ảnh lớp để đối chiếu sĩ số. Ảnh vẫn treo trên tường phòng 304.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9021,7 +9021,7 @@
         {
           "id": "C5-05-MISSINGRECORDS-D01",
           "speaker": "Trang",
-          "text": "Mình chưa có bản ghi ở cổng. Phải xem bà Năm đếm được bao nhiêu người đã.",
+          "text": "Mình cũng chưa có bản ghi ở cổng. Phải xem bà Năm đếm được bao nhiêu người đã.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9065,7 +9065,7 @@
         {
           "id": "C5-05-FULL-D04",
           "speaker": "Linh",
-          "text": "Nhưng ngoài sân chỉ đếm được ba mươi hai. Lúc còi hú, Nga vẫn ở trong phòng.",
+          "text": "Nhưng ngoài sân chỉ đếm được ba mươi hai. Lúc còi hú, chị Nga vẫn ở trong phòng.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9075,7 +9075,7 @@
         {
           "id": "C5-05-FULL-D05",
           "speaker": "Thầy Hùng",
-          "text": "Phải. Thầy báo lớp đủ là sai. Còn dòng điểm danh của Nga, thầy biết em ấy có mặt mà vẫn sửa lại thành \"vắng\".",
+          "text": "Phải. Thầy báo lớp đủ là sai. Còn dòng điểm danh của Nga, thầy biết em ấy có mặt mà vẫn sửa lại thành \"Vắng\".",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9101,7 +9101,7 @@
         {
           "id": "C5-05-DENY-E02",
           "speaker": "",
-          "text": "[Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.]",
+          "text": "[Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Đợi thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.]",
           "duration": 0,
           "automatic": false,
           "cue": "C5-05-DENY-E02"
@@ -9109,7 +9109,7 @@
         {
           "id": "C5-05-DENY-D03",
           "speaker": "Thầy Hùng",
-          "text": "…Băng cũ, lại cháy mất một nửa. Nghe giọng ai mà chẳng giống.",
+          "text": "…Băng cũng cũ rồi, lại còn cháy mất một nửa. Nghe giọng ai mà chẳng giống.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9167,7 +9167,7 @@
         {
           "id": "C5-05-DENY-D09",
           "speaker": "Thầy Hùng",
-          "text": "Thầy chạy ngược lên tầng ba. Nhưng lên tới đầu hành lang thì lửa đã lan rất lớn rồi, chắn kín cả đoạn từ cầu thang tới cửa 304. Thầy gọi, Nga trả lời từ trong lớp. Thầy không qua được, nên thầy dặn em ở yên rồi chạy xuống gọi người.",
+          "text": "Thầy chạy ngược lên tầng ba. Nhưng lên tới đầu hành lang thì lửa đã lan rất lớn rồi, chắn kín cả đoạn từ cầu thang tới cửa 304. Thầy gọi, Nga trả lời từ trong lớp. Thầy không qua được nên thầy dặn em ở yên rồi chạy xuống gọi người.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9207,7 +9207,7 @@
         {
           "id": "C5-05-DENY-D13",
           "speaker": "Đức",
-          "text": "Thế nên sau đấy thầy mới sửa tên chị em thành \"vắng\", rồi ghi là chị đã về trước lúc có báo động… Thầy làm vậy để không ai lần ra cái ổ cắm ấy, phải không ạ?",
+          "text": "Thế nên sau đấy thầy mới sửa tên chị em thành \"Vắng\", rồi ghi là chị đã về trước lúc có báo động… Thầy làm vậy để không ai lần ra cái ổ cắm ấy, phải không ạ?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9237,7 +9237,7 @@
         {
           "id": "C5-05-DENY-D16",
           "speaker": "Thầy Hùng",
-          "text": "Không được. Nếu ghi chuyện đó ra thì đâu còn là chuyện sửa hồ sơ nữa, mà là chính thầy gây ra đám cháy. Thầy sẽ chỉ viết những gì thầy đã nhận thôi: thầy bảo Nga ở lại, thầy báo lớp đủ, rồi thầy sửa sổ. Như thế là đủ rồi.",
+          "text": "Không được. Nếu ghi chuyện đó ra thì đâu còn là chuyện sửa hồ sơ nữa, mà là chính thầy gây ra đám cháy. Thầy sẽ chỉ viết những gì thầy đã nhận thôi: thầy bảo Nga ở lại, thầy báo lớp đủ, rồi thầy sửa sổ. Như vậy là quá đủ rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9281,7 +9281,7 @@
         {
           "id": "C5-05-FULL-D06",
           "speaker": "Trang",
-          "text": "Thầy đừng sửa gì vào trang cũ. Thầy viết bản bổ sung, ghi năm 2025, ký tên, nói rõ chỗ nào cần đính chính.",
+          "text": "Thầy đừng sửa gì vào trang cũ. Thầy viết bản bổ sung, ghi năm 2025, ký tên, rồi nói rõ chỗ nào cần đính chính.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9351,7 +9351,7 @@
         {
           "id": "C5-05-FULL-D10",
           "speaker": "Thầy Hùng",
-          "text": "Thầy sẽ mang bản này cho nhà trường và gia đình Nga xem. Khi gặp mẹ em ấy, thầy sẽ tự kể lại chuyện của ngày hôm đó.",
+          "text": "Thầy sẽ mang bản này cho nhà trường và gia đình Nga xem. Khi gặp mẹ em ấy, thầy sẽ tự kể lại chuyện đã xảy ra ngày hôm đó.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9411,7 +9411,7 @@
         {
           "id": "C5-06-MAIN-D05",
           "speaker": "Trang",
-          "text": "Linh, nhìn tớ. Họ không gọi cậu. Đừng trả lời, gì cũng đừng.",
+          "text": "Linh, nhìn tớ. Họ không gọi cậu. Đừng trả lời, đừng nói gì cả.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9449,7 +9449,7 @@
         {
           "id": "C5-06-MAIN-D09",
           "speaker": "Trang",
-          "text": "Cậu thấy chưa? Nó chỉ cần một người đáp. Ai đáp, người đó ngồi vào chỗ ấy.",
+          "text": "Cậu thấy chưa? Nó chỉ cần một người đáp. Ai đáp, người đó sẽ ngồi vào chỗ ấy.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9465,7 +9465,7 @@
         {
           "id": "C5-06-MAIN-D10",
           "speaker": "Thầy Hùng",
-          "text": "Năm đó thầy báo \"đủ\" khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy vậy. Lần này thầy sẽ im lặng, để em ấy tự đáp lại.",
+          "text": "Năm đó thầy báo \"đủ\" khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy. Lần này thầy sẽ im lặng, để em ấy tự đáp lại.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9539,7 +9539,7 @@
         {
           "id": "C6-01-MISS-PHOTO-D01",
           "speaker": "Linh",
-          "text": "Tớ còn chưa đối chiếu sĩ số. Ảnh lớp vẫn treo trên tường 304.",
+          "text": "Tớ còn chưa đối chiếu sĩ số. Ảnh lớp vẫn treo trên tường phòng 304.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9587,7 +9587,7 @@
         {
           "id": "C6-01-MISS-CONFESS-D01",
           "speaker": "Linh",
-          "text": "Thầy Hùng vẫn chưa nhận chuyện giao Nga ở lại và báo sai. Mang băng xuống phòng giáo viên cho thầy nghe đã.",
+          "text": "Thầy Hùng vẫn chưa nhận chuyện giao Nga ở lại và báo sai. Tớ mang băng xuống phòng giáo viên cho thầy nghe đã.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9637,7 +9637,7 @@
         {
           "id": "C6-01-GATHER-D03",
           "speaker": "Bà Năm",
-          "text": "Bà mang bản ghi với báo cáo lên đây. Giấy gốc với bản chụp, mình giữ cả.",
+          "text": "Bà mang bản ghi với báo cáo lên đây. Giấy gốc với bản chụp, bà đều giữ cả.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9839,7 +9839,7 @@
         {
           "id": "A-02-MAIN-D02",
           "speaker": "Đức",
-          "text": "Em sẽ kể với mẹ là tụi em tìm được cuộn băng. Còn phần của thầy, thầy tự nói với mẹ em.",
+          "text": "Em sẽ kể với mẹ là tụi em tìm được cuộn băng. Còn phần của thầy, thầy phải tự nói với mẹ em.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9879,7 +9879,7 @@
         {
           "id": "A-02-MAIN-D06",
           "speaker": "Đức",
-          "text": "Ảnh lớp ấy… nhờ cậu ghi đủ tên chị dưới đó nhé.",
+          "text": "Ảnh lớp ấy… nhờ cậu ghi đủ tên chị tớ dưới đó nhé.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9889,7 +9889,7 @@
         {
           "id": "A-02-MAIN-D07",
           "speaker": "Linh",
-          "text": "Ừ. Nguyễn Thu Nga, lớp 12A3. Đủ cả tên.",
+          "text": "Ừ. Nguyễn Thu Nga, lớp 12A3. Đầy đủ họ tên.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -9961,7 +9961,7 @@
         {
           "id": "B-01-EARLY-D02",
           "speaker": "Đức",
-          "text": "Đừng xóa tên chị khỏi ghi chú của cậu nhé.",
+          "text": "Đừng xóa tên chị Nga khỏi ghi chú của cậu nhé.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10023,7 +10023,7 @@
         {
           "id": "B-01-ALREADY-D01",
           "speaker": "Bà Năm",
-          "text": "Sổ vẫn nằm đúng ngăn. Bà thử khóa rồi, chắc lắm. Mình đi được.",
+          "text": "Sổ vẫn nằm đúng ngăn. Bà thử khóa rồi, chắc lắm. Chúng ta đi được rồi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10079,7 +10079,7 @@
         {
           "id": "B-01-EXIT-D02",
           "speaker": "Trang",
-          "text": "Cổng mở rồi. Đi cùng nhau nhé, đừng ai ngoái lại.",
+          "text": "Cổng mở rồi. Chúng ta đi cùng nhau nhé, đừng ai ngoái lại.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10117,7 +10117,7 @@
         {
           "id": "B-02-MAIN-D02",
           "speaker": "Bà Năm",
-          "text": "Bà sẽ ghi lại chuyện hôm nay. Từ giờ không ai mở cái ngăn ấy một mình nữa.",
+          "text": "Bà sẽ ghi lại chuyện hôm nay. Từ giờ, sẽ không ai mở cái ngăn ấy một mình nữa.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10247,7 +10247,7 @@
         {
           "id": "C2-02-AIM-D01",
           "speaker": "Trang",
-          "text": "Đứng lùi lại chút. Xịt vào gốc, quét qua lại!",
+          "text": "Đứng lùi lại chút, cẩn thận không lửa bén vào người. Cậu xịt vào gốc, rồi quét qua lại!",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10271,7 +10271,7 @@
         {
           "id": "C-01-MAIN-D02",
           "speaker": "Linh",
-          "text": "Sổ của chị đây ạ. Lần này không ai đáp thay chị nữa, chị tự đọc đi.",
+          "text": "Sổ của chị đây ạ. Lần này không ai đáp thay chị nữa, chị hãy đọc đi.",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10329,7 +10329,7 @@
         {
           "id": "C-01-MAIN-D08",
           "speaker": "Nga",
-          "text": "Hôm ấy đứng ngoài sân, thầy đếm được bao nhiêu người?",
+          "text": "Hôm ấy lúc đứng ngoài sân, thầy đếm được bao nhiêu người?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10459,7 +10459,7 @@
         {
           "id": "C-03-MAIN-D02",
           "speaker": "Nga",
-          "text": "Thầy có muốn biết hôm ấy em đã phải nhìn thấy những gì không?",
+          "text": "Thầy có muốn biết hôm ấy em đã phải trải qua những gì không?",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10565,7 +10565,7 @@
         {
           "id": "C-03-MAIN-D13",
           "speaker": "Bà Năm",
-          "text": "Đi thôi con! Thầy bị giữ lại rồi. Mình còn đứng đây thì ở lại hết cả lũ!",
+          "text": "Đi thôi con! Thầy bị giữ lại rồi. Mình còn đứng đây thì ở lại hết cả lũ mất!",
           "duration": 0,
           "automatic": false,
           "cue": null,
@@ -10575,7 +10575,7 @@
         {
           "id": "C-03-MAIN-D14",
           "speaker": "Trang",
-          "text": "Linh, nhìn tớ này! Bọn mình phải ra khỏi đây ngay, không thì chẳng ai thoát được đâu. Đi thôi!",
+          "text": "Linh, nhìn tớ này! Bọn mình phải ra khỏi đây ngay, không thì chẳng ai thoát được đâu. Đi thôi!!",
           "duration": 0,
           "automatic": false,
           "cue": null,
