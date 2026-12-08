@@ -1,129 +1,190 @@
 # Room304
 
-Game phiêu lưu pixel 2D / Visual Novel viết bằng Java 21 và libGDX, chạy desktop bằng LWJGL3. Luồng chính đã nối nội dung C0→C6, điều tra và ba kết thúc A/B/C. Xem [tiến độ](DEVELOPMENT_PROGRESS.md) và [hướng dẫn tích hợp asset](ASSET_INTEGRATION_GUIDE.md).
+**Room304** là game phiêu lưu pixel 2D kết hợp visual novel, mang màu kinh dị tâm linh học đường. Game viết bằng **Java 21** và **libGDX**, chạy desktop qua LWJGL3 (mục tiêu chính là Windows).
 
-**Chơi** tạo lượt mới từ mở màn khi chưa có bản lưu. `Room304Game` chuyển từ `MenuScreen` sang `GameScreen`, nơi `StorySession` giữ tiến độ xuyên suốt phòng 304, hành lang tầng ba, tầng trệt, phòng bảo vệ và lớp học. Người chơi đọc thoại, xem tài liệu, thu thập manh mối và lựa chọn nhánh truyện. Lựa chọn dẫn đến kết thúc C chỉ xuất hiện ở buổi điểm danh cuối sau khi đã hoàn thành cả A và B. Lịch sử hoàn thành được lưu riêng và vẫn còn khi chọn Chơi mới hoặc xóa bản lưu.
+Người chơi vào vai Linh, ở lại trường sau giờ học và bị cuốn vào bí ẩn quanh phòng 304. Linh đi lại giữa các khu vực trong trường, nói chuyện với mọi người, xem tài liệu, thu thập manh mối và đưa ra lựa chọn dẫn tới một trong ba kết thúc.
 
-Lobby đầu game dùng nền trường học lúc hoàng hôn, logo bên trên và menu bên trái. Khi có bản lưu, menu hiện cả **Chơi tiếp** và **Chơi mới**. Chơi tiếp xác nhận rồi tải bản chính nếu file tồn tại; chỉ khi không có bản chính mới hỏi tải backup. Không có màn chọn giữa hai bản và không tự dùng backup khi bản chính lỗi. Lobby dùng canvas 960×540; màn chơi, thoại và pause giữ viewport riêng. Xem [asset và bố cục lobby](ASSET_SPEC/15_MAIN_MENU_LOBBY_2026-11-06.md).
+> Tiến độ chi tiết, kết quả kiểm thử gần nhất và danh sách việc còn thiếu nằm ở đầu [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
-Menu tạm dừng có tiếp tục, lưu, hướng dẫn, âm thanh, thành tựu và về menu. Cài đặt ở màn hình chờ có **Bản lưu** để xem thông tin và xóa riêng bản chính/backup, luôn hỏi xác nhận. Mục **Khôi phục backup** hỏi xác nhận rồi mở lượt chơi từ backup; không có backup thì mục này bị vô hiệu. Màn hình chính có Chơi tiếp khi có bản lưu và luôn có Chơi mới. Chơi mới giữ bản lưu cũ cho đến khi người chơi xác nhận lưu đè. Esc quay lại từng cấp; Hủy được chọn mặc định trong các hộp xác nhận.
+## Mục lục
 
-**Thành tựu** mở từ màn hình chính hoặc menu tạm dừng. Sơ đồ cố định. Rê chuột lên một ô để xem chú thích nếu có. Nhấn Esc để đóng bảng và trở về menu đã mở bảng. Sơ đồ ban đầu hiện Begin và một ô `?`. Sau kết thúc đầu tiên, các ô A và B xuất hiện, với biểu tượng chỉ hiện trên ô đã hoàn thành. Hoàn thành cả hai sẽ hiện ô thứ ba, vẫn là `?` cho đến khi hoàn thành C. Thay từng PNG trong [game/assets/ui/achievements](game/assets/ui/achievements) để đổi biểu tượng, hoặc đổi đường dẫn tương ứng trong [asset-manifest.json](game/assets/config/asset-manifest.json).
+- [Tính năng](#tinh-nang)
+- [Điều khiển](#dieu-khien)
+- [Môi trường phát triển chung](#moi-truong-phat-trien-chung)
+- [Chạy game và kiểm tra](#chay-game-va-kiem-tra)
+- [Đóng gói bản nộp](#dong-goi-ban-nop)
+- [Cấu trúc project](#cau-truc-project)
+- [Lưu game](#luu-game)
+- [Đóng góp](#dong-gop)
+- [Tài nguyên và giấy phép](#tai-nguyen-va-giay-phep)
 
-Lưu thủ công dùng **một slot + một backup** tại `%LOCALAPPDATA%/Room304/saves/room304.json` trên Windows (fallback: `~/.room304/saves/room304.json`). Vị trí không phụ thuộc working directory; backup tên `room304.backup.json`. Chỉ lưu khi khám phá sau cảnh đầu; nút Lưu bị vô hiệu và có giải thích khi đang đọc thoại, ghi chú hoặc chạy cảnh. Bản lưu giữ tiến độ, phòng, tọa độ, hướng nhìn, mã lượt chơi, thời điểm và mục tiêu. Không có autosave hoặc lưu giữa hội thoại.
+<a id="tinh-nang"></a>
+## Tính năng
 
-Định dạng file v2 đọc được v1 và tách `contentVersion` khỏi version định dạng. Khi vị trí mới chưa có slot/backup, game kiểm tra và sao chép save cũ `saves/room304.json` trong working directory sang vị trí mới, giữ nguyên file cũ. Dấu migration được ghi sau khi nhập hoặc xóa trong UI để save cũ không xuất hiện lại khi khởi động. Khi lưu tiếp, bản chính hợp lệ trước đó trở thành backup; bản chính lỗi không ghi đè backup tốt. Mở backup chỉ phục hồi lượt chơi trong RAM; lưu tiếp để thay bản chính. Save/backup được loại khỏi asset list và JAR. Chưa có migration cho thay đổi cốt truyện/bản đồ hoặc tự chuyển nhân vật khi tọa độ cũ bị chặn; game báo lỗi và giữ màn hiện tại.
+- **Cốt truyện C0 → C6** với ba kết thúc **A**, **B** và **C**. Lựa chọn dẫn tới kết thúc C ("Điểm danh ngược") chỉ mở trong lượt chơi sau khi đã hoàn thành cả A và B. Lịch sử kết thúc được lưu riêng, không mất khi chơi mới hoặc xóa bản lưu.
+- **Khu vực khám phá:** phòng 304, hành lang tầng ba, sảnh tầng trệt, phòng bảo vệ và lớp học. Hành lang và sảnh có camera cuộn ngang.
+- **Điều tra:** tương tác với đồ vật và nhân vật, ảnh cận cảnh đổi theo trạng thái, ghi chú (phím N) để đọc lại manh mối và tài liệu.
+- **Minigame:** nghiêng sổ soi nét mực, dập lửa với thanh oxi, phá khóa lấy pin, lắp pin, sửa băng cassette, ghép băng cháy, mở cổng bằng chùm chìa.
+- **Thành tựu:** sơ đồ mở dần theo các kết thúc đã đạt, xem từ màn hình chính hoặc menu tạm dừng.
+- **Lưu game:** một slot thủ công kèm một bản backup (xem [Lưu game](#luu-game)).
+- **Âm thanh và phụ đề:** nhạc lobby, âm nền theo phòng, hiệu ứng theo dòng truyện. Thông tin âm thanh quan trọng đều có phụ đề.
 
-Art, portrait, TMX và âm thanh tuỳ chọn còn thiếu; runtime dùng hình học/nhân vật đơn giản, hiển thị chữ và bỏ qua clip thiếu để vẫn chơi được. File bắt buộc hoặc asset có sẵn nhưng sai định dạng báo lỗi rõ. Các kết nối trình bày và kiểm tra tự động không thay thế nghiệm thu mỹ thuật/âm thanh với tài nguyên hoàn chỉnh.
-
-Bản ghép 24/10/2026 giữ nền phòng 304 đã xóa bàn giáo viên cũ, 20 bộ bàn ghế và world 640×480. Bàn giáo viên dùng sprite register tách lớp; nhân vật được vẽ trước/sau bàn theo vị trí. Linh có idle và animation đi bốn hướng; Trang, Đức, Bà Năm, Thầy Hùng có idle và Nga dùng một frame.
-
-Thùng thiết bị nằm bên phải bục giảng, sát tường dưới bảng thông báo; vùng va chạm và tương tác đi cùng thùng. Máy cassette đã được vẽ trong nền phòng 304 nên không chồng thêm sprite lên máy. Khi tương tác vẫn dùng các ảnh cận cảnh riêng cho mở khay, có pin và đang phát băng. Vật có `inBackground` dùng hình sẵn trên bản đồ; chỉ các biến thể trạng thái được cấu hình rõ mới vẽ đè (như tủ mở).
-
-Các bản bố trí 320×240 trước đây vẫn được lưu trong lịch sử Git và tài liệu tham khảo. Tọa độ, collision, spawn và vùng tương tác hiện tại lấy từ config/story-world.json; không áp lại tọa độ cũ vào nền hiện tại.
-
-Hành lang tầng ba và sảnh tầng trệt dùng camera cuộn ngang khi Linh đến gần mép màn hình. Nhân vật ở hai khu vực hiển thị lớn 1,5 lần; tốc độ đi ở hành lang tăng 15%. Kiến trúc tầng trệt thu nhỏ 15% và bổ sung sàn phía trước. HUD neo góc trên trái, nền tối và minigame phủ toàn cửa sổ; khung hội thoại giữ canvas 640×480 căn giữa.
-
-Sau khi đọc sổ, Linh ngất và tỉnh giữa hành lang đang cháy (ảo giác); người chơi lấy bình và dập lửa bằng minigame, rồi xuống sảnh tầng trệt gặp Đức và bà Năm tại phòng bảo vệ. Điện thoại hiển thị tin nhắn trong hai khung nội dung trên hình vỏ điện thoại.
-
-## Điều khiển luồng chính
+<a id="dieu-khien"></a>
+## Điều khiển
 
 | Thao tác | Phím |
 | --- | --- |
-| Di chuyển | WASD hoặc phím hướng |
+| Di chuyển | WASD hoặc phím mũi tên |
 | Chạy nhanh | Giữ Shift khi di chuyển |
 | Tương tác với vật/NPC gần nhất | E hoặc Enter |
 | Hiện hết chữ / tiếp tục thoại | Enter hoặc nút Tiếp tục |
-| Nghiêng sổ về phía ánh sáng | Giữ ←/→, A/D hoặc nút nghiêng trên màn hình. Thả để giữ góc. |
-| Chụp trang sổ khi nét mực đã rõ | Enter hoặc nút Chụp trang sổ |
-| Chọn phương án/menu | ↑/↓, Enter; có thể nhấp chuột |
-| Mở/đóng ghi chú khi khám phá/đọc ghi chú | N |
-| Tạm dừng / tiếp tục | Esc |
+| Chọn phương án, menu | ↑/↓ và Enter, hoặc nhấp chuột |
+| Mở/đóng ghi chú | N |
+| Tạm dừng / quay lại một cấp | Esc |
 
-Thoại, ghi chú, chuyển phòng và pause khóa di chuyển. Phím đang giữ khi đổi ngữ cảnh phải được thả rồi nhấn lại; lần nhấn mở tương tác không đồng thời bỏ qua câu đầu. Tiến trình chỉ cập nhật khi bước truyện hoàn tất; có cassette khác với đã nghe cassette.
+Một số minigame có phím riêng, luôn được ghi trên màn hình:
 
-**Minigame nghiêng sổ.** Khi Linh lần đầu xem trang ngày 11/09/2015 trong phòng 304, Trang gợi ý nghiêng sổ ra cửa sổ. Giữ phím hoặc nút nghiêng phải để ánh sáng chiếu vào dòng tên Nga. Khi đọc rõ nét mực cũ, chụp cả trang để tiếp tục. Esc cho phép tạm dừng và quay lại đúng góc đang soi. Sau cảnh này, có thể đọc lại trang sổ trong ghi chú.
+| Minigame | Phím |
+| --- | --- |
+| Nghiêng sổ | Giữ ←/→ hoặc A/D để nghiêng, Enter để chụp trang khi nét mực đã rõ |
+| Dập lửa | E rút chốt, WASD/mũi tên đưa vòi, giữ Space để xịt vào gốc lửa |
+| Phá khóa | A/D chọn chốt, giữ W/↑/Space để nâng, thả khi chốt nằm trong vạch |
 
-Tên nhân vật luôn hiện màu trắng trên đầu. Đồ vật chỉ hiện tên vàng khi được chọn và có thể tương tác. Animation `ui/interaction_mark.png` hiện trên đúng một mục tiêu gần nhất trong tầm và hướng tương tác, gồm đồ vật, cửa và NPC; phím E/Enter dùng cùng mục tiêu. Dấu cao 18 world unit, giữ tỉ lệ frame 8:25 và nằm trong khung camera 480×360. Khi hai mục tiêu cách đều nhau, giữ mục tiêu đang chọn để tránh nhấp nháy; ẩn dấu khi đọc thoại, ghi chú, tạm dừng hoặc chuyển phòng.
-
-Khi nhấn **E hoặc Enter** vào đồ vật, UI làm tối cảnh và hiện ảnh cận cảnh phía trên lời thoại. Ảnh đổi theo trạng thái tủ, sổ, thùng, máy cassette và hồ sơ. Dùng **Enter / Tiếp tục** để đọc và hoàn tất tương tác; **Esc** tạm dừng rồi tiếp tục tại ảnh đang xem. Bộ ảnh lấy từ `ASSET_SPEC/download`, được đóng gói trong `game/assets/ui/inspection/`; xem [bảng tích hợp](ASSET_SPEC/10_INTERACTION_CLOSEUPS_2026-10-17.md).
+Khi thoại, ghi chú, chuyển phòng hoặc menu tạm dừng đang mở, Linh không di chuyển và không tương tác được với cảnh phía sau. Với thoại không mang tiến độ (thoại nhắc lại, tài liệu, ghi chú), Esc đóng thoại và trả về khám phá.
 
 <a id="moi-truong-phat-trien-chung"></a>
 ## Môi trường phát triển chung
 
-Theo [hướng dẫn nhóm](AGENTS/AGENTS.md): **Oracle JDK 21.0.11**, **Gradle Wrapper 9.8.0**, **libGDX/FreeType 1.14.2**, **LWJGL 3.4.3**. Đặt `JAVA_HOME`, Project SDK và Gradle JVM về cùng JDK đã thống nhất; dùng Wrapper của project.
+Cả nhóm dùng chung các phiên bản sau (theo [hướng dẫn nhóm](AGENTS/AGENTS.md)):
 
-Project Gradle nằm trong **`game/`**; mở thư mục này trong IntelliJ. Package gốc là `com.room304`. Launcher/IDE cần working directory là **`game/assets/`**; task `lwjgl3:run` đã đặt sẵn. JAR đóng gói nằm ở `game/lwjgl3/build/libs/`.
+| Thành phần | Phiên bản |
+| --- | --- |
+| JDK | **Oracle JDK 21.0.11** (language level 21, không preview) |
+| Gradle | **Gradle Wrapper 9.8.0** (dùng wrapper của project) |
+| libGDX / FreeType | **1.14.2** |
+| LWJGL | **3.4.3** |
+| Node.js | Bản bất kỳ chạy được `.mjs`, chỉ cần cho công cụ kiểm tra kịch bản |
 
-## Build và kiểm tra
+- `game/build.gradle` dừng build nếu Gradle không chạy bằng đúng Oracle JDK 21.0.11. Nếu máy dùng sai JDK, sửa môi trường, đừng nới kiểm tra.
+- Đặt `JAVA_HOME`, Project SDK và Gradle JVM về cùng JDK đó.
+- Project Gradle nằm trong **`game/`**. Mở thư mục này trong IntelliJ. Package gốc là `com.room304`.
+- Khi chạy từ IDE, working directory phải là **`game/assets/`**. Task `lwjgl3:run` đã đặt sẵn.
 
-Trong PowerShell tại thư mục gốc repository:
+<a id="chay-game-va-kiem-tra"></a>
+## Chạy game và kiểm tra
+
+Chạy các lệnh trong PowerShell tại thư mục gốc repository. Trên Linux/macOS thay `.\game\gradlew.bat` bằng `./game/gradlew`.
 
 ```powershell
+# Chạy game
+.\game\gradlew.bat -p game :lwjgl3:run
+
+# Build đầy đủ: compile, core regression, đóng gói desktop
 .\game\gradlew.bat -p game build --console=plain --stacktrace
-.\game\gradlew.bat -p game core:regressionTest
-.\game\gradlew.bat -p game lwjgl3:desktopRegressionTest
-.\game\gradlew.bat -p game lwjgl3:storyDesktopTest
-.\game\gradlew.bat -p game lwjgl3:run
+
+# Kiểm tra logic truyện, không cần OpenGL (đã nằm trong build)
+.\game\gradlew.bat -p game :core:regressionTest --console=plain
+
+# Kiểm tra desktop, cần OpenGL, chạy cửa sổ ẩn
+.\game\gradlew.bat -p game :lwjgl3:desktopRegressionTest --console=plain
+.\game\gradlew.bat -p game :lwjgl3:storyDesktopTest --console=plain
+
+# Đối chiếu kịch bản với nội dung trong game
+node game/tools/check-story-source.mjs
 ```
 
-Linux/macOS dùng `./game/gradlew -p game`. Khi Wrapper và dependencies đã được cache, có thể thêm `--offline`; cache riêng dùng `-g .gradle-user-home` (Git bỏ qua).
+| Lệnh | Kiểm tra gì |
+| --- | --- |
+| `:core:regressionTest` | Điều kiện truyện, thoại/lựa chọn, input, routing, lưu/tải, kèm 200 lượt chơi ngẫu nhiên có seed cố định (lỗi báo kèm seed và chuỗi thao tác). |
+| `:lwjgl3:desktopRegressionTest` | Bản demo lịch sử: movement/collision, tương tác gần nhất, thoại, pause, tủ đồ, vòng đời screen. |
+| `:lwjgl3:storyDesktopTest` | Đi trọn A/B/C bằng input, UI và render thật, gồm minigame, ghi chú, lưu/tải, chơi lại và đổi kích thước cửa sổ. |
+| `check-story-source.mjs` | Thoại, ID và nhịp trong `content.json` khớp với kịch bản trong `AGENTS/`. |
 
-`build` compile hai module, chạy `check` và đóng gói desktop. `core:regressionTest` được nối vào `check`, chạy assertion Java không cần OpenGL: inventory, input, thoại/choice/reference, điều kiện truyện, routing và save. Bộ này gồm cả 200 lượt chơi ngẫu nhiên có seed cố định (`StoryFuzzChecks`): mỗi lượt chọn vật/NPC hợp lệ, lựa chọn thoại, ghi chú và lưu/tải lại qua file ở các mốc khám phá; lỗi báo kèm seed và chuỗi thao tác gần nhất. Task `test` tiêu chuẩn chưa có suite JUnit; `NO-SOURCE` không có nghĩa đã chạy test.
+Ghi chú:
 
-Hai task desktop cần OpenGL, chạy cửa sổ ẩn và không tự nằm trong `build`. `desktopRegressionTest` kiểm tra bản demo cũ: tương tác gần nhất, movement/collision, thoại, pause, tủ đồ và vòng đời screen. `storyDesktopTest` kiểm tra A/B/C với cấu hình mặc định qua input, UI và render thật, cùng các luồng đi tới vật tương tác, ghi chú, pause, save/load, menu/chơi lại và resize. Source kiểm tra nằm trong `game/core/src/regression/java/` và `game/lwjgl3/src/regression/java/`. Chỉ báo một kiểm tra đạt khi lệnh thực tế kết thúc với mã 0.
+- Task `test` chuẩn chưa có suite JUnit. Kết quả `NO-SOURCE` không có nghĩa là test đã chạy.
+- Chỉ coi một kiểm tra là đạt khi lệnh trả mã 0. Build và test tự động không thay thế việc chơi thử và duyệt art/âm thanh.
+- Khi wrapper và dependency đã được cache, có thể thêm `--offline`. Muốn dùng cache riêng, thêm `-g .gradle-user-home` (Git bỏ qua thư mục này).
 
+<a id="dong-goi-ban-nop"></a>
 ## Đóng gói bản nộp
 
-Chạy từ thư mục gốc repository sau khi `build` trả mã 0. Có hai dạng:
+Chạy sau khi `build` trả mã 0.
 
-| Dạng | Lệnh | File nộp | Máy chạy cần |
+| Dạng | Lệnh | File tạo ra | Máy chạy cần |
 | --- | --- | --- | --- |
 | Gói Windows kèm Java (khuyên dùng) | `.\game\gradlew.bat -p game :lwjgl3:packageWinX64` | `game/lwjgl3/build/construo/dist/Room304-winX64.zip` (~90 MB) | Windows 64-bit, không cần cài Java |
 | JAR chạy mọi hệ điều hành | `.\game\gradlew.bat -p game :lwjgl3:jar` | `game/lwjgl3/build/libs/Room304-1.0.0.jar` (~68 MB) | Java 21 trở lên |
 
-- **Gói Windows**: giải nén zip rồi chạy `Room304.exe`. Giữ nguyên các thư mục `app/` và `runtime/` cạnh file exe. Lần đóng gói đầu tiên cần mạng để tải JDK Temurin 21 cho runtime (cấu hình trong `game/lwjgl3/build.gradle`); các lần sau dùng bản đã tải trong `game/lwjgl3/build/construo/`.
-- **JAR**: chạy `java -jar Room304-1.0.0.jar` từ bất kỳ thư mục nào; asset đã nằm trong JAR.
-- Cả hai dạng lưu game ở `%LOCALAPPDATA%\Room304\saves\` (không nằm trong thư mục game). Xóa thư mục này để thử như máy mới, gồm cả lịch sử ending dùng để mở khóa C.
+- **Gói Windows:** giải nén rồi chạy `Room304.exe`, giữ nguyên `app/` và `runtime/` cạnh file exe. Lần đóng gói đầu cần mạng để tải JDK Temurin 21 cho runtime.
+- **JAR:** chạy `java -jar Room304-1.0.0.jar` từ thư mục bất kỳ, asset đã nằm trong JAR.
+- Đã thử ngày 05/12/2026 trên Windows 11: cả hai dạng mở tới màn hình chính. Chưa thử trên máy Windows thứ hai.
 
-Đã chạy thử ngày 05/12/2026 trên Windows 11: cả JAR (chạy từ thư mục ngoài repo) và `Room304.exe` trong gói giải nén đều mở tới màn hình chính. Runtime Java rút gọn trong gói cũng chạy trọn `StoryDesktopChecks` (A/B/C, lưu/tải) với mã thoát 0, bằng cách tạm đổi `app/Room304.json` của một bản sao sang lớp kiểm tra. Chưa thử trên máy Windows thứ hai.
+<a id="cau-truc-project"></a>
+## Cấu trúc project
 
-## Kiến trúc và nội dung
+```text
+.
+├── README.md, DEVELOPMENT_PROGRESS.md   # Giới thiệu và tiến độ
+├── AGENTS/                              # Hướng dẫn nhóm, SDD, kịch bản và flow truyện
+├── ASSET_SPEC/                          # Đặc tả và ghi chú tích hợp asset
+├── ASSET_INTEGRATION_GUIDE.md           # Cách thêm asset vào game
+└── game/                                # Project Gradle
+    ├── core/src/main/java/com/room304/  # Code game
+    ├── core/src/regression/java/        # Core regression
+    ├── lwjgl3/                          # Launcher desktop, đóng gói, desktop regression
+    ├── assets/                          # Ảnh, âm thanh, font, cấu hình, nội dung truyện
+    └── tools/                           # Script kiểm tra kịch bản và tạo asset
+```
+
+Các thành phần chính trong `com.room304`:
 
 | Thành phần | Trách nhiệm |
 | --- | --- |
-| `Room304Game`, `MenuScreen`, `GameScreen` | Tài nguyên chung, menu/chuyển screen, input/update/render và pause |
-| `story/StorySession`, `StoryDirector`, `GameState` | Routing, hoàn tất bước truyện, tiến độ, manh mối và điều kiện ending |
-| `story/StoryContent`, `SaveStore`, `ProgressSnapshot` | Nội dung truyện, lưu/tải một slot và xác thực tiến độ |
-| `screen/StoryInput`, `dialogue/` | Phím theo ngữ cảnh, thoại/lựa chọn, typewriter và giao diện |
-| `world/SceneCatalog`, `StoryWorldView`, `StoryVisuals` | Bốn scene, spawn/collision, NPC theo mốc truyện và trình bày |
-| `Player`, `RoomInteractionSystem` | Tọa độ/vùng chân, movement/animation và chọn tương tác gần nhất |
-| `assets/GameAssets`, `audio/StoryAudio` | AssetManager dùng chung, animation, ambience/clip và fallback |
+| `Room304Game`, `screen/MenuScreen`, `screen/GameScreen` | Tài nguyên dùng chung, chuyển screen, input/update/render, pause |
+| `story/StorySession`, `StoryDirector`, `GameState` | Chọn bước truyện, tiến độ, manh mối, điều kiện kết thúc |
+| `story/StoryContent`, `SaveStore`, `ProgressSnapshot` | Nạp nội dung truyện, lưu/tải, xác thực tiến độ |
+| `dialogue/`, `screen/StoryInput` | Thoại, lựa chọn, hiệu ứng chữ, phím theo ngữ cảnh |
+| `world/` | Scene, spawn/collision, `Player`, NPC theo mốc truyện, tương tác gần nhất |
+| `assets/GameAssets`, `audio/StoryAudio` | AssetManager dùng chung, animation, âm thanh theo dòng truyện |
 
-`GameScreen` cập nhật truyện/input trước khi vẽ. Một `StorySession` và `GameState` tồn tại xuyên các lần đổi phòng. `Player` giữ tọa độ và vùng chân; đi chéo được chuẩn hóa, collision chia bước nhỏ và animation dùng độ dời thật. UI không tự cấp manh mối hoặc quyết định ending; điều kiện/tác động nằm trong Java.
+Logic điều kiện và tác động nằm trong Java. JSON chỉ chứa nội dung, ID và metadata:
 
-Các file cấu hình chính, đường dẫn tính từ repository:
+| File (trong `game/assets/`) | Nội dung |
+| --- | --- |
+| `story/content.json` | Thoại, tài liệu và lựa chọn của C0 → C6 và các kết thúc |
+| `config/story-world.json` | Scene, collision, spawn, vị trí NPC, cấu hình nhân vật |
+| `config/story-visuals.json`, `config/story-audio.json` | Cue hình ảnh và âm thanh theo dòng truyện |
+| `config/asset-manifest.json` | ID, đường dẫn, loại asset, bắt buộc hay tùy chọn |
+| `story/ui-layout.json` | Bố cục giao diện luồng chính |
 
-- `game/assets/story/content.json`: nội dung C0→C6 và ending, ID thoại/tài liệu/lựa chọn.
-- `game/assets/config/story-world.json`: scene, collision/spawn, NPC, cấu hình nhân vật và `enableC`.
-- `game/assets/config/story-visuals.json`, `story-audio.json`: cue trình bày/âm thanh theo dòng truyện.
-- `game/assets/config/asset-manifest.json`: ID, đường dẫn, loại asset, bắt buộc/tuỳ chọn và metadata animation.
-- `game/assets/story/ui-layout.json`: layout luồng chính; `game/assets/dialogue/` chứa schema và ví dụ thoại dùng lại.
+`game/assets/assets.txt` do task `generateAssetList` sinh lại khi build, đừng sửa bằng tay. `DemoGameScreen` trong `game/lwjgl3/src/regression/java/` là bản demo lịch sử dùng cho regression, không phải màn chơi launcher mở.
 
-Xem [hướng dẫn Dialogue Presentation](game/assets/dialogue/README.md) cho speaker, biểu cảm, liên kết câu và lựa chọn. Thêm asset theo [hướng dẫn tích hợp](ASSET_INTEGRATION_GUIDE.md); không sửa `game/assets/assets.txt` bằng tay vì task `generateAssetList` sinh lại nó.
+<a id="luu-game"></a>
+## Lưu game
 
-## Demo cũ và ví dụ Trang
+- Lưu thủ công một slot tại `%LOCALAPPDATA%\Room304\saves\room304.json` trên Windows (nơi khác: `~/.room304/saves/room304.json`), kèm backup `room304.backup.json`. Vị trí không phụ thuộc thư mục chạy game.
+- Chỉ lưu được khi đang khám phá. Không có autosave và không lưu giữa thoại, ghi chú hay cảnh truyện.
+- Mỗi lần lưu, bản chính hợp lệ trước đó trở thành backup. Bản chính lỗi không ghi đè backup tốt, và game không tự dùng backup khi bản chính lỗi.
+- **Chơi tiếp** tải bản chính. Mục **Khôi phục backup** trong Cài đặt mở lượt chơi từ backup. Mục **Bản lưu** xem và xóa riêng từng bản, luôn hỏi xác nhận.
+- Muốn thử như máy mới, xóa thư mục `saves`. Thao tác này xóa cả lịch sử kết thúc dùng để mở khóa C.
 
-`DemoGameScreen` nằm trong **source regression** tại `game/lwjgl3/src/regression/java/com/room304/screen/`; không phải màn chơi mà launcher mở. Demo giữ bản đồ 305/306/sân sau, tủ đồ và mẫu thoại Trang để kiểm tra các thành phần dùng lại. Mẫu Trang có lựa chọn hỏi và quay lại menu, cùng bảng tên Player/NPC.
+<a id="dong-gop"></a>
+## Đóng góp
 
-Điều khiển demo: WASD, Ctrl chạy, F tương tác; W/S hoặc ↑/↓ đổi lựa chọn, F/Enter xác nhận/tiếp tục; F/E hoặc X đóng tủ, nhấp ô chuyển item; Esc tạm dừng. Các phím này thuộc demo; luồng chính dùng bảng điều khiển phía trên.
+Đọc [AGENTS/AGENTS.md](AGENTS/AGENTS.md) và [CODEX.md](CODEX.md) trước khi sửa. Thiết kế nằm ở [AGENTS/SDD.md](AGENTS/SDD.md), kịch bản ở [AGENTS/kich-ban-va-flow-can-phong-304.md](AGENTS/kich-ban-va-flow-can-phong-304.md).
 
-## Ownership và cộng tác
+- Một nhánh cho một việc, mở PR vào nhánh chính. Không push thẳng lên nhánh chính và không force push.
+- Giữ UTF-8 và dấu tiếng Việt. Class dùng `PascalCase`, phương thức/biến dùng `camelCase`, hằng số và enum dùng `UPPER_SNAKE_CASE`.
+- `Room304Game` sở hữu tài nguyên dùng chung. Screen/view chỉ giải phóng tài nguyên do mình tạo. Không tạo texture, font hay listener trong mỗi frame, và không tiến truyện hay cấp manh mối trong `render`.
+- Sửa logic: chạy `:core:regressionTest`. Sửa input/render/vòng đời/UI: chạy desktop regression phù hợp. Sửa truyện: chạy `check-story-source.mjs`.
+- Khi tính năng hoặc trạng thái kiểm thử thay đổi, cập nhật phần "Hiện trạng" ở đầu [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
-`Room304Game` sở hữu `GameAssets`, chuyển screen sau khi frame/callback kết thúc và dispose screen cũ. Entity, view và `StoryAudio` mượn texture/audio từ AssetManager; không dispose tài nguyên mượn. Screen/view sở hữu và giải phóng batch, Stage, font và tài nguyên UI do mình tạo. `StoryWorldView` sở hữu renderer và cache TMX trong lượt chơi, giải phóng khi dispose screen. `hide()` tháo input processor thuộc screen và xóa lệnh UI đang chờ; `show()` khôi phục theo trạng thái.
+<a id="tai-nguyen-va-giay-phep"></a>
+## Tài nguyên và giấy phép
 
-Không tạo texture/font/listener mỗi frame. Getter bounds trả đối tượng mutable để đọc; caller không tự sửa tọa độ/hitbox. Khi thêm tài nguyên ngoài, ghi nguồn, giấy phép và credit. Đọc [CODEX.md](CODEX.md) và [AGENTS/AGENTS.md](AGENTS/AGENTS.md) trước khi sửa; giữ UTF-8 và dấu tiếng Việt. Sửa logic cần regression phù hợp; sửa input/render/lifecycle cần kiểm tra desktop và chơi thử. Compile và test logic không chứng minh chất lượng art/audio cuối cùng.
-
-### Ảo giác cháy ở đoạn đầu
-
-Sau C1-04, Linh ngất khi thấy bóng Nga rồi tỉnh giữa hành lang tầng ba đang cháy. Chỉ Linh và Trang thấy lửa. Người chơi lấy bình ở tủ cạnh Trang, tự dập đám lửa chặn cầu thang bằng minigame (E rút chốt, WASD/mũi tên đưa vòi, giữ Space xịt vào gốc lửa), rồi xuống thẳng sảnh và vào phòng bảo vệ gặp Đức và bà Năm. Lửa và âm thanh lửa hiện là asset tạm do `game/tools/make-fire-art.py` tạo (xem `ASSET_SPEC/16_FIRE_HALLUCINATION_2026-12-06.md`).
+- Thêm asset theo [ASSET_INTEGRATION_GUIDE.md](ASSET_INTEGRATION_GUIDE.md). Đặc tả từng nhóm asset nằm trong [ASSET_SPEC/](ASSET_SPEC/), cách viết thoại trong [game/assets/dialogue/README.md](game/assets/dialogue/README.md).
+- Mọi asset ngoài phải ghi nguồn, giấy phép và credit.
+- **Nguồn và giấy phép của phần lớn file âm thanh chưa được xác nhận**, xem bảng trong [game/assets/audio/README.md](game/assets/audio/README.md). Một số ảnh người dùng gửi cũng chưa có nguồn. Cần bổ sung hoặc thay thế trước khi phát hành.
+- **Giọng trong băng cassette hiện được tạo bằng AI** (ElevenLabs, do Thắng thực hiện) và là bản tạm. Vì không có người thật lồng tiếng, giọng nghe còn thiếu cảm xúc. Nhóm dự kiến thay bằng giọng thu từ người thật, hoặc trong lúc chờ thì thêm hiệu ứng băng cũ (tiếng rè, méo tốc độ nhẹ) để cảnh nghe băng tự nhiên hơn.
+- Asset tùy chọn còn thiếu được thay bằng hình đơn giản hoặc bỏ qua để vẫn chơi được. Asset bắt buộc thiếu hoặc sai định dạng sẽ báo lỗi kèm tên file/ID.
