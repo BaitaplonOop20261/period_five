@@ -49,6 +49,8 @@ final class MiniGameBench implements Disposable {
     TextureRegion pixelRegion() { return pixelRegion; }
 
     Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
+        // Other HUDs borrow the same font and change its scale while drawing; size labels from its resting scale.
+        UiFont.scale(font, 1);
         Label label = new Label(text, new Label.LabelStyle(font, color));
         UiFont.scale(label, scale);
         label.setAlignment(align);
@@ -170,15 +172,18 @@ final class MiniGameBench implements Disposable {
         private boolean visible = true;
 
         private KeyRow(BitmapFont font, String hint, float x, float y, float maxWidth, float scale) {
+            UiFont.scale(font, 1);
             String[] parts = hint.trim().split("\\s+·\\s+");
             float fit = scale;
             for (int attempt = 0; attempt < 6 && width(font, parts, fit) > maxWidth; attempt++) fit *= .94f;
             float cursor = x;
             GlyphLayout layout = new GlyphLayout();
             for (String part : parts) {
-                // "A/D  Chọn chốt" separates key and words by two spaces, so a key may hold a space ("Giữ W/Space").
+                // "A/D  Chọn chốt" and "E: rút chốt" separate key and words by two spaces or a colon, so a key may
+                // hold a space ("Giữ W/Space").
                 String trimmed = part.trim();
-                String[] split = trimmed.contains("  ") ? trimmed.split("\\s{2,}", 2) : trimmed.split("\\s+", 2);
+                String[] split = trimmed.contains(": ") ? trimmed.split(":\\s+", 2)
+                    : trimmed.contains("  ") ? trimmed.split("\\s{2,}", 2) : trimmed.split("\\s+", 2);
                 String key = split[0], desc = split.length > 1 ? split[1] : "";
                 float keyW = measure(font, layout, key, fit) + 10;
                 caps.add(new float[] {cursor, y + 2, keyW, 17});
