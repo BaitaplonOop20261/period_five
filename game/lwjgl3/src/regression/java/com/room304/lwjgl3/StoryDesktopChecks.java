@@ -2118,7 +2118,11 @@ public final class StoryDesktopChecks {
         check(session.oxygen()>StorySession.ESCAPE_OXYGEN_SECONDS-1,"C-04 starts with a full breath bar, whatever the talk before it took: "+session.oxygen());
         checkEscapeGroup("C-04 304");
         check(screen.world().hungPossessed(session), "Hùng stays possessed at the last desk during the escape");
-        checkNgaBehindHung("while the group escapes");
+        var escNga = screen.world().actorPosition("nga", session, screen.player());
+        var escHung = screen.world().actorPosition("hung", session, screen.player());
+        check(Math.abs(escNga.x - escHung.x - StoryWorldView.SEATED_GHOST_OFFSET.x) < 1.5f && Math.abs(escNga.y - escHung.y - StoryWorldView.SEATED_GHOST_OFFSET.y) < 1.5f
+            && screen.world().ngaDemon(session),
+            "Nga keeps standing left of the seated Hùng, facing him as the demon, while the group escapes: nga " + escNga.x + "," + escNga.y + " hung " + escHung.x + "," + escHung.y);
         check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded during the escape");
         snapshot("ending-c-escape-304");
         interact("door.hall");

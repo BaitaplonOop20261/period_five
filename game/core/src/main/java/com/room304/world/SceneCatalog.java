@@ -26,6 +26,8 @@ public final class SceneCatalog {
     /** A stage position; pose "pose.seated" marks a seat at a desk, so it is exempt from the free-floor check. */
     public static final class Placement { public String id, room, event, pose; public Float x,y; }
     public static final String SEATED = "pose.seated";
+    /** A ghost held at a fixed stage spot may face a way instead of sitting (Nga beside the seated Hùng in the escape). */
+    public static final Set<String> FIXED_FACINGS = Set.of("idle.up", "idle.down", "idle.left", "idle.right");
     /** An animated flame of the C2 hallucination, drawn only while the fire is active; (x,y) is its base centre. */
     /** A drawn flame; stairs flames block the stairs and are the ones the C2-02 drill puts out. */
     public static final class Fire { public float x, y, scale = 1; public String asset; public boolean stairs; }
@@ -110,7 +112,7 @@ public final class SceneCatalog {
                     if (!"CURRENT".equals(p.room)) catalog.scene(RoomId.valueOf(p.room));
                     if (p.event != null) Event.valueOf(p.event);
                     if((p.x==null)!=(p.y==null))throw new IllegalArgumentException("Incomplete stage position "+p.id);
-                    if(p.pose!=null&&(!SEATED.equals(p.pose)||p.x==null||"CURRENT".equals(p.room)))throw new IllegalArgumentException("Placement pose needs a fixed seat: "+p.id+" "+p.pose);
+                    if(p.pose!=null&&(!(SEATED.equals(p.pose)||FIXED_FACINGS.contains(p.pose))||p.x==null||"CURRENT".equals(p.room)))throw new IllegalArgumentException("Placement pose needs a fixed seat: "+p.id+" "+p.pose);
                     if(p.x!=null&&p.pose==null){if(p.room.equals("CURRENT")){for(Scene scene:catalog.scenes.values())if(!catalog.npcCanStand(scene,p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}else if(!catalog.npcCanStand(catalog.scene(RoomId.valueOf(p.room)),p.id,p.x,p.y))throw new IllegalArgumentException("Invalid stage position "+p.id);}
                 }
             }

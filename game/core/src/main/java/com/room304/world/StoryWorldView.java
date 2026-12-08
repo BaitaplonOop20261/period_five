@@ -163,6 +163,7 @@ public final class StoryWorldView implements Disposable {
     /** An attached actor faces where the one it clings to walks, and stands behind that actor's back. */
     private String attachedState(StoryVisuals.Actor a){String s=pose(a.attach());return s.startsWith("walk.")?s:s.equals(SceneCatalog.SEATED)?"idle.right":a.pose();}
     /** Where the ghost stands relative to a seated carrier: one desk-width to his left, a little higher on screen. */
+    private static final float GHOST_ALPHA=.7f;
     public static final Vector2 SEATED_GHOST_OFFSET=new Vector2(-54,6);
     /** dy is the distance behind when the carrier faces down; sideways the ghost sits just behind his shoulder. */
     private Vector2 attachOffset(StoryVisuals.Actor a){
@@ -670,7 +671,7 @@ public final class StoryWorldView implements Disposable {
         String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:followerWalking(id,session)?"walk."+trail.facing(id):"idle."+npcFacing(id,session,player)):a.attach()!=null?attachedState(a):currentPose(id,a);
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
         width*=actorScale(); height*=actorScale();
-        float alpha=a==null?(id.equals("nga")?.6f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
+        float alpha=a==null?(id.equals("nga")?demonPose(id,"idle.down",session)!=null?GHOST_ALPHA:.6f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
         String facing=state.substring(state.lastIndexOf('.')+1);if(!Set.of("up","down","left","right").contains(facing))facing="down";
         if(anim==null)anim=animations.get(id+"/idle."+facing);if(anim==null)anim=animations.get(id+"/idle.down");
         boolean loop=!state.startsWith("pose.");
@@ -702,8 +703,13 @@ public final class StoryWorldView implements Disposable {
     public boolean ngaDemon(StorySession session){return demonPose("nga","idle.down",session)!=null;}
     /** The possessed thầy Hùng seated at the last desk, as one piece of art with the desk and chair (null when not shown). */
     private Animation<TextureRegion> seatedDeskArt(StorySession session){
-        if(scene.backgroundRegion==null||possessedPose("hung",SceneCatalog.SEATED,session)==null||!pose("hung").equals(SceneCatalog.SEATED))return null;
+        if(scene.backgroundRegion==null||possessedPose("hung",SceneCatalog.SEATED,session)==null||!hungSeated(session))return null;
         return animations.get("hung/pose.possessed_seated_desk");
+    }
+    /** Seated by the cue that walks him to the last desk, or by the stage placement that keeps him there (the escape). */
+    private boolean hungSeated(StorySession session){
+        if(poses.containsKey("hung"))return pose("hung").equals(SceneCatalog.SEATED);
+        return SceneCatalog.SEATED.equals(catalog.npcPose(session.state(),"hung"))&&session.visibleNpcs().contains("hung");
     }
     private void drawSeatedDesk(Animation<TextureRegion> art,String name){
         var region=scene.backgroundRegion;float unitX=scene.width/region.width,unitY=scene.height/region.height;
