@@ -75,6 +75,7 @@ public final class StoryDesktopChecks {
             check(line.getText().isBlank() || !screen.dialogueUI().isTextComplete(), "A line must stay hidden while actors walk: " + walking);
             walkingLines.add(walking);
             if(Set.of("C-01-MAIN","C-03-MAIN").contains(screen.session().block()))for(String id:List.of("linh","nga","hung")){
+                if(id.equals("nga"))continue; // Nga is a ghost: she glides through desks and rides on Hùng's back
                 var q=screen.world().actorPosition(id,screen.session(),screen.player());
                 walkSamples.add(new WalkSample(walking,id,q.x,q.y,screen.world().canStand(q.x,q.y)));
             }
@@ -207,12 +208,34 @@ public final class StoryDesktopChecks {
                 checkNgaCamera(lineId, "C6-01-GATHER-D11", true);
                 continue;
             }
+            if ("C6-01-GATHER-D09".equals(lineId)) {
+                var p=screen.world().actorPosition("duc",session,screen.player());ducGather=new Vector2(p.x,p.y);
+            }
             if ("C-01-MAIN-E01".equals(lineId) && visualChecks.add("c-give-shot")) {
+                var duc=screen.world().actorPosition("duc",session,screen.player());
+                check(ducGather!=null && ducGather.epsilonEquals(duc.x,duc.y,.5f),"Đức stays where he stood in the gathering when the register is given: "+ducGather+" -> "+duc.x+","+duc.y);
                 checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-give");
+                continue;
+            }
+            if ("C-02-MAIN-D06".equals(lineId) && visualChecks.add("c-nga-calm")) {
+                check(!screen.world().ngaDemon(screen.session()), "Nga is still the quiet ghost before \"Thầy im đi!\"");
+                continue;
+            }
+            if ("C-03-MAIN-E07".equals(lineId) && visualChecks.add("c-linh-runs")) {
+                checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-linh-pulls-hung");
+                var linh=screen.world().actorPosition("linh",screen.session(),screen.player());
+                var hung=screen.world().actorPosition("hung",screen.session(),screen.player());
+                check(Vector2.dst(linh.x,linh.y,hung.x,hung.y)<40,"Linh runs up to Hùng before pulling him: linh "+linh.x+","+linh.y+" hung "+hung.x+","+hung.y);
+                continue;
+            }
+            if ("C-02-MAIN-D07".equals(lineId) && visualChecks.add("c-hung-before")) {
+                check(!screen.world().hungPossessed(screen.session()), "Hùng is still himself before the fire flares");
+                check(screen.world().ngaDemon(screen.session()), "Nga turns demon once she holds the register (ending C)");
                 continue;
             }
             if ("C-03-MAIN-E01".equals(lineId) && visualChecks.add("c-fire-start")) {
                 frame();
+                check(screen.world().hungPossessed(screen.session()), "Hùng turns possessed as the fire flares");
                 float early=screen.world().fireSpread();
                 check(early<.2f,"The classroom fire starts small at the door, not all at once: "+early);
                 for(int k=0;k<90;k++)frame();
@@ -226,7 +249,16 @@ public final class StoryDesktopChecks {
                 continue;
             }
             if ("C-03-MAIN-E10".equals(lineId) && visualChecks.add("c-hung-shot")) {
+                checkNgaBehindHung("as he starts toward the last desk");
+                for(int k=0;k<60;k++)frame();
+                check(screen.world().pose("hung").startsWith("walk.") && screen.world().hungPossessed(session),
+                    "Hùng walks with the possessed art: "+screen.world().pose("hung"));
+                {var n=screen.world().actorPosition("nga",session,screen.player());var u=screen.world().actorPosition("hung",session,screen.player());
+                 check(Vector2.dst(n.x,n.y,u.x,u.y)<45 && screen.world().pose("nga").equals(screen.world().pose("hung").startsWith("walk.")?screen.world().pose("hung"):"idle.down"),
+                     "Nga clings behind Hùng and faces his way halfway to the last desk: "+screen.world().pose("nga")+" / "+screen.world().pose("hung"));}
+                snapshot("ending-c-nga-drives-hung");
                 checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
+                checkNgaBehindHung("once he is seated at the last desk");
                 check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
                 visualChecks.add("seated");
                 continue;
@@ -481,12 +513,12 @@ public final class StoryDesktopChecks {
         check(screen.player().getX()>wake.x,"Linh can move after retry");
         frame();
     }
-    /** After the gathering Nga stays the shadow seated at the last desk, with Đức standing beside it. */
+    /** After the gathering Nga stays the shadow seated at the last desk; Đức keeps the spot he had in the gathering. */
     private static void checkLastDeskSeat(String moment) {
         var session=screen.session();var desk=screen.world().scene().object("lastdesk");
         var nga=screen.world().actorPosition("nga",session,screen.player());var duc=screen.world().actorPosition("duc",session,screen.player());
         check(session.visibleNpcs().contains("nga") && desk.bounds().contains(nga.x+world.npc("nga").footWidth/2,nga.y),"Nga sits at the last desk: "+moment+" "+nga.x+","+nga.y);
-        check(duc.x+world.npc("duc").footWidth<=desk.x && duc.x>=desk.x-80 && duc.y<desk.y+desk.height,"Đức stands beside the last desk: "+moment+" "+duc.x+","+duc.y);
+        check(ducGather!=null && ducGather.epsilonEquals(duc.x,duc.y,.5f),"Đức does not jump after the gathering: "+moment+" "+ducGather+" -> "+duc.x+","+duc.y);
         check(screen.world().canStand(duc.x,duc.y),"Đức stands on free floor: "+moment);
     }
     /** The register layer is drawn above the dialogue box; the name row sits inside the page. */
@@ -501,6 +533,15 @@ public final class StoryDesktopChecks {
         snapshot(name);
     }
     // Ending C walks Linh to the last desk (C-01) and seats Hùng there (C-03); the camera keeps both above the dialogue frame.
+    private static Vector2 ducGather;
+    /** C-03: Nga's ghost holds thầy Hùng from behind, one step above him on screen, wherever he stands or walks. */
+    private static void checkNgaBehindHung(String when) {
+        var view = screen.world();
+        var nga = view.actorPosition("nga", screen.session(), screen.player());
+        var hung = view.actorPosition("hung", screen.session(), screen.player());
+        check(Math.abs(nga.x - hung.x) < 1.5f && Math.abs(nga.y - hung.y - 38) < 1.5f,
+            "Nga stands right behind Hùng " + when + ": nga " + nga.x + "," + nga.y + " hung " + hung.x + "," + hung.y);
+    }
     private static void checkEndingCShot(String line, List<String> staged, String name) {
         var view = screen.world();
         var session = screen.session();
@@ -508,11 +549,15 @@ public final class StoryDesktopChecks {
         int walked = 0;
         while (view.staging(session, screen.player()) && walked++ < 900) frame();
         check(!view.staging(session, screen.player()), "Ending C walk never arrived: " + line);
-        // Every walked frame stays on free floor, except the last step from the aisle into a seat.
+        // Every walked frame stays on free floor, except the first step out of a staged spot beside a desk
+        // and the last step from the aisle into a seat.
+        Map<String, WalkSample> starts = new HashMap<>();
         for (WalkSample sample : walkSamples) {
             if (!sample.line().equals(line)) continue;
+            var start = starts.computeIfAbsent(sample.id(), id -> sample);
             var arrived = view.actorPosition(sample.id(), session, screen.player());
-            check(sample.standable() || Vector2.dst(sample.x(), sample.y(), arrived.x, arrived.y) <= 48,
+            check(sample.standable() || Vector2.dst(sample.x(), sample.y(), arrived.x, arrived.y) <= 48
+                    || Vector2.dst(sample.x(), sample.y(), start.x(), start.y()) <= 40,
                 sample.id() + " walked through furniture at " + sample.x() + "," + sample.y() + ": " + line);
         }
         for (int i = 0; i < 40; i++) frame();
@@ -1443,6 +1488,9 @@ public final class StoryDesktopChecks {
         pointerOverride=actorScreenCenter(stage,"achievement-node-"+id);
     }
 
+    /** Ending tooltips show the authored title and annotation from content.json. */
+    private static String achievementTitle(String ending){return content.text("UI-ACHIEVEMENT-TITLE-"+ending);}
+    private static String achievementNoteText(String ending){return content.text("UI-ACHIEVEMENT-ANNOTATION-"+ending);}
     private static void checkAchievementNote(Stage stage,String id,String title,String body,Runnable render) {
         hoverAchievementNode(stage,id);
         render.run();
@@ -1517,9 +1565,9 @@ public final class StoryDesktopChecks {
             checkAchievementNote(stage,"initial","","Có lẽ hôm nay là một ngày bình thường thôi",render);
         } else {
             boolean hasA=completed.contains(Ending.A),hasB=completed.contains(Ending.B);
-            checkAchievementNote(stage,"b",hasB?"Căn phòng tiếp tục đóng":null,
-                hasB?"Mọi thứ đã trở lại bình thường, nhưng còn sự thật?":null,render);
-            checkAchievementNote(stage,"a",hasA?"Đủ cả ba mươi ba":null,hasA?"Sự thật động trời":null,render);
+            checkAchievementNote(stage,"b",hasB?achievementTitle("B"):null,
+                hasB?achievementNoteText("B"):null,render);
+            checkAchievementNote(stage,"a",hasA?achievementTitle("A"):null,hasA?achievementNoteText("A"):null,render);
             if (hasA&&hasB) {
                 boolean hasC=completed.contains(Ending.C);
                 if (!hasC) snapshot("achievements-lobby-ab-a-note");
@@ -1534,10 +1582,10 @@ public final class StoryDesktopChecks {
                     render.run();
                     checkAchievementQuestion(stage,"c");
                 }
-                checkAchievementNote(stage,"c",hasC?"Điểm danh ngược":"",
-                    hasC?"Bốn người ra ngoài an toàn":"???",render);
+                checkAchievementNote(stage,"c",hasC?achievementTitle("C"):"",
+                    hasC?achievementNoteText("C"):"???",render);
             } else if (hasB) {
-                checkAchievementNote(stage,"b","Căn phòng tiếp tục đóng","Mọi thứ đã trở lại bình thường, nhưng còn sự thật?",render);
+                checkAchievementNote(stage,"b",achievementTitle("B"),achievementNoteText("B"),render);
             }
         }
         snapshot(snapshotName);
@@ -1561,7 +1609,7 @@ public final class StoryDesktopChecks {
                 Gdx.input=scripted;
                 main.resize(size[0],size[1]);
                 check(achievementStage()==stage,"Resizing keeps the achievement graph open and fitted");
-                checkAchievementNote(stage,"c","Điểm danh ngược","Bốn người ra ngoài an toàn",render);
+                checkAchievementNote(stage,"c",achievementTitle("C"),achievementNoteText("C"),render);
             }
             pointerOverride.set(0,0);
             render.run();
@@ -2067,6 +2115,8 @@ public final class StoryDesktopChecks {
         check(session.exploring() && state.escaping() && state.room()==RoomId.ROOM_304 && session.escapeBreathing() && session.oxygenShown(),"C-03 hands Linh the escape from 304");
         check(session.oxygen()>StorySession.ESCAPE_OXYGEN_SECONDS-1,"C-04 starts with a full breath bar, whatever the talk before it took: "+session.oxygen());
         checkEscapeGroup("C-04 304");
+        check(screen.world().hungPossessed(session), "Hùng stays possessed at the last desk during the escape");
+        checkNgaBehindHung("while the group escapes");
         check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded during the escape");
         snapshot("ending-c-escape-304");
         interact("door.hall");

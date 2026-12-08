@@ -423,14 +423,22 @@
       "room": "ROOM_304",
       "actors": [
         { "id": "linh", "pose": "idle.left", "anchor": "lastdesk", "dx": 72, "dy": 50 },
-        { "id": "nga", "pose": "idle.down", "anchor": "lastdesk", "dx": 71, "dy": 20, "alpha": 0.7 }
+        { "id": "nga", "pose": "walk.auto", "anchor": "lastdesk", "dx": 71, "dy": 20, "to": "npc:hung", "toDy": 38, "speed": 160, "endPose": "idle.down", "alpha": 0.7 }
+      ]
+    },
+    {
+      "cue": "C-03-MAIN-E07",
+      "room": "ROOM_304",
+      "actors": [
+        { "id": "linh", "pose": "walk.auto", "to": "npc:hung", "toDx": -26, "speed": 150, "endPose": "idle.right", "waitArrival": true }
       ]
     },
     {
       "cue": "C-03-MAIN-E10",
       "room": "ROOM_304",
       "actors": [
-        { "id": "hung", "pose": "walk.auto", "to": "lastdesk", "toDx": 21, "toDy": 55, "speed": 70, "endPose": "pose.seated", "waitArrival": true }
+        { "id": "hung", "pose": "walk.auto", "to": "lastdesk", "toDx": 21, "toDy": 55, "speed": 70, "endPose": "pose.seated", "waitArrival": true },
+        { "id": "nga", "pose": "idle.down", "attach": "hung", "dy": 38, "alpha": 0.7 }
       ]
     },
     {

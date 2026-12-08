@@ -147,13 +147,22 @@ public final class StoryWorldView implements Disposable {
     public boolean recording(){return recording;}
     /** Current cue effect (camera, memory, handoff, ...) or null; presentation state for checks. */
     public String effect(){return effect;}
-    public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":currentPose(id,a);}
+    public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":a.attach()!=null?attachedState(a):currentPose(id,a);}
+    /** True while the actor clings to another one (a ghost carried along, not walking on the floor). */
+    public boolean attached(String id){StoryVisuals.Actor a=poses.get(id);return a!=null&&a.attach()!=null;}
     private String currentPose(String id,StoryVisuals.Actor a){
         if(a.endPose()!=null&&walkProgress(id,a)>=1)return a.endPose();
         if(!a.pose().equals("walk.auto"))return a.pose();
         List<Vector2> path=posePaths.get(id);
         if(path==null)return poseFacings.getOrDefault(id,"walk.down");
         Vector2 dir=new Vector2();StagePath.at(path,walkProgress(id,a)*StagePath.length(path),dir);return facing(dir);
+    }
+    /** An attached actor faces where the one it clings to walks, and stands behind that actor's back. */
+    private String attachedState(StoryVisuals.Actor a){String s=pose(a.attach());return s.startsWith("walk.")?s:a.pose();}
+    /** dy is the distance behind when the carrier faces down; sideways the ghost sits just behind his shoulder. */
+    private Vector2 attachOffset(StoryVisuals.Actor a){
+        String s=pose(a.attach());String f=s.startsWith("walk.")?s.substring(5):"down";
+        return switch(f){case "left"->new Vector2(a.dx()+a.dy()*.6f,8);case "right"->new Vector2(a.dx()-a.dy()*.6f,8);case "up"->new Vector2(a.dx(),-a.dy()*.5f);default->new Vector2(a.dx(),a.dy());};
     }
     private float walkProgress(String id,StoryVisuals.Actor a){
         if(!a.walks())return 1;float duration=poseDurations.getOrDefault(id,a.seconds());
@@ -546,8 +555,9 @@ public final class StoryWorldView implements Disposable {
             if(actor.walks()){
                 SceneCatalog.Point start=walkStart(id,actor,shown),end=walkEnd(id,actor);
                 if(actor.speed()>0){
-                    // Paced walks route around furniture and the people standing still in the scene.
-                    List<Vector2> path=StagePath.plan(standable(id,walkers,session,player),scene.width,scene.height,new Vector2(start.x,start.y),new Vector2(end.x,end.y));
+                    // Paced walks route around furniture and the people standing still; Nga's ghost glides straight through.
+                    List<Vector2> path=id.equals("nga")?List.of(new Vector2(start.x,start.y),new Vector2(end.x,end.y))
+                        :StagePath.plan(standable(id,walkers,session,player),scene.width,scene.height,new Vector2(start.x,start.y),new Vector2(end.x,end.y));
                     posePaths.put(id,path);poseDurations.put(id,StagePath.length(path)/actor.speed());
                 } else poseFacings.put(id,facing(new Vector2(end.x-start.x,end.y-start.y)));
             }
@@ -633,7 +643,10 @@ public final class StoryWorldView implements Disposable {
     }
     public SceneCatalog.Point actorPosition(String id,StorySession session,Player player){
         SceneCatalog.Point p=new SceneCatalog.Point();if(id.equals("linh")){p.x=player.getX();p.y=player.getY();}else{SceneCatalog.Point slot=npcPoint(id,session);p.x=slot.x;p.y=slot.y;}
-        StoryVisuals.Actor a=poses.get(id);if(a==null)return p;float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
+        StoryVisuals.Actor a=poses.get(id);if(a==null)return p;
+        // An attached actor (Nga's ghost holding thầy Hùng) moves with the one it clings to, step for step.
+        if(a.attach()!=null){SceneCatalog.Point q=actorPosition(a.attach(),session,player);Vector2 o=attachOffset(a);p.x=q.x+o.x;p.y=q.y+o.y;return p;}
+        float fw=id.equals("linh")?catalog.player().footWidth:catalog.npc(id).footWidth;
         p=walkStart(id,a,p);
         List<Vector2> path=posePaths.get(id);
         if(path!=null){Vector2 q=StagePath.at(path,walkProgress(id,a)*StagePath.length(path),new Vector2());p.x=q.x;p.y=q.y;}
@@ -646,15 +659,38 @@ public final class StoryWorldView implements Disposable {
         if(id.equals("linh")&&!poses.containsKey(id)&&player.hasSprite()&&!bookPose){player.render(batch,actorScale());drawActorName("Linh",player.getX()+player.getBounds().width/2,player.getY()+player.getSpriteHeight()*actorScale()*(1-catalog.player().anchorY));return;}
         SceneCatalog.Point p=actorPosition(id,session,player);StoryVisuals.Actor a=poses.get(id);
         String seated=id.equals("linh")?null:catalog.npcPose(session.state(),id);
-        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:followerWalking(id,session)?"walk."+trail.facing(id):"idle."+npcFacing(id,session,player)):currentPose(id,a);
+        String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:followerWalking(id,session)?"walk."+trail.facing(id):"idle."+npcFacing(id,session,player)):a.attach()!=null?attachedState(a):currentPose(id,a);
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
         width*=actorScale(); height*=actorScale();
         float alpha=a==null?(id.equals("nga")?.6f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
         String facing=state.substring(state.lastIndexOf('.')+1);if(!Set.of("up","down","left","right").contains(facing))facing="down";
         if(anim==null)anim=animations.get(id+"/idle."+facing);if(anim==null)anim=animations.get(id+"/idle.down");
-        if(anim!=null){batch.setColor(1,1,1,alpha);batch.draw(anim.getKeyFrame(a==null?time:time-poseTimes.get(id),!state.startsWith("pose.")),p.x+fw/2-width*ax,p.y-height*ay,width,height);batch.setColor(Color.WHITE);drawActorName(name,p.x+fw/2+width*(.5f-ax),p.y+height*(1-ay));}
+        boolean loop=!state.startsWith("pose.");
+        Animation<TextureRegion> possessed=possessedPose(id,state,session);
+        if(possessed==null)possessed=demonPose(id,state,session);
+        if(possessed!=null){anim=possessed;loop=true;}
+        if(anim!=null){batch.setColor(1,1,1,alpha);batch.draw(anim.getKeyFrame(a==null?time:time-poseTimes.get(id),loop),p.x+fw/2-width*ax,p.y-height*ay,width,height);batch.setColor(Color.WHITE);drawActorName(name,p.x+fw/2+width*(.5f-ax),p.y+height*(1-ay));}
         else{Color color=id.equals("linh")?new Color(.38f,.72f,.83f,alpha):id.equals("nga")?new Color(.6f,.7f,.8f,alpha):new Color(.74f,.60f,.38f,alpha);if(state.equals("pose.seated"))height*=.65f;drawBody(p.x+fw/2-width*ax,p.y-height*ay,width,height,name,color,facing);}
     }
+    /** From the moment Nga takes hold of thầy Hùng and the fire flares (C-03-MAIN-E01), he is drawn possessed in 304. */
+    private Animation<TextureRegion> possessedPose(String id,String state,StorySession session){
+        if(!id.equals("hung")||!scene.id.equals("ROOM_304")||!session.schoolBurning())return null;
+        // Every pose turns possessed: walking (Nga drives him to the last desk) by direction, otherwise the idle art.
+        String pose=switch(state){case "walk.down"->"pose.possessed_down";case "walk.up"->"pose.possessed_up";case "walk.left"->"pose.possessed_left";case "walk.right"->"pose.possessed_right";default->"pose.possessed";};
+        return animations.get("hung/"+pose);
+    }
+    private static final String NGA_ENRAGED_LINE="C-02-MAIN-D07";
+    /** Ending C: from "Thầy im đi!" (C-02-MAIN-D07) on, Nga is drawn as the demon (no walk-down art: it keeps the idle). */
+    private Animation<TextureRegion> demonPose(String id,String state,StorySession session){
+        if(!id.equals("nga")||session.state().requestedEnding()!=GameState.Ending.C)return null;
+        String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
+        if(!session.schoolBurning()&&beatNumber(line,"C-02-MAIN-")<beatNumber(NGA_ENRAGED_LINE,"C-02-MAIN-"))return null;
+        String pose=switch(state){case "walk.up"->"pose.demon_up";case "walk.left"->"pose.demon_left";case "walk.right"->"pose.demon_right";default->"pose.demon";};
+        return animations.get("nga/"+pose);
+    }
+    public boolean ngaDemon(StorySession session){return demonPose("nga","idle.down",session)!=null;}
+    /** True when thầy Hùng's current pose (standing, seated or walking) is drawn with the possessed art. */
+    public boolean hungPossessed(StorySession session){return possessedPose("hung",pose("hung"),session)!=null;}
     private String npcFacing(String id,StorySession session,Player player){
         if(!session.dialogue().isActive()||!id.equals(session.dialogue().getLine().getSpeakerId()))return "down";
         SceneCatalog.Point p=npcPoint(id,session);float dx=player.getX()-p.x,dy=player.getY()-p.y;return Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"up":"down";

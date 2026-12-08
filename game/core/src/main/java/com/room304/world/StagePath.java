@@ -17,10 +17,14 @@ public final class StagePath {
     private StagePath() {}
 
     /** Route from start to goal. A blocked goal (a seat) is approached from the nearest standable cell and entered
-     *  with one short final step; no route at all falls back to a straight line. */
+     *  with one short final step; a blocked start (staged beside a desk) first steps out to its nearest standable
+     *  cell. No route at all falls back to a straight line. */
     public static List<Vector2> plan(Standable standable, float width, float height, Vector2 start, Vector2 goal) {
         int cols = (int) (width / STEP) + 1, rows = (int) (height / STEP) + 1;
-        int from = cell(start, cols, rows), to = nearestStandable(standable, cell(goal, cols, rows), cols, rows);
+        int startCell = cell(start, cols, rows), to = nearestStandable(standable, cell(goal, cols, rows), cols, rows);
+        boolean startFree = standable.at(start.x, start.y);
+        int free = startFree ? -1 : nearestStandable(standable, startCell, cols, rows);
+        int from = free < 0 ? startCell : free;
         boolean goalFree = standable.at(goal.x, goal.y);
         Vector2 end = to < 0 || goalFree ? goal.cpy() : center(to, cols);
         if (to < 0 || from == to) return withSeat(List.of(start.cpy(), end), goal, goalFree);
@@ -29,6 +33,7 @@ public final class StagePath {
         List<Vector2> raw = new ArrayList<>();
         raw.add(end);
         for (int c = parent[to]; c != from && c >= 0; c = parent[c]) raw.add(center(c, cols));
+        if (free >= 0) raw.add(center(free, cols));
         raw.add(start.cpy());
         Collections.reverse(raw);
         return withSeat(shorten(standable, raw), goal, goalFree);

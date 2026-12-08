@@ -77,6 +77,11 @@
       "name": "Thầy Hùng",
       "animations": {
         "idle.down": "char.hung.idle.down",
+        "pose.possessed": "char.hung.possessed",
+        "pose.possessed_down": "char.hung.possessed.down",
+        "pose.possessed_up": "char.hung.possessed.up",
+        "pose.possessed_left": "char.hung.possessed.left",
+        "pose.possessed_right": "char.hung.possessed.right",
         "walk.down": "char.hung.walk.down",
         "walk.up": "char.hung.walk.up",
         "walk.left": "char.hung.walk.left",
@@ -94,7 +99,11 @@
       "id": "nga",
       "name": "Nga",
       "animations": {
-        "idle.down": "char.nga.idle.down"
+        "idle.down": "char.nga.idle.down",
+        "pose.demon": "char.nga.demon",
+        "pose.demon_up": "char.nga.demon.up",
+        "pose.demon_right": "char.nga.demon.right",
+        "pose.demon_left": "char.nga.demon.left"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -232,9 +241,7 @@
       },
       {
         "id": "duc",
-        "room": "ROOM_304",
-        "x": 44,
-        "y": 56
+        "room": "ROOM_304"
       },
       {
         "id": "nam",
@@ -275,8 +282,9 @@
       {
         "id": "nga",
         "room": "ROOM_304",
-        "x": 178,
-        "y": 50
+        "x": 128,
+        "y": 123,
+        "pose": "pose.seated"
       }
     ],
     "LEAVE_B": [
