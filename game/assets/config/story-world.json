@@ -390,10 +390,22 @@
         }
       },
       "fires": [
-        { "x": 244, "y": 12, "scale": 2.4, "asset": "fx.fire.small" },
-        { "x": 426, "y": 12, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 250, "y": 14, "scale": 2.8, "asset": "fx.fire.small" },
+        { "x": 420, "y": 14, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 290, "y": 36, "scale": 1.2, "asset": "fx.fire.small" },
+        { "x": 382, "y": 36, "scale": 1.4, "asset": "fx.fire.small" },
+        { "x": 520, "y": 18, "scale": 1.6, "asset": "fx.fire.small" },
+        { "x": 612, "y": 60, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 610, "y": 150, "scale": 1.4, "asset": "fx.fire.large" },
+        { "x": 615, "y": 250, "scale": 1.3, "asset": "fx.fire.small" },
+        { "x": 470, "y": 120, "scale": 1, "asset": "fx.fire.small" },
+        { "x": 330, "y": 250, "scale": 0.9, "asset": "fx.fire.small" },
+        { "x": 150, "y": 200, "scale": 1.1, "asset": "fx.fire.small" },
+        { "x": 40, "y": 120, "scale": 1.6, "asset": "fx.fire.small" },
+        { "x": 32, "y": 215, "scale": 1.2, "asset": "fx.fire.small" },
         { "x": 40, "y": 300, "scale": 2.4, "asset": "fx.fire.small" },
-        { "x": 610, "y": 150, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 455, "y": 398, "scale": 2, "asset": "fx.fire.small" },
+        { "x": 200, "y": 404, "scale": 1.4, "asset": "fx.fire.small" },
         { "x": 300, "y": 396, "scale": 2.6, "asset": "fx.fire.large" }
       ],
       "collisions": [

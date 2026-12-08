@@ -2822,7 +2822,7 @@ Giữ nguyên 34 mã nguồn. Mã khối, nhịp, menu, OBJ, DOC, NOTE và RE l�
 | C-01 → C-01 | Nga tự đọc sổ | Đặt sổ lên bàn cuối; Nga gọi tên thầy | ending_requested=C; sổ LAST_DESK | C-02 | C-01-* |
 | C-02 → C-02 | Lý do của Nga | Nga kể năm lý do | Không đổi | C-03 | C-02-* |
 | C-03 → C-03 | Ngọn lửa của mười năm trước | Trường cháy, thầy bị giữ ở bàn cuối | npc_stage=ESCAPE | EXP (C-04) | C-03-* |
-| C-04 → C-04 | Thoát khỏi trường | Oxi, dập lửa cầu thang, chùm chìa, ngạt khói chơi lại | escape_extinguisher_taken, escape_stairs_clear, outside_all | C-05 | C-04-*; SPLICE/KEY-UI |
+| C-04 → C-04 | Thoát khỏi trường | Oxi, dập lửa cầu thang, ổ khoá cổng (hai chìa), ngạt khói chơi lại | escape_extinguisher_taken, escape_stairs_clear, outside_all | C-05 | C-04-*; SPLICE/KEY-UI |
 | C-05 → C-05 | Ngoài cổng | Đếm người, cắt về 304, chữ kết | ending C | UI-END | C-05-* |
 
 ### Những bổ sung và điều chỉnh có ý nghĩa so với nguồn

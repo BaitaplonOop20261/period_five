@@ -491,8 +491,11 @@ public final class StorySession {
     }
     private DialogueChoice option(String id) { return new DialogueChoice(id,content.text(id),"END"); }
     private void menu(String id,String heading,List<String> ids,java.util.function.Consumer<String> chosen) {
+        showMenu(id,heading,ids.stream().map(this::option).toList(),chosen);
+    }
+    private void showMenu(String id,String heading,List<DialogueChoice> options,java.util.function.Consumer<String> chosen) {
         block=id; elapsed=0; cue=null; leavable=LEAVABLE_MENUS.contains(id);
-        dialogue.start(content.menu(id,heading,ids.stream().map(this::option).toList()),chosen);
+        dialogue.start(content.menu(id,heading,options),chosen);
     }
     private void decision() {
         menu("DECIDE","",List.of("C3-04-CHOICE01","C3-04-CHOICE02"),c -> {
@@ -533,10 +536,13 @@ public final class StorySession {
         objectiveOverride=switch(id) { case "C6-01-MISS-PHOTO" -> "OBJ-14"; case "C6-01-MISS-RECORDS" -> "OBJ-08"; case "C6-01-MISS-CONFESS" -> "OBJ-13"; case "C6-01-MISS-SIGNED" -> "OBJ-15"; default -> tapeObjective(); };
         explore();
     }
+    /** On the C route ("Điểm danh ngược") A and B stay on screen, darkened with a padlock, so only "Đưa sổ cho Nga" can be chosen. */
     private void finalMenu() {
-        List<String> ids=new ArrayList<>(List.of("C6-01-CHOICE03","C6-01-CHOICE04"));
-        if(director.canBegin(REQUEST_C)) ids.add(GIVE_REGISTER);
-        menu("FINAL","",ids,c -> { switch(c) {
+        boolean routeC=director.canBegin(REQUEST_C);
+        List<DialogueChoice> options=new ArrayList<>();
+        for(String id:List.of("C6-01-CHOICE03","C6-01-CHOICE04")) options.add(new DialogueChoice(id,content.text(id),"END",routeC));
+        if(routeC) options.add(option(GIVE_REGISTER));
+        showMenu("FINAL","",options,c -> { switch(c) {
             case "C6-01-CHOICE03" -> { action(REQUEST_A); play("A-01-MAIN"); }
             case "C6-01-CHOICE04" -> beginB();
             case GIVE_REGISTER -> { if (director.canBegin(REQUEST_C)) confirmGive(); else finalMenu(); }

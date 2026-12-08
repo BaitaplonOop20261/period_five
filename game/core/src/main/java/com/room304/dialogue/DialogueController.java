@@ -61,6 +61,7 @@ public class DialogueController {
         if (!isActive()) return;
         for (DialogueChoice choice : getLine().getChoices()) {
             if (choice.getId().equals(choiceId)) {
+                if (choice.isLocked()) throw new IllegalArgumentException("Locked choice " + choiceId + " in " + dialogue.getId());
                 lastChoiceId = choiceId;
                 follow(choice.getNext());
                 return;

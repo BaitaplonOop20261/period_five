@@ -211,6 +211,20 @@ public final class StoryDesktopChecks {
                 checkEndingCShot(lineId, List.of("linh", "nga"), "ending-c-give");
                 continue;
             }
+            if ("C-03-MAIN-E01".equals(lineId) && visualChecks.add("c-fire-start")) {
+                frame();
+                float early=screen.world().fireSpread();
+                check(early<.2f,"The classroom fire starts small at the door, not all at once: "+early);
+                for(int k=0;k<90;k++)frame();
+                check(screen.world().fireSpread()>early,"The fire keeps spreading while the flare line shows");
+                snapshot("ending-c-fire-start");
+                continue;
+            }
+            if ("C-03-MAIN-D05".equals(lineId) && visualChecks.add("c-fire-spread")) {
+                for(int k=0;k<4;k++)tick();
+                snapshot("ending-c-fire-spread");
+                continue;
+            }
             if ("C-03-MAIN-E10".equals(lineId) && visualChecks.add("c-hung-shot")) {
                 checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
                 check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
@@ -2012,10 +2026,25 @@ public final class StoryDesktopChecks {
      * with one breath bar: suffocating restarts the escape in 304, the stairs need the drill, the gate needs the
      * right key. C is recorded only after the last C-05 card.
      */
+    /** On the C route A and B are darkened and padlocked: no clicks, the keyboard only lands on "Đưa sổ cho Nga". */
+    private static void checkLockedFinalChoices() {
+        var root=screen.dialogueUI().getStage().getRoot();
+        for(String id:List.of("C6-01-CHOICE03","C6-01-CHOICE04")){
+            var button=(com.badlogic.gdx.scenes.scene2d.ui.TextButton)root.findActor(id);
+            check(button!=null&&button.isDisabled()&&button.getTouchable()==com.badlogic.gdx.scenes.scene2d.Touchable.disabled,"Locked choice takes no input: "+id);
+            check(root.findActor("choice-lock-"+id)!=null,"Padlock drawn beside "+id);
+        }
+        check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Selection starts on the only open choice");
+        press(Input.Keys.UP);check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Up skips the locked choices");
+        press(Input.Keys.DOWN);check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Down skips the locked choices");
+        snapshot("final-choices-c-locked");
+    }
+
     private static void checkEndingC() {
         var session=screen.session();var state=session.state();
         check(state.reached(Event.SIDE_B_HEARD) && state.reached(Event.HUNG_DENIED_SIDE_B),"After A and B, side B is heard and Hùng denies it");
         check(visualChecks.containsAll(Set.of("tape-splice","c5-deny")),"Side B splice and the C5-05 denial were shown: "+visualChecks);
+        checkLockedFinalChoices();
         choice(StorySession.GIVE_REGISTER);
         check("CONFIRM-C".equals(session.block()) && content.text("C6-01-GIVE-TXT01").equals(session.dialogue().getLine().getText()),"Giving the register asks first");
         snapshot("ending-c-confirm");
@@ -2118,7 +2147,7 @@ public final class StoryDesktopChecks {
         for(int k=0;k<TapeSplice.PIECES && splice.selectedPiece()!=piece;k++)press(Input.Keys.D);
         check(splice.selectedPiece()==piece,"D reaches piece "+piece);
     }
-    /** C-04 gate, "Chùm chìa": a wrong key sticks, holding E never starts a second try, the gate key opens. */
+    /** C-04 gate lock: A/D move the upper key, W/S the lower one; three catches open the gate while breath keeps falling. */
     private static void turnGateKey(){
         var session=screen.session();var ring=session.gateLock();
         float x=screen.player().getX(),y=screen.player().getY(),breath=session.oxygen();
