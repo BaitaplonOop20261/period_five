@@ -49,7 +49,7 @@ public final class StorySession {
     private FireExtinguish fireExtinguish;
     private LockPick lockPick;
     private TapeSplice tapeSplice;
-    private KeyRing keyRing;
+    private GateLock gateLock;
     /** Seconds of breath left in the burning hallway; runtime only, a loaded save starts with full breath. */
     public static final float OXYGEN_SECONDS = 25f;
     /** C-04: one breath bar for the whole way from 304 to the gate. */
@@ -101,7 +101,7 @@ public final class StorySession {
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
     public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && lockPick == null
-        && tapeSplice == null && keyRing == null && !suffocated && !director.blocksExploration() && !ended; }
+        && tapeSplice == null && gateLock == null && !suffocated && !director.blocksExploration() && !ended; }
     /** Talking, reading a close-up or the notes in the smoke still costs breath, at a third of the walking rate. */
     public static final float OXYGEN_TALK_RATE = 1f / 3;
     /** A talk never ends the run mid-line: breath stops here and runs out only once Linh can move again. */
@@ -121,7 +121,7 @@ public final class StorySession {
         if (suffocated) return 0;
         if (escapeBreathing()) {
             if (fireExtinguish != null) return fireExtinguish.complete() ? 0 : ESCAPE_DRILL_RATE;
-            if (keyRing != null) return keyRing.open() ? 0 : 1;
+            if (gateLock != null) return gateLock.open() ? 0 : 1;
             return exploring() && !notes ? 1 : OXYGEN_TALK_RATE;
         }
         if (!fireActive() || state().room() != RoomId.HALLWAY) return 0;
@@ -139,7 +139,7 @@ public final class StorySession {
         if (oxygen == 0) {
             suffocated = true;
             fireExtinguish = null;
-            keyRing = null;
+            gateLock = null;
         }
     }
     /**
@@ -293,11 +293,11 @@ public final class StorySession {
         play(SIDE_B_RECORDING);
         return true;
     }
-    public KeyRing keyRing() { return keyRing; }
+    public GateLock gateLock() { return gateLock; }
     /** The gate key turned: everyone is out (C-04 ends) and C-05 plays at the gate. */
-    public boolean finishKeyRing() {
-        if (keyRing == null || !keyRing.open()) return false;
-        keyRing = null;
+    public boolean finishGateLock() {
+        if (gateLock == null || !gateLock.open()) return false;
+        gateLock = null;
         action(EXIT_C);
         play("C-05-MAIN");
         return true;
@@ -336,7 +336,7 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; tapeSplice=null; keyRing=null; cue=null; }
+    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; tapeSplice=null; gateLock=null; cue=null; }
     private void explore() { block=null; cue=null; notes=false; leavable=false; interactionStart=null; dialogue.close(); }
     /**
      * Reminders, documents and menus with a leave option can always be left. A scene opened with E can be left
@@ -344,7 +344,7 @@ public final class StorySession {
      */
     public boolean canLeaveConversation() {
         if (!dialogue.isActive() || director.activeStep() != null || tapeRepair != null || fireExtinguish != null
-            || lockPick != null || tapeSplice != null || keyRing != null || suffocated || ended || registerTiltActive()
+            || lockPick != null || tapeSplice != null || gateLock != null || suffocated || ended || registerTiltActive()
             || cassetteRecordingActive()) return false;
         return leavable || interactionStart != null && interactionStart.equals(progressMark());
     }
@@ -446,7 +446,7 @@ public final class StorySession {
             // Control returns in the burning 304 with a full breath bar: the talk before it never counts against C-04.
             case "C-03-MAIN" -> { oxygen = ESCAPE_OXYGEN_SECONDS; explore(); }
             case "C-04-HALL", "C-04-STAIRS", "C-04-LOBBY" -> explore();
-            case "C-04-GATE" -> { block = "KEY-RING"; cue = null; keyRing = new KeyRing(); }
+            case "C-04-GATE" -> { block = "KEY-RING"; cue = null; gateLock = new GateLock(); }
             default -> {
                 String target = content.next(id).split(";")[0].trim();
                 switch (target) {

@@ -1211,9 +1211,9 @@ Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà N�
 - Cầu thang khi chưa cầm bình: **Linh:** Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!
 - Lấy bình ở tủ hành lang, rồi dập lửa ở cầu thang bằng minigame dập lửa (ít đám lửa hơn `C2-02`).
 - Xuống sảnh: **Đức:** Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!
-- Tới cổng: **Bà Năm:** Cổng khóa rồi! Chìa… chìa nào đây…
+- Tới cổng: **Bà Năm:** Đúng chìa cổng rồi, mà nó kẹt cứng! Linh, con thử xoay xem.
 
-**Minigame “Chùm chìa”:** sáu chìa trên vòng. A/D chọn chìa, Enter hoặc E thử. Gợi ý chỉ bằng hình: răng chìa đúng khớp với ổ khóa vẽ bên cạnh, chìa nhỏ không vừa ổ. Chìa sai kẹt lại; giữ phím không thử chìa thứ hai giữa chừng. Oxi vẫn giảm trong lúc thử.
+**Minigame “Ổ khoá cổng trường”.** Linh dùng A/D chỉnh chìa trên và W/S chỉnh chìa dưới. Đưa cả hai cán đến vạch cùng màu rồi thả phím. Mỗi nấc phát một tiếng cạch và bật một đèn. Đủ ba đèn thì cổng mở. Oxi vẫn giảm trong lúc thử.
 
 ### C-05 — Ngoài cổng
 

@@ -86,11 +86,11 @@ public final class StoryFuzzChecks {
                     StoryRuntimeChecks.solveTapeSplice(s);
                     continue;
                 }
-                if (s.keyRing() != null) {
-                    KeyRing ring = s.keyRing();
-                    if (ring.trying() >= 0) ring.update(KeyRing.TRY_SECONDS);
-                    else if (ring.open()) { trail.addLast("gate-open"); assert s.finishKeyRing(); }
-                    else { ring.select(random.nextBoolean() ? 1 : -1); ring.tryKey(); }
+                if (s.gateLock() != null) {
+                    GateLock ring = s.gateLock();
+                    StoryRuntimeChecks.solveGate(ring);
+                    trail.addLast("gate-open");
+                    assert s.finishGateLock();
                     continue;
                 }
                 if (s.suffocated()) {
