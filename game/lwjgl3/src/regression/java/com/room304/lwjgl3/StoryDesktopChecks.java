@@ -2083,6 +2083,7 @@ public final class StoryDesktopChecks {
         check(screen.player().getX()==x && screen.player().getY()==y && !session.isNotes() && session.tapeSplice()==splice,"Movement and notes are blocked behind the splice board");
         press(Input.Keys.SPACE);
         check(splice.listening()==splice.selectedPiece(),"Space lays the selected piece on the head");
+        snapshot("tape-splice-listen");
         for(int i=0;i<TapeSplice.PIECES;i++)press(Input.Keys.ENTER);
         check(splice.canSplice(),"Enter places every piece");
         press(Input.Keys.ENTER);
