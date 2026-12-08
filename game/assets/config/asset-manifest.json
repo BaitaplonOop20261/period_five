@@ -719,6 +719,13 @@
       "filter": "Nearest"
     },
     {
+      "id": "background.school.burning",
+      "path": "ui/school-burning.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
       "id": "background.ending.a",
       "path": "endings/a.png",
       "type": "texture",

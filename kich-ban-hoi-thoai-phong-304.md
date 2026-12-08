@@ -1231,15 +1231,15 @@ Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà N�
 
 *[Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]*
 
-**Bà Năm:** Bà đếm rồi. Bốn người. Thiếu thầy Hùng.
+**Bà Năm:** Một, hai, ba, bốn… Thầy Hùng đâu? Thầy Hùng chưa ra!
 
-**Bà Năm:** Năm ấy bà cũng đếm thiếu một đứa, rồi tin lời người ta bảo là đủ. Lần này bà báo đúng.
+**Bà Năm:** Năm ấy bà cũng đếm thiếu một đứa. Thầy bảo đủ, bà cũng ghi là đủ.
 
-**Đức:** Tớ chỉ mong thầy tự đến nói với mẹ tớ một lần thôi. Vậy mà giờ thì… chẳng còn ai để nói nữa rồi.
+**Đức:** Tớ chỉ cần thầy đến nhà, nói thật với mẹ tớ một lần. Giờ thì không bao giờ được nữa rồi.
 
-**Trang:** Sổ gốc với bản xác nhận vẫn còn để ở trên đấy, chắc giờ cũng cháy hết rồi.
+**Trang:** Sổ gốc với bản xác nhận còn để hết trên đó rồi.
 
-**Linh:** Ảnh chụp với đoạn ghi âm cả hai mặt thì vẫn còn trong điện thoại tớ. Có điều, phần thầy cố giấu đi, giờ chỉ còn cuộn băng kể lại thay thầy thôi.
+**Linh:** Tớ chụp hết rồi, cả hai mặt băng cũng ghi âm lại rồi. Thầy không chịu ký thì để giọng thầy trên băng nói thay.
 
 *[Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]*
 

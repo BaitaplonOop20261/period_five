@@ -291,10 +291,10 @@ public final class StoryDesktopChecks {
                 for(int k=0;k<3;k++)tick();
                 check(screen.epilogueC().showingFacade() && !screen.epilogueC().showingCard(),"C-05 opens outside the gate on the burning school");
                 check(!new SaveStore(save.path()).hasCompletedEnding(Ending.C),"C is not recorded once the group is out");
-                // The painting shows through the night overlay: the frame is not one flat colour.
+                // The burning-school painting is drawn under the smoke and firelight: the frame is not one flat colour.
                 int w=Gdx.graphics.getBackBufferWidth(),h=Gdx.graphics.getBackBufferHeight();Set<Integer> colours=new HashSet<>();
                 for(int k=1;k<6;k++){byte[] px=com.badlogic.gdx.utils.ScreenUtils.getFrameBufferPixels(w*k/6,h*5/6,1,1,false);colours.add(((px[0]&0xff)<<16)|((px[1]&0xff)<<8)|(px[2]&0xff));}
-                check(colours.size()>1,"The C-05 facade painting is drawn under the night overlay: "+colours);
+                check(colours.size()>1,"The C-05 burning-school painting is drawn: "+colours);
                 snapshot("ending-c-facade");continue;
             }
             if ("C-05-MAIN-E07".equals(lineId) && visualChecks.add("c-window")) {
