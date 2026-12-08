@@ -99,6 +99,7 @@
     { "cue": "C4-05-SIDEB-TAPE-D03", "asset": "audio.tape.sideb_d03", "channel": "voice" },
     { "cue": "C4-05-SIDEB-TAPE-D04", "asset": "audio.tape.sideb_d04", "channel": "voice" },
     { "cue": "C4-05-SIDEB-TAPE-E06", "asset": "sfx.sideb.tape_loop",  "channel": "fx", "loop": true },
+    { "cue": "C4-05-SIDEB-TAPE-D07", "asset": "audio.tape.sideb_d07", "channel": "voice" },
     { "cue": "C4-05-SIDEB-TAPE-E08", "asset": "sfx.sideb.fire_cough", "channel": "fx" },
     { "cue": "C4-05-SIDEB-TAPE-D09", "asset": "audio.tape.sideb_d09", "channel": "voice" }
   ]

@@ -33,6 +33,7 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/tape/sideb_d02_hung_call.wav` | `audio.tape.sideb_d02` | Mặt B: Thầy Hùng gọi Nga (`C4-05-SIDEB-TAPE-D02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 | `audio/tape/sideb_d03_nga_reply.wav` | `audio.tape.sideb_d03` | Mặt B: Nga trả lời ngoài cửa cháy (`C4-05-SIDEB-TAPE-D03`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 | `audio/tape/sideb_d04_hung_promise.wav` | `audio.tape.sideb_d04` | Mặt B: Thầy Hùng dặn ở yên (`C4-05-SIDEB-TAPE-D04`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d07_nga_wait.wav` | `audio.tape.sideb_d07` | Mặt B: Nga hỏi “Thầy ơi?… Thầy lên chưa ạ?” (`C4-05-SIDEB-TAPE-D07`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 | `audio/tape/sideb_d09_nga_last.wav` | `audio.tape.sideb_d09` | Mặt B: Nga câu cuối trước khi tắt băng (`C4-05-SIDEB-TAPE-D09`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 
 ### Hiệu ứng
@@ -91,7 +92,7 @@ Các file "Chưa dùng" ở cảnh cassette (`sfx.tape.noise`, `sfx.running`, `s
 
 Các câu dưới đây có chỉ dẫn giọng ở cột âm thanh của `AGENTS/kich-ban-va-flow-can-phong-304.md`. Chưa có file nên game chỉ hiện phụ đề. Khi có file, thêm một mục `sound` vào manifest rồi một binding kênh `voice` với `cue` là mã dòng:
 
-- Mặt B: `C4-05-SIDEB-TAPE-D07` (đã thêm `D02`, `D03`, `D04`, `D09` ngày 08/12/2026).
+- Mặt B: đã đủ cả 5 câu (`D02`, `D03`, `D04`, `D07`, `D09`) ngày 08/12/2026.
 - C-01: `C-01-MAIN-D03`, `D04`, `D05`, `D07`, `D09`, `D11`.
 - C-02: `C-02-MAIN-D01` đến `D07`.
 - C-03: `C-03-MAIN-D02`, `D03`, `D08`, `D09`.

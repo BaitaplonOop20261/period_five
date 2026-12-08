@@ -330,6 +330,12 @@
       "required": false
     },
     {
+      "id": "audio.tape.sideb_d07",
+      "path": "audio/tape/sideb_d07_nga_wait.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "audio.tape.sideb_d09",
       "path": "audio/tape/sideb_d09_nga_last.wav",
       "type": "sound",
