@@ -70,6 +70,7 @@ public final class StoryDirector {
         Event event = switch (id) {
             case "C1-01-MAIN" -> Event.INITIAL_SCENE_DONE;
             case "C1-03-WITH", "C1-03-ALONE" -> Event.PLAYER_EXAMINED;
+            case "C2-01-DOOR" -> Event.FIRE_DOOR_CHECKED;
             case "C3-04-STAY" -> Event.STAY_EXPLAINED;
             case "C5-01-OPEN" -> Event.HUNG_MENU_OPENED;
             case "C5-02-DENY" -> Event.ASKED_REGISTER;

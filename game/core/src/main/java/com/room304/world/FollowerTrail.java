@@ -24,7 +24,7 @@ public final class FollowerTrail {
     private final float[] point = new float[2];
 
     private static final class Follower {
-        float x, y, lag, joinMark;
+        float x, y, lag, joinMark, stillFor;
         boolean onTrail, waiting, walking;
         final ArrayDeque<float[]> route = new ArrayDeque<>();
         String facing = "down";
@@ -88,7 +88,7 @@ public final class FollowerTrail {
             if (f == null) continue;
             float fromX = f.x, fromY = f.y;
             move(f, (k + 1) * SPACING, px, py, moved, length, delta);
-            step(f, fromX, fromY);
+            step(f, fromX, fromY, delta);
         }
     }
 
@@ -103,11 +103,23 @@ public final class FollowerTrail {
         at(f, px, py);
     }
 
-    /** A follower still behind the door, or one who did not move, stands; otherwise they face their step. */
-    private static void step(Follower f, float fromX, float fromY) {
+    /** Seconds a follower keeps the walk pose after the last step, so a pause of one frame does not flash a stand. */
+    private static final float WALK_HOLD = .12f;
+    /** The other axis must lead by this factor before the facing turns, so a diagonal step does not flip it each frame. */
+    private static final float TURN_BIAS = 1.5f;
+
+    /** A follower still behind the door, or one who has stopped, stands; otherwise they face their step. */
+    private static void step(Follower f, float fromX, float fromY, float delta) {
         float dx = f.x - fromX, dy = f.y - fromY;
-        f.walking = !f.waiting && dx * dx + dy * dy > 1e-4f;
-        if (f.walking) f.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "up" : "down");
+        boolean moved = dx * dx + dy * dy > 1e-4f;
+        f.stillFor = moved ? 0 : f.stillFor + delta;
+        f.walking = !f.waiting && f.stillFor < WALK_HOLD;
+        if (!f.walking || !moved) return;
+        float ax = Math.abs(dx), ay = Math.abs(dy);
+        boolean horizontal = f.facing.equals("left") || f.facing.equals("right");
+        boolean turn = horizontal ? ay > ax * TURN_BIAS : ax > ay * TURN_BIAS;
+        if (turn) horizontal = !horizontal;
+        f.facing = horizontal ? (dx > 0 ? "right" : "left") : (dy > 0 ? "up" : "down");
     }
 
     private void walkToTrail(Follower f, float px, float py, float gap, float delta) {

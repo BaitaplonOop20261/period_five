@@ -28,7 +28,8 @@ public final class GameState {
         /** C-04, the escape from the burning school: the extinguisher from the hallway cabinet is in Linh's hands. */
         ESCAPE_EXTINGUISHER_TAKEN,
         /** C-04: the fire blocking the stairs is out. */
-        ESCAPE_STAIRS_CLEAR
+        ESCAPE_STAIRS_CLEAR,
+        FIRE_DOOR_CHECKED
     }
     public enum Ending { NONE, A, B, C }
     public enum Phenomenon { NORMAL, ACTIVE, SUSPENDED, RESOLVED }

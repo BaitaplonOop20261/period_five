@@ -607,7 +607,7 @@
     "C-04-HALL-D01": "Trang: Mọi người cúi thấp xuống, khói bắt đầu tràn xuống tới đầu rồi đấy!",
     "C-04-STAIRS-D01": "Linh: Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!",
     "C-04-LOBBY-D01": "Đức: Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!",
-    "C-04-GATE-D01": "Bà Năm: Cổng khóa rồi! Chìa khóa… chìa khóa nào đây…",
+    "C-04-GATE-D01": "Bà Năm: Đúng chìa khóa rồi, nhưng cổng kẹt cứng! Linh, con thử xoay xem.",
     "C-05-MAIN-SFX01": "[Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]",
     "C-05-MAIN-D02": "Bà Năm: Bà đếm rồi. Bốn người. Thiếu thầy Hùng.",
     "C-05-MAIN-D03": "Bà Năm: Năm ấy bà cũng đếm thiếu một đứa, rồi tin lời người ta bảo là đủ. Lần này bà đã báo đúng.",
@@ -679,7 +679,11 @@
     "RE-TRANG-SPRAY": "Trang: Cầu thang kìa! Xịt vào gốc lửa ấy!",
     "RE-TRANG-DOWN": "Trang: Cầu thang thông rồi. Xuống báo bà Năm cho mọi người sơ tán đi!",
     "RE-FIRE-STAIRS": "Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.",
-    "RE-FIRE-304": "Linh: Trong lớp khói đặc rồi, đừng quay vào.",
+    "C2-01-DOOR-T01": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+    "C2-01-DOOR-D02": "Linh: Có ai trong đó không?",
+    "C2-01-DOOR-D03": "Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+    "RE-FIRE-304-REPEAT": "Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã.",
+    "RE-FIRE-304-AFTER": "Linh: Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.",
     "RE-FIRE-CABINET": "Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa.",
     "FIRE-UI-TITLE": "Dập lửa ở cầu thang",
     "FIRE-UI-PIN": "E: rút chốt an toàn",
@@ -714,14 +718,26 @@
     "UI-GDRAWER": "E — Lục ngăn kéo",
     "UI-GTABLE": "E — Xem hộp kẹp tóc",
     "UI-GCABINET": "E — Xem tủ hồ sơ",
+    "LOCK-UI-ROOM": "PHÒNG BẢO VỆ",
+    "LOCK-UI-PROGRESS": "Chốt cài  {0}/{1}",
+    "LOCK-UI-AIM": "Nâng chốt đến vạch đồng.",
+    "LOCK-UI-RELEASE": "Thả để cài chốt",
     "LOCK-UI-TITLE": "Mở khóa tủ hồ sơ",
-    "LOCK-UI-HINT": "A/D: chọn chốt · Giữ W/Space: nâng · Thả trong vạch: cài chốt",
+    "LOCK-UI-HINT": "A/D  Chọn chốt     ·     Giữ W/Space  Nâng chốt",
     "LOCK-UI-SET": "Cạch — chốt đã cài.",
     "LOCK-UI-OVERSET": "Nâng quá tay — chốt rơi, kẹp cong thêm.",
     "LOCK-UI-DROP": "Thả sớm quá — chốt rơi xuống.",
     "LOCK-UI-OPEN": "Ổ khóa xoay. Mở được rồi!",
     "LOCK-UI-BROKEN": "Tách! Kẹp gãy mất rồi.",
     "LOCK-UI-MISTAKES": "Kẹp cong: {0}/{1}",
+    "SPLICE-UI-SIDE": "CASSETTE · MẶT B",
+    "SPLICE-UI-PROGRESS": "Đã đặt  {0}/{1} mẩu",
+    "SPLICE-UI-TRAY": "Khay mẩu băng",
+    "SPLICE-UI-EMPTY": "Các mẩu đã nằm trên rãnh ghép.",
+    "SPLICE-UI-HEAD": "ĐẦU ĐỌC",
+    "SPLICE-UI-ORDER": "Thứ tự bản ghi",
+    "SPLICE-UI-LISTEN": "Nhấn Space để nghe mẩu đang chọn.",
+    "SPLICE-UI-READY": "Nhấn Enter để dán bốn mẩu lại.",
     "SPLICE-UI-TITLE": "Ghép băng cháy",
     "SPLICE-UI-PIECE-SIREN": "[Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa.]",
     "SPLICE-UI-PIECE-CALL": "Thầy Hùng (trên băng): Nga ơi! Nga, em còn ở trong lớp không?",
@@ -734,17 +750,25 @@
     "SPLICE-UI-DONE": "Đã nối đủ bốn mẩu.",
     "SPLICE-UI-HINT": "A/D chọn · Space nghe · F lật · Enter đặt · Backspace gỡ",
     "SPLICE-UI-SPLICE": "Enter dán băng · Backspace gỡ mẩu cuối",
-    "KEY-UI-TITLE": "Chùm chìa",
-    "KEY-UI-HINT": "A/D chọn chìa · Enter thử vào ổ",
-    "KEY-UI-WRONG": "Không vừa. Thử chìa khác.",
+    "KEY-UI-TITLE": "Ổ khoá cổng trường",
+    "KEY-UI-PROGRESS": "Đèn sáng  {0}/{1}",
+    "KEY-UI-AIM": "Đưa hai cán chìa tới hai vạch cùng màu rồi thả phím.",
+    "KEY-UI-REST": "Đúng góc. Thả phím để khớp nấc.",
+    "KEY-UI-HINT": "A/D  Chìa trên trái/phải     ·     W/S  Chìa dưới lên/xuống",
     "KEY-UI-OPEN": "Cạch. Cổng mở rồi!",
     "C3-03-MAIN-D13": "Trang: Tụi em cũng bị kẹt ạ. Linh vừa mở cuốn sổ điểm danh 12A3 trên 304 là có giọng ai cứ đọc mãi một cái tên. Rồi tụi em mở mắt ra đã thấy lửa cháy khắp hành lang. Dập lửa xuống được tới đây thì bà Năm bảo chẳng có cháy nào cả, còn cổng thì bước qua lại thấy mình đứng trong sảnh.",
     "UI-ACHIEVEMENT-SUFFOCATION": "Ngạt khí",
     "UI-ACHIEVEMENT-ANNOTATION-SUFFOCATION": "Khói tràn kín hành lang. Linh không thở nổi nữa.",
     "UI-ACHIEVEMENT-SUMMARY-SUFFOCATION": "Linh lên phòng 304 tìm sổ đầu bài theo lời thầy Hùng. Vừa mở sổ, cô nghe một giọng lạ gọi tên Nguyễn Thu Nga rồi ngất đi. Khi tỉnh lại, Linh thấy lửa đã chặn kín cầu thang. Cô gục xuống giữa hành lang vì ngạt khói và không tỉnh lại nữa.",
-    "UI-ACHIEVEMENT-SUMMARY-A": "Cuộn băng cũ còn giữ giọng Nga khi còi báo cháy vang lên được tìm thấy. Mười năm sau, khi tên mình được gọi, Nga tự đáp một tiếng “Có”. Tiếng lật sổ ngừng hẳn. Cả nhóm mang cuộn băng ra khỏi trường, hẹn sáng mai đem bằng chứng về sự thật động trời đến trình nhà trường.",
-    "UI-ACHIEVEMENT-SUMMARY-B": "Linh khóa sổ vào tủ rồi cùng mọi người rời trường an toàn. Bà Năm vừa treo chìa khóa lên bảng thì trong phòng 304, giọng điểm danh lại gọi tên Nguyễn Thu Nga, nhưng vẫn chẳng có tiếng đáp. Mọi chuyện trong căn phòng ấy cứ thế bị bỏ ngỏ.",
-    "UI-ACHIEVEMENT-SUMMARY-C": "Nga tự cầm sổ điểm danh, gọi tên thầy Hùng và kể lại những gì thầy đã làm. Nga làm cả trường bốc cháy như mười năm trước và giữ thầy lại ở bàn cuối. Linh dẫn mọi người thoát khỏi trường, còn thầy ở lại trong 304 đang cháy."
+    "UI-ACHIEVEMENT-TITLE-A": "Lời đáp sau mười năm",
+    "UI-ACHIEVEMENT-ANNOTATION-A": "Lần này, lớp đã đủ ba mươi ba.",
+    "UI-ACHIEVEMENT-SUMMARY-A": "Tiếng lật sổ dừng sau một tiếng “Có”. Linh viết tên Nguyễn Thu Nga dưới tấm ảnh lớp 12A3. Cả nhóm mang cuộn băng gốc ra khỏi trường và hẹn sáng mai đem đến nhà trường.",
+    "UI-ACHIEVEMENT-TITLE-B": "Buổi điểm danh chưa dứt",
+    "UI-ACHIEVEMENT-ANNOTATION-B": "“Nguyễn Thu Nga.”",
+    "UI-ACHIEVEMENT-SUMMARY-B": "Linh khóa sổ vào tủ. Cả nhóm đã ra đến cổng thì từ phòng 304, giọng điểm danh lại gọi tên Nga. Sau cái tên ấy, vẫn chỉ có im lặng.",
+    "UI-ACHIEVEMENT-TITLE-C": "Kết cục",
+    "UI-ACHIEVEMENT-ANNOTATION-C": "Ngày ấy, Nga đã tin thầy sẽ quay lại.",
+    "UI-ACHIEVEMENT-SUMMARY-C": "Mặt B còn giữ lời thầy Hùng hứa gọi người lên cứu. Mười năm sau, Nga cầm sổ và gọi tên thầy giữa căn trường lại bốc cháy. Khi Linh dẫn ba người thoát qua cổng, Nga vẫn giữ thầy ở bàn cuối, đúng chỗ chị từng ngồi đợi."
   },
   "choices": [
     {
@@ -4732,6 +4756,34 @@
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C2-01-DOOR",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "visual": "Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe.",
+          "audio": "Hiện phụ đề cho tiếng đập cửa và tiếng khóc đang vọng ra.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "fire_door_checked=true"
         }
       ],
       "targets": []
@@ -10126,6 +10178,36 @@
       ]
     },
     {
+      "id": "C2-01-DOOR",
+      "lines": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "speaker": "",
+          "text": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+          "duration": 0,
+          "next": "C2-01-DOOR-D02"
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "speaker": "Linh",
+          "text": "Có ai trong đó không?",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "C2-01-DOOR-D03"
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "speaker": "Linh",
+          "text": "Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "END"
+        }
+      ]
+    },
+    {
       "id": "C2-01-TAKE",
       "lines": [
         {
@@ -10565,7 +10647,7 @@
         {
           "id": "C-04-GATE-D01",
           "speaker": "Bà Năm",
-          "text": "Cổng khóa rồi! Chìa… chìa nào đây…",
+          "text": "Đúng chìa cổng rồi, mà nó kẹt cứng! Linh, con thử xoay xem.",
           "duration": 0,
           "automatic": false,
           "cue": null,

@@ -64,6 +64,8 @@ final class OxygenHud {
         shapes.end();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
+        // The font is shared with the drill's labels; put its scale back so labels built later keep their size.
+        float scaleX = font.getScaleX(), scaleY = font.getScaleY();
         UiFont.scale(font, .7f);
         font.setColor(TEXT);
         layout.setText(font, label);
@@ -72,6 +74,7 @@ final class OxygenHud {
         layout.setText(font, secondsText);
         font.draw(batch, layout, x + BAR_WIDTH + 8, BAR_Y + BAR_HEIGHT / 2 + layout.height / 2);
         font.setColor(Color.WHITE);
+        font.getData().setScale(scaleX, scaleY);
         batch.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
     }

@@ -49,7 +49,7 @@ public final class StorySession {
     private FireExtinguish fireExtinguish;
     private LockPick lockPick;
     private TapeSplice tapeSplice;
-    private KeyRing keyRing;
+    private GateLock gateLock;
     /** Seconds of breath left in the burning hallway; runtime only, a loaded save starts with full breath. */
     public static final float OXYGEN_SECONDS = 25f;
     /** C-04: one breath bar for the whole way from 304 to the gate. */
@@ -101,7 +101,7 @@ public final class StorySession {
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
     public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && lockPick == null
-        && tapeSplice == null && keyRing == null && !suffocated && !director.blocksExploration() && !ended; }
+        && tapeSplice == null && gateLock == null && !suffocated && !director.blocksExploration() && !ended; }
     /** Talking, reading a close-up or the notes in the smoke still costs breath, at a third of the walking rate. */
     public static final float OXYGEN_TALK_RATE = 1f / 3;
     /** A talk never ends the run mid-line: breath stops here and runs out only once Linh can move again. */
@@ -121,7 +121,7 @@ public final class StorySession {
         if (suffocated) return 0;
         if (escapeBreathing()) {
             if (fireExtinguish != null) return fireExtinguish.complete() ? 0 : ESCAPE_DRILL_RATE;
-            if (keyRing != null) return keyRing.open() ? 0 : 1;
+            if (gateLock != null) return gateLock.open() ? 0 : 1;
             return exploring() && !notes ? 1 : OXYGEN_TALK_RATE;
         }
         if (!fireActive() || state().room() != RoomId.HALLWAY) return 0;
@@ -139,7 +139,7 @@ public final class StorySession {
         if (oxygen == 0) {
             suffocated = true;
             fireExtinguish = null;
-            keyRing = null;
+            gateLock = null;
         }
     }
     /**
@@ -293,11 +293,11 @@ public final class StorySession {
         play(SIDE_B_RECORDING);
         return true;
     }
-    public KeyRing keyRing() { return keyRing; }
+    public GateLock gateLock() { return gateLock; }
     /** The gate key turned: everyone is out (C-04 ends) and C-05 plays at the gate. */
-    public boolean finishKeyRing() {
-        if (keyRing == null || !keyRing.open()) return false;
-        keyRing = null;
+    public boolean finishGateLock() {
+        if (gateLock == null || !gateLock.open()) return false;
+        gateLock = null;
         action(EXIT_C);
         play("C-05-MAIN");
         return true;
@@ -336,7 +336,7 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; tapeSplice=null; keyRing=null; cue=null; }
+    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; tapeSplice=null; gateLock=null; cue=null; }
     private void explore() { block=null; cue=null; notes=false; leavable=false; interactionStart=null; dialogue.close(); }
     /**
      * Reminders, documents and menus with a leave option can always be left. A scene opened with E can be left
@@ -344,10 +344,13 @@ public final class StorySession {
      */
     public boolean canLeaveConversation() {
         if (!dialogue.isActive() || director.activeStep() != null || tapeRepair != null || fireExtinguish != null
-            || lockPick != null || tapeSplice != null || keyRing != null || suffocated || ended || registerTiltActive()
-            || cassetteRecordingActive()) return false;
+            || lockPick != null || tapeSplice != null || gateLock != null || suffocated || ended || registerTiltActive()) return false;
+        // The first listen records CASSETTE_CONTENT at its end and must play out; a replay changes nothing.
+        if (cassetteRecordingActive()) return cassetteReplayActive();
         return leavable || interactionStart != null && interactionStart.equals(progressMark());
     }
+    /** Replaying the tape from the player's menu after the recording has already been heard once. */
+    public boolean cassetteReplayActive() { return cassetteRecordingActive() && state().knows(Clue.CASSETTE_CONTENT); }
     /** Everything a scene can change before it ends, including presentation flags set by cues. */
     private String progressMark() {
         GameState s = state();
@@ -446,7 +449,7 @@ public final class StorySession {
             // Control returns in the burning 304 with a full breath bar: the talk before it never counts against C-04.
             case "C-03-MAIN" -> { oxygen = ESCAPE_OXYGEN_SECONDS; explore(); }
             case "C-04-HALL", "C-04-STAIRS", "C-04-LOBBY" -> explore();
-            case "C-04-GATE" -> { block = "KEY-RING"; cue = null; keyRing = new KeyRing(); }
+            case "C-04-GATE" -> { block = "KEY-RING"; cue = null; gateLock = new GateLock(); }
             default -> {
                 String target = content.next(id).split(";")[0].trim();
                 switch (target) {
@@ -488,8 +491,11 @@ public final class StorySession {
     }
     private DialogueChoice option(String id) { return new DialogueChoice(id,content.text(id),"END"); }
     private void menu(String id,String heading,List<String> ids,java.util.function.Consumer<String> chosen) {
+        showMenu(id,heading,ids.stream().map(this::option).toList(),chosen);
+    }
+    private void showMenu(String id,String heading,List<DialogueChoice> options,java.util.function.Consumer<String> chosen) {
         block=id; elapsed=0; cue=null; leavable=LEAVABLE_MENUS.contains(id);
-        dialogue.start(content.menu(id,heading,ids.stream().map(this::option).toList()),chosen);
+        dialogue.start(content.menu(id,heading,options),chosen);
     }
     private void decision() {
         menu("DECIDE","",List.of("C3-04-CHOICE01","C3-04-CHOICE02"),c -> {
@@ -530,10 +536,13 @@ public final class StorySession {
         objectiveOverride=switch(id) { case "C6-01-MISS-PHOTO" -> "OBJ-14"; case "C6-01-MISS-RECORDS" -> "OBJ-08"; case "C6-01-MISS-CONFESS" -> "OBJ-13"; case "C6-01-MISS-SIGNED" -> "OBJ-15"; default -> tapeObjective(); };
         explore();
     }
+    /** On the C route ("Điểm danh ngược") A and B stay on screen, darkened with a padlock, so only "Đưa sổ cho Nga" can be chosen. */
     private void finalMenu() {
-        List<String> ids=new ArrayList<>(List.of("C6-01-CHOICE03","C6-01-CHOICE04"));
-        if(director.canBegin(REQUEST_C)) ids.add(GIVE_REGISTER);
-        menu("FINAL","",ids,c -> { switch(c) {
+        boolean routeC=director.canBegin(REQUEST_C);
+        List<DialogueChoice> options=new ArrayList<>();
+        for(String id:List.of("C6-01-CHOICE03","C6-01-CHOICE04")) options.add(new DialogueChoice(id,content.text(id),"END",routeC));
+        if(routeC) options.add(option(GIVE_REGISTER));
+        showMenu("FINAL","",options,c -> { switch(c) {
             case "C6-01-CHOICE03" -> { action(REQUEST_A); play("A-01-MAIN"); }
             case "C6-01-CHOICE04" -> beginB();
             case GIVE_REGISTER -> { if (director.canBegin(REQUEST_C)) confirmGive(); else finalMenu(); }
@@ -643,7 +652,12 @@ public final class StorySession {
             }
             case "cabinet.upper" -> say(state().reached(Event.NAM_MET)?"RE-CAB-UPPER":"RE-CAB-UPPER-EARLY");
             case "board" -> { if(!state().knows(Clue.ALTERED_REGISTER)) say("WORLD-NOTICE"); else if(state().reached(Event.NEWSLETTER_READ)) objectRead("RE-NEWS",document("DOC-NEWS")); else play("C2-03-DOC"); }
-            case "door.304" -> { if(state().hallwayBurning()) say("RE-FIRE-304"); else passage(id); }
+            case "door.304" -> {
+                if (!state().hallwayBurning()) passage(id);
+                else if (!fireActive()) say("RE-FIRE-304-AFTER");
+                else if (state().reached(Event.FIRE_DOOR_CHECKED)) say("RE-FIRE-304-REPEAT");
+                else play("C2-01-DOOR");
+            }
             case "fire.cabinet" -> { if (state().reached(Event.DUC_MET)) say("RE-FIRE-CABINET"); else play("C2-01-TAKE"); }
             case "stairs" -> stairs();
             case "stairs.up" -> {

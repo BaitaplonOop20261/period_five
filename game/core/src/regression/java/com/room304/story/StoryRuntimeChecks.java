@@ -16,7 +16,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==117;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==118;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
@@ -25,7 +25,7 @@ public final class StoryRuntimeChecks {
         checkRetreatDuringInvestigation();
         StorySession a=ready(false);assert !a.state().reached(Event.SIDE_B_HEARD)&&!a.state().reached(Event.HUNG_DENIED_SIDE_B):"No side B before A and B";
         assert visited.contains("C5-06-HUNG")&&!a.state().events().contains(Event.HUNG_DENIED_SIDE_B);
-        a.interact("desk");drain(a);assertChoices(a,"C6-01-CHOICE03","C6-01-CHOICE04");finishA(a);
+        a.interact("desk");drain(a);assertChoices(a,"C6-01-CHOICE03","C6-01-CHOICE04");assertLocked(a);finishA(a);
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
@@ -118,6 +118,10 @@ public final class StoryRuntimeChecks {
         s.interact("desk");
         drain(s);
         assertChoices(s, "C6-01-CHOICE03", "C6-01-CHOICE04", "C6-01-CHOICE06");
+        assertLocked(s, "C6-01-CHOICE03", "C6-01-CHOICE04");
+        rejectMenuChoice(s, "C6-01-CHOICE03");
+        rejectMenuChoice(s, "C6-01-CHOICE04");
+        assert "FINAL".equals(s.block()) && s.state().requestedEnding() == Ending.NONE : "Locked A/B choices must not start an ending";
         s.choose("C6-01-CHOICE06");
         assert "CONFIRM-C".equals(s.block()) && s.dialogue().getLine().getText().equals(content.text("C6-01-GIVE-TXT01"));
         assertChoices(s, "C6-01-GIVE-CHOICE01", "C6-01-GIVE-CHOICE02");
@@ -175,24 +179,18 @@ public final class StoryRuntimeChecks {
         assert s.exploring() && s.state().room() == RoomId.GROUND_FLOOR : "The guard room burns";
         s.interact("gate");
         assert "C-04-GATE".equals(s.block()) : s.block();
-        for (int i = 0; i < 20 && s.keyRing() == null; i++) { s.update(5); s.advance(); }
-        KeyRing ring = s.keyRing();
+        for (int i = 0; i < 20 && s.gateLock() == null; i++) { s.update(5); s.advance(); }
+        GateLock ring = s.gateLock();
         assert ring != null && s.oxygenRate() == 1 && !s.canSave() : "Breath keeps falling at the gate";
         float before = s.oxygen();
         s.breathe(1);
         assert s.oxygen() < before;
-        while (ring.selected() != 0) ring.select(1);
-        ring.tryKey();
-        ring.select(1);
-        ring.tryKey();
-        assert ring.trying() == 0 : "Holding the key never starts a second try";
-        ring.update(KeyRing.TRY_SECONDS);
-        assert ring.feedback() == KeyRing.Feedback.WRONG && ring.tried(0) && !s.finishKeyRing();
-        while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
-        ring.tryKey();
-        ring.update(KeyRing.TRY_SECONDS);
+        ring.move(-1, 0, .38f);
+        assert ring.upperAligned() && !ring.lowerAligned();
+        assert !ring.move(0, 0, 1) && ring.cleared() == 0 && !s.finishGateLock();
+        solveGate(ring);
         assert ring.open() && !s.state().reached(Event.OUTSIDE_ALL);
-        assert s.finishKeyRing() && !s.finishKeyRing() : "The gate opens once";
+        assert s.finishGateLock() && !s.finishGateLock() : "The gate opens once";
         assert "C-05-MAIN".equals(s.block()) && s.state().reached(Event.OUTSIDE_ALL) && !s.oxygenShown();
         boolean cut = false;
         for (int i = 0; i < 40 && s.dialogue().isActive(); i++) {
@@ -210,6 +208,17 @@ public final class StoryRuntimeChecks {
         assert decoded.ending() == Ending.C;
         visited.addAll(List.of("C-04-HALL", "C-04-STAIRS", "C-04-LOBBY", "C-04-GATE", "C-05-MAIN"));
     }
+    static void solveGate(GateLock gate) {
+        int clicks = 0;
+        for (int i = 0; i < 600 && !gate.open(); i++) {
+            float h = gate.upperAligned() ? 0 : Math.signum(gate.upperMark() - gate.upper());
+            float v = gate.lowerAligned() ? 0 : Math.signum(gate.lowerMark() - gate.lower());
+            if (gate.move(h, v, 1f / 60)) clicks++;
+        }
+        assert gate.open() && clicks == 3;
+        assert !gate.move(0, 0, 1);
+    }
+
     private static void assertGroupFollows(StorySession s) {
         assert s.followers().size() == 3 && s.followers().containsAll(List.of("trang", "duc", "nam")) : s.followers();
     }
@@ -483,6 +492,11 @@ public final class StoryRuntimeChecks {
         var actual = session.dialogue().getLine().getChoices().stream().map(c -> c.getId()).toList();
         assert actual.equals(List.of(ids)) : actual;
     }
+    /** On the C route the A and B options stay listed but locked; every other option stays open. */
+    private static void assertLocked(StorySession session, String... ids) {
+        var locked = session.dialogue().getLine().getChoices().stream().filter(c -> c.isLocked()).map(c -> c.getId()).toList();
+        assert locked.equals(List.of(ids)) : locked;
+    }
     private static void rejectMenuChoice(StorySession session, String id) {
         long revision = session.dialogue().getRevision();
         try {
@@ -638,7 +652,14 @@ public final class StoryRuntimeChecks {
         trangSays(s,"RE-TRANG-FIRE");
         s.interact("stairs");assert "RE-FIRE-STAIRS".equals(s.block()) : s.block();drain(s);
         assert s.state().room()==RoomId.HALLWAY && s.fireActive();
-        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert "C2-01-DOOR".equals(s.block()) : s.block();
+        assert s.leaveConversation() && !s.state().reached(Event.FIRE_DOOR_CHECKED);
+        s.interact("door.304");assert "C2-01-DOOR-T01".equals(s.dialogue().getLine().getId());
+        s.advance();assert "C2-01-DOOR-D02".equals(s.dialogue().getLine().getId());
+        s.advance();assert "C2-01-DOOR-D03".equals(s.dialogue().getLine().getId());
+        drain(s);
+        assert ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "checked fire door").reached(Event.FIRE_DOOR_CHECKED);
+        s.interact("door.304");assert "RE-FIRE-304-REPEAT".equals(s.block()) : s.block();drain(s);
         assert s.state().room()==RoomId.HALLWAY;
         var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
         assert s.available(cabinet);
@@ -651,7 +672,8 @@ public final class StoryRuntimeChecks {
         assert "OBJ-04".equals(s.objectiveId()) && !s.available(cabinet);
         // Only the stairs are clear: the rest of the hallway (and room 304) still burns until bà Năm.
         assert s.fireVisible() && s.stairsFireOut();
-        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert "RE-FIRE-304-AFTER".equals(s.block()) : s.block();drain(s);
+        assert s.state().room()==RoomId.HALLWAY && s.exploring();
         trangSays(s,"RE-TRANG-DOWN");
         s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Stairs lead straight to the lobby: "+s.block();
         s.interact("gate");assert "RE-GATE-LOOP".equals(s.block()) : s.block();drain(s);
@@ -718,12 +740,10 @@ public final class StoryRuntimeChecks {
                 solveTapeSplice(s);
                 continue;
             }
-            if (s.keyRing() != null) {
-                KeyRing ring = s.keyRing();
-                while (ring.selected() != KeyRing.GATE_KEY) ring.select(1);
-                ring.tryKey();
-                ring.update(KeyRing.TRY_SECONDS);
-                s.finishKeyRing();
+            if (s.gateLock() != null) {
+                GateLock ring = s.gateLock();
+                solveGate(ring);
+                s.finishGateLock();
                 continue;
             }
             if (!s.dialogue().isActive()) return;

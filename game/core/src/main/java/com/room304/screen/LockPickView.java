@@ -1,7 +1,6 @@
 package com.room304.screen;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -16,49 +15,44 @@ import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.room304.assets.GameAssets;
 import com.room304.story.LockPick;
 import com.room304.story.StoryContent;
-import com.room304.ui.UiFont;
 
 /**
- * Close-up of bà Năm's cabinet lock for C4-04; reads the LockPick model, never changes story state itself.
- * The cabinet board, lock housing and pin details are layered pixel shapes; the screwdriver and hairpin remain
- * texture assets. Presentation can be refined without touching the lock model or story flow.
+ * Close-up of bà Năm's cabinet lock for C4-04: a brass cylinder cut away in the dark cabinet door, the shear line
+ * across the pin stacks, a target band beside each pin, and the screwdriver and hairpin assets working the keyway.
+ * Reads the LockPick model, never changes story state itself.
  */
 final class LockPickView implements Disposable {
-    private static final Color DARK = Color.valueOf("151311");
-    private static final Color BACKDROP_A = Color.valueOf("211b17"), BACKDROP_B = Color.valueOf("251e19");
-    private static final Color CREAM = Color.valueOf("e9dfca");
-    private static final Color BRASS = Color.valueOf("c8a673");
-    private static final Color BRASS_DIM = Color.valueOf("6b5a40");
-    private static final Color ERROR = Color.valueOf("d77b68");
-    private static final Color SUCCESS = Color.valueOf("b7c58f");
+    private static final Color CREAM = MiniGameBench.CREAM, BRASS = MiniGameBench.BRASS, BRASS_DIM = MiniGameBench.BRASS_DIM;
+    private static final Color INSET = MiniGameBench.INSET, PANEL_EDGE = MiniGameBench.PANEL_EDGE;
+    private static final Color ERROR = MiniGameBench.ERROR, SUCCESS = MiniGameBench.SUCCESS, LED_RED = MiniGameBench.LED_RED;
     private static final Color SUCCESS_DARK = Color.valueOf("526448");
-    private static final Color PANEL = Color.valueOf("211a16"), PANEL_EDGE = Color.valueOf("403126");
-    private static final Color WOOD = Color.valueOf("6e4a2c"), WOOD_DARK = Color.valueOf("432d1f");
-    private static final Color WOOD_MID = Color.valueOf("795532"), WOOD_LIGHT = Color.valueOf("987044");
-    private static final Color WOOD_GRAIN = Color.valueOf("5b3c25"), WOOD_HI = Color.valueOf("ad8050");
-    private static final Color CHAMBER = Color.valueOf("17120f"), CHAMBER_EDGE = Color.valueOf("36271c");
+    private static final Color DOOR = Color.valueOf("2b1d15"), DOOR_HI = Color.valueOf("3a281c"), DOOR_GRAIN = Color.valueOf("23170f");
+    private static final Color HOUSING = Color.valueOf("8a6a3c"), HOUSING_HI = Color.valueOf("c49a5a"), HOUSING_DARK = Color.valueOf("4e3a20");
+    private static final Color FACE = Color.valueOf("2a2118"), CHAMBER = Color.valueOf("120d0a"), CHAMBER_EDGE = Color.valueOf("3a2a1c");
+    private static final Color PLUG = Color.valueOf("6d5431"), PLUG_HI = Color.valueOf("9c7b48");
     private static final Color SPRING = Color.valueOf("c4bcae"), SPRING_DARK = Color.valueOf("69645c");
-    private static final Color DRIVER = Color.valueOf("92959a"), DRIVER_HI = Color.valueOf("c4c1b7");
-    private static final Color KEY_PIN = Color.valueOf("c8ac73"), KEY_PIN_HI = Color.valueOf("ead5a5");
-    private static final Color KEY_PIN_HOT = Color.valueOf("fff0c0");
-    private static final Color BAND_TRACK = Color.valueOf("30271d");
-    private static final Color BAND = Color.valueOf("997c4b"), BAND_HOT = Color.valueOf("d1b574");
-    private static final Color HOOK = Color.valueOf("77736d"), HOOK_EDGE = Color.valueOf("211a16");
+    private static final Color DRIVER = Color.valueOf("92959a"), DRIVER_HI = Color.valueOf("c9c6bc"), DRIVER_DARK = Color.valueOf("55575b");
+    private static final Color KEY_PIN = Color.valueOf("c8ac73"), KEY_PIN_HI = Color.valueOf("ead5a5"), KEY_PIN_HOT = Color.valueOf("fff0c0");
+    private static final Color BAND_TRACK = Color.valueOf("1c1510"), BAND = Color.valueOf("997c4b"), BAND_HOT = Color.valueOf("d1b574");
+    private static final Color HOOK = Color.valueOf("77736d"), HOOK_EDGE = Color.valueOf("211a16"), PIN_METAL = Color.valueOf("8b8780");
 
     /** Lock close-up in the 640x480 stage. Pin travel runs from BASE_Y upwards over TRAVEL pixels. */
-    private static final float LOCK_X = 150, LOCK_Y = 96, LOCK_WIDTH = 340, LOCK_HEIGHT = 330;
-    private static final float PIN_SPACING = 52, PIN_WIDTH = 22, FIRST_PIN_X = 320 - 2 * PIN_SPACING;
-    private static final float BASE_Y = 170, TRAVEL = 150, KEY_PIN_HEIGHT = 46, DRIVER_HEIGHT = 34;
-    private static final float CHAMBER_TOP = LOCK_Y + LOCK_HEIGHT - 22;
+    private static final float LOCK_X = 112, LOCK_Y = 112, LOCK_WIDTH = 416, LOCK_HEIGHT = 274;
+    private static final float PIN_SPACING = 68, PIN_WIDTH = 22, FIRST_PIN_X = 320 - 2 * PIN_SPACING;
+    private static final float BASE_Y = 171, TRAVEL = 128, KEY_PIN_HEIGHT = 46, DRIVER_HEIGHT = 34;
+    private static final float CHAMBER_TOP = LOCK_Y + LOCK_HEIGHT - 16;
     /** Tool art is drawn at twice its pixel size; the hairpin hook (x 89..94) tip sits at (93, 1) from its top-left. */
     private static final float TOOL_SCALE = 2, HOOK_X = 93, HOOK_LEFT = 89, HOOK_WIDTH = 6, HOOK_FROM_TOP = 1;
     private static final float FEEDBACK_SECONDS = 1.2f, FINISH_HOLD_SECONDS = 1f;
+    private static final float SCENE_Y = 100, SCENE_H = 290;
 
     private final LockPick lock;
     private final StoryContent content;
     private final Stage stage = new Stage(new ExtendViewport(640, 480));
-    private final Texture pixel, screwdriver, hairpin;
-    private final Label status, mistakes, hint;
+    private final MiniGameBench bench = new MiniGameBench(stage);
+    private final Texture screwdriver, hairpin;
+    private final Label status, mistakes, progress;
+    private final MiniGameBench.KeyRow keys, pauseKeys;
     private float time, doneTime = -1, feedbackTime = -1;
     private int seenFeedback;
     private boolean finishRequested;
@@ -68,13 +62,11 @@ final class LockPickView implements Disposable {
         this.content = content;
         screwdriver = assets.texture("ui.lockpick.screwdriver");
         hairpin = assets.texture("ui.lockpick.hairpin");
-        if (screwdriver == null || hairpin == null)
+        if (screwdriver == null || hairpin == null) {
+            bench.dispose();
+            stage.dispose();
             throw new IllegalArgumentException("Thiếu asset minigame phá khóa: ui.lockpick.screwdriver / ui.lockpick.hairpin");
-        Pixmap white = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-        white.setColor(Color.WHITE);
-        white.fill();
-        pixel = new Texture(white);
-        white.dispose();
+        }
         seenFeedback = lock.feedbackSerial();
 
         Actor board = new Actor() {
@@ -83,179 +75,172 @@ final class LockPickView implements Disposable {
         board.setName("lock-pick-board");
         board.setTouchable(Touchable.disabled);
         stage.addActor(board);
-        label(font, content.text("LOCK-UI-TITLE"), LOCK_X, LOCK_Y + LOCK_HEIGHT + 8, 188, 30, .95f, CREAM, Align.left);
-        mistakes = label(font, "", 344, LOCK_Y + LOCK_HEIGHT + 8, 154, 30, .78f, BRASS, Align.right);
-        status = label(font, "", 80, LOCK_Y - 48, 480, 30, .9f, CREAM, Align.center);
-        hint = label(font, content.text("LOCK-UI-HINT"), 72, 5, 406, 28, .78f, CREAM, Align.center);
-        label(font, "Esc · Tạm dừng", 480, 5, 100, 28, .72f, BRASS, Align.right);
+        bench.label(font, content.text("LOCK-UI-ROOM"), 70, 440, 250, 22, .72f, BRASS, Align.left);
+        bench.label(font, content.text("LOCK-UI-TITLE"), MiniGameBench.LEFT, 403, 330, 40, 1.22f, CREAM, Align.left);
+        progress = bench.label(font, "", 330, 440, 130, 22, .72f, BRASS, Align.left);
+        mistakes = bench.label(font, "", 470, 440, 118, 22, .72f, BRASS, Align.right);
+        status = bench.label(font, "", MiniGameBench.LEFT + 14, 52, 522, 36, .86f, CREAM, Align.center);
+        pauseKeys = bench.keyRow(font, "Esc Tạm dừng", 0, 22, 140, .66f).alignRight(588);
+        keys = bench.keyRow(font, content.text("LOCK-UI-HINT"), MiniGameBench.LEFT, 22, pauseKeys.left() - MiniGameBench.LEFT - 16, .66f);
     }
 
-    private Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
-        Label label = new Label(text, new Label.LabelStyle(font, color));
-        UiFont.scale(label, scale);
-        label.setAlignment(align);
-        label.setBounds(x, y, width, height);
-        label.setTouchable(Touchable.disabled);
-        stage.addActor(label);
-        return label;
-    }
+    // ---------------------------------------------------------------- board
 
     private void drawBoard(Batch batch) {
-        fill(batch, -stage.getRoot().getX(), -stage.getRoot().getY(), stage.getWidth(), stage.getHeight(), DARK);
-        drawBackdrop(batch);
-
-        // Double pixel frame follows the charcoal-and-brass menu and dialogue panels.
-        fill(batch, 46, 16, 548, 448, DARK);
-        fill(batch, 50, 20, 540, 440, WOOD_DARK);
-        fill(batch, 54, 24, 532, 432, PANEL);
-        outline(batch, 50, 20, 540, 440, BRASS_DIM);
-        outline(batch, 57, 27, 526, 426, PANEL_EDGE);
-
-        // Header rail and the wooden mounting plate make the lock feel part of the old guard-room cabinet.
-        fill(batch, 64, 420, 512, 38, WOOD_DARK);
-        fill(batch, 68, 424, 504, 30, PANEL);
-        fill(batch, 68, 424, 504, 1, BRASS_DIM);
-        fill(batch, 68, 423, 504, 1, BRASS);
-
-        drawMountingPlate(batch);
-        drawStatusAndControls(batch);
-        drawLockShapes(batch);
-        drawTools(batch);
-        drawMistakePips(batch);
-        batch.setColor(Color.WHITE);
+        bench.backdrop(batch);
+        boolean recentMistake = feedbackTime >= 0 && lock.feedback() == LockPick.Feedback.OVERSET && time - feedbackTime < FEEDBACK_SECONDS;
+        float alarm = lock.state() == LockPick.State.BROKEN ? 1 : recentMistake ? 1 - (time - feedbackTime) / FEEDBACK_SECONDS : 0;
+        bench.panel(batch, alarm);
+        Color led = switch (lock.state()) {
+            case OPEN -> SUCCESS;
+            case BROKEN -> LED_RED;
+            case PICKING -> lock.inBand() ? SUCCESS : BRASS;
+        };
+        bench.led(batch, time, led, lock.inBand() || !lock.picking());
+        drawPinPips(batch);
+        drawHairpinPips(batch);
+        drawDoor(batch);
+        // A wrong lift shakes the whole cylinder for a moment.
+        float shake = recentMistake ? MathUtils.sin(time * 90) * 2.5f * (1 - (time - feedbackTime) / FEEDBACK_SECONDS) : 0;
+        drawLock(batch, shake);
+        drawTools(batch, shake);
+        bench.outline(batch, MiniGameBench.LEFT, SCENE_Y, MiniGameBench.WIDTH, SCENE_H, PANEL_EDGE);
+        bench.statusStrip(batch, status);
+        keys.drawCaps(batch);
+        pauseKeys.drawCaps(batch);
+        bench.atmosphere(batch, time);
     }
 
-    private void drawBackdrop(Batch batch) {
-        for (int plank = 0; plank < 10; plank++) {
-            float x = plank * 64;
-            fill(batch, x, 0, 62, 480, (plank & 1) == 0 ? BACKDROP_A : BACKDROP_B);
-            fill(batch, x + 62, 0, 2, 480, DARK);
-            fill(batch, x + 63, 0, 1, 480, PANEL_EDGE);
-            float markY = 24 + (plank * 47) % 390;
-            fill(batch, x + 9 + (plank * 13) % 28, markY, 12 + (plank % 4) * 5, 1, PANEL_EDGE);
-            fill(batch, x + 21 + (plank * 7) % 30, markY + 2, 7 + (plank % 3) * 3, 1, DARK);
-        }
-    }
-
-    private void drawMountingPlate(Batch batch) {
-        float x = 122, y = 72, width = 396, height = 364;
-        fill(batch, x + 5, y - 5, width, height, DARK);
-        fill(batch, x, y, width, height, WOOD_DARK);
-        fill(batch, x + 4, y + 4, width - 8, height - 8, WOOD);
-        for (int plank = 0; plank < 5; plank++) {
-            float plankX = x + 7 + plank * 76;
-            fill(batch, plankX, y + 7, 72, height - 14, (plank & 1) == 0 ? WOOD : WOOD_MID);
-            fill(batch, plankX + 71, y + 7, 2, height - 14, WOOD_DARK);
-            fill(batch, plankX + 69, y + 7, 1, height - 14, WOOD_LIGHT);
-            fill(batch, plankX + 10 + (plank * 9) % 24, y + 36 + plank * 13, 15 + plank % 3 * 6, 1, WOOD_GRAIN);
-            fill(batch, plankX + 18, y + height - 48 - plank * 7, 21 + plank % 2 * 8, 1, WOOD_GRAIN);
-        }
-        fill(batch, x + 4, y + height - 7, width - 8, 3, WOOD_LIGHT);
-        fill(batch, x + 4, y + 4, width - 8, 2, WOOD_HI);
-        outline(batch, x, y, width, height, WOOD_DARK);
-        outline(batch, x + 2, y + 2, width - 4, height - 4, WOOD_LIGHT);
-        drawRivet(batch, x + 11, y + height - 15);
-        drawRivet(batch, x + width - 16, y + height - 15);
-        drawRivet(batch, x + 11, y + 9);
-        drawRivet(batch, x + width - 16, y + 9);
-
-        // Five small notches echo the five chambers and make solved pins readable at a glance.
-        float pipStart = 275;
-        float pipY = y + height - 7;
+    /** One little pin per chamber, lit green once set. */
+    private void drawPinPips(Batch batch) {
         for (int pin = 0; pin < LockPick.PINS; pin++) {
-            float pipX = pipStart + pin * 19;
-            fill(batch, pipX, pipY, 12, 5, CHAMBER);
-            fill(batch, pipX + 1, pipY + 1, 10, 1, CHAMBER_EDGE);
-            if (lock.isSet(pin)) {
-                fill(batch, pipX + 2, pipY + 1, 8, 3, SUCCESS_DARK);
-                fill(batch, pipX + 2, pipY + 1, 8, 1, SUCCESS);
+            float x = 330 + pin * 18;
+            boolean set = lock.isSet(pin), selected = lock.picking() && pin == lock.selected();
+            Color color = set ? SUCCESS : selected ? BRASS : PANEL_EDGE;
+            fill(batch, x, 412, 12, 18, INSET);
+            fill(batch, x + 3, 414, 6, 8, color);
+            fill(batch, x + 3, 423, 6, 5, set ? SUCCESS_DARK : selected ? BRASS_DIM : INSET);
+            if (set) fill(batch, x + 4, 420, 2, 1, CREAM);
+        }
+    }
+
+    /** Four hairpins: straight while unused, bent and red once spent. */
+    private void drawHairpinPips(Batch batch) {
+        for (int i = 0; i < LockPick.MAX_MISTAKES; i++) {
+            float x = 588 - (LockPick.MAX_MISTAKES - i) * 22 + 4;
+            boolean bent = i < lock.mistakes();
+            Color color = bent ? ERROR : BRASS_DIM;
+            fill(batch, x, 412, 16, 18, INSET);
+            if (bent) {
+                fill(batch, x + 4, 414, 2, 7, color);
+                fill(batch, x + 6, 420, 2, 2, color);
+                fill(batch, x + 8, 421, 4, 2, color);
+                fill(batch, x + 9, 415, 2, 6, color);
+            } else {
+                fill(batch, x + 5, 414, 2, 14, color);
+                fill(batch, x + 9, 416, 2, 12, color);
+                fill(batch, x + 6, 427, 4, 1, color);
             }
         }
     }
 
-    private void drawStatusAndControls(Batch batch) {
-        fill(batch, 76, 47, 488, 36, DARK);
-        fill(batch, 79, 50, 482, 30, PANEL);
-        fill(batch, 80, 78, 480, 1, BRASS_DIM);
-        outline(batch, 76, 47, 488, 36, PANEL_EDGE);
-
-        fill(batch, 62, 3, 516, 32, DARK);
-        fill(batch, 66, 7, 508, 24, PANEL);
-        fill(batch, 66, 29, 508, 1, BRASS_DIM);
-        outline(batch, 62, 3, 516, 32, PANEL_EDGE);
-    }
-
-    private void drawMistakePips(Batch batch) {
-        float x = 506, y = 437;
-        for (int i = 0; i < LockPick.MAX_MISTAKES; i++) {
-            Color color = i < lock.mistakes() ? ERROR : BRASS_DIM;
-            fill(batch, x + i * 11, y, 7, 5, color);
-            fill(batch, x + i * 11 + 1, y + 1, 5, 1, i < lock.mistakes() ? ERROR : PANEL_EDGE);
+    /** The cabinet door: dark planks with grain, a lifted paint edge, and the lock set into it. */
+    private void drawDoor(Batch batch) {
+        float x = MiniGameBench.LEFT, w = MiniGameBench.WIDTH;
+        for (int plank = 0; plank < 6; plank++) {
+            float py = SCENE_Y + plank * SCENE_H / 6;
+            fill(batch, x, py, w, SCENE_H / 6 + 1, (plank & 1) == 0 ? DOOR : DOOR_HI);
+            fill(batch, x, py, w, 1, INSET);
+            for (int g = 0; g < 3; g++) {
+                float gx = x + 20 + ((plank * 97 + g * 173) % (int) (w - 80));
+                fill(batch, gx, py + 10 + g * 12, 40 + (g * 17) % 50, 1, DOOR_GRAIN);
+            }
+        }
+        // Torchlight pooled on the lock.
+        for (int ring = 4; ring >= 0; ring--) {
+            float r = 120 + ring * 30;
+            float bottom = Math.max(SCENE_Y, 248 - r * .75f), top = Math.min(SCENE_Y + SCENE_H, 248 + r * .75f);
+            fade(batch, 320 - r, bottom, 2 * r, top - bottom, BRASS, .022f);
         }
     }
 
-    /** Pixel-drawn wooden lock body and pin chambers; keeps the existing LockPick model and controls untouched. */
-    private void drawLockShapes(Batch batch) {
-        // Beveled, scuffed lock face with short grain marks instead of evenly spaced flat stripes.
-        fill(batch, LOCK_X + 5, LOCK_Y - 5, LOCK_WIDTH, LOCK_HEIGHT, DARK);
-        fill(batch, LOCK_X, LOCK_Y, LOCK_WIDTH, LOCK_HEIGHT, WOOD_DARK);
-        fill(batch, LOCK_X + 4, LOCK_Y + 4, LOCK_WIDTH - 8, LOCK_HEIGHT - 8, WOOD);
-        fill(batch, LOCK_X + 8, LOCK_Y + 8, LOCK_WIDTH - 16, LOCK_HEIGHT - 16, WOOD_MID);
-        int[] grainX = {18, 49, 92, 137, 181, 222, 267, 304};
-        int[] grainY = {32, 270, 78, 214, 46, 238, 122, 292};
-        for (int i = 0; i < grainX.length; i++) {
-            float gx = LOCK_X + grainX[i], gy = LOCK_Y + grainY[i];
-            fill(batch, gx, gy, 10 + (i % 4) * 5, 1, WOOD_GRAIN);
-            fill(batch, gx + 3, gy + 2, 5 + (i % 3) * 3, 1, WOOD_LIGHT);
+    private void drawLock(Batch batch, float shake) {
+        float lx = LOCK_X + shake;
+        // Brass housing with a dark cut-away face.
+        fill(batch, lx + 4, LOCK_Y - 4, LOCK_WIDTH, LOCK_HEIGHT, INSET);
+        fill(batch, lx, LOCK_Y, LOCK_WIDTH, LOCK_HEIGHT, HOUSING_DARK);
+        fill(batch, lx + 2, LOCK_Y + 2, LOCK_WIDTH - 4, LOCK_HEIGHT - 4, HOUSING);
+        fill(batch, lx + 2, LOCK_Y + LOCK_HEIGHT - 4, LOCK_WIDTH - 4, 2, HOUSING_HI);
+        fill(batch, lx + 2, LOCK_Y + 2, 2, LOCK_HEIGHT - 4, HOUSING_HI);
+        fill(batch, lx + 10, LOCK_Y + 10, LOCK_WIDTH - 20, LOCK_HEIGHT - 20, HOUSING_DARK);
+        fill(batch, lx + 12, LOCK_Y + 12, LOCK_WIDTH - 24, LOCK_HEIGHT - 24, FACE);
+        for (float[] screw : new float[][] {{lx + 3, LOCK_Y + 3}, {lx + LOCK_WIDTH - 9, LOCK_Y + 3},
+                {lx + 3, LOCK_Y + LOCK_HEIGHT - 9}, {lx + LOCK_WIDTH - 9, LOCK_Y + LOCK_HEIGHT - 9}}) {
+            fill(batch, screw[0], screw[1], 6, 6, HOUSING_DARK);
+            fill(batch, screw[0] + 1, screw[1] + 3, 4, 1, HOUSING_HI);
         }
-        fill(batch, LOCK_X + 4, LOCK_Y + LOCK_HEIGHT - 9, LOCK_WIDTH - 8, 5, WOOD_DARK);
-        fill(batch, LOCK_X + 7, LOCK_Y + LOCK_HEIGHT - 8, LOCK_WIDTH - 14, 2, WOOD_HI);
 
-        // Recessed keyway and dark chamber wells give the moving parts a strong pixel outline.
-        fill(batch, LOCK_X + 12, BASE_Y - 37, LOCK_WIDTH - 24, 34, WOOD_DARK);
-        fill(batch, LOCK_X + 16, BASE_Y - 34, LOCK_WIDTH - 32, 29, CHAMBER);
-        fill(batch, LOCK_X + 16, BASE_Y - 34, LOCK_WIDTH - 32, 2, CHAMBER_EDGE);
-        for (int pin = 0; pin < LockPick.PINS; pin++) {
-            float x = pinX(pin), height = lock.height(pin) * TRAVEL;
-            boolean selected = pin == lock.selected() && lock.picking();
-            boolean set = lock.isSet(pin), hot = selected && lock.inBand();
-            float shake = hot ? MathUtils.sin(time * 70) * 1.2f : 0;
-            float chamberX = x - PIN_WIDTH / 2 - 5, chamberY = BASE_Y - 4;
-            float chamberWidth = PIN_WIDTH + 10, chamberHeight = CHAMBER_TOP - BASE_Y + 4;
-            fill(batch, chamberX, chamberY, chamberWidth, chamberHeight, CHAMBER_EDGE);
-            fill(batch, chamberX + 2, chamberY + 2, chamberWidth - 4, chamberHeight - 4, CHAMBER);
-            fill(batch, chamberX + 3, chamberY + 2, 1, chamberHeight - 4, PANEL_EDGE);
+        // The plug and keyway; it turns a few pixels down once every pin is set.
+        boolean open = lock.state() == LockPick.State.OPEN;
+        float turn = open ? 3 * MathUtils.clamp((time - doneTime) / .25f, 0, 1) : 0;
+        fill(batch, lx + 14, BASE_Y - 40 - turn, LOCK_WIDTH - 28, 40, PLUG);
+        fill(batch, lx + 14, BASE_Y - 2 - turn, LOCK_WIDTH - 28, 2, PLUG_HI);
+        fill(batch, lx + 18, BASE_Y - 34 - turn, LOCK_WIDTH - 36, 28, CHAMBER);
+        fill(batch, lx + 18, BASE_Y - 34 - turn, LOCK_WIDTH - 36, 2, CHAMBER_EDGE);
 
-            // Target band sits inside the chamber, with end marks; its color brightens for the active pin.
-            float bandX = x + 8;
-            float bandY = BASE_Y + lock.low(pin) * TRAVEL + KEY_PIN_HEIGHT - 4;
-            float bandHeight = (lock.high(pin) - lock.low(pin)) * TRAVEL + 8;
-            fill(batch, bandX, BASE_Y + 5, 5, CHAMBER_TOP - BASE_Y - 10, BAND_TRACK);
-            fill(batch, bandX, bandY, 5, bandHeight, set ? SUCCESS_DARK : selected ? BAND_HOT : BAND);
-            fill(batch, bandX - 1, bandY, 7, 2, set ? SUCCESS : BRASS);
-            fill(batch, bandX - 1, bandY + bandHeight - 2, 7, 2, set ? SUCCESS : BRASS);
+        for (int pin = 0; pin < LockPick.PINS; pin++) drawPin(batch, pin, shake);
 
-            float keyTop = BASE_Y + height + KEY_PIN_HEIGHT, driverTop = keyTop + DRIVER_HEIGHT;
-            drawSpring(batch, x, driverTop, CHAMBER_TOP);
-            drawBevel(batch, x - PIN_WIDTH / 2 + shake, keyTop, PIN_WIDTH, DRIVER_HEIGHT,
-                DRIVER, DRIVER_HI, SPRING_DARK);
-            fill(batch, x - PIN_WIDTH / 2 + shake, keyTop - 3, PIN_WIDTH, 3, CHAMBER_EDGE);
-            fill(batch, x - PIN_WIDTH / 2 + shake + 2, keyTop - 2, PIN_WIDTH - 4, 1, DRIVER_HI);
+        if (open) fade(batch, lx + 12, LOCK_Y + 12, LOCK_WIDTH - 24, LOCK_HEIGHT - 24, SUCCESS, .1f * (1 - MathUtils.clamp((time - doneTime) / .7f, 0, 1)));
+    }
 
-            Color keyColor = set ? SUCCESS_DARK : hot ? KEY_PIN_HOT : KEY_PIN;
-            Color keyHighlight = set ? SUCCESS : hot ? CREAM : KEY_PIN_HI;
-            drawBevel(batch, x - PIN_WIDTH / 2 + shake, BASE_Y + height, PIN_WIDTH, KEY_PIN_HEIGHT - 2,
-                keyColor, keyHighlight, WOOD_DARK);
-            fill(batch, x - PIN_WIDTH / 2 + shake + 3, BASE_Y + height + 5, PIN_WIDTH - 6, 1, WOOD_LIGHT);
-            if (selected) drawCornerBrackets(batch, chamberX - 2, chamberY - 2,
-                chamberWidth + 4, chamberHeight + 4, BRASS, 7);
+    private void drawPin(Batch batch, int pin, float shakeAll) {
+        float x = pinX(pin) + shakeAll, height = lock.height(pin) * TRAVEL;
+        boolean selected = pin == lock.selected() && lock.picking();
+        boolean set = lock.isSet(pin), hot = selected && lock.inBand();
+        float shake = hot ? MathUtils.sin(time * 70) * 1.2f : 0;
+        float chamberX = x - PIN_WIDTH / 2 - 5, chamberY = BASE_Y - 4;
+        float chamberWidth = PIN_WIDTH + 10, chamberHeight = CHAMBER_TOP - BASE_Y + 4;
+        fill(batch, chamberX, chamberY, chamberWidth, chamberHeight, CHAMBER_EDGE);
+        fill(batch, chamberX + 2, chamberY + 2, chamberWidth - 4, chamberHeight - 4, CHAMBER);
+        fill(batch, chamberX + 3, chamberY + 2, 1, chamberHeight - 4, PANEL_EDGE);
+        if (selected) fade(batch, chamberX + 2, chamberY + 2, chamberWidth - 4, chamberHeight - 4, BRASS, .06f);
+
+        // The moving index meets the target band at the same height used by the model.
+        float bandX = x + 20;
+        float bandY = BASE_Y + lock.low(pin) * TRAVEL + KEY_PIN_HEIGHT;
+        float bandHeight = (lock.high(pin) - lock.low(pin)) * TRAVEL;
+        fill(batch, bandX - 1, BASE_Y + 4, 7, CHAMBER_TOP - BASE_Y - 8, CHAMBER_EDGE);
+        fill(batch, bandX, BASE_Y + 5, 5, CHAMBER_TOP - BASE_Y - 10, BAND_TRACK);
+        Color band = set ? SUCCESS_DARK : hot ? SUCCESS : selected ? BAND_HOT : BAND;
+        if (hot) fade(batch, bandX - 4, bandY - 3, 13, bandHeight + 6, SUCCESS, .25f + .15f * MathUtils.sin(time * 20));
+        fill(batch, bandX, bandY, 5, bandHeight, band);
+        fill(batch, bandX - 1, bandY, 7, 2, set ? SUCCESS : BRASS);
+        fill(batch, bandX - 1, bandY + bandHeight - 2, 7, 2, set ? SUCCESS : BRASS);
+
+        float keyTop = BASE_Y + height + KEY_PIN_HEIGHT, driverTop = keyTop + DRIVER_HEIGHT;
+        if (selected) {
+            // Index notch: a small pointer from the pin's top to the band.
+            fill(batch, bandX - 6, keyTop - 1, 13, 3, hot ? SUCCESS : CREAM);
+            fill(batch, bandX + 7, keyTop - 2, 2, 5, hot ? SUCCESS : CREAM);
         }
-        outline(batch, LOCK_X, LOCK_Y, LOCK_WIDTH, LOCK_HEIGHT, WOOD_DARK);
-        fill(batch, LOCK_X + 3, LOCK_Y + 3, LOCK_WIDTH - 6, 1, WOOD_HI);
-        drawRivet(batch, LOCK_X + 9, LOCK_Y + LOCK_HEIGHT - 15);
-        drawRivet(batch, LOCK_X + LOCK_WIDTH - 14, LOCK_Y + LOCK_HEIGHT - 15);
-        drawRivet(batch, LOCK_X + 9, LOCK_Y + 9);
-        drawRivet(batch, LOCK_X + LOCK_WIDTH - 14, LOCK_Y + 9);
+        drawSpring(batch, x, Math.min(driverTop, CHAMBER_TOP), CHAMBER_TOP);
+        float pinLeft = x - PIN_WIDTH / 2 + shake;
+        float driverHeight = Math.max(0, Math.min(DRIVER_HEIGHT, CHAMBER_TOP - keyTop));
+        if (driverHeight > 0) {
+            bevel(batch, pinLeft, keyTop, PIN_WIDTH, driverHeight, DRIVER, DRIVER_HI, DRIVER_DARK);
+            fill(batch, pinLeft + 2, keyTop + driverHeight - 5, PIN_WIDTH - 4, 1, DRIVER_DARK);
+        }
+        fill(batch, pinLeft, keyTop - 3, PIN_WIDTH, 3, CHAMBER_EDGE);
+
+        Color keyColor = set ? SUCCESS_DARK : hot ? KEY_PIN_HOT : KEY_PIN;
+        Color keyHighlight = set ? SUCCESS : hot ? CREAM : KEY_PIN_HI;
+        bevel(batch, pinLeft, BASE_Y + height, PIN_WIDTH, KEY_PIN_HEIGHT - 2, keyColor, keyHighlight, HOUSING_DARK);
+        // Pointed tip that rides on the hairpin.
+        fill(batch, pinLeft + 4, BASE_Y + height - 3, PIN_WIDTH - 8, 3, keyColor);
+        fill(batch, pinLeft + 8, BASE_Y + height - 5, PIN_WIDTH - 16, 2, keyColor);
+        fill(batch, pinLeft + 3, BASE_Y + height + 5, PIN_WIDTH - 6, 1, HOUSING_DARK);
+        if (set) fade(batch, chamberX - 2, chamberY - 2, chamberWidth + 4, chamberHeight + 4, SUCCESS, .07f);
+        if (selected) brackets(batch, chamberX - 3, chamberY - 3, chamberWidth + 6, chamberHeight + 6, BRASS, 8);
     }
 
     private void drawSpring(Batch batch, float centerX, float bottom, float top) {
@@ -267,13 +252,12 @@ final class LockPickView implements Disposable {
         for (int coil = 0; coil < coils; coil++) {
             float y = bottom + coil * gap + gap / 2;
             float offset = (coil & 1) == 0 ? -3 : 3;
-            fill(batch, centerX - 6 + offset, y, 12, 3, SPRING_DARK);
+            fill(batch, centerX - 6 + offset, y, 12, 2, SPRING_DARK);
             fill(batch, centerX - 5 + offset, y + 1, 10, 1, SPRING);
         }
     }
 
-    private void drawBevel(Batch batch, float x, float y, float width, float height,
-                           Color base, Color highlight, Color shadow) {
+    private void bevel(Batch batch, float x, float y, float width, float height, Color base, Color highlight, Color shadow) {
         fill(batch, x, y, width, height, base);
         fill(batch, x, y + height - 2, width, 2, highlight);
         fill(batch, x, y, 2, height, highlight);
@@ -281,33 +265,34 @@ final class LockPickView implements Disposable {
         fill(batch, x, y, width, 1, shadow);
     }
 
-    private void drawCornerBrackets(Batch batch, float x, float y, float width, float height, Color color, float size) {
-        fill(batch, x, y + height - 1, size, 1, color);
-        fill(batch, x, y + height - size, 1, size, color);
-        fill(batch, x + width - size, y + height - 1, size, 1, color);
-        fill(batch, x + width - 1, y + height - size, 1, size, color);
-        fill(batch, x, y, size, 1, color);
-        fill(batch, x, y, 1, size, color);
-        fill(batch, x + width - size, y, size, 1, color);
-        fill(batch, x + width - 1, y, 1, size, color);
+    private void brackets(Batch batch, float x, float y, float width, float height, Color color, float size) {
+        fill(batch, x, y + height - 2, size, 2, color);
+        fill(batch, x, y + height - size, 2, size, color);
+        fill(batch, x + width - size, y + height - 2, size, 2, color);
+        fill(batch, x + width - 2, y + height - size, 2, size, color);
+        fill(batch, x, y, size, 2, color);
+        fill(batch, x, y, 2, size, color);
+        fill(batch, x + width - size, y, size, 2, color);
+        fill(batch, x + width - 2, y, 2, size, color);
     }
 
-    private void drawRivet(Batch batch, float x, float y) {
-        fill(batch, x, y, 5, 5, WOOD_DARK);
-        fill(batch, x + 1, y + 1, 3, 3, BRASS_DIM);
-        fill(batch, x + 1, y + 3, 2, 1, BRASS);
-    }
-
-    private void drawTools(Batch batch) {
+    private void drawTools(Batch batch, float shake) {
         batch.setColor(Color.WHITE);
         // Screwdriver as the tension wrench: blade in the bottom of the keyway, handle out to the left.
         float driverWidth = screwdriver.getWidth() * TOOL_SCALE, driverHeight = screwdriver.getHeight() * TOOL_SCALE;
-        batch.draw(screwdriver, LOCK_X + 40 - driverWidth, BASE_Y - 36, driverWidth, driverHeight);
-        if (lock.state() == LockPick.State.BROKEN) return;
+        float driverX = LOCK_X + 46 - driverWidth + shake;
+        batch.draw(screwdriver, driverX, BASE_Y - 38, driverWidth, driverHeight);
+        if (lock.state() == LockPick.State.BROKEN) {
+            // The snapped hairpin: two short pieces left lying in the keyway.
+            fill(batch, pinX(lock.selected()) - 30, BASE_Y - 26, 22, 3, PIN_METAL);
+            fill(batch, pinX(lock.selected()) - 6, BASE_Y - 22, 3, 8, PIN_METAL);
+            fill(batch, pinX(lock.selected()) - 4, BASE_Y - 30, 14, 3, PIN_METAL);
+            return;
+        }
         // Hairpin: its leg stays in the keyway under the selected pin, the bent hook reaches up and lifts the pin.
         int pin = lock.selected();
         float pinWidth = hairpin.getWidth() * TOOL_SCALE, pinHeight = hairpin.getHeight() * TOOL_SCALE;
-        float left = pinX(pin) - HOOK_X * TOOL_SCALE, lift = lock.height(pin) * TRAVEL;
+        float left = pinX(pin) + shake - HOOK_X * TOOL_SCALE, lift = lock.height(pin) * TRAVEL;
         float hookX = left + HOOK_LEFT * TOOL_SCALE, hookWidth = HOOK_WIDTH * TOOL_SCALE;
         if (lift > 0) {
             fill(batch, hookX, BASE_Y - 4, hookWidth, lift + 4, HOOK_EDGE);
@@ -321,31 +306,33 @@ final class LockPickView implements Disposable {
     private static float pinX(int pin) { return FIRST_PIN_X + pin * PIN_SPACING; }
 
     private void fill(Batch batch, float x, float y, float width, float height, Color color) {
-        batch.setColor(color);
-        batch.draw(pixel, x, y, width, height);
+        bench.fill(batch, x, y, width, height, color);
     }
 
-    private void outline(Batch batch, float x, float y, float width, float height, Color color) {
-        fill(batch, x, y, width, 1, color);
-        fill(batch, x, y + height - 1, width, 1, color);
-        fill(batch, x, y, 1, height, color);
-        fill(batch, x + width - 1, y, 1, height, color);
+    private void fade(Batch batch, float x, float y, float width, float height, Color color, float alpha) {
+        bench.fade(batch, x, y, width, height, color, alpha);
     }
+
+    // ---------------------------------------------------------------- state → labels
 
     private void refresh() {
         if (lock.feedbackSerial() != seenFeedback) {
             seenFeedback = lock.feedbackSerial();
             feedbackTime = time;
         }
+        progress.setText(content.text("LOCK-UI-PROGRESS").replace("{0}", Integer.toString(lock.setCount()))
+            .replace("{1}", Integer.toString(LockPick.PINS)));
         mistakes.setText(content.text("LOCK-UI-MISTAKES").replace("{0}", Integer.toString(lock.mistakes()))
             .replace("{1}", Integer.toString(LockPick.MAX_MISTAKES)));
         mistakes.setColor(lock.mistakes() >= LockPick.MAX_MISTAKES - 1 ? ERROR : BRASS);
-        hint.setVisible(lock.picking());
+        keys.setVisible(lock.picking());
         switch (lock.state()) {
             case OPEN -> show(content.text("LOCK-UI-OPEN"), SUCCESS);
             case BROKEN -> show(content.text("LOCK-UI-BROKEN"), ERROR);
             case PICKING -> {
-                if (feedbackTime < 0 || time - feedbackTime > FEEDBACK_SECONDS) show("", CREAM);
+                if (lock.inBand()) show(content.text("LOCK-UI-RELEASE"), SUCCESS);
+                else if (feedbackTime < 0 || time - feedbackTime > FEEDBACK_SECONDS)
+                    show(content.text("LOCK-UI-AIM"), CREAM);
                 else switch (lock.feedback()) {
                     case SET -> show(content.text("LOCK-UI-SET"), SUCCESS);
                     case OVERSET -> show(content.text("LOCK-UI-OVERSET"), ERROR);
@@ -390,6 +377,6 @@ final class LockPickView implements Disposable {
 
     @Override public void dispose() {
         stage.dispose();
-        pixel.dispose();
+        bench.dispose();
     }
 }
