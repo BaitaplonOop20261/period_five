@@ -121,7 +121,7 @@ public final class StoryRuntimeChecks {
         assertLocked(s, "C6-01-CHOICE03", "C6-01-CHOICE04");
         rejectMenuChoice(s, "C6-01-CHOICE03");
         rejectMenuChoice(s, "C6-01-CHOICE04");
-        assert "FINAL".equals(s.block()) && s.state().requestedEnding() == Ending.NONE : "Chained A/B choices must not start an ending";
+        assert "FINAL".equals(s.block()) && s.state().requestedEnding() == Ending.NONE : "Locked A/B choices must not start an ending";
         s.choose("C6-01-CHOICE06");
         assert "CONFIRM-C".equals(s.block()) && s.dialogue().getLine().getText().equals(content.text("C6-01-GIVE-TXT01"));
         assertChoices(s, "C6-01-GIVE-CHOICE01", "C6-01-GIVE-CHOICE02");

@@ -533,7 +533,7 @@ public final class StorySession {
         objectiveOverride=switch(id) { case "C6-01-MISS-PHOTO" -> "OBJ-14"; case "C6-01-MISS-RECORDS" -> "OBJ-08"; case "C6-01-MISS-CONFESS" -> "OBJ-13"; case "C6-01-MISS-SIGNED" -> "OBJ-15"; default -> tapeObjective(); };
         explore();
     }
-    /** On the C route ("Điểm danh ngược") A and B stay on screen, chained shut, so only "Đưa sổ cho Nga" can be chosen. */
+    /** On the C route ("Điểm danh ngược") A and B stay on screen, darkened with a padlock, so only "Đưa sổ cho Nga" can be chosen. */
     private void finalMenu() {
         boolean routeC=director.canBegin(REQUEST_C);
         List<DialogueChoice> options=new ArrayList<>();
