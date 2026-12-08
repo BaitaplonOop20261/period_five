@@ -684,7 +684,7 @@
     "C2-01-DOOR-D02": "Linh: Có ai trong đó không?",
     "C2-01-DOOR-D03": "Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
     "RE-FIRE-304-REPEAT": "Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã.",
-    "RE-FIRE-304-AFTER": "Linh: Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.",
+    "RE-FIRE-304-AFTER": "Linh: Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.",
     "RE-FIRE-CABINET": "Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa.",
     "FIRE-UI-TITLE": "Dập lửa ở cầu thang",
     "FIRE-UI-PIN": "E: rút chốt an toàn",
@@ -4769,7 +4769,7 @@
         {
           "id": "C2-01-DOOR-T01",
           "visual": "Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe.",
-          "audio": "Phát tiếng đập cửa và tiếng khóc (`sfx.fire.door`). Hiện phụ đề.",
+          "audio": "Hiện phụ đề cho tiếng đập cửa và tiếng khóc đang vọng ra.",
           "wait": "Enter",
           "effect": "Không đổi."
         },

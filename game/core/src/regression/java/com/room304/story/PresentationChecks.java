@@ -15,11 +15,17 @@ import static com.room304.story.GameState.*;
 /** Binding, mixing and ownership checks against the actual runtime adapters. */
 final class PresentationChecks {
     private static final class Backend {
-        int plays,pauses,resumes,stops,disposes;boolean playing;float volume,position;
+        int plays,loops,pauses,resumes,stops,disposes;boolean playing;float volume,position;
         Music.OnCompletionListener completion;
         Object proxy(Class<?> type){return Proxy.newProxyInstance(type.getClassLoader(),new Class<?>[]{type},(p,m,a)->{
             switch(m.getName()){
-                case "play","loop" -> {plays++;playing=true;if(a!=null&&a.length>0&&a[0] instanceof Float)volume=(Float)a[0];if(m.getReturnType()==long.class)return (long)plays;}
+                case "play","loop" -> {
+                    plays++;
+                    if (m.getName().equals("loop")) loops++;
+                    playing = true;
+                    if (a != null && a.length > 0 && a[0] instanceof Float v) volume = v;
+                    if (m.getReturnType() == long.class) return (long) plays;
+                }
                 case "setVolume" -> volume=((Number)a[a.length-1]).floatValue();
                 case "pause" -> {pauses++;playing=false;}
                 case "resume" -> {resumes++;playing=true;}
@@ -52,6 +58,7 @@ final class PresentationChecks {
         checkStagePath();
         checkInspections(assetRoot,assets,world);
         checkRegisterShutter(assetRoot,assets,content,world);
+        checkFireDoorLoop(assetRoot, assets, content, world);
         checkFireSprayStops(assetRoot, assets, content);
         checkCassetteAudio(assetRoot, assets, content, world, false);
         checkCassetteAudio(assetRoot, assets, content, world, true);
@@ -108,7 +115,61 @@ final class PresentationChecks {
             Files.writeString(audioConfig,config.replace(cue,"NO-SUCH-CUE"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
             Files.writeString(audioConfig,config.replace("\"distance\":10","\"distance\":0"));reject(()->new StoryAudio(new FileHandle(audioConfig.toFile()),catalog,sounds::get,id->loop,settings,content));
         }finally{Files.deleteIfExists(fakeManifest);Files.deleteIfExists(audioConfig);}
-        System.out.println("Presentation checks passed: document/pose refs, cassette audio with sound and muted, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+        System.out.println("Presentation checks passed: document/pose refs, fire audio, cassette audio with sound and muted, invalid bindings, concurrent voice/FX, MIX-01, pause/mute/restore, distance footsteps, borrowed ownership.");
+    }
+    private static void checkFireDoorLoop(Path root, AssetCatalog assets, StoryContent content, SceneCatalog world) {
+        StorySession session = StoryRuntimeChecks.newGame();
+        Backend door = new Backend();
+        Sound clip = (Sound) door.proxy(Sound.class);
+        StoryAudio audio = new StoryAudio(new FileHandle(root.resolve(assets.path("story.audio")).toFile()),
+            assets, id -> id.equals("sfx.fire.door") ? clip : null, id -> null, new AudioSettings(), content);
+        try {
+            audio.update(session, false, 0);
+            assert door.plays == 0 : "The door is quiet before the hallucination";
+            session.interact("desk");
+            for (int i = 0; i < 100 && session.dialogue().isActive() && !session.fireVisible(); i++) {
+                if (session.registerTiltActive()) {
+                    session.tiltRegister(1f, 1f);
+                    session.photographRegister();
+                } else {
+                    session.update(5);
+                    if (!session.fireVisible()) session.advance();
+                }
+            }
+            assert "C2-01-MAIN".equals(session.block()) && session.fireVisible() && !session.fireActive();
+            audio.update(session, false, 0);
+            assert door.plays == 1 && door.loops == 1 : "The loop starts when the flames first appear";
+
+            StoryRuntimeChecks.drain(session);
+            session.interact("door.304");
+            audio.update(session, false, 0);
+            StoryRuntimeChecks.drain(session);
+            audio.update(session, false, 0);
+            assert door.plays == 1 && door.stops == 0 : "The door dialogue shares the running loop";
+
+            session.interact("fire.cabinet");
+            StoryRuntimeChecks.drain(session);
+            session.interact("stairs");
+            StoryRuntimeChecks.drain(session);
+            assert session.stairsFireOut() && session.fireVisible();
+            audio.update(session, false, 0);
+            assert door.plays == 1 && door.stops == 0 : "The hallway still burns after clearing the stairs";
+
+            session.interact("stairs");
+            assert session.state().room() == RoomId.GROUND_FLOOR;
+            audio.update(session, false, 0);
+            assert door.stops == 1 : "Leaving the hallway stops the door sound";
+
+            GameState endingState = new GameState();
+            endingState.enteredRoom(RoomId.HALLWAY);
+            endingState.npcStage = NpcStage.ESCAPE;
+            StorySession endingFire = new StorySession(content, world, endingState, (room, spawn) -> {});
+            try {
+                assert endingFire.fireVisible();
+                audio.update(endingFire, false, 0);
+                assert door.plays == 1 : "The door loop belongs only to the opening hallucination";
+            } finally { endingFire.close(); }
+        } finally { audio.dispose(); session.close(); }
     }
     private static void checkFireSprayStops(Path root, AssetCatalog assets, StoryContent content) {
         StorySession session = StoryRuntimeChecks.newGame();

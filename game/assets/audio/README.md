@@ -6,7 +6,7 @@
 - **Âm nền theo phòng:** mục `ambience` trong `config/story-audio.json` gắn mỗi cặp `PHÒNG/HIỆN_TƯỢNG` với một loop. Hiện `ACTIVE` dùng `audio.wind`, các trạng thái khác dùng `audio.school.birds`.
 - **Hiệu ứng trong truyện:** mục `bindings` gắn từng cue (mã dòng thoại) với một asset; `StoryAudio` phát và dừng theo story. Mọi binding đều dùng kênh `fx`; kênh `voice` được hỗ trợ nhưng chưa có lồng tiếng.
 - **Bản ghi băng C4-05:** `cassetteRecording` phát `audio.cassette.recording`; phụ đề cảnh nghe băng chạy theo vị trí của file này.
-- **Gọi từ Java:** tiếng bước chân phát theo quãng đường Linh đi thực tế (`footsteps`). Khi hành lang đang cháy ảo giác (C2-01/C2-02) và khi cả trường cháy ở ending C (C-03 đến C-05), `StoryAudio` lặp `fireLoop` (`sfx.fire.crackle`); `breathLoop` chạy khi oxi dưới 30% ở C2 và C-04; trong minigame dập lửa, giữ Space thì lặp `sprayLoop` (`sfx.extinguisher.spray`).
+- **Gọi từ Java:** tiếng bước chân phát theo quãng đường Linh đi thực tế (`footsteps`). Khi hành lang đang cháy ảo giác (C2-01/C2-02) và khi cả trường cháy ở ending C (C-03 đến C-05), `StoryAudio` lặp `fireLoop` (`sfx.fire.crackle`); `breathLoop` chạy khi oxi dưới 30% ở C2 và C-04; trong minigame dập lửa, giữ Space thì lặp `sprayLoop` (`sfx.extinguisher.spray`). Trong ảo giác cháy ở hành lang, `fireDoorLoop` phát tiếng đập cửa và tiếng khóc từ phòng 304 song song với tiếng lửa. Nó chạy từ lúc Linh tỉnh dậy giữa đám cháy, tiếp tục khi mới dập được lửa cầu thang và dừng khi Linh rời hành lang, ngạt khói hoặc ảo giác kết thúc.
 
 Không cần sửa `game/assets/assets.txt` bằng tay: Gradle sinh lại danh sách khi build.
 
@@ -51,7 +51,7 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_key_insert_turn.mp3` | `sfx.key.insert.turn` | Tra chìa, khóa tủ (C3-02, Ending B) | thangpd2k7 `ec7796f` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
 | `audio/sfx/sfx_key_rattle.wav` | `sfx.key.rattle` | Chùm chìa lắc (Ending B, C-04-GATE-D01) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_knock_one.mp3` | `sfx.knock.one` | Gõ cửa một tiếng (C3-04) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
-| `audio/sfx/dap_cua_keu_gao.wav` | `sfx.fire.door` | Tiếng đập cửa và tiếng khóc khi Linh thử cửa 304 lần đầu trong cảnh cháy (`C2-01-DOOR-T01`) | Người dùng cung cấp | File WAV gốc `dap_cua_keu_gao.wav` | Chưa xác nhận |
+| `audio/sfx/dap_cua_keu_gao.wav` | `sfx.fire.door` | Tiếng đập cửa và tiếng khóc lặp trong ảo giác cháy ở hành lang 304 | Người dùng cung cấp | File WAV gốc `dap_cua_keu_gao.wav` | Chưa xác nhận |
 | `audio/sfx/sfx_message.wav` | `sfx.message` | Tin nhắn điện thoại | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_page_turn.mp3` | `sfx.page.turn` | Lật trang sổ | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `Am_thanh_chuyen_trang` | Chưa xác nhận |
 | `audio/sfx/sfx_paper.mp3` | `sfx.paper` | Giấy tờ | thangpd2k7 `eaccb5e` | Tag trong file: TiengDong.com | Chưa xác nhận |

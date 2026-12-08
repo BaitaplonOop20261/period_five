@@ -503,7 +503,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-01-DOOR-T01 | Chữ màn hình | [Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.] | Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe. | Phát tiếng đập cửa và tiếng khóc (`sfx.fire.door`). Hiện phụ đề. | Enter | Không đổi. | C2-01-DOOR-D02 |
+| C2-01-DOOR-T01 | Chữ màn hình | [Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.] | Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe. | Hiện phụ đề cho tiếng đập cửa và tiếng khóc đang vọng ra. | Enter | Không đổi. | C2-01-DOOR-D02 |
 | C2-01-DOOR-D02 | Thoại | Linh: Có ai trong đó không? | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | Không đổi. | C2-01-DOOR-D03 |
 | C2-01-DOOR-D03 | Thoại | Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được. | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | fire_door_checked=true | EXP |
 
@@ -2373,7 +2373,7 @@ Khi hai cập nhật cùng đúng: dùng bản số cao nhất cho từng phần
 | RE-TEST-FIRST | Linh: Lên 304 cất sổ cùng mọi người trước đã. | nam_met, chưa thử cất sổ: mọi đồ/cửa ngoài đường lên 304 và tủ |
 | RE-FIRE-STAIRS | Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa. | Lửa còn cháy, chưa extinguisher_taken |
 | RE-FIRE-304-REPEAT | Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã. | fire_door_checked, chưa fire_out |
-| RE-FIRE-304-AFTER | Linh: Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được. | fire_out, chưa duc_met; cửa 304 |
+| RE-FIRE-304-AFTER | Linh: Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được. | fire_out, chưa duc_met; cửa 304 |
 | Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa. | fire_disproved; tủ bình cứu hỏa |
 | RE-GATE-LOOP | Linh bước qua cổng, nhưng lại đứng trong sảnh. Lửa đã tắt, còn ngôi trường vẫn giữ cả nhóm lại. | Thử cổng khi ACTIVE |
 | RE-B-WAIT | Trang: Đủ người rồi. Ra cổng thôi, Linh. | B sau khóa: nói với người đang chờ ở cổng sảnh |

@@ -289,7 +289,7 @@ Sau đó thêm dòng:
 
 **Linh:** Lửa vẫn lan khắp hành lang. Xuống báo bà Năm, phải cho mọi người sơ tán!
 
-**Nếu quay lại thử cửa 304:** “Trong đó im rồi… Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.”
+**Nếu quay lại thử cửa 304:** “Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.”
 
 **Kết quả:** cầu thang dẫn thẳng xuống sảnh tầng trệt. Cổng vẫn giữ cả nhóm lại khi hiện tượng còn hoạt động.
 
