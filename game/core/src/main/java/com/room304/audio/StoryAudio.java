@@ -145,12 +145,12 @@ public final class StoryAudio implements Disposable {
                 long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
         updateCassette(session.cassetteRecordingActive(), paused);
-        boolean burning = session.fireVisible() && session.state().room() == GameState.RoomId.HALLWAY;
+        boolean burning = session.fireVisible() && (session.schoolBurning() || session.state().room() == GameState.RoomId.HALLWAY);
         FireExtinguish drill = session.fireExtinguish();
         boolean sprayingNow = drill != null && drill.spraying();
         if (fireAsset != null) { if (fireSound == null && burning) fireSound = sounds.apply(fireAsset); fireId = loopWhile(burning || drill != null, fireSound, fireId, paused); }
         if (sprayAsset != null) { if (spraySound == null && sprayingNow) spraySound = sounds.apply(sprayAsset); sprayId = loopWhile(sprayingNow, spraySound, sprayId, paused); }
-        boolean lowOxygen = !session.suffocated() && session.fireActive() && session.state().room() == GameState.RoomId.HALLWAY && session.oxygen() / StorySession.OXYGEN_SECONDS < 0.30f;
+        boolean lowOxygen = !session.suffocated() && session.oxygenShown() && session.oxygen() / session.oxygenCapacity() < 0.30f;
         if (breathAsset != null) { if (breathSound == null && lowOxygen) breathSound = sounds.apply(breathAsset); breathId = loopWhile(lowOxygen, breathSound, breathId, paused); }
         boolean suffocatedNow = session.suffocated();
         if (suffocateAsset != null && !paused && suffocatedNow && !wasSuffocated) playEffect(suffocateAsset);

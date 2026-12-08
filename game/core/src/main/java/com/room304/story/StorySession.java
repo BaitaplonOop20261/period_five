@@ -17,6 +17,17 @@ public final class StorySession {
     public static final String CASSETTE_PULL = "C4-05-TRIAL-PULL";
     public static final String CASSETTE_REVEAL = "C4-05-TRIAL-REVEAL";
     public static final String CASSETTE_PLAY_RECORDING = "C4-05-MAIN-D03";
+    /** Side B of the tape, played after the burnt pieces are spliced in order (C4-05, after A and B only). */
+    public static final String SIDE_B_RECORDING = "C4-05-SIDEB-TAPE";
+    private static final String SIDE_B_END = "C4-05-SIDEB-TAPE-E10";
+    /** Ending C choice and its confirmation. */
+    public static final String GIVE_REGISTER = "C6-01-CHOICE06", GIVE_CONFIRM = "C6-01-GIVE-CHOICE01", GIVE_BACK = "C6-01-GIVE-CHOICE02";
+    /** C-03: the fire flares from the extension cord; after its last line control returns (ESCAPE_C). */
+    public static final String FIRE_FLARE = "C-03-MAIN-E01";
+    private static final String ESCAPE_CONTROL = "C-03-MAIN-E15";
+    /** C-05: the cut from the gate back into 304, and the closing card that records ending C. */
+    public static final String CUT_TO_304 = "C-05-MAIN-E07";
+    private static final String ENDING_C_CARD_END = "C-05-MAIN-TXT12";
     private static final String CASSETTE_RECORDING = "C4-05-RECORDING";
     private static final String CASSETTE_RECORDING_TITLE = "C4-05-MAIN-TXT04";
     private static final String REGISTER_TILT_LINE = "C1-04-READ-TILT";
@@ -37,11 +48,22 @@ public final class StorySession {
     private TapeRepair tapeRepair;
     private FireExtinguish fireExtinguish;
     private LockPick lockPick;
+    private TapeSplice tapeSplice;
+    private KeyRing keyRing;
     /** Seconds of breath left in the burning hallway; runtime only, a loaded save starts with full breath. */
     public static final float OXYGEN_SECONDS = 25f;
+    /** C-04: one breath bar for the whole way from 304 to the gate. */
+    public static final float ESCAPE_OXYGEN_SECONDS = 60f;
+    /** C-04 stairs drill: fewer flames than C2-02, but the smoke there takes breath faster. */
+    public static final float ESCAPE_DRILL_RATE = 1.5f;
+    public static final int ESCAPE_FLAMES = 2;
     private float oxygen = OXYGEN_SECONDS;
     private boolean suffocated;
     private boolean ended, notes, gathered, ngaVisible;
+    /** Presentation: from the flare in C-03 the whole school burns, before the escape is recorded. */
+    private boolean schoolFire;
+    /** C-04 lines already heard in this attempt at the escape; a retry or a loaded save hears them again. */
+    private final Set<String> escapeLines = new HashSet<>();
     /** True while the open conversation carries no progress, so Esc may drop it and return to exploring. */
     private boolean leavable;
     /** Progress when E started the current interaction; while it still matches, leaving equals never having pressed E. */
@@ -78,16 +100,31 @@ public final class StorySession {
     }
     public boolean ended() { return ended; }
     public boolean isNotes() { return notes; }
-    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && lockPick == null && !suffocated && !director.blocksExploration() && !ended; }
+    public boolean exploring() { return !dialogue.isActive() && tapeRepair == null && fireExtinguish == null && lockPick == null
+        && tapeSplice == null && keyRing == null && !suffocated && !director.blocksExploration() && !ended; }
     /** Talking, reading a close-up or the notes in the smoke still costs breath, at a third of the walking rate. */
     public static final float OXYGEN_TALK_RATE = 1f / 3;
     /** A talk never ends the run mid-line: breath stops here and runs out only once Linh can move again. */
     static final float OXYGEN_TALK_FLOOR = 1;
     /** Breath runs out from waking in the fire until the stairs are clear; the drill counts until its last flame is out. */
     public boolean oxygenActive() { return oxygenRate() > 0; }
-    /** Seconds of breath used per second played: 1 while walking or in the drill, a third while talking or reading. */
+    /** C-04 is running: the school burns and the group has not reached the gate yet. */
+    public boolean escapeBreathing() { return state().escaping() && !state().reached(Event.OUTSIDE_ALL); }
+    /** The breath bar is on screen in the C2 hallway fire, in the C-04 escape, and on the suffocation screen. */
+    public boolean oxygenShown() { return suffocated || escapeBreathing() || fireActive() && state().room() == RoomId.HALLWAY; }
+    public float oxygenCapacity() { return state().escaping() ? ESCAPE_OXYGEN_SECONDS : OXYGEN_SECONDS; }
+    /**
+     * Seconds of breath used per second played: 1 while walking or in the drill, a third while talking or reading.
+     * In C-04 the bar keeps falling in every room, during the key minigame, and faster in the stairs drill.
+     */
     public float oxygenRate() {
-        if (suffocated || !fireActive() || state().room() != RoomId.HALLWAY) return 0;
+        if (suffocated) return 0;
+        if (escapeBreathing()) {
+            if (fireExtinguish != null) return fireExtinguish.complete() ? 0 : ESCAPE_DRILL_RATE;
+            if (keyRing != null) return keyRing.open() ? 0 : 1;
+            return exploring() && !notes ? 1 : OXYGEN_TALK_RATE;
+        }
+        if (!fireActive() || state().room() != RoomId.HALLWAY) return 0;
         if (fireExtinguish != null) return fireExtinguish.complete() ? 0 : 1;
         return exploring() && !notes ? 1 : OXYGEN_TALK_RATE;
     }
@@ -102,33 +139,60 @@ public final class StorySession {
         if (oxygen == 0) {
             suffocated = true;
             fireExtinguish = null;
+            keyRing = null;
         }
     }
-    /** Retry from the hallway wake-up point, keeping already completed story progress. */
+    /**
+     * C2: retry from the hallway wake-up point, keeping already completed story progress.
+     * C-04: the escape starts over in 304 with the stairs burning and the extinguisher back in its cabinet.
+     */
     public void retryAfterSuffocation() {
         if (!suffocated) return;
-        move(RoomId.HALLWAY, "fire_wake");
+        if (state().escaping()) {
+            director.restartEscape();
+            escapeLines.clear();
+            move(RoomId.ROOM_304, ESCAPE_SPAWN);
+        } else move(RoomId.HALLWAY, "fire_wake");
         explore();
-        oxygen = OXYGEN_SECONDS;
+        oxygen = oxygenCapacity();
         suffocated = false;
     }
+    /** Where Linh stands when C-03 hands control back, beside the last desk; C-04 restarts here. */
+    public static final String ESCAPE_SPAWN = "escape";
     /** Shared hallucination on the third floor; presentation reads this, never the event set directly. */
     public boolean fireActive() { return state().fireActive(); }
     /**
      * Presentation only: the hallway already burns while Linh wakes (C2-01-MAIN), before fire_woke is recorded,
      * and keeps burning (except the stairs) until bà Năm disproves the fire.
      */
-    public boolean fireVisible() { return state().hallwayBurning() || "C2-01-MAIN".equals(block); }
+    public boolean fireVisible() { return fireVisible(state().room()); }
+    /** The C2 hallucination burns only the third-floor hallway; Nga's fire in ending C burns every room. */
+    public boolean fireVisible(RoomId room) {
+        if (schoolBurning()) return true;
+        return room == RoomId.HALLWAY && (state().hallwayBurning() || "C2-01-MAIN".equals(block));
+    }
+    /** Ending C, from the flare in C-03 to the last image. Presentation only. */
+    public boolean schoolBurning() { return schoolFire || state().npcStage() == NpcStage.ESCAPE; }
     /** Presentation only: the stairs fire is out from the end of the drill (C2-02-MAIN), before fire_out is recorded. */
-    public boolean stairsFireOut() { return state().reached(Event.FIRE_OUT) || "C2-02-MAIN".equals(block); }
-    /** The walk out in B is part of the ending, not a save boundary. */
-    public boolean canSave() { return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE) && state().requestedEnding() == Ending.NONE; }
+    public boolean stairsFireOut() {
+        if (schoolBurning()) return state().reached(Event.ESCAPE_STAIRS_CLEAR);
+        return state().reached(Event.FIRE_OUT) || "C2-02-MAIN".equals(block);
+    }
+    /** The walk out in B is part of the ending, not a save boundary; the walk out of the fire in C is. */
+    public boolean canSave() {
+        return exploring() && !notes && state().reached(Event.INITIAL_SCENE_DONE)
+            && (state().requestedEnding() == Ending.NONE || escapeBreathing());
+    }
     public String saveUnavailableReason(){return canSave()?"":"Hoàn tất hội thoại, ghi chú hoặc cảnh đang chạy để lưu.";}
     public List<String> visibleNpcs() {
         List<String> ids = new ArrayList<>(world.visibleNpcs(state()));
         if (block != null && block.startsWith("C4-01") && state().room() == RoomId.ROOM_304 && !ids.contains("duc")) ids.add("duc");
         if (block != null && (block.startsWith("C3-01") || block.equals("C2-04-MAIN")) && !ids.contains("nam")) ids.add("nam");
         if (block != null && block.equals("C3-03-MAIN") && !ids.contains("hung")) ids.add("hung");
+        // Side B of the tape: Trang comes up to 304 to hear it (staged walking in from the door).
+        if (block != null && block.startsWith("C4-05-SIDEB") && state().room() == RoomId.ROOM_304 && !ids.contains("trang")) ids.add("trang");
+        // C-05 cuts back to 304: only Hùng at the last desk and Nga are left inside.
+        if (state().escaping() && state().reached(Event.OUTSIDE_ALL) && state().room() == RoomId.ROOM_304) ids.retainAll(List.of("hung", "nga"));
         if (block != null && block.equals("C6-01-GATHER") && gathered) {ids = new ArrayList<>(List.of("trang","duc","nam","hung"));if(ngaVisible)ids.add("nga");}
         if(state().requestedEnding()==Ending.B) ids.remove("nga");
         return List.copyOf(ids);
@@ -141,6 +205,7 @@ public final class StorySession {
     /** A loaded save resumes in exploration, except a migrated stairs-loop save, which wakes in the fire again. */
     public void resume() {
         if (state().knows(Clue.ALTERED_REGISTER) && !state().reached(Event.FIRE_WOKE) && state().room() == RoomId.HALLWAY) play("C2-01-MAIN");
+        oxygen = oxygenCapacity();
     }
     private void move(RoomId room,String spawn) {
         world.scene(room).spawn(spawn); movePlayer.accept(room,spawn); state().enteredRoom(room);
@@ -162,7 +227,7 @@ public final class StorySession {
         elapsed=0;cue=dialogue.isActive()?dialogue.getLine().getCue():null;
         registerTilt = 0f;
         if(cue==null)return;
-        switch(cue){case "C5-06-MAIN-E02"->overlay="FAINT_LINH";case "C5-06-MAIN-E07"->overlay="NONE";case "C-02-MAIN-E02"->overlay="CLEAR_LINH";case "C6-01-GATHER-E02"->gathered=true;case "C6-01-GATHER-E10"->ngaVisible=true;default->{}}
+        switch(cue){case "C5-06-MAIN-E02"->overlay="FAINT_LINH";case "C5-06-MAIN-E07"->overlay="NONE";case "C6-01-GATHER-E02"->gathered=true;case "C6-01-GATHER-E10"->ngaVisible=true;case FIRE_FLARE->schoolFire=true;default->{}}
     }
     public void update(float delta) {
         if (!Float.isFinite(delta) || delta < 0) throw new IllegalArgumentException("Invalid story delta");
@@ -214,7 +279,27 @@ public final class StorySession {
     public boolean finishFireExtinguish() {
         if (fireExtinguish == null || !fireExtinguish.complete()) return false;
         fireExtinguish = null;
-        play("C2-02-MAIN");
+        if (state().escaping()) {
+            director.clearEscapeStairs();
+            explore();
+        } else play("C2-02-MAIN");
+        return true;
+    }
+    public TapeSplice tapeSplice() { return tapeSplice; }
+    /** Side B pieced together in the right order: the whole burnt section plays (C4-05-SIDEB-TAPE). */
+    public boolean finishTapeSplice() {
+        if (tapeSplice == null || !tapeSplice.complete()) return false;
+        tapeSplice = null;
+        play(SIDE_B_RECORDING);
+        return true;
+    }
+    public KeyRing keyRing() { return keyRing; }
+    /** The gate key turned: everyone is out (C-04 ends) and C-05 plays at the gate. */
+    public boolean finishKeyRing() {
+        if (keyRing == null || !keyRing.open()) return false;
+        keyRing = null;
+        action(EXIT_C);
+        play("C-05-MAIN");
         return true;
     }
     public LockPick lockPick() { return lockPick; }
@@ -251,7 +336,7 @@ public final class StorySession {
         return true;
     }
     public void choose(String id) { dialogue.choose(id); enteredLine(); }
-    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; cue=null; }
+    public void close() { dialogue.close(); director.cancel(); tapeRepair=null; fireExtinguish=null; lockPick=null; tapeSplice=null; keyRing=null; cue=null; }
     private void explore() { block=null; cue=null; notes=false; leavable=false; interactionStart=null; dialogue.close(); }
     /**
      * Reminders, documents and menus with a leave option can always be left. A scene opened with E can be left
@@ -259,7 +344,8 @@ public final class StorySession {
      */
     public boolean canLeaveConversation() {
         if (!dialogue.isActive() || director.activeStep() != null || tapeRepair != null || fireExtinguish != null
-            || lockPick != null || suffocated || ended || registerTiltActive() || cassetteRecordingActive()) return false;
+            || lockPick != null || tapeSplice != null || keyRing != null || suffocated || ended || registerTiltActive()
+            || cassetteRecordingActive()) return false;
         return leavable || interactionStart != null && interactionStart.equals(progressMark());
     }
     /** Everything a scene can change before it ends, including presentation flags set by cues. */
@@ -300,6 +386,7 @@ public final class StorySession {
             case "C4-04-DRAWER-E02" -> director.takeTool(Item.SCREWDRIVER);
             case "C4-04-HAIRPIN-E02" -> director.takeTool(Item.HAIRPIN);
             case "C4-04-OPEN-E01" -> action(RECEIVE_BATTERIES);
+            case SIDE_B_END -> action(HEAR_SIDE_B);
             case "C4-05-END-E01" -> action(HEAR_TAPE);
             case "C5-04-CONFESS-E16" -> action(CONFESS);
             case "C5-05-FULL-E11" -> action(SIGN);
@@ -312,7 +399,9 @@ public final class StorySession {
             case "B-01-EXIT-E01" -> move(RoomId.GROUND_FLOOR,"entry");
             case "B-01-GATE-E01" -> { move(RoomId.GUARD_ROOM,"farewell"); action(EXIT_B); }
             case "B-02-MAIN-E05" -> action(FINISH_B);
-            case "C-02-MAIN-E16" -> action(FINISH_C);
+            case ESCAPE_CONTROL -> { action(ESCAPE_C); move(RoomId.ROOM_304, ESCAPE_SPAWN); }
+            case CUT_TO_304 -> move(RoomId.ROOM_304, ESCAPE_SPAWN); // Linh stays at the gate: the cut hides her
+            case ENDING_C_CARD_END -> action(FINISH_C);
             default -> { }
         }
     }
@@ -341,7 +430,10 @@ public final class StorySession {
                 if (state().knows(Clue.CASSETTE_CONTENT)) explore();
                 else play("C4-05-REACTIONS");
             }
-            case "C4-05-REACTIONS" -> play(state().knows(Clue.EVACUATION_AND_REPORT)?"C4-05-RECORDS":"C4-05-NORECORDS");
+            case "C4-05-REACTIONS" -> { if (director.canBegin(HEAR_SIDE_B)) play("C4-05-SIDEB"); else recordsReaction(); }
+            case "C4-05-SIDEB-REACT" -> recordsReaction();
+            case "C5-05-FULL" -> play(state().reached(Event.SIDE_B_HEARD) ? "C5-05-DENY" : "C5-05-SIGN");
+            case "C5-06-MAIN" -> play(state().reached(Event.HUNG_DENIED_SIDE_B) ? "C5-06-RULE" : "C5-06-HUNG");
             case "C5-02-DENY" -> {
                 if (state().knows(Clue.CLASS_PHOTO) && !state().reached(Event.ASKED_REGISTER_PHOTO)) play("C5-02-PHOTO"); else registerHint();
             }
@@ -351,7 +443,10 @@ public final class StorySession {
             case "C6-01-MISS-PHOTO", "C6-01-MISS-RECORDS", "C6-01-MISS-TAPE", "C6-01-MISS-CONFESS", "C6-01-MISS-SIGNED" -> resumeInvestigation(id);
             case "C6-01-FINALMENU" -> finalMenu();
             case "B-01-TRANS" -> play(state().reached(Event.FINAL_PREPARED) ? "B-01-FULL" : "B-01-EARLY");
-            case "C-01-MAIN" -> confirmC();
+            // Control returns in the burning 304 with a full breath bar: the talk before it never counts against C-04.
+            case "C-03-MAIN" -> { oxygen = ESCAPE_OXYGEN_SECONDS; explore(); }
+            case "C-04-HALL", "C-04-STAIRS", "C-04-LOBBY" -> explore();
+            case "C-04-GATE" -> { block = "KEY-RING"; cue = null; keyRing = new KeyRing(); }
             default -> {
                 String target = content.next(id).split(";")[0].trim();
                 switch (target) {
@@ -371,6 +466,11 @@ public final class StorySession {
                         cue = null;
                         lockPick = new LockPick();
                     }
+                    case "TAPE-SPLICE" -> {
+                        block = target;
+                        cue = null;
+                        tapeSplice = new TapeSplice();
+                    }
                     case "RETURN-HUNG" -> hungMenu();
                     case "UI-END" -> { dialogue.close(); block=null; cue=null; ended=true; }
                     case "C5-06" -> play("C5-06-MAIN");
@@ -381,6 +481,7 @@ public final class StorySession {
             }
         }
     }
+    private void recordsReaction() { play(state().knows(Clue.EVACUATION_AND_REPORT)?"C4-05-RECORDS":"C4-05-NORECORDS"); }
     private void registerHint() {
         if (state().knows(Clue.CASSETTE_CONTENT)) hungMenu();
         else play("C5-02-HINT");
@@ -431,26 +532,21 @@ public final class StorySession {
     }
     private void finalMenu() {
         List<String> ids=new ArrayList<>(List.of("C6-01-CHOICE03","C6-01-CHOICE04"));
-        if(director.canBegin(REQUEST_C)) ids.add("C6-01-CHOICE05");
+        if(director.canBegin(REQUEST_C)) ids.add(GIVE_REGISTER);
         menu("FINAL","",ids,c -> { switch(c) {
             case "C6-01-CHOICE03" -> { action(REQUEST_A); play("A-01-MAIN"); }
             case "C6-01-CHOICE04" -> beginB();
-            case "C6-01-CHOICE05" -> {
-                if (director.canBegin(REQUEST_C)) play("C-01-MAIN");
-                else finalMenu();
-            }
+            case GIVE_REGISTER -> { if (director.canBegin(REQUEST_C)) confirmGive(); else finalMenu(); }
             default -> throw new IllegalArgumentException("Invalid final choice");
         }});
     }
-    private void confirmC() {
-        // Cancel is deliberately the first highlighted option.
-        menu("CONFIRM-C", "", List.of("C-01-CHOICE02", "C-01-CHOICE01"), c -> {
-            if (c.equals("C-01-CHOICE01") && director.canBegin(REQUEST_C)) {
+    /** "Đưa sổ cho Nga" asks once more; going back leaves the register where it was and the final menu open. */
+    private void confirmGive() {
+        menu("CONFIRM-C", content.text("C6-01-GIVE-TXT01"), List.of(GIVE_CONFIRM, GIVE_BACK), c -> {
+            if (c.equals(GIVE_CONFIRM) && director.canBegin(REQUEST_C)) {
                 action(REQUEST_C);
-                play("C-02-MAIN");
-            } else {
-                play("C6-01-FINALMENU");
-            }
+                play("C-01-MAIN");
+            } else play("C6-01-FINALMENU");
         });
     }
     private void say(String id,Runnable after) { say(id,after,false); }
@@ -500,7 +596,11 @@ public final class StorySession {
             }
         }),true);
     }
+    /** C-04: only the way out is open; the teachers' room and the guard room are burning. */
+    private static final Set<String> ESCAPE_ROUTE = Set.of("door.hall", "door.304", "fire.cabinet", "stairs", "stairs.up", "gate");
     public boolean available(SceneCatalog.ObjectDef object) {
+        if (state().escaping()) return ESCAPE_ROUTE.contains(object.id) && (!object.id.equals("door.hall") || state().room() == RoomId.ROOM_304)
+            && (!object.id.equals("fire.cabinet") || !state().reached(Event.ESCAPE_EXTINGUISHER_TAKEN));
         // While the fire burns: take the extinguisher. Once bà Năm has disproved the fire, the untouched
         // extinguisher is back on its hook and Linh can look at it again; in between the cabinet is empty.
         if (object.id.equals("fire.cabinet"))
@@ -510,6 +610,7 @@ public final class StorySession {
     public void interact(String id) {
         if(!exploring()) return; objectiveOverride=null; interactionStart=progressMark();
         if (StoryConditions.leavingForB(state())) { leaveSchool(id); return; }
+        if (state().escaping()) { escape(id); return; }
         if (visibleNpcs().contains(id)) { interactNpc(id); return; }
         SceneCatalog.ObjectDef object=world.scene(state().room()).object(id); // Never execute a remote/unknown object.
         if(!available(object))return;
@@ -591,6 +692,37 @@ public final class StorySession {
             default -> {if(object.dialogue!=null)play(object.dialogue);else throw new IllegalArgumentException("Unknown interaction "+id+" (configure dialogue)");}
         }
     }
+    /**
+     * C-04, the way out of the burning school: 304 → hallway (extinguisher cabinet, stairs drill) → lobby → gate.
+     * Each spoken beat plays once per attempt, when Linh first reaches its place.
+     */
+    private void escape(String id) {
+        if (present(id)) return; // nobody stops to talk: Hùng is held, the others follow Linh
+        SceneCatalog.ObjectDef object = world.scene(state().room()).object(id); // Never execute a remote/unknown object.
+        if (!available(object)) return;
+        switch (id) {
+            case "door.hall", "door.304", "stairs.up" -> { passage(id); escapeBeat(); }
+            case "fire.cabinet" -> director.takeEscapeExtinguisher();
+            case "stairs" -> {
+                if (state().reached(Event.ESCAPE_STAIRS_CLEAR)) { passage(id); escapeBeat(); }
+                else if (state().reached(Event.ESCAPE_EXTINGUISHER_TAKEN)) {
+                    block = "FIRE-EXTINGUISH"; cue = null;
+                    fireExtinguish = new FireExtinguish(ESCAPE_FLAMES);
+                } else play("C-04-STAIRS");
+            }
+            case "gate" -> play("C-04-GATE");
+            default -> throw new IllegalArgumentException("Unknown escape interaction " + id);
+        }
+    }
+    /** The hallway and lobby lines of C-04, heard on arriving there for the first time in this attempt. */
+    private void escapeBeat() {
+        String beat = switch (state().room()) {
+            case HALLWAY -> "C-04-HALL";
+            case GROUND_FLOOR -> "C-04-LOBBY";
+            default -> null;
+        };
+        if (beat != null && escapeLines.add(beat)) play(beat);
+    }
     /** After locking the cabinet for B, the gate is the only way on; every other door keeps Linh in the lobby. */
     private void leaveSchool(String id) {
         if (present(id)) { say("RE-B-WAIT"); return; }
@@ -610,7 +742,7 @@ public final class StorySession {
      * They stay in the group through talks and close-ups too, so opening one never moves them.
      */
     public List<String> followers() {
-        if (!state().escorting()) return List.of();
+        if (!state().escorting() && !escapeBreathing()) return List.of();
         List<String> ids = new ArrayList<>(visibleNpcs());
         ids.retainAll(List.of("trang", "duc", "nam"));
         return List.copyOf(ids);
@@ -685,6 +817,7 @@ public final class StorySession {
     private String tapeObjective() { return state().has(Item.BATTERY_PACK)?"OBJ-12":state().pickingBatteryCabinet()?"OBJ-11A":state().reached(Event.RECORDER_CHECKED)?"OBJ-11":state().has(Item.CASSETTE)?"OBJ-10":"OBJ-09"; }
     public String objectiveId() {
         GameState s=state(); if(s.ending()!=Ending.NONE) return null;
+        if(s.escaping()&&s.reached(Event.ESCAPE_EXTINGUISHER_TAKEN)&&!s.reached(Event.ESCAPE_STAIRS_CLEAR)) return "OBJ-03";
         if(s.requestedEnding()!=Ending.NONE) return "OBJ-18";
         if(s.reached(Event.FINAL_PREPARED)) return "OBJ-17";
         if(objectiveOverride!=null) return objectiveOverride;
@@ -731,6 +864,7 @@ public final class StorySession {
             text.addAll(document("DOC-INVENTORY"));result.add(new Note("TAPE",content.text("NOTE-TAPE-TITLE"),text));
         }
         addNote(result,s.reached(Event.RECORDER_CHECKED),"POWER",s.knows(Clue.CASSETTE_CONTENT)?"NOTE-POWER-03":s.has(Item.BATTERY_PACK)?"NOTE-POWER-02":s.pickingBatteryCabinet()?"NOTE-POWER-01A":"NOTE-POWER-01",null);
+        addNote(result,s.reached(Event.SIDE_B_HEARD),"SIDEB","NOTE-SIDEB-01",null);
         addNote(result,s.knows(Clue.SIGNED_ADDENDUM),"SIGNED","NOTE-SIGNED-01","DOC-SIGNED");
         addNote(result,s.reached(Event.NEWSLETTER_READ)||s.reached(Event.FINAL_WARNING_DONE),"WARNING",s.reached(Event.FINAL_WARNING_DONE)?"NOTE-WARNING-02":"NOTE-WARNING-01",s.reached(Event.NEWSLETTER_READ)?"DOC-NEWS":null);
         if(s.knows(Clue.CASSETTE_CONTENT)) result.add(new Note("TRANSCRIPT",content.text("TRANSCRIPT-TITLE"),document("TRANSCRIPT")));

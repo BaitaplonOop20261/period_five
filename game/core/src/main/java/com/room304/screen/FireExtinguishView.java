@@ -101,11 +101,11 @@ final class FireExtinguishView implements Disposable {
         batch.setColor(Color.WHITE);
         batch.draw(hallway, SCENE_X, SCENE_Y, SCENE_WIDTH, SCENE_HEIGHT, STAIRS_X, STAIRS_Y, STAIRS_WIDTH, STAIRS_HEIGHT, false, false);
         // Warm cast over the stairs while anything still burns.
-        float heat = drill.burning() / (float) FireExtinguish.FLAMES;
+        float heat = drill.burning() / (float) drill.flames();
         fill(batch, SCENE_X, SCENE_Y, SCENE_WIDTH, SCENE_HEIGHT, new Color(.9f, .35f, .08f, .22f * heat));
         // The band where spraying works: the base of the flames.
         fill(batch, SCENE_X, BASE_Y, SCENE_WIDTH, AIM_HEIGHT * FireExtinguish.BASE_HEIGHT, new Color(1, 1, 1, .06f));
-        for (int i = 0; i < FireExtinguish.FLAMES; i++) {
+        for (int i = 0; i < drill.flames(); i++) {
             float strength = drill.intensity(i);
             if (strength <= 0) continue;
             TextureRegion frame = flame.getKeyFrame(time + i * .23f, true);
@@ -147,7 +147,7 @@ final class FireExtinguishView implements Disposable {
      * Positions come from time alone, so nothing is stored or allocated per frame.
      */
     private void drawSmokeAndEmbers(Batch batch) {
-        for (int i = 0; i < FireExtinguish.FLAMES; i++) {
+        for (int i = 0; i < drill.flames(); i++) {
             float strength = drill.intensity(i);
             float smokeLeft = Math.max(strength, .35f * (1 - Math.min(1, time - doneTimeOr(time))));
             if (smokeLeft <= 0) continue;
@@ -196,7 +196,7 @@ final class FireExtinguishView implements Disposable {
             }
             case COMPLETE -> { hint.setText(content.text("FIRE-UI-DONE")); hint.setColor(SUCCESS); }
         }
-        progress.setText(drill.complete() ? "" : "Còn " + drill.burning() + "/" + FireExtinguish.FLAMES + " đám lửa");
+        progress.setText(drill.complete() ? "" : "Còn " + drill.burning() + "/" + drill.flames() + " đám lửa");
     }
 
     Stage stage() { return stage; }

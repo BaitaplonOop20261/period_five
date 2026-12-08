@@ -12,10 +12,10 @@ public final class StoryDirector {
         LOCK_REGISTER("C3-02-MAIN-E02"), VERIFY_EXIT("C3-02-MAIN-E08"), MEET_HUNG("C3-03"),
         REOPEN_REGISTER("C3-04-CONFIRM"), READ_RECORDS("C3-05"), FAMILY_PHOTO("C4-01"),
         READ_NEWSLETTER("C2-03"), TAKE_TAPE("C4-02"), CHECK_POWER("C4-03"),
-        RECEIVE_BATTERIES("C4-04"), HEAR_TAPE("C4-05"), CONFESS("C5-04"),
+        RECEIVE_BATTERIES("C4-04"), HEAR_SIDE_B("C4-05-SIDEB"), HEAR_TAPE("C4-05"), CONFESS("C5-04"),
         SIGN("C5-05"), WARNING("C5-06"), PREPARE_FINAL("C6-01-GATHER"),
         REQUEST_A("C6-01-FINALMENU"), RESOLVE_A("A-01"), EXIT_A("A-01-MAIN-E08"), FINISH_A("A-02"),
-        REQUEST_B("B-01-TRANS"), LOCK_FOR_B("B-01-LOCK"), EXIT_B("B-01-EXIT"), FINISH_B("B-02"), REQUEST_C("C-01-CONFIRM"), FINISH_C("C-02");
+        REQUEST_B("B-01-TRANS"), LOCK_FOR_B("B-01-LOCK"), EXIT_B("B-01-EXIT"), FINISH_B("B-02"), REQUEST_C("C-01"), ESCAPE_C("C-03"), EXIT_C("C-04"), FINISH_C("C-05");
         private final String contentId;
         Action(String contentId) { this.contentId = contentId; }
         public String contentId() { return contentId; }
@@ -33,11 +33,13 @@ public final class StoryDirector {
     }
     public GameState state() { return state; }
     public Step activeStep() { return active; }
-    /** A requested ending locks the map, except B's walk from the stairs to the gate after the cabinet is locked. */
+    /** A requested ending locks the map, except B's walk to the gate after the cabinet is locked and C's escape. */
     public boolean blocksExploration() {
         return active != null || state.book == BookLocation.DESK_HUNG || state.ending != Ending.NONE
-            || (state.requestedEnding != Ending.NONE && !StoryConditions.leavingForB(state));
+            || (state.requestedEnding != Ending.NONE && !StoryConditions.leavingForB(state) && !state.escaping());
     }
+    /** Ending C and side B of the tape belong only to a run started after A and B were both reached. */
+    public boolean endingCUnlocked() { return endingCUnlocked.getAsBoolean(); }
     public boolean canBegin(Action action) { return active == null && allowed(Objects.requireNonNull(action)); }
     public Step begin(Action action) {
         Objects.requireNonNull(action);
@@ -75,6 +77,7 @@ public final class StoryDirector {
             case "C5-02-PHOTO" -> Event.ASKED_REGISTER_PHOTO;
             case "C5-03-DENY" -> Event.ASKED_COUNT;
             case "C4-04-MAIN" -> Event.BATTERY_CABINET_KNOWN;
+            case "C5-05-DENY" -> state.reached(Event.SIDE_B_HEARD) ? Event.HUNG_DENIED_SIDE_B : null;
             default -> null;
         };
         if (event != null) state.events.add(event);
@@ -111,6 +114,24 @@ public final class StoryDirector {
         if (!state.pickingBatteryCabinet() || !state.has(Item.HAIRPIN)) throw new IllegalStateException("No hairpin to break");
         state.items.remove(Item.HAIRPIN);
     }
+    /** C-04: Linh takes the extinguisher from the hallway cabinet to clear the stairs. */
+    public void takeEscapeExtinguisher() {
+        if (!state.escaping() || state.room != RoomId.HALLWAY || state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN))
+            throw new IllegalStateException("Cannot take the extinguisher now");
+        state.events.add(Event.ESCAPE_EXTINGUISHER_TAKEN);
+    }
+    /** C-04: the drill put out the fire on the stairs. Returns false for a duplicate or stale finish. */
+    public boolean clearEscapeStairs() {
+        if (!state.escaping() || state.room != RoomId.HALLWAY || !state.reached(Event.ESCAPE_EXTINGUISHER_TAKEN)
+            || state.reached(Event.ESCAPE_STAIRS_CLEAR)) return false;
+        state.events.add(Event.ESCAPE_STAIRS_CLEAR);
+        return true;
+    }
+    /** Out of breath in C-04: the escape starts over in 304, the stairs burn again and the extinguisher is back. */
+    public void restartEscape() {
+        if (!state.escaping()) throw new IllegalStateException("Not escaping");
+        state.events.removeAll(EnumSet.of(Event.ESCAPE_EXTINGUISHER_TAKEN, Event.ESCAPE_STAIRS_CLEAR));
+    }
     public void closeBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = true; }
     public void openBook() { if (state.book != BookLocation.CARRIED) throw new IllegalStateException("Book is not carried"); state.bookCoverClosed = false; }
     private boolean allowed(Action a) {
@@ -119,7 +140,7 @@ public final class StoryDirector {
         if (state.book == BookLocation.DESK_HUNG && a != Action.WARNING
             && !(a == Action.SIGN && active != null && active.action == Action.SIGN)) return false;
         if (state.requestedEnding != Ending.NONE && !Set.of(Action.RESOLVE_A, Action.EXIT_A, Action.FINISH_A,
-            Action.LOCK_FOR_B, Action.EXIT_B, Action.FINISH_B, Action.FINISH_C).contains(a)) return false;
+            Action.LOCK_FOR_B, Action.EXIT_B, Action.FINISH_B, Action.ESCAPE_C, Action.EXIT_C, Action.FINISH_C).contains(a)) return false;
         return switch (a) {
             case OPENING -> !state.reached(Event.OPENING_DONE);
             case PHOTO -> !state.knows(Clue.CLASS_PHOTO) && state.room == RoomId.ROOM_304;
@@ -141,6 +162,8 @@ public final class StoryDirector {
             case CHECK_POWER -> state.has(Item.CASSETTE) && state.room == RoomId.ROOM_304;
             case RECEIVE_BATTERIES -> state.reached(Event.RECORDER_CHECKED) && state.pickingBatteryCabinet()
                 && state.has(Item.SCREWDRIVER) && state.has(Item.HAIRPIN) && state.room == RoomId.GUARD_ROOM;
+            case HEAR_SIDE_B -> endingCUnlocked.getAsBoolean() && state.has(Item.CASSETTE) && state.has(Item.BATTERY_PACK)
+                && !state.knows(Clue.CASSETTE_CONTENT) && !state.reached(Event.SIDE_B_HEARD) && state.room == RoomId.ROOM_304;
             case HEAR_TAPE -> state.has(Item.CASSETTE) && state.has(Item.BATTERY_PACK) && state.room == RoomId.ROOM_304;
             case CONFESS -> state.knows(Clue.CASSETTE_CONTENT) && !state.reached(Event.HUNG_CONFESSION_DONE)
                 && state.room == RoomId.CLASSROOM;
@@ -156,10 +179,11 @@ public final class StoryDirector {
             case LOCK_FOR_B -> state.requestedEnding == Ending.B && state.room == RoomId.ROOM_304;
             case EXIT_B -> state.completed.contains(Action.LOCK_FOR_B.contentId) && state.requestedEnding == Ending.B && state.book == BookLocation.LOCKED_CABINET && state.cabinetLocked && (state.room == RoomId.GROUND_FLOOR || state.room == RoomId.GUARD_ROOM);
             case FINISH_B -> StoryConditions.canFinishB(state);
-            case REQUEST_C -> endingCUnlocked.getAsBoolean() && StoryConditions.canChooseFinalEnding(state);
-            case FINISH_C -> state.requestedEnding == Ending.C && StoryConditions.fullReady(state)
-                && state.reached(Event.FINAL_PREPARED) && state.room == RoomId.ROOM_304
-                && state.book == BookLocation.FINAL_TABLE;
+            case REQUEST_C -> endingCUnlocked.getAsBoolean() && StoryConditions.canGiveRegisterToNga(state);
+            case ESCAPE_C -> state.requestedEnding == Ending.C && state.book == BookLocation.LAST_DESK
+                && !state.escaping() && state.room == RoomId.ROOM_304;
+            case EXIT_C -> StoryConditions.canExitC(state);
+            case FINISH_C -> state.requestedEnding == Ending.C && state.escaping() && state.reached(Event.OUTSIDE_ALL);
         };
     }
     private void apply(Action a) {
@@ -184,6 +208,7 @@ public final class StoryDirector {
             case CHECK_POWER -> state.events.add(Event.RECORDER_CHECKED);
             // The tools go back to bà Năm's desk once the cabinet is open.
             case RECEIVE_BATTERIES -> { state.items.add(Item.BATTERY_PACK); state.items.removeAll(EnumSet.of(Item.SCREWDRIVER, Item.HAIRPIN)); state.battery = BatteryLocation.CARRIED; }
+            case HEAR_SIDE_B -> state.events.add(Event.SIDE_B_HEARD);
             case HEAR_TAPE -> { state.clues.add(Clue.CASSETTE_CONTENT); state.battery = BatteryLocation.PLAYER; }
             case CONFESS -> { state.events.add(Event.HUNG_CONFESSION_DONE); state.npcStage = NpcStage.CONFRONT; }
             case SIGN -> { state.clues.add(Clue.SIGNED_ADDENDUM); state.book = BookLocation.DESK_HUNG; state.supplement = SupplementLocation.DESK_HUNG; }
@@ -196,7 +221,9 @@ public final class StoryDirector {
             case REQUEST_B -> { state.requestedEnding = Ending.B; state.npcStage = NpcStage.FINAL; }
             case EXIT_B -> { state.events.add(Event.OUTSIDE_ALL); state.npcStage = NpcStage.EXIT_B; if (state.has(Item.CASSETTE)) state.tape = TapeLocation.CARRIED; if (state.knows(Clue.SIGNED_ADDENDUM)) state.supplement = SupplementLocation.CARRIED; if (state.records == RecordsLocation.FINAL_TABLE) state.records = RecordsLocation.NAM; }
             case FINISH_B -> { state.items.remove(Item.CABINET_KEY); state.ending = Ending.B; }
-            case REQUEST_C -> state.requestedEnding = Ending.C;
+            case REQUEST_C -> { state.requestedEnding = Ending.C; state.book = BookLocation.LAST_DESK; }
+            case ESCAPE_C -> state.npcStage = NpcStage.ESCAPE;
+            case EXIT_C -> state.events.add(Event.OUTSIDE_ALL);
             case FINISH_C -> state.ending = Ending.C;
         }
     }

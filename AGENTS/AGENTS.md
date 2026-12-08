@@ -10,7 +10,7 @@ File này giúp trợ lý lập trình và thành viên nhóm hiểu dự án tr
 - Nhóm gồm Hưng, Minh, Long, Thắng và Lâm; kinh nghiệm lập trình game còn ít. Hưng phụ trách tích hợp code.
 - Thời gian dự kiến 8–9 tuần, khoảng 3–4 giờ/người/tuần. Ưu tiên tính năng nhỏ, dễ hiểu và có thể chơi thử sớm.
 - Bản đầu có bốn phòng, di chuyển, va chạm, tương tác, hội thoại, manh mối và **hai kết thúc A/B**.
-- Kết thúc C và lưu lượt chơi ra file là phần bổ sung sau khi A/B hoàn chỉnh. Không tự mở rộng sang chiến đấu, AI đi theo, mạng, Box2D hoặc một hệ thống viết kịch bản riêng.
+- Kết thúc C và lưu lượt chơi ra file là phần bổ sung sau khi A/B hoàn chỉnh. Không tự mở rộng sang chiến đấu, AI đi theo, mạng, Box2D hoặc một hệ thống viết kịch bản riêng; ngoại lệ đi theo đã duyệt duy nhất là đoạn C3-01 → C3-02 và C-04 (xem mục 6).
 - Phân công chuyên môn trong CONTRIBUTING đang là đề xuất; không coi đó là nhiệm vụ đã chốt cho từng người.
 
 ## 2. Đọc gì trước khi bắt đầu
@@ -104,7 +104,7 @@ Các điều kiện truyện phải lấy từ SDD, đặc biệt:
 - Lần thử cất sổ vào tủ tạo mốc `RETREAT_TRIAL_DONE`; đó chưa phải kết thúc B. Chỉ có chìa khoá cũng chưa đủ để chọn B.
 - A cần đủ năm manh mối, lời thú nhận, cảnh cảnh báo và các mốc bắt buộc. Sổ phải được đặt lên bàn cuối trong phòng 304 rồi người chơi chọn chờ; hàm hoàn tất A kiểm tra vị trí `FINAL_TABLE`.
 - B theo điều kiện đã chốt trong SDD; chỉ chốt kết thúc sau khi chọn rút lui và xác nhận sổ ở `LOCKED_CABINET`. B vẫn có thể được chọn khi người chơi đã biết đủ sự thật.
-- Vị trí NPC thay đổi theo mốc truyện. Chỉ phát lời của người thực sự có mặt trong cảnh; không thêm AI đi theo để dựng các cảnh này. Ngoại lệ duy nhất (người dùng yêu cầu 07/12/2026): đoạn dẫn nhóm từ C3-01 tới C3-02, Trang, Đức và bà Năm bám vệt chân Linh (`world/FollowerTrail`), không tìm đường, không va chạm, chỉ phục vụ phần vẽ.
+- Vị trí NPC thay đổi theo mốc truyện. Chỉ phát lời của người thực sự có mặt trong cảnh; không thêm AI đi theo để dựng các cảnh này. Ngoại lệ duy nhất (người dùng yêu cầu 07/12/2026, mở rộng 08/12/2026): trong đoạn dẫn nhóm từ C3-01 tới C3-02 và đoạn thoát khỏi trường C-04 của kết thúc C, Trang, Đức và bà Năm bám vệt chân Linh (`world/FollowerTrail`), không tìm đường, không va chạm, chỉ phục vụ phần vẽ.
 
 ## 7. Tài nguyên và giao diện
 

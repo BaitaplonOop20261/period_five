@@ -171,11 +171,6 @@
       "effect": "camera"
     },
     {
-      "cue": "C-02-MAIN-E02",
-      "room": "ROOM_304",
-      "actors": []
-    },
-    {
       "cue": "C1-04-HAUNT-E03",
       "room": "ROOM_304",
       "actors": [],
@@ -401,104 +396,50 @@
       "asset": "prop.papers"
     },
     {
-      "cue": "C-02-MAIN-E06",
+      "cue": "C4-05-SIDEB-D01",
       "room": "ROOM_304",
       "actors": [
-        {
-          "id": "nga",
-          "pose": "idle.down",
-          "anchor": "lastdesk",
-          "dx": -44,
-          "dy": 32,
-          "alpha": 0.5
-        },
-        {
-          "id": "trang",
-          "pose": "walk.auto",
-          "to": "door.hall",
-          "toDx": 5,
-          "toDy": 14,
-          "speed": 120,
-          "endPose": "idle.left",
-          "waitArrival": true
-        },
-        {
-          "id": "linh",
-          "pose": "walk.auto",
-          "to": "door.hall",
-          "toDx": -46,
-          "toDy": 44,
-          "speed": 120,
-          "endPose": "idle.down",
-          "waitArrival": true
-        },
-        {
-          "id": "nam",
-          "pose": "walk.auto",
-          "to": "door.hall",
-          "toDx": -105,
-          "toDy": 14,
-          "speed": 120,
-          "endPose": "idle.down",
-          "waitArrival": true
-        },
-        {
-          "id": "duc",
-          "pose": "walk.auto",
-          "to": "door.hall",
-          "toDx": 55,
-          "toDy": 14,
-          "speed": 120,
-          "endPose": "idle.down",
-          "waitArrival": true
-        },
-        {
-          "id": "hung",
-          "pose": "walk.auto",
-          "to": "door.hall",
-          "toDx": 120,
-          "toDy": 14,
-          "speed": 120,
-          "endPose": "idle.down",
-          "waitArrival": true
-        }
+        { "id": "trang", "pose": "walk.auto", "anchor": "door.hall", "dy": 30, "to": "player", "toDx": -70, "toDy": -12, "speed": 110, "endPose": "idle.right", "waitArrival": true }
       ]
     },
     {
-      "cue": "C-02-MAIN-E11",
+      "cue": "C-01-MAIN-E01",
       "room": "ROOM_304",
       "actors": [
-        {
-          "id": "linh",
-          "pose": "walk.auto",
-          "to": "lastdesk",
-          "toDy": 55,
-          "speed": 120,
-          "endPose": "pose.seated",
-          "waitArrival": true
-        }
+        { "id": "linh", "pose": "walk.auto", "to": "lastdesk", "toDx": 72, "toDy": 50, "speed": 120, "endPose": "idle.left", "waitArrival": true },
+        { "id": "nga", "pose": "idle.down", "anchor": "lastdesk", "dx": 71, "dy": 20, "alpha": 0.7 }
       ]
     },
     {
-      "cue": "C-02-MAIN-E13",
+      "cue": "C-02-MAIN-D01",
       "room": "ROOM_304",
       "actors": [
-        {
-          "id": "trang",
-          "pose": "pose.phone",
-          "anchor": "door.hall",
-          "dx": 5,
-          "dy": 14
-        }
-      ],
-      "effect": "phone",
-      "asset": "document.c_phone"
+        { "id": "linh", "pose": "idle.left", "anchor": "lastdesk", "dx": 72, "dy": 50 },
+        { "id": "nga", "pose": "idle.down", "anchor": "lastdesk", "dx": 71, "dy": 20, "alpha": 0.7 }
+      ]
     },
     {
-      "cue": "C-02-MAIN-E16",
+      "cue": "C-03-MAIN-E01",
       "room": "ROOM_304",
-      "actors": [],
-      "effect": "lastdesk"
+      "actors": [
+        { "id": "linh", "pose": "idle.left", "anchor": "lastdesk", "dx": 72, "dy": 50 },
+        { "id": "nga", "pose": "idle.down", "anchor": "lastdesk", "dx": 71, "dy": 20, "alpha": 0.7 }
+      ]
+    },
+    {
+      "cue": "C-03-MAIN-E10",
+      "room": "ROOM_304",
+      "actors": [
+        { "id": "hung", "pose": "walk.auto", "to": "lastdesk", "toDx": 21, "toDy": 55, "speed": 70, "endPose": "pose.seated", "waitArrival": true }
+      ]
+    },
+    {
+      "cue": "C-05-MAIN-E08",
+      "room": "ROOM_304",
+      "actors": [
+        { "id": "linh", "hidden": true },
+        { "id": "nga", "hidden": true }
+      ]
     }
   ],
   "blockImages": {

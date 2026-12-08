@@ -687,6 +687,54 @@ Sau đó thêm dòng:
 
 **Kết quả:** lưu “đã nghe băng” và bản thu lại trên điện thoại. Mang được băng gốc, ảnh và ghi chú tới lớp học hiện tại. Lần phát sau dùng câu ngắn hoặc cho đọc lại bản chép, không ép nghe toàn cảnh.
 
+### C4-05 mặt B — Ghép băng cháy
+
+**Kích hoạt:** chỉ trong lượt chơi đã hoàn thành cả kết thúc A và B (lịch sử lưu ngoài lượt chơi), ngay sau lần nghe băng đầy đủ đầu tiên ở `C4-05`. Trang đi vào 304 đứng cạnh Linh. Lượt chưa đủ A và B không có đoạn này, `C5-05` và `C5-06` giữ nguyên.
+
+**Linh:** Khoan đã. Lúc nãy máy kẹt, tớ kéo ra được một đoạn băng bị cháy đen rồi cắt bỏ đi cho máy chạy được.
+
+**Trang:** Ừ, thì sao?
+
+**Linh:** Đoạn đó nằm ngay sau tiếng còi. Cháy đen một mặt thôi, biết đâu mặt kia vẫn còn ghi được gì. Để tớ nối lại thử.
+
+**Minigame “Ghép băng cháy”:** đoạn băng cháy gãy thành bốn mẩu nằm lộn xộn trên khay, hai mẩu bị lật. A/D (hoặc ←/→) chọn mẩu, F lật mẩu, Space đặt mẩu lên đầu từ để nghe vài giây (mẩu lật chỉ ra tiếng rè méo), Enter đặt mẩu vào ô kế tiếp, Backspace lấy mẩu cuối ra. Đủ bốn ô thì Enter để nối: còn mẩu lật thì chỉ rè, sai thứ tự thì phát lộn xộn và trả cả bốn mẩu về khay. Đúng thứ tự ghi (còi → thầy gọi → Nga đáp → bước chân) thì phát trọn đoạn băng. Không giới hạn thời gian; Linh không di chuyển, không mở ghi chú hay lưu trong lúc ghép.
+
+*Phụ đề “Băng cassette — mặt B”. Tên người nói có hậu tố “trên băng”.*
+
+*[Băng rè. Còi báo cháy hú. Tiếng lửa lách tách ngay ngoài cửa. Từ phía đầu hành lang, có tiếng gọi vọng lại.]*
+
+**Thầy Hùng (trên băng):** Nga ơi! Nga, em còn ở trong lớp không?
+
+**Nga (trên băng):** Thầy ơi! Ngoài cửa cháy hết rồi, em không ra được…
+
+**Thầy Hùng (trên băng):** Thầy không qua được, lửa chắn hết rồi! Em đóng cửa lại, ra chỗ cửa sổ mà ngồi, đừng lao ra hành lang. Thầy xuống gọi người lên cứu em!
+
+*[Tiếng bước chân xa dần.]*
+
+*[Băng vẫn chạy. Tiếng lửa lách tách, còi báo động xa dần. Máy đếm băng trên màn hình nhảy từng phút.]*
+
+**Nga (trên băng):** Thầy ơi?… Thầy lên chưa ạ?
+
+*[Một lúc lâu. Chỉ có tiếng lửa và tiếng ho.]*
+
+**Nga (trên băng):** Thầy bảo em ở yên mà… tại sao thầy không quay lại…
+
+*[Không có tiếng bước chân nào quay lại. Băng rè rồi tắt hẳn.]*
+
+**Đức:** …Đó là giọng thầy Hùng.
+
+**Linh:** Từ lúc thầy đi cho tới khi hết băng là gần bốn phút, vậy mà chẳng có ai lên cả.
+
+**Trang:** Nhưng thầy biết rõ chị Nga còn ở trên đấy, thế thì sao báo cáo lại ghi là lớp đủ?
+
+**Linh:** Tớ đoán là thầy xuống dưới rồi nhưng chẳng nói với ai cả. Chứ nếu thầy báo thì kiểu gì cũng phải có người lên.
+
+**Đức:** Còn chị tớ thì đã ở đó đợi thầy đến cứu. Rốt cuộc vì sao thầy không quay lại.
+
+**Linh:** Chuyện này thì phải hỏi thẳng thầy thôi. Hôm ấy thầy đã lên tới tận nơi rồi, thế tại sao thầy đi xuống rồi không quay lại nữa?
+
+**Kết quả:** chỉ khi băng chạy hết mới ghi mốc “đã nghe mặt B” (`SIDE_B_HEARD`) và thêm ghi chú “Mặt B”: Mặt B: sau còi báo động, thầy Hùng lên tới đầu hành lang tầng ba nhưng lửa chắn đường. Thầy dặn Nga ở yên, hứa xuống gọi người lên cứu. Bốn phút sau, tới lúc hết băng, không ai quay lại. Báo cáo không nhắc tới chuyện này. Sau đó tiếp tục phản ứng về bản ghi ở cổng như `C4-05` thường.
+
 ## Cảnh 5 — Người đã nói “đủ rồi”
 
 ### C5-01 — Chọn điều muốn hỏi thầy
@@ -862,6 +910,48 @@ Trường hợp cuối là câu dự phòng nếu nhóm đổi thứ tự cảnh
 
 **Kết quả:** nhận xác nhận đầy đủ một lần; điện thoại lưu bản chụp. Không sửa hoặc xoá dòng gốc của Nga.
 
+**Biến thể đã nghe mặt B — Thầy chối:** chạy sau câu của Trang khi đủ tư liệu, trước khi thầy viết bản bổ sung. Đức có mặt từ `C5-04`.
+
+**Linh:** Thầy ơi, cuộn băng này vẫn còn một đoạn nữa ạ. Thầy nghe giúp em một chút được không ạ?
+
+*[Băng mặt B: “Thầy không qua được, lửa chắn hết rồi!… Thầy xuống gọi người lên cứu em!” Rồi tiếng bước chân đi xa, và bốn phút không ai quay lại.]*
+
+**Thầy Hùng:** …Băng cũ, lại cháy mất một nửa. Nghe giọng ai mà chẳng giống.
+
+**Đức:** Đấy đúng là giọng thầy ạ. Ban nãy nghe mặt trước, chính thầy cũng đã nhận ra giọng mình rồi mà.
+
+*[Thầy Hùng im lặng rất lâu.]*
+
+**Thầy Hùng:** …Đúng. Thầy lúc đấy có lên.
+
+**Thầy Hùng:** Hôm đó tập phát thanh xong, thầy cho cả lớp xuống sân sinh hoạt, chỉ nhờ Nga ở lại cất máy với tư liệu giúp thầy. Lúc ấy chưa có gì cả, thầy đi xuống văn phòng như mọi ngày.
+
+**Thầy Hùng:** Phòng 304 không có ổ cắm gần bàn máy, nên thầy kéo một cái ổ cắm kéo dài từ ngoài hành lang vào, cắm cả âm ly, loa lẫn máy ghi âm. Trường cấm kéo điện kiểu đó, thầy biết chứ. Thầy mới đi được mấy phút thì nó quá tải, bén sang mấy thùng bìa để sát chân tường, rồi còi báo cháy hú lên.
+
+**Thầy Hùng:** Thầy chạy ngược lên tầng ba. Nhưng lên tới đầu hành lang thì lửa đã lan rất lớn rồi, chắn kín cả đoạn từ cầu thang tới cửa 304. Thầy gọi, Nga trả lời từ trong lớp. Thầy không qua được, nên thầy dặn em ở yên rồi chạy xuống gọi người.
+
+**Linh:** Nhưng thầy ơi, đã xuống tới sân rồi thì sao thầy lại không báo là Nga vẫn còn ở trên đó ạ?
+
+**Thầy Hùng:** Vì xuống tới sân thì thầy mới nghĩ ra. Lửa bắt từ cái ổ cắm của thầy. Nếu thầy báo còn Nga ở trên, lính cứu hỏa sẽ lên thẳng 304, sẽ thấy sợi dây, rồi người ta sẽ hỏi vì sao thầy giữ một học sinh ở lại. Đúng lúc ấy có một em trong lớp bảo Nga về rồi… thế là thầy bám lấy câu đó, báo với nhà trường là lớp đã đủ.
+
+**Thầy Hùng:** Thầy cứ tự nhủ là thế nào lính cứu hỏa cũng kiểm tra hết các tầng. Nhưng không ai biết còn người ở trên, nên họ chỉ dập lửa ngoài hành lang thôi…
+
+**Đức:** Thế nên sau đấy thầy mới sửa tên chị em thành "vắng", rồi ghi là chị đã về trước lúc có báo động… Thầy làm vậy để không ai lần ra cái ổ cắm ấy, phải không ạ?
+
+**Thầy Hùng:** …Phải.
+
+**Trang:** Thầy đã kể ra hết rồi thì em nghĩ thầy nên ghi luôn vào bản bổ sung ạ, cả chuyện thầy lên tới tầng ba lẫn chuyện sợi dây điện nữa.
+
+**Thầy Hùng:** Không được. Nếu ghi chuyện đó ra thì đâu còn là chuyện sửa hồ sơ nữa, mà là chính thầy gây ra đám cháy. Thầy sẽ chỉ viết những gì thầy đã nhận thôi: thầy bảo Nga ở lại, thầy báo lớp đủ, rồi thầy sửa sổ. Như thế là đủ rồi.
+
+*[Đèn chớp một nhịp. Từ phía 304 vọng sang tiếng ghế kéo ở bàn cuối.]*
+
+**Đức:** Thầy ạ… thầy lại vừa nói "đủ" rồi. Y như mười năm trước.
+
+**Linh:** Vậy em vẫn xin phép chụp lại bản thầy ký ạ. Còn cuộn băng mặt B thì em xin được giữ lại.
+
+Sau đoạn này thầy vẫn viết đúng bản bổ sung như trên (không có chuyện sợi dây điện) và Linh chụp lại. Ghi mốc “thầy chối mặt B” (`HUNG_DENIED_SIDE_B`) khi đoạn chạy xong. Lượt chưa nghe mặt B không có đoạn này.
+
 ### C5-06 — Cái tên không phải của Linh
 
 **Kích hoạt:** ngay sau khi đã có xác nhận đầy đủ; xảy ra một lần trước cảnh cuối. Không cho đáp trong đoạn minh hoạ này.
@@ -883,6 +973,18 @@ Trường hợp cuối là câu dự phòng nếu nhóm đổi thứ tự cảnh
 **Trang:** Cậu thấy nó đổi tên người ngồi chỗ đó rồi đấy. Mình không đáp thay ai.
 
 **Thầy Hùng:** Thầy sẽ nói đúng việc thầy đã làm. Phần trả lời tên, để Nga tự trả lời.
+
+**Câu cuối của thầy Hùng, lượt thường:** **Thầy Hùng:** Năm đó thầy báo "đủ" khi chưa hề thấy Nga đâu — có khác gì thầy đã trả lời thay em ấy vậy. Lần này thầy sẽ im lặng, để em ấy tự đáp lại.
+
+**Khi thầy đã chối mặt B, thay câu trên bằng:**
+
+**Thầy Hùng:** Lần này thầy sẽ im lặng. Để em ấy tự đáp.
+
+**Đức:** Nhưng năm đó thầy đâu có im lặng ạ. Lúc thầy báo "đủ", tức là thầy đã đáp thay chị em rồi.
+
+**Trang:** Nếu luật đúng là như thế… thì cái chỗ ở bàn cuối ấy, ngay từ đầu đã không phải là chỗ của Linh rồi.
+
+*[Thầy Hùng không trả lời. Cuốn sổ tự lật thêm một trang về phía cuối.]*
 
 **Kết quả:** đã nhìn thấy nguy cơ trả lời thay. Mở mục tiêu “Trở lại 304 với bản xác nhận.” Trong bản A/B, quy luật này vẫn tạo không khí nhưng không xuất hiện lựa chọn C chưa làm xong.
 
@@ -923,9 +1025,9 @@ Trường hợp cuối là câu dự phòng nếu nhóm đổi thứ tự cảnh
 1. **“Im lặng, chờ Nga tự trả lời.”** → `A-01`.
 2. **“Cất sổ, khoá tủ và rời trường.”** → `B-01`, biến thể đã điều tra đầy đủ.
 
-**Khi đã triển khai trọn kết thúc C mới thêm:**
+**Chỉ khi đã hoàn thành A và B, đã nghe mặt B và thầy Hùng đã chối, thêm:**
 
-3. **“Trả lời ‘Có’ thay Nga — chấp nhận nguy cơ bị giữ lại.”** → `C-01`; có xác nhận riêng trong phần bổ sung.
+3. **“Đưa sổ cho Nga.”** → hộp xác nhận “Nga sẽ tự đọc buổi điểm danh. Bạn không biết em sẽ gọi tên ai.” với “Đặt sổ lên bàn cuối.” → `C-01`, “Quay lại.” → trở về lựa chọn tại `C6-01`, sổ vẫn ở tay Linh.
 
 **Kết quả:** lựa chọn A chỉ xuất hiện sau khi đã đủ chứng cứ, xác nhận và cảnh cảnh báo. Nếu người chơi chưa đủ, vẫn có thể tiếp tục tìm hoặc chọn cất sổ để tới B; không có nút đoán đúng để bỏ qua điều tra.
 
@@ -1037,50 +1139,121 @@ Trường hợp cuối là câu dự phòng nếu nhóm đổi thứ tự cảnh
 
 **Kết quả:** ending B bỏ ngỏ. Không trách móc người chơi vì chọn rút lui; không gọi đây là giải thoát.
 
-## Phần bổ sung — Kết thúc C: Người trả lời thay
+## Kết thúc C — Điểm danh ngược
 
-### C-01 — Xác nhận lựa chọn nguy hiểm
+Chỉ mở trong lượt chơi đã hoàn thành A và B, khi Linh đã ghép và nghe mặt B (`C4-05`) và thầy Hùng đã chối chuyện sợi dây điện (`C5-05`). Lựa chọn “Đưa sổ cho Nga.” ở `C6-01`, xác nhận “Đặt sổ lên bàn cuối.”.
 
-**Kích hoạt:** chỉ khi ending C đã được triển khai và người chơi chọn đáp thay ở `C6-01`. Trước đó phải đã xem `C5-06`; không để cảnh nội san là cảnh báo duy nhất.
+### C-01 — Nga tự đọc điểm danh
 
-*[Hộp xác nhận: “Bạn đã thấy tên Linh xuất hiện khi có nguy cơ đáp thay. Trả lời tên Nga có thể giữ Linh lại trong buổi điểm danh.”]*
+*[Linh đặt sổ lên bàn cuối. Giọng điểm danh tắt. Bóng Nga đứng dậy, cầm sổ lên.]*
 
-**Lựa chọn:**
+**Linh:** Sổ của chị đây ạ. Lần này không ai đáp thay chị nữa, chị tự đọc đi.
 
-- **“Vẫn trả lời ‘Có’ thay Nga.”** → `C-02`.
-- **“Không trả lời thay. Quay lại.”** → trở về lựa chọn tại `C6-01`, chưa thay đổi sổ.
+**Nga:** Lớp 12A3, buổi điểm danh ngày 11 tháng 9. Sĩ số lớp là ba mươi ba.
 
-### C-02 — Một người khác ở bàn cuối
+**Nga:** Nguyễn Thu Nga. Có mặt. Suốt mười năm nay em vẫn ngồi ở đây, chưa đi đâu cả, thầy ạ.
 
-**Linh:** Có.
+**Nga:** Giáo viên phụ trách lớp. Thầy Hùng.
 
-*[Tên Linh hiện rõ dưới số thứ tự 33.]*
+*[Thầy Hùng nhìn quanh. Không ai lên tiếng.]*
 
-**Giọng điểm danh:** Đủ rồi.
+**Thầy Hùng:** …Có.
 
-*[Cửa mở. Trang bước tới cửa rồi quay lại; Linh đứng trước khung cửa nhưng không thể đi qua.]*
+**Nga:** Hôm ấy đứng ngoài sân, thầy đếm được bao nhiêu người?
 
-**Trang:** Linh, đi thôi.
+**Thầy Hùng:** Ba mươi hai.
 
-**Linh:** Tớ… không bước qua được.
+**Nga:** Thế mà lúc báo với nhà trường, thầy nói là bao nhiêu?
 
-**Đức:** Tên Linh ở chỗ tên chị…
+**Thầy Hùng:** …Thầy báo đủ.
 
-*[Khung nhìn chuyển sang phía Trang. Linh giờ ngồi ở bàn cuối; miệng mấp máy nhưng không nghe được tiếng.]*
+### C-02 — Nga nói thay mình
 
-**Trang:** Linh! Nhìn tớ này!
+**Nga:** Hôm ấy thầy bảo em ở lại cất tư liệu, nên em ở lại.
 
-*[Cắt sang điện thoại Trang. Tin nhắn từ Linh:]*
+**Nga:** Lúc lửa bùng lên, thầy chạy lên và nghe thấy em gọi. Thầy bảo em cứ ở yên, thầy xuống gọi người lên cứu em. Em tin thầy, nên em ngồi yên một chỗ, không dám đi đâu.
 
-> Đừng trả lời khi nghe họ gọi tên tớ.
+**Nga:** Nhưng thầy có gọi ai đâu! Thầy báo với cả trường là lớp đủ, rồi còn viết rằng em tự chạy vào! Thầy có biết suốt mười năm nay mẹ em đã khóc bao nhiêu lần, chỉ vì tin là con mình dại dột không?!
 
-**Chữ kết:**
+**Nga:** Thầy thấy cái ổ cắm kéo dài của thầy đang cháy, đúng không?! Thầy sợ người ta hỏi vì sao em còn ở lại, vì sao lửa lại bắt từ cửa lớp mình. Thế nên thầy chọn bỏ em lại trên đó, chỉ để giữ cho cái tên của thầy được sạch sẽ!
 
-> NGƯỜI TRẢ LỜI THAY
->
-> Cửa đã mở. Linh vẫn ở lại.
+**Nga:** Đến hôm nay thầy đã nhận hết rồi, vậy mà thầy vẫn không chịu ghi vào giấy! Mười năm rồi, thầy vẫn chỉ lo giữ thân mình thôi sao?!
 
-**Kết quả:** ending C; xác nhận bị giữ lại, không xác nhận Linh chết. Nếu có chức năng chơi lại từ trước lựa chọn cuối thì đó là thao tác ngoài truyện. Bản A/B chưa cần checkpoint hoặc lưu ra file chỉ để dùng đoạn này.
+**Thầy Hùng:** Nga, thầy… thầy đã định gọi người. Thầy chỉ sợ…
+
+**Nga:** Thầy im đi! Năm đó thầy đã trả lời thay em, thì bây giờ chỗ này phải là của thầy!
+
+### C-03 — Lửa thật
+
+*[Nga khép sổ. Đèn tắt phụt. Ngoài hành lang, tia lửa bắn ra từ đúng chỗ cái ổ cắm kéo dài năm ấy. Lửa liếm vào khung cửa rồi lan lên trần. Qua cửa sổ, các tầng dưới cũng đỏ rực.]*
+
+**Nga:** Thầy có muốn biết hôm ấy em đã phải nhìn thấy những gì không?
+
+**Nga:** Thầy bây giờ hãy nhìn cho kỹ đi!
+
+**Bà Năm:** Cháy, cháy rồi… y hệt năm ấy. Cả phòng học cháy rồi!
+
+**Trang:** Linh ơi, lần này không phải ảo giác đâu, lửa nóng thật đấy!
+
+**Linh:** Thầy ơi, thầy đứng dậy đi, thầy phải ra cùng bọn em chứ!
+
+*[Linh nắm tay thầy Hùng kéo về phía cửa. Thầy không nhúc nhích được, như bị ghim xuống sàn. Ghế ở bàn cuối tự kéo ra.]*
+
+**Thầy Hùng:** Nga… thầy xin em…
+
+**Nga:** Ngày ấy thầy bảo em ở yên, thì bây giờ đến lượt thầy ở yên đấy.
+
+*[Thầy Hùng bị kéo ngồi xuống bàn cuối, đúng chỗ của Nga năm đó.]*
+
+**Linh:** Thầy ơi!
+
+**Đức:** Linh, buông ra đi! Chị tớ giữ thầy lại rồi, cậu có kéo thế nào cũng không được đâu!
+
+**Bà Năm:** Đi thôi con! Thầy bị giữ lại rồi. Mình còn đứng đây thì ở lại hết cả lũ!
+
+**Trang:** Linh, nhìn tớ này! Bọn mình phải ra khỏi đây ngay, không thì chẳng ai thoát được đâu. Đi thôi!
+
+*[Linh buông tay.]*
+
+### C-04 — Thoát khỏi trường đang cháy
+
+Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà Năm đi theo vệt chân Linh suốt đoạn (`world/FollowerTrail`); thầy Hùng ở lại bàn cuối. Một thanh oxi 60 giây cho cả đoạn: giảm khi đi, chậm hơn khi đọc thoại, giảm nhanh hơn khi dập lửa ở cầu thang. Hết oxi hiện màn “Ngạt khói”; Thử lại bắt đầu lại C-04 từ 304 (bình trở về tủ, lửa cầu thang cháy lại). Trong lúc đi, phụ đề giọng điểm danh thỉnh thoảng hiện ở góc trên: “Giọng điểm danh: Giáo viên phụ trách lớp 12A3.”
+
+- Ra hành lang: **Trang:** Mọi người cúi thấp xuống, khói bắt đầu tràn xuống tới đầu rồi đấy!
+- Cầu thang khi chưa cầm bình: **Linh:** Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!
+- Lấy bình ở tủ hành lang, rồi dập lửa ở cầu thang bằng minigame dập lửa (ít đám lửa hơn `C2-02`).
+- Xuống sảnh: **Đức:** Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!
+- Tới cổng: **Bà Năm:** Cổng khóa rồi! Chìa… chìa nào đây…
+
+**Minigame “Chùm chìa”:** sáu chìa trên vòng. A/D chọn chìa, Enter hoặc E thử. Gợi ý chỉ bằng hình: răng chìa đúng khớp với ổ khóa vẽ bên cạnh, chìa nhỏ không vừa ổ. Chìa sai kẹt lại; giữ phím không thử chìa thứ hai giữa chừng. Oxi vẫn giảm trong lúc thử.
+
+### C-05 — Ngoài cổng
+
+*[Cổng bật mở. Cả nhóm lao ra ngoài. Nhìn lên tầng ba, cửa sổ 304 đỏ lửa. Tiếng còi báo động y hệt đoạn trên băng.]*
+
+**Bà Năm:** Bà đếm rồi. Bốn người. Thiếu thầy Hùng.
+
+**Bà Năm:** Năm ấy bà cũng đếm thiếu một đứa, rồi tin lời người ta bảo là đủ. Lần này bà báo đúng.
+
+**Đức:** Tớ chỉ mong thầy tự đến nói với mẹ tớ một lần thôi. Vậy mà giờ thì… chẳng còn ai để nói nữa rồi.
+
+**Trang:** Sổ gốc với bản xác nhận vẫn còn để ở trên đấy, chắc giờ cũng cháy hết rồi.
+
+**Linh:** Ảnh chụp với đoạn ghi âm cả hai mặt thì vẫn còn trong điện thoại tớ. Có điều, phần thầy cố giấu đi, giờ chỉ còn cuộn băng kể lại thay thầy thôi.
+
+*[Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]*
+
+*[Cắt về 304 đang cháy. Thầy Hùng ngồi ở bàn cuối giữa khói.]*
+
+**Giọng điểm danh:** Giáo viên phụ trách lớp 12A3.
+
+*[Không có tiếng trả lời.]*
+
+> ĐIỂM DANH NGƯỢC
+
+> Nga đã tự đáp tên mình. Người vắng mặt bây giờ là thầy.
+
+**Kết quả:** kết thúc C chỉ được ghi vào lịch sử sau thẻ chữ cuối. Ngạt khói hay thoát game giữa C-04 không ghi C. Thành tựu C vẫn cần đã hoàn thành A và B.
 
 ## Câu nhắc khi tương tác lại
 
@@ -1133,7 +1306,7 @@ Mở màn: địa điểm → tin nhắn → hành lang → vào 304
                                                       → cảnh báo → trở lại 304
                                                                          ├─ chờ Nga → A
                                                                          ├─ cất sổ → B
-                                                                         └─ đáp thay → C (bổ sung)
+                                                                         └─ đưa sổ cho Nga → C (đã xong A và B, nghe mặt B, thầy chối)
 
 Sau khi đã biết cách cất sổ, có thể trở lại tủ để chọn B trong lúc điều tra.
 ```
@@ -1152,8 +1325,10 @@ Sau khi đã biết cách cất sổ, có thể trở lại tủ để chọn B 
 | Hùng đã nhận trách nhiệm | `C5-04` | Mở đối chiếu để viết xác nhận; không mất khi hỏi lại. |
 | Có xác nhận đầy đủ | `C5-05`, đủ ảnh + sổ + bản ghi + băng đã nghe + lời nhận trách nhiệm | Mở phần chuẩn bị giải thoát. |
 | Đã thấy nguy cơ đáp thay | `C5-06` | Luôn xảy ra trước lựa chọn cuối, kể cả không đọc nội san. |
+| Đã nghe mặt B | `C4-05` mặt B, chỉ khi đã hoàn thành A và B | Mở đoạn thầy chối ở `C5-05`; cần cho C. |
+| Thầy chối mặt B | `C5-05`, sau khi nghe mặt B | Đổi câu cuối `C5-06`; cần cho C. |
 
-**A:** đủ bộ tư liệu, xác nhận đầy đủ, đã thấy cảnh báo và chọn chờ Nga. **B:** đã có chìa, biết và kiểm chứng cách cất sổ, chủ động chọn rút lui, sổ thực sự được cất đúng ngăn và khoá. **C:** phần bổ sung đã hoàn thiện, cảnh báo đã hiện và người chơi xác nhận trả lời thay.
+**A:** đủ bộ tư liệu, xác nhận đầy đủ, đã thấy cảnh báo và chọn chờ Nga. **B:** đã có chìa, biết và kiểm chứng cách cất sổ, chủ động chọn rút lui, sổ thực sự được cất đúng ngăn và khoá. **C:** đã hoàn thành A và B ở các lượt trước, đã nghe mặt B, thầy Hùng đã chối, người chơi xác nhận đặt sổ lên bàn cuối và đưa được cả nhóm ra khỏi cổng.
 
 ### Thứ tự điều tra và những đoạn có thể bỏ qua
 
@@ -1183,5 +1358,5 @@ Sau khi đã biết cách cất sổ, có thể trở lại tủ để chọn B 
 - [ ] B từ cảnh 3 không nói trước việc Hùng sửa sổ; B muộn giữ đúng lượng thông tin đã biết.
 - [ ] B kết thúc với sổ trong đúng ngăn đã khoá; đóng bìa đơn thuần không kết thúc.
 - [ ] A không xảy ra khi thiếu chứng cứ, và không buộc Nga nói đã tha thứ.
-- [ ] Lựa chọn C không xuất hiện trong bản chỉ triển khai A/B.
+- [ ] Lựa chọn C chỉ xuất hiện khi đã hoàn thành A và B, đã nghe mặt B và thầy Hùng đã chối.
 - [ ] Mọi tín hiệu cần cho tiến độ đọc được khi tắt âm thanh; lời thoại chỉ phát từ nhân vật có mặt.

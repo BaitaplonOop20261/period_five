@@ -246,7 +246,7 @@ public final class AchievementView implements Disposable {
         String titleId = switch (node.ending()) {
             case A -> "A-02-MAIN-TXT10";
             case B -> "B-02-MAIN-TXT07";
-            case C -> "C-02-MAIN-TXT17";
+            case C -> "C-05-MAIN-TXT11";
             case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
         };
         String text = content.text(titleId).toLowerCase(Locale.forLanguageTag("vi"));
@@ -264,7 +264,7 @@ public final class AchievementView implements Disposable {
         String annotation = switch (node.ending()) {
             case A -> "Sự thật động trời";
             case B -> "Mọi thứ đã trở lại bình thường, nhưng còn sự thật?";
-            case C -> "Mãi mãi bị lời nguyền giam cầm";
+            case C -> "Bốn người ra ngoài an toàn";
             case NONE -> throw new IllegalArgumentException("The beginning is not an ending");
         };
         String summary = content.text("UI-ACHIEVEMENT-SUMMARY-" + node.ending().name());

@@ -1,5 +1,6 @@
 package com.room304.world;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,7 +8,8 @@ import java.util.Map;
 /**
  * Lets the group walk behind Linh while she leads them to 304. Once on Linh's trail a follower stands a fixed
  * distance behind her measured along the path her feet took, so they go around desks exactly as she did. A
- * follower that starts off the trail (where they stood for a talk or a cutscene) first walks straight to it.
+ * follower that starts off the trail (where they stood for a talk or a cutscene) first walks to it: straight, or
+ * along a route the caller planned around furniture to where Linh stood, joining her path there.
  * No pathfinding and no collision by design; this is presentation only and never changes story state.
  */
 public final class FollowerTrail {
@@ -17,17 +19,20 @@ public final class FollowerTrail {
     private int head, count;
     private float lastX, lastY;
     private boolean tracking;
+    /** Length of the whole recorded path, so a follower can find on it the spot where Linh stood earlier. */
+    private float travelled;
     private final float[] point = new float[2];
 
     private static final class Follower {
-        float x, y, lag;
+        float x, y, lag, joinMark, stillFor;
         boolean onTrail, waiting, walking;
+        final ArrayDeque<float[]> route = new ArrayDeque<>();
         String facing = "down";
     }
     private final Map<String, Follower> followers = new HashMap<>();
 
     /** Forgets the path and every follower, e.g. when Linh enters another room. */
-    public void reset() { head = count = 0; tracking = false; followers.clear(); }
+    public void reset() { head = count = 0; tracking = false; travelled = 0; followers.clear(); }
 
     /** Starts the path at the doorway Linh came through: the route from the threshold to her first step. */
     public void seed(List<float[]> route) { if (count == 0) for (float[] p : route) record(p[0], p[1]); }
@@ -39,7 +44,19 @@ public final class FollowerTrail {
     /** Off the trail: the follower walks straight from here to their place behind Linh, then follows her path. */
     public void place(String id, float x, float y) {
         Follower f = followers.computeIfAbsent(id, k -> new Follower());
-        f.x = x; f.y = y; f.onTrail = false; f.waiting = false;
+        f.x = x; f.y = y; f.onTrail = false; f.waiting = false; f.route.clear();
+    }
+
+    /**
+     * Off the trail with a planned route whose last point is where Linh stands now: the follower walks the route,
+     * then joins her path at that spot, however far she has walked on since.
+     */
+    public void place(String id, float x, float y, List<float[]> route) {
+        place(id, x, y);
+        Follower f = followers.get(id);
+        for (float[] p : route) f.route.add(new float[]{p[0], p[1]});
+        float[] goal = f.route.peekLast();
+        if (goal != null) f.joinMark = travelled + (count == 0 ? 0 : dist(xs[newest()], ys[newest()], goal[0], goal[1]));
     }
 
     /** Still behind the door at the start of the path; steps through once Linh is far enough into the room. */
@@ -71,7 +88,7 @@ public final class FollowerTrail {
             if (f == null) continue;
             float fromX = f.x, fromY = f.y;
             move(f, (k + 1) * SPACING, px, py, moved, length, delta);
-            step(f, fromX, fromY);
+            step(f, fromX, fromY, delta);
         }
     }
 
@@ -80,24 +97,55 @@ public final class FollowerTrail {
         // Linh's step keeps the follower on the same spot of the path; then they close in at walking speed.
         f.lag = Math.min(f.lag + moved, length);
         if (f.waiting) { if (length < gap) { at(f, px, py); return; } f.waiting = false; }
-        f.lag = Math.max(Math.min(gap, length), f.lag - SPEED * delta);
+        // Close in to the spacing at walking speed; one who joined nearer than that waits for Linh to walk on.
+        float target = Math.min(gap, length);
+        if (f.lag > target) f.lag = Math.max(target, f.lag - SPEED * delta);
         at(f, px, py);
     }
 
-    /** A follower still behind the door, or one who did not move, stands; otherwise they face their step. */
-    private static void step(Follower f, float fromX, float fromY) {
+    /** Seconds a follower keeps the walk pose after the last step, so a pause of one frame does not flash a stand. */
+    private static final float WALK_HOLD = .12f;
+    /** The other axis must lead by this factor before the facing turns, so a diagonal step does not flip it each frame. */
+    private static final float TURN_BIAS = 1.5f;
+
+    /** A follower still behind the door, or one who has stopped, stands; otherwise they face their step. */
+    private static void step(Follower f, float fromX, float fromY, float delta) {
         float dx = f.x - fromX, dy = f.y - fromY;
-        f.walking = !f.waiting && dx * dx + dy * dy > 1e-4f;
-        if (f.walking) f.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "up" : "down");
+        boolean moved = dx * dx + dy * dy > 1e-4f;
+        f.stillFor = moved ? 0 : f.stillFor + delta;
+        f.walking = !f.waiting && f.stillFor < WALK_HOLD;
+        if (!f.walking || !moved) return;
+        float ax = Math.abs(dx), ay = Math.abs(dy);
+        boolean horizontal = f.facing.equals("left") || f.facing.equals("right");
+        boolean turn = horizontal ? ay > ax * TURN_BIAS : ax > ay * TURN_BIAS;
+        if (turn) horizontal = !horizontal;
+        f.facing = horizontal ? (dx > 0 ? "right" : "left") : (dy > 0 ? "up" : "down");
     }
 
     private void walkToTrail(Follower f, float px, float py, float gap, float delta) {
         // Close enough already: stand still rather than crowd Linh.
         if (dist(f.x, f.y, px, py) <= gap * .9f) return;
+        if (!f.route.isEmpty()) { walkRoute(f, px, py, delta); return; }
         float[] target = behind(px, py, gap);
         float tx = target[0], ty = target[1], d = dist(f.x, f.y, tx, ty), step = SPEED * delta;
         if (d <= step) { f.x = tx; f.y = ty; f.onTrail = true; f.lag = gap; return; }
         f.x += (tx - f.x) / d * step; f.y += (ty - f.y) / d * step;
+    }
+
+    private void walkRoute(Follower f, float px, float py, float delta) {
+        float left = SPEED * delta;
+        while (left > 0 && !f.route.isEmpty()) {
+            float[] w = f.route.peekFirst();
+            float d = dist(f.x, f.y, w[0], w[1]);
+            if (d <= left) { f.x = w[0]; f.y = w[1]; left -= d; f.route.pollFirst(); }
+            else { f.x += (w[0] - f.x) / d * left; f.y += (w[1] - f.y) / d * left; left = 0; }
+        }
+        if (!f.route.isEmpty()) return;
+        // At the spot where Linh stood: from here on, the follower is that far behind her along her path.
+        float walked = travelled + (count == 0 ? 0 : dist(xs[newest()], ys[newest()], px, py)) - f.joinMark;
+        f.onTrail = true;
+        f.lag = Math.max(0, Math.min(walked, length(px, py)));
+        at(f, px, py);
     }
 
     private void at(Follower f, float px, float py) {
@@ -132,6 +180,7 @@ public final class FollowerTrail {
     }
 
     private void record(float x, float y) {
+        if (count > 0) travelled += dist(xs[newest()], ys[newest()], x, y);
         xs[head] = x; ys[head] = y;
         head = (head + 1) % CAPACITY;
         count = Math.min(count + 1, CAPACITY);

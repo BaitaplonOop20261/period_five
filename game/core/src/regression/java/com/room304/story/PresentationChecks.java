@@ -56,10 +56,10 @@ final class PresentationChecks {
         checkCassetteAudio(assetRoot, assets, content, world, false);
         checkCassetteAudio(assetRoot, assets, content, world, true);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
-        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");assert v.cue("C-02-MAIN-E11").actors().get(0).endPose().equals("pose.seated")&&v.cue("C-02-MAIN-E11").actors().get(0).waitArrival();assert v.document("UNKNOWN")==null;
-        assert v.cue("C-02-MAIN-E02").effect()==null:"Answering for Nga is not a photo beat";
-        assert v.cue("C-02-MAIN-E06").actors().stream().map(StoryVisuals.Actor::id).collect(java.util.stream.Collectors.toSet()).equals(Set.of("nga","trang","linh","nam","duc","hung")):"Everyone goes to the door in C-02-E06";
-        assert "lastdesk".equals(v.cue("C-02-MAIN-E16").effect()):"C closes on the last desk";
+        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");var seated=v.cue("C-03-MAIN-E10").actors().get(0);assert seated.id().equals("hung")&&seated.endPose().equals("pose.seated")&&seated.waitArrival():"C-03 pulls thầy Hùng down at the last desk";assert v.document("UNKNOWN")==null;
+        assert v.cue("C4-05-SIDEB-D01").actors().stream().anyMatch(a->a.id().equals("trang")&&a.walks()):"Trang walks into 304 for side B";
+        assert v.cue("C-05-MAIN-E08").actors().stream().filter(StoryVisuals.Actor::hidden).map(StoryVisuals.Actor::id).collect(java.util.stream.Collectors.toSet()).equals(Set.of("linh","nga")):"The cut to 304 shows thầy Hùng alone";
+        assert v.cue("C-02-MAIN-E06")==null&&v.cue("C-02-MAIN-E16")==null:"The old ending C staging is gone";
         // Ending A: the photo beat is drawn by EndingAEpilogueView (caption below the untouched photo), the
         // hand-off is a world effect, and the haunting roll-call bell no longer rings over the ordinary ending.
         assert v.document("A-02-MAIN-T09")==null : "A photo must not fall back to the full-screen document";
@@ -68,7 +68,7 @@ final class PresentationChecks {
         var audioBindings=new com.badlogic.gdx.utils.JsonReader().parse(Files.readString(assetRoot.resolve(assets.path("story.audio")))).get("bindings");
         for(var binding:audioBindings)assert !(binding.getString("cue").startsWith("A-0")&&binding.getString("asset").equals("sfx.rollcall.bell")) : "Ending A must not use the roll-call bell: "+binding.getString("cue");
         String raw=Files.readString(visualFile);Path bad=fixtures.resolve("visual-invalid.json");
-        try{Files.writeString(bad,raw.replace("C-02-MAIN-E11","NO-SUCH-CUE"));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));Files.writeString(bad,raw.replace("\"anchor\": \"lastdesk\"","\"anchor\": \"no-such-object\""));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));}finally{Files.deleteIfExists(bad);}
+        try{Files.writeString(bad,raw.replace("C-03-MAIN-E10","NO-SUCH-CUE"));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));Files.writeString(bad,raw.replace("\"anchor\": \"lastdesk\"","\"anchor\": \"no-such-object\""));reject(()->StoryVisuals.load(new FileHandle(bad.toFile()),assets,content,world));}finally{Files.deleteIfExists(bad);}
         String manifest=Files.readString(assetRoot.resolve(AssetCatalog.MANIFEST));int end=manifest.lastIndexOf(']');
         Path fakeManifest=fixtures.resolve("audio-manifest.json");Path audioConfig=fixtures.resolve("audio-config.json");
         try{

@@ -24,9 +24,9 @@
       "animations": {
         "idle.down": "char.trang.idle.down",
         "walk.down": "char.trang.walk.down",
-        "walk.up": "char.trang.walk.down",
-        "walk.left": "char.trang.walk.down",
-        "walk.right": "char.trang.walk.down"
+        "walk.up": "char.trang.walk.up",
+        "walk.left": "char.trang.walk.left",
+        "walk.right": "char.trang.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -42,9 +42,9 @@
       "animations": {
         "idle.down": "char.duc.idle.down",
         "walk.down": "char.duc.walk.down",
-        "walk.up": "char.duc.walk.down",
-        "walk.left": "char.duc.walk.down",
-        "walk.right": "char.duc.walk.down"
+        "walk.up": "char.duc.walk.up",
+        "walk.left": "char.duc.walk.left",
+        "walk.right": "char.duc.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -60,9 +60,9 @@
       "animations": {
         "idle.down": "char.nam.idle.down",
         "walk.down": "char.nam.walk.down",
-        "walk.up": "char.nam.walk.down",
-        "walk.left": "char.nam.walk.down",
-        "walk.right": "char.nam.walk.down"
+        "walk.up": "char.nam.walk.up",
+        "walk.left": "char.nam.walk.left",
+        "walk.right": "char.nam.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -78,9 +78,9 @@
       "animations": {
         "idle.down": "char.hung.idle.down",
         "walk.down": "char.hung.walk.down",
-        "walk.up": "char.hung.walk.down",
-        "walk.left": "char.hung.walk.down",
-        "walk.right": "char.hung.walk.down"
+        "walk.up": "char.hung.walk.up",
+        "walk.left": "char.hung.walk.left",
+        "walk.right": "char.hung.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,
@@ -252,6 +252,33 @@
         "pose": "pose.seated"
       }
     ],
+    "ESCAPE": [
+      {
+        "id": "trang",
+        "room": "CURRENT"
+      },
+      {
+        "id": "duc",
+        "room": "CURRENT"
+      },
+      {
+        "id": "nam",
+        "room": "CURRENT"
+      },
+      {
+        "id": "hung",
+        "room": "ROOM_304",
+        "x": 128,
+        "y": 85,
+        "pose": "pose.seated"
+      },
+      {
+        "id": "nga",
+        "room": "ROOM_304",
+        "x": 178,
+        "y": 50
+      }
+    ],
     "LEAVE_B": [
       {
         "id": "hung",
@@ -356,8 +383,19 @@
         "family": {
           "x": 458,
           "y": 317
+        },
+        "escape": {
+          "x": 180,
+          "y": 92
         }
       },
+      "fires": [
+        { "x": 244, "y": 12, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 426, "y": 12, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 40, "y": 300, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 610, "y": 150, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 300, "y": 396, "scale": 2.6, "asset": "fx.fire.large" }
+      ],
       "collisions": [
         {
           "x": 0,
@@ -1315,6 +1353,12 @@
           "y": 191.0
         }
       },
+      "fires": [
+        { "x": 914, "y": 232, "scale": 3, "asset": "fx.fire.large" },
+        { "x": 860, "y": 236, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 257, "y": 232, "scale": 2.4, "asset": "fx.fire.small" },
+        { "x": 1100, "y": 236, "scale": 2.4, "asset": "fx.fire.small" }
+      ],
       "collisions": [
         {
           "x": 0.0,

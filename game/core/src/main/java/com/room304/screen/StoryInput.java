@@ -5,7 +5,7 @@ import java.util.*;
 
 /** Key edges use held state, so mode changes can suppress controls until release. */
 public final class StoryInput {
-    private static final int[] COMMANDS={Input.Keys.E,Input.Keys.ENTER,Input.Keys.N,Input.Keys.ESCAPE,Input.Keys.UP,Input.Keys.DOWN,Input.Keys.LEFT,Input.Keys.RIGHT,Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D,Input.Keys.SPACE};
+    private static final int[] COMMANDS={Input.Keys.E,Input.Keys.ENTER,Input.Keys.N,Input.Keys.ESCAPE,Input.Keys.UP,Input.Keys.DOWN,Input.Keys.LEFT,Input.Keys.RIGHT,Input.Keys.W,Input.Keys.A,Input.Keys.S,Input.Keys.D,Input.Keys.SPACE,Input.Keys.F,Input.Keys.BACKSPACE};
     private final Set<Integer> held=new HashSet<>(),pressed=new HashSet<>(),suppressed=new HashSet<>();
     private Input input;
     public void capture(Input input) {
