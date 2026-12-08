@@ -2110,7 +2110,7 @@ public final class StoryDesktopChecks {
         for(int k=0;k<TapeSplice.PIECES && splice.selectedPiece()!=piece;k++)press(Input.Keys.D);
         check(splice.selectedPiece()==piece,"D reaches piece "+piece);
     }
-    /** C-04 gate, "Chùm chìa": a wrong key sticks, holding E never starts a second try, the gate key opens. */
+    /** C-04 gate lock: A/D move the upper key, W/S the lower one; three catches open the gate while breath keeps falling. */
     private static void turnGateKey(){
         var session=screen.session();var ring=session.gateLock();
         float x=screen.player().getX(),y=screen.player().getY(),breath=session.oxygen();
