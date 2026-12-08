@@ -862,6 +862,14 @@ public final class StoryDesktopChecks {
         session.updateCassettePosition(7.9f); frame();
         session.updateCassettePosition(Float.POSITIVE_INFINITY); frame();
         check(session.exploring() && session.state().knows(Clue.CASSETTE_CONTENT), "Replay returns directly to exploration");
+        String progress = ProgressSnapshot.encode(session.state());
+        interact("player");
+        click(stage, "CHO-PLAYER-REPLAY"); frame();
+        session.updateCassettePosition(3f); frame();
+        check(session.cassetteReplayActive(), "A second replay is playing before Esc");
+        press(Input.Keys.ESCAPE);
+        check(session.exploring() && !session.cassetteRecordingActive() && !screen.isPaused()
+            && progress.equals(ProgressSnapshot.encode(session.state())), "Esc stops a replay and returns to exploration unchanged");
         interact("player");
         click(stage, "CHO-PLAYER-TRANSCRIPT"); frame();
         check(session.cassetteRecordingTitle().equals(session.dialogue().getCurrentLine()), "The transcript is still available on the machine");
