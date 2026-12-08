@@ -180,6 +180,12 @@
       "required": false
     },
     {
+      "id": "sfx.siren.loop",
+      "path": "audio/sfx/sfx_siren_loop.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.paper",
       "path": "audio/sfx/sfx_paper.mp3",
       "type": "sound",

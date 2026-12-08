@@ -75,7 +75,8 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_knock_three.mp3` | `sfx.knock.three` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_lock_double.mp3` | `sfx.lock.double` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
 | `audio/sfx/sfx_running.mp3` | `sfx.running` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_chay_cham` | Chưa xác nhận |
-| `audio/sfx/sfx_siren.mp3` | `sfx.siren` | Còi báo cháy trên mặt B (C4-05-SIDEB-TAPE-E01) và ngoài cổng (C-05-MAIN-E01) | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_siren.mp3` | `sfx.siren` | Nguồn còi báo cháy gốc (đã cắt `sfx_siren_loop.wav` để lặp liên tục) | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_siren_loop.wav` | `sfx.siren.loop` | Còi báo cháy lặp liên tục trên mặt B (C4-05-SIDEB-TAPE-E01..D09) và ngoài cổng (C-05-MAIN) | Cắt loop từ `sfx_siren.mp3` | `sfx_siren.mp3` | Chưa xác nhận |
 | `audio/sfx/sfx_tape_noise.mp3` | `sfx.tape.noise` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_tape_stop.wav` | `sfx.tape.stop` | Băng tắt hẳn ở cuối mặt B (C4-05-SIDEB-TAPE-E10) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_sideb_tape_loop.wav` | `sfx.sideb.tape_loop` | Nền băng lúc đồng hồ đếm nhảy phút mặt B (`C4-05-SIDEB-TAPE-E06`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
