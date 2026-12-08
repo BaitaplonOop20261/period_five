@@ -4769,7 +4769,7 @@
         {
           "id": "C2-01-DOOR-T01",
           "visual": "Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe.",
-          "audio": "Hiện phụ đề.",
+          "audio": "Phát tiếng đập cửa và tiếng khóc (`sfx.fire.door`). Hiện phụ đề.",
           "wait": "Enter",
           "effect": "Không đổi."
         },

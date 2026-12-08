@@ -35,6 +35,7 @@
   "tapeSpliceEffect": "sfx.tape.splice",
   "footsteps": { "asset": "sfx.footstep", "distance": 45 },
   "bindings": [
+    { "cue": "C2-01-DOOR-T01",   "asset": "sfx.fire.door",     "channel": "fx" },
     { "cue": "C3-04-MAIN-E01",   "asset": "sfx.knock.one",     "channel": "fx", "hold": true },
     { "cue": "C4-03-MAIN-E01",   "asset": "sfx.button.press", "channel": "fx", "hold": true },
     { "cue": "C4-05-END-E01",   "asset": "sfx.button.press", "channel": "fx", "hold": true },

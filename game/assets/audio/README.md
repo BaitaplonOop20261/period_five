@@ -51,6 +51,7 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_key_insert_turn.mp3` | `sfx.key.insert.turn` | Tra chìa, khóa tủ (C3-02, Ending B) | thangpd2k7 `ec7796f` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
 | `audio/sfx/sfx_key_rattle.wav` | `sfx.key.rattle` | Chùm chìa lắc (Ending B, C-04-GATE-D01) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_knock_one.mp3` | `sfx.knock.one` | Gõ cửa một tiếng (C3-04) | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/dap_cua_keu_gao.wav` | `sfx.fire.door` | Tiếng đập cửa và tiếng khóc khi Linh thử cửa 304 lần đầu trong cảnh cháy (`C2-01-DOOR-T01`) | Người dùng cung cấp | File WAV gốc `dap_cua_keu_gao.wav` | Chưa xác nhận |
 | `audio/sfx/sfx_message.wav` | `sfx.message` | Tin nhắn điện thoại | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_page_turn.mp3` | `sfx.page.turn` | Lật trang sổ | thangpd2k7 `ab243ac` | TiengDong.com, file gốc `Am_thanh_chuyen_trang` | Chưa xác nhận |
 | `audio/sfx/sfx_paper.mp3` | `sfx.paper` | Giấy tờ | thangpd2k7 `eaccb5e` | Tag trong file: TiengDong.com | Chưa xác nhận |

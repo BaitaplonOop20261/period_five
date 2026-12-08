@@ -503,7 +503,7 @@ Sơ đồ X là hub trước sổ; các mũi tên P/R về X chỉ áp dụng kh
 
 | Mã nhịp | Loại sự kiện | Nội dung/thoại nguyên văn | Hình ảnh/hành động | Âm thanh/phụ đề | Cách tiếp tục | Thay đổi trạng thái | Nhịp tiếp theo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C2-01-DOOR-T01 | Chữ màn hình | [Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.] | Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe. | Hiện phụ đề. | Enter | Không đổi. | C2-01-DOOR-D02 |
+| C2-01-DOOR-T01 | Chữ màn hình | [Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.] | Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe. | Phát tiếng đập cửa và tiếng khóc (`sfx.fire.door`). Hiện phụ đề. | Enter | Không đổi. | C2-01-DOOR-D02 |
 | C2-01-DOOR-D02 | Thoại | Linh: Có ai trong đó không? | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | Không đổi. | C2-01-DOOR-D03 |
 | C2-01-DOOR-D03 | Thoại | Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được. | Giữ khung cửa 304. | Chữ luôn hiển thị. | Enter | fire_door_checked=true | EXP |
 
