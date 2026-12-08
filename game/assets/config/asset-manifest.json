@@ -267,6 +267,12 @@
       "required": false
     },
     {
+      "id": "sfx.fire.door",
+      "path": "audio/sfx/dap_cua_keu_gao.wav",
+      "type": "sound",
+      "required": false
+    },
+    {
       "id": "sfx.tape.noise",
       "path": "audio/sfx/sfx_tape_noise.mp3",
       "type": "sound",

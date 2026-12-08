@@ -16,7 +16,7 @@ public final class StoryRuntimeChecks {
         AssetCatalog catalog=AssetCatalog.load(new FileHandle(assets.resolve(AssetCatalog.MANIFEST).toFile()));
         content=StoryContent.load(new FileHandle(assets.resolve(catalog.path("story.content")).toFile()));
         world=SceneCatalog.load(new FileHandle(assets.resolve(catalog.path("story.world")).toFile()),catalog);
-        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==117;
+        world.validateContent(content);PresentationChecks.run(fixtures,assets,catalog,content,world);assert content.blockIds().size()==118;
         checkRegisterTilt(false);
         checkRegisterTilt(true);
         checkSpokenLines();
@@ -652,7 +652,14 @@ public final class StoryRuntimeChecks {
         trangSays(s,"RE-TRANG-FIRE");
         s.interact("stairs");assert "RE-FIRE-STAIRS".equals(s.block()) : s.block();drain(s);
         assert s.state().room()==RoomId.HALLWAY && s.fireActive();
-        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert "C2-01-DOOR".equals(s.block()) : s.block();
+        assert s.leaveConversation() && !s.state().reached(Event.FIRE_DOOR_CHECKED);
+        s.interact("door.304");assert "C2-01-DOOR-T01".equals(s.dialogue().getLine().getId());
+        s.advance();assert "C2-01-DOOR-D02".equals(s.dialogue().getLine().getId());
+        s.advance();assert "C2-01-DOOR-D03".equals(s.dialogue().getLine().getId());
+        drain(s);
+        assert ProgressSnapshot.decode(ProgressSnapshot.encode(s.state()), "checked fire door").reached(Event.FIRE_DOOR_CHECKED);
+        s.interact("door.304");assert "RE-FIRE-304-REPEAT".equals(s.block()) : s.block();drain(s);
         assert s.state().room()==RoomId.HALLWAY;
         var cabinet=world.scene(RoomId.HALLWAY).object("fire.cabinet");
         assert s.available(cabinet);
@@ -665,7 +672,8 @@ public final class StoryRuntimeChecks {
         assert "OBJ-04".equals(s.objectiveId()) && !s.available(cabinet);
         // Only the stairs are clear: the rest of the hallway (and room 304) still burns until bà Năm.
         assert s.fireVisible() && s.stairsFireOut();
-        s.interact("door.304");assert "RE-FIRE-304".equals(s.block()) : s.block();drain(s);
+        s.interact("door.304");assert "RE-FIRE-304-AFTER".equals(s.block()) : s.block();drain(s);
+        assert s.state().room()==RoomId.HALLWAY && s.exploring();
         trangSays(s,"RE-TRANG-DOWN");
         s.interact("stairs");assert s.exploring() && s.state().room()==RoomId.GROUND_FLOOR : "Stairs lead straight to the lobby: "+s.block();
         s.interact("gate");assert "RE-GATE-LOOP".equals(s.block()) : s.block();drain(s);

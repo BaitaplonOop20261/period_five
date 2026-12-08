@@ -148,6 +148,7 @@ public final class ProgressSnapshot {
         require((s.book==BookLocation.LAST_DESK)==(s.requestedEnding==Ending.C),"Register on the last desk outside ending C");
         require(s.supplement!=SupplementLocation.DESK_HUNG,"Unfinished signed document handover");
         require(!s.reached(Event.FIRE_WOKE)||s.knows(Clue.ALTERED_REGISTER),"Fire without register");
+        require(!s.reached(Event.FIRE_DOOR_CHECKED)||s.reached(Event.FIRE_WOKE),"Door checked before the fire");
         require(!s.reached(Event.EXTINGUISHER_TAKEN)||s.reached(Event.FIRE_WOKE),"Extinguisher before fire");
         require(!s.reached(Event.FIRE_OUT)||s.reached(Event.EXTINGUISHER_TAKEN),"Fire out without extinguisher");
         require(!s.reached(Event.DUC_MET)||s.reached(Event.FIRE_OUT),"Duc before fire out");

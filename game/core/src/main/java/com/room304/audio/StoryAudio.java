@@ -25,12 +25,15 @@ public final class StoryAudio implements Disposable {
     /** One-shot clips (e.g. the roll-call bell) that ring out across later lines. */
     private final List<Playing> held=new ArrayList<>();
     private final String cassetteAsset;
-    /** Optional loops tied to story state rather than one line: the hallucinated fire, extinguisher, and low breath. */
-    private final String fireAsset, realFireAsset, sprayAsset, breathAsset, suffocateAsset, sirenAsset, sideBFireAsset, tapeHeadAsset;
+    /** Optional effects tied to story and minigame state. */
+    private final String fireAsset, fireDoorAsset, realFireAsset, sprayAsset, breathAsset, suffocateAsset;
+    private final String sirenAsset, sideBFireAsset, tapeHeadAsset;
     private final String lockMoveAsset, lockSetAsset, lockSnapAsset;
     private final String tapeCutAsset, tapeRemoveAsset, tapeSpliceAsset;
-    private Sound fireSound, realFireSound, spraySound, breathSound, sirenSound, sideBFireSound, tapeHeadSound;
-    private long fireId = -1, realFireId = -1, sprayId = -1, breathId = -1, sirenId = -1, sideBFireId = -1, tapeHeadId = -1;
+    private Sound fireSound, fireDoorSound, realFireSound, spraySound, breathSound;
+    private Sound sirenSound, sideBFireSound, tapeHeadSound;
+    private long fireId = -1, fireDoorId = -1, realFireId = -1, sprayId = -1, breathId = -1;
+    private long sirenId = -1, sideBFireId = -1, tapeHeadId = -1;
     private LockPick lastLock;
     private int lastPin = -1, lastLockSerial;
     private boolean wasLifting, wasSuffocated;
@@ -54,6 +57,8 @@ public final class StoryAudio implements Disposable {
             if (cassetteAsset != null) type(assets, cassetteAsset, "music");
             fireAsset = data.getString("fireLoop", null);
             if (fireAsset != null) type(assets, fireAsset, "sound");
+            fireDoorAsset = data.getString("fireDoorLoop", null);
+            if (fireDoorAsset != null) type(assets, fireDoorAsset, "sound");
             realFireAsset = data.getString("realFireLoop", null);
             if (realFireAsset != null) type(assets, realFireAsset, "sound");
             sprayAsset = data.getString("sprayLoop", null);
@@ -154,11 +159,22 @@ public final class StoryAudio implements Disposable {
                 long id=b.loop()?sound.loop(volume(b)):sound.play(volume(b));if(id>=0)(b.hold()?held:clips).add(new Playing(sound,id,b));}}
         }
         updateCassette(session.cassetteRecordingActive(), paused);
-        boolean burning = session.fireVisible() && (session.schoolBurning() || session.state().room() == GameState.RoomId.HALLWAY);
+        boolean inHallway = session.state().room() == GameState.RoomId.HALLWAY;
+        boolean schoolBurning = session.schoolBurning();
+        boolean burning = session.fireVisible() && (schoolBurning || inHallway);
         FireExtinguish drill = session.fireExtinguish();
         boolean sprayingNow = drill != null && drill.spraying();
-        boolean useRealFire = realFireAsset != null && session.schoolBurning() && drill == null;
-        if (fireAsset != null) { boolean wantFire = !useRealFire && (burning || drill != null); if (fireSound == null && wantFire) fireSound = sounds.apply(fireAsset); fireId = loopWhile(wantFire, fireSound, fireId, paused); }
+        boolean useRealFire = realFireAsset != null && schoolBurning && drill == null;
+        if (fireAsset != null) {
+            boolean wantFire = !useRealFire && (burning || drill != null);
+            if (fireSound == null && wantFire) fireSound = sounds.apply(fireAsset);
+            fireId = loopWhile(wantFire, fireSound, fireId, paused);
+        }
+        if (fireDoorAsset != null) {
+            boolean doorAudible = burning && inHallway && !schoolBurning && !session.suffocated();
+            if (fireDoorSound == null && doorAudible) fireDoorSound = sounds.apply(fireDoorAsset);
+            fireDoorId = loopWhile(doorAudible, fireDoorSound, fireDoorId, paused);
+        }
         if (realFireAsset != null) {
             boolean outside = session.state().reached(GameState.Event.OUTSIDE_ALL) && session.state().room() != GameState.RoomId.ROOM_304;
             if (realFireSound == null && useRealFire) realFireSound = sounds.apply(realFireAsset);
@@ -256,5 +272,19 @@ public final class StoryAudio implements Disposable {
     }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(realFireSound!=null&&realFireId>=0)realFireSound.stop(realFireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(breathSound!=null&&breathId>=0)breathSound.stop(breathId);if(sirenSound!=null&&sirenId>=0)sirenSound.stop(sirenId);if(sideBFireSound!=null&&sideBFireId>=0)sideBFireSound.stop(sideBFireId);if(tapeHeadSound!=null&&tapeHeadId>=0)tapeHeadSound.stop(tapeHeadId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    @Override public void dispose() {
+        if (fireSound != null && fireId >= 0) fireSound.stop(fireId);
+        if (fireDoorSound != null && fireDoorId >= 0) fireDoorSound.stop(fireDoorId);
+        if (realFireSound != null && realFireId >= 0) realFireSound.stop(realFireId);
+        if (spraySound != null && sprayId >= 0) spraySound.stop(sprayId);
+        if (breathSound != null && breathId >= 0) breathSound.stop(breathId);
+        if (sirenSound != null && sirenId >= 0) sirenSound.stop(sirenId);
+        if (sideBFireSound != null && sideBFireId >= 0) sideBFireSound.stop(sideBFireId);
+        if (tapeHeadSound != null && tapeHeadId >= 0) tapeHeadSound.stop(tapeHeadId);
+        if (music != null) music.stop();
+        stopCassette();
+        stopClips();
+        stopHeld();
+        if (step != null && stepId >= 0) step.stop(stepId);
+    }
 }

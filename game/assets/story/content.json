@@ -680,7 +680,11 @@
     "RE-TRANG-SPRAY": "Trang: Cầu thang kìa! Xịt vào gốc lửa ấy!",
     "RE-TRANG-DOWN": "Trang: Cầu thang thông rồi. Xuống báo bà Năm cho mọi người sơ tán đi!",
     "RE-FIRE-STAIRS": "Linh: Lửa to quá, lao qua là bỏng mất. Phải có bình cứu hỏa.",
-    "RE-FIRE-304": "Linh: Trong lớp khói đặc rồi, đừng quay vào.",
+    "C2-01-DOOR-T01": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+    "C2-01-DOOR-D02": "Linh: Có ai trong đó không?",
+    "C2-01-DOOR-D03": "Linh: Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+    "RE-FIRE-304-REPEAT": "Linh: Vẫn khóa. Dập lửa ở cầu thang trước đã.",
+    "RE-FIRE-304-AFTER": "Linh: Cửa vẫn khóa. Phải xuống nhờ bà Năm lên mở mới được.",
     "RE-FIRE-CABINET": "Linh: Bình vẫn nằm nguyên trên giá. Lúc nãy đúng là chỉ có tụi mình nhìn thấy lửa.",
     "FIRE-UI-TITLE": "Dập lửa ở cầu thang",
     "FIRE-UI-PIN": "E: rút chốt an toàn",
@@ -757,9 +761,15 @@
     "UI-ACHIEVEMENT-SUFFOCATION": "Ngạt khí",
     "UI-ACHIEVEMENT-ANNOTATION-SUFFOCATION": "Khói tràn kín hành lang. Linh không thở nổi nữa.",
     "UI-ACHIEVEMENT-SUMMARY-SUFFOCATION": "Linh lên phòng 304 tìm sổ đầu bài theo lời thầy Hùng. Vừa mở sổ, cô nghe một giọng lạ gọi tên Nguyễn Thu Nga rồi ngất đi. Khi tỉnh lại, Linh thấy lửa đã chặn kín cầu thang. Cô gục xuống giữa hành lang vì ngạt khói và không tỉnh lại nữa.",
-    "UI-ACHIEVEMENT-SUMMARY-A": "Cuộn băng cũ còn giữ giọng Nga khi còi báo cháy vang lên được tìm thấy. Mười năm sau, khi tên mình được gọi, Nga tự đáp một tiếng “Có”. Tiếng lật sổ ngừng hẳn. Cả nhóm mang cuộn băng ra khỏi trường, hẹn sáng mai đem bằng chứng về sự thật động trời đến trình nhà trường.",
-    "UI-ACHIEVEMENT-SUMMARY-B": "Linh khóa sổ vào tủ rồi cùng mọi người rời trường an toàn. Bà Năm vừa treo chìa khóa lên bảng thì trong phòng 304, giọng điểm danh lại gọi tên Nguyễn Thu Nga, nhưng vẫn chẳng có tiếng đáp. Mọi chuyện trong căn phòng ấy cứ thế bị bỏ ngỏ.",
-    "UI-ACHIEVEMENT-SUMMARY-C": "Nga tự cầm sổ điểm danh, gọi tên thầy Hùng và kể lại những gì thầy đã làm. Nga làm cả trường bốc cháy như mười năm trước và giữ thầy lại ở bàn cuối. Linh dẫn mọi người thoát khỏi trường, còn thầy ở lại trong 304 đang cháy."
+    "UI-ACHIEVEMENT-TITLE-A": "Lời đáp sau mười năm",
+    "UI-ACHIEVEMENT-ANNOTATION-A": "Lần này, lớp đã đủ ba mươi ba.",
+    "UI-ACHIEVEMENT-SUMMARY-A": "Tiếng lật sổ dừng sau một tiếng “Có”. Linh viết tên Nguyễn Thu Nga dưới tấm ảnh lớp 12A3. Cả nhóm mang cuộn băng gốc ra khỏi trường và hẹn sáng mai đem đến nhà trường.",
+    "UI-ACHIEVEMENT-TITLE-B": "Buổi điểm danh chưa dứt",
+    "UI-ACHIEVEMENT-ANNOTATION-B": "“Nguyễn Thu Nga.”",
+    "UI-ACHIEVEMENT-SUMMARY-B": "Linh khóa sổ vào tủ. Cả nhóm đã ra đến cổng thì từ phòng 304, giọng điểm danh lại gọi tên Nga. Sau cái tên ấy, vẫn chỉ có im lặng.",
+    "UI-ACHIEVEMENT-TITLE-C": "Kết cục",
+    "UI-ACHIEVEMENT-ANNOTATION-C": "Ngày ấy, Nga đã tin thầy sẽ quay lại.",
+    "UI-ACHIEVEMENT-SUMMARY-C": "Mặt B còn giữ lời thầy Hùng hứa gọi người lên cứu. Mười năm sau, Nga cầm sổ và gọi tên thầy giữa căn trường lại bốc cháy. Khi Linh dẫn ba người thoát qua cổng, Nga vẫn giữ thầy ở bàn cuối, đúng chỗ chị từng ngồi đợi."
   },
   "choices": [
     {
@@ -4754,6 +4764,34 @@
           "audio": "Giữ nền hiện tại.",
           "wait": "Enter",
           "effect": "Không đổi."
+        }
+      ],
+      "targets": []
+    },
+    {
+      "id": "C2-01-DOOR",
+      "next": "EXP",
+      "sourceRows": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "visual": "Linh thử tay nắm. Cửa khóa, khói đen rịn dưới khe.",
+          "audio": "Hiện phụ đề cho tiếng đập cửa và tiếng khóc đang vọng ra.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "Không đổi."
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "visual": "Giữ khung cửa 304.",
+          "audio": "Chữ luôn hiển thị.",
+          "wait": "Enter",
+          "effect": "fire_door_checked=true"
         }
       ],
       "targets": []
@@ -10153,6 +10191,36 @@
           "duration": 0,
           "automatic": false,
           "cue": null,
+          "next": "END"
+        }
+      ]
+    },
+    {
+      "id": "C2-01-DOOR",
+      "lines": [
+        {
+          "id": "C2-01-DOOR-T01",
+          "speaker": "",
+          "text": "[Từ trong 304 vọng ra mấy tiếng đập cửa, xen một tiếng khóc nghẹn.]",
+          "duration": 0,
+          "next": "C2-01-DOOR-D02"
+        },
+        {
+          "id": "C2-01-DOOR-D02",
+          "speaker": "Linh",
+          "text": "Có ai trong đó không?",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
+          "next": "C2-01-DOOR-D03"
+        },
+        {
+          "id": "C2-01-DOOR-D03",
+          "speaker": "Linh",
+          "text": "Cửa khóa rồi… Khói trong đó đặc quá. Phải dập lửa ở cầu thang thì mới xuống gọi bà Năm được.",
+          "duration": 0,
+          "speakerId": "linh",
+          "expression": "normal",
           "next": "END"
         }
       ]

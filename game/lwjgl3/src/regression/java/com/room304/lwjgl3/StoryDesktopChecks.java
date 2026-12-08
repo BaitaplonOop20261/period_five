@@ -435,6 +435,14 @@ public final class StoryDesktopChecks {
         checkStairsFireCollision(false);
         if(visualChecks.add("hallway-after-fire")) snapshot("hallway-after-fire");
     }
+    private static void checkFireDoor(String expectedBlock) {
+        walk("door.304");
+        press(Input.Keys.E);
+        check(expectedBlock.equals(screen.session().block()), "Expected door dialogue " + expectedBlock);
+        drain();
+        check(screen.session().exploring() && screen.session().state().room()==RoomId.HALLWAY,
+            "The locked door returns control to Linh in the hallway");
+    }
     private static void checkStairsFireCollision(boolean burning) {
         Player player = screen.player();
         Rectangle fire = screen.world().scene().stairsFireCollision.bounds();
@@ -1853,7 +1861,10 @@ public final class StoryDesktopChecks {
             if ("stairs-fire".equals(System.getenv("ROOM304_CHECK"))) {
                 begin(false, null);
                 interact("desk");
+                checkFireDoor("C2-01-DOOR");
+                checkFireDoor("RE-FIRE-304-REPEAT");
                 escapeFire();
+                checkFireDoor("RE-FIRE-304-AFTER");
                 downstairs();
                 return;
             }

@@ -24,6 +24,7 @@
   },
   "cassetteRecording": "audio.cassette.recording",
   "fireLoop": "sfx.fire.crackle",
+  "fireDoorLoop": "sfx.fire.door",
   "realFireLoop": "sfx.fire.real",
   "sprayLoop": "sfx.extinguisher.spray",
   "breathLoop": "sfx.breath.low",
