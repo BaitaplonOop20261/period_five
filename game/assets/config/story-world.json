@@ -83,6 +83,7 @@
         "pose.possessed_left": "char.hung.possessed.left",
         "pose.possessed_right": "char.hung.possessed.right",
         "pose.possessed_seated": "char.hung.possessed.seated",
+        "pose.possessed_seated_desk": "char.hung.possessed.seated_desk",
         "walk.down": "char.hung.walk.down",
         "walk.up": "char.hung.walk.up",
         "walk.left": "char.hung.walk.left",

@@ -431,9 +431,7 @@
       "room": "ROOM_304",
       "actors": [
         { "id": "linh", "pose": "walk.auto", "to": "npc:hung", "toDx": -26, "speed": 150, "endPose": "idle.right", "waitArrival": true }
-      ],
-      "effect": "chair",
-      "asset": "prop.chair"
+      ]
     },
     {
       "cue": "C-03-MAIN-E10",

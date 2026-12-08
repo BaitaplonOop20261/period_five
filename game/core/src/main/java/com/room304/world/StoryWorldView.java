@@ -28,6 +28,9 @@ public final class StoryWorldView implements Disposable {
     private static final float CHAIR_PATCH_SOURCE_X = 173.26f, CHAIR_PATCH_SOURCE_Y = 381f;
     /** chair.png was cut from the 1448x1086 room art; room_304.png is now 640x480. */
     private static final float CHAIR_PATCH_TEXELS_PER_MAP_PIXEL = 1448f/640f;
+    /** possessed_seated_desk.png (57x57 frames: last desk, its chair and thầy Hùng seated, drawn over the room art)
+     *  covers this square of room_304.png, top-left origin; like the chair patch it is placed with the background mapping. */
+    private static final float SEATED_DESK_SOURCE_X = 158.5f, SEATED_DESK_SOURCE_Y = 352.5f, SEATED_DESK_SOURCE_SIZE = 56.4f;
     private static final float INTERACTION_MARK_HEIGHT = 18f;
     private static final float FOCUS_CAMERA_SECONDS = .45f;
     private static final float SHOT_MARGIN = 12f;
@@ -450,7 +453,8 @@ public final class StoryWorldView implements Disposable {
         }
         List<String> actors=new ArrayList<>(session.visibleNpcs());actors.add("linh");for(String id:poses.keySet())if(!actors.contains(id))actors.add(id);actors.removeIf(id->poses.containsKey(id)?poses.get(id).hidden():trail.waiting(id));actors.sort(Comparator.comparingDouble(id->-actorPosition(id,session,player).y));
         if (session.ngaRevealActive() && !ngaClearOfDialogue()) actors.remove("nga");
-        if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))){
+        // The seated-desk art already holds the last desk and its chair, so the pulled-out chair patch stays off then.
+        if(scene.id.equals("ROOM_304")&&(chairShift||session.state().knows(Clue.ALTERED_REGISTER))&&seatedDeskArt(session)==null){
             var desk=scene.object("lastdesk");
             Texture chair=textures.get(chairAsset==null?"prop.chair":chairAsset);
             var region=scene.backgroundRegion;
@@ -670,6 +674,7 @@ public final class StoryWorldView implements Disposable {
         String facing=state.substring(state.lastIndexOf('.')+1);if(!Set.of("up","down","left","right").contains(facing))facing="down";
         if(anim==null)anim=animations.get(id+"/idle."+facing);if(anim==null)anim=animations.get(id+"/idle.down");
         boolean loop=!state.startsWith("pose.");
+        if(id.equals("hung")&&state.equals(SceneCatalog.SEATED)&&seatedDeskArt(session)!=null){drawSeatedDesk(seatedDeskArt(session),name);return;}
         Animation<TextureRegion> possessed=possessedPose(id,state,session);
         if(possessed==null)possessed=demonPose(id,state,session);
         if(possessed!=null){anim=possessed;loop=true;}
@@ -695,6 +700,19 @@ public final class StoryWorldView implements Disposable {
         return animations.get("nga/"+pose);
     }
     public boolean ngaDemon(StorySession session){return demonPose("nga","idle.down",session)!=null;}
+    /** The possessed thầy Hùng seated at the last desk, as one piece of art with the desk and chair (null when not shown). */
+    private Animation<TextureRegion> seatedDeskArt(StorySession session){
+        if(scene.backgroundRegion==null||possessedPose("hung",SceneCatalog.SEATED,session)==null||!pose("hung").equals(SceneCatalog.SEATED))return null;
+        return animations.get("hung/pose.possessed_seated_desk");
+    }
+    private void drawSeatedDesk(Animation<TextureRegion> art,String name){
+        var region=scene.backgroundRegion;float unitX=scene.width/region.width,unitY=scene.height/region.height;
+        float x=(SEATED_DESK_SOURCE_X-region.x)*unitX,y=scene.height-(SEATED_DESK_SOURCE_Y+SEATED_DESK_SOURCE_SIZE-region.y)*unitY;
+        float width=SEATED_DESK_SOURCE_SIZE*unitX,height=SEATED_DESK_SOURCE_SIZE*unitY;
+        batch.draw(art.getKeyFrame(time,true),x,y,width,height);
+        // His spiky crown starts 12 of the 57 art rows below the top.
+        drawActorName(name,x+width/2,y+height*(1-12f/57f));
+    }
     /** True when thầy Hùng's current pose (standing, seated or walking) is drawn with the possessed art. */
     public boolean hungPossessed(StorySession session){return possessedPose("hung",pose("hung"),session)!=null;}
     private String npcFacing(String id,StorySession session,Player player){
