@@ -1,11 +1,8 @@
 package com.room304.screen;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -18,10 +15,7 @@ import com.room304.assets.GameAssets;
 import com.room304.story.StoryContent;
 import com.room304.story.TapeSplice;
 import com.room304.story.TapeSplice.Piece;
-import com.room304.ui.UiFont;
-import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -30,32 +24,30 @@ import java.util.Map;
  * never changes story state. Every sound has a caption. Labels and key caps are built once; frames only draw.
  */
 final class TapeSpliceView implements Disposable {
-    private static final Color VOID = Color.valueOf("0b0908"), PANEL = Color.valueOf("1c1613"), PANEL_HI = Color.valueOf("2a211c");
-    private static final Color PANEL_EDGE = Color.valueOf("3d2f25"), INSET = Color.valueOf("110d0b");
-    private static final Color CREAM = Color.valueOf("e9dfca"), BRASS = Color.valueOf("c8a673"), BRASS_DIM = Color.valueOf("6b5a40");
-    private static final Color BLOOD = Color.valueOf("8e2a20"), LED_RED = Color.valueOf("e0483a"), EMBER = Color.valueOf("e07a2e");
-    private static final Color ERROR = Color.valueOf("d77b68"), SUCCESS = Color.valueOf("b7c58f"), SUCCESS_DIM = Color.valueOf("4d5a36");
+    private static final Color PANEL_HI = MiniGameBench.PANEL_HI, PANEL_EDGE = MiniGameBench.PANEL_EDGE, INSET = MiniGameBench.INSET;
+    private static final Color CREAM = MiniGameBench.CREAM, BRASS = MiniGameBench.BRASS, BRASS_DIM = MiniGameBench.BRASS_DIM;
+    private static final Color LED_RED = MiniGameBench.LED_RED, ERROR = MiniGameBench.ERROR, SUCCESS = MiniGameBench.SUCCESS;
+    private static final Color BLOOD = Color.valueOf("8e2a20"), EMBER = Color.valueOf("e07a2e"), SUCCESS_DIM = Color.valueOf("4d5a36");
     private static final Color TAPE = Color.valueOf("5a3a22"), TAPE_SHINE = Color.valueOf("8a5f3a"), TAPE_BACK = Color.valueOf("2c2723");
     private static final Color BURNT = Color.valueOf("15100d"), CHAR = Color.valueOf("2a1a12"), HEAD = Color.valueOf("8d9096");
     private static final Color HEAD_DARK = Color.valueOf("4b4d52"), MAT = Color.valueOf("17221d"), MAT_GRID = Color.valueOf("22332b");
     private static final Color SHELL = Color.valueOf("2b2724"), SHELL_EDGE = Color.valueOf("4a433d"), STICKER = Color.valueOf("c9b994");
-    private static final Color STICKER_DIM = Color.valueOf("8f8166"), WINDOW = Color.valueOf("0e0c0b"), KEYCAP = Color.valueOf("2e251f");
+    private static final Color STICKER_DIM = Color.valueOf("8f8166"), WINDOW = Color.valueOf("0e0c0b");
 
     private static final float PIECE_WIDTH = 98, PIECE_HEIGHT = 20;
     private static final float FEEDBACK_SECONDS = 2.4f, FINISH_HOLD_SECONDS = 1.2f;
-    private static final float CELL_WIDTH = 128, CELL_GAP = 8, LEFT = 52;
+    private static final float CELL_WIDTH = 128, CELL_GAP = 8, LEFT = MiniGameBench.LEFT;
     private static final float TRAY_Y = 302, TRAY_H = 60, DECK_Y = 172, DECK_H = 112, TRACK_Y = 92, TRACK_H = 48;
     private static final int VU_SEGMENTS = 18;
 
     private final TapeSplice splice;
     private final StoryContent content;
     private final Stage stage = new Stage(new ExtendViewport(640, 480));
-    private final Texture pixel;
+    private final MiniGameBench bench = new MiniGameBench(stage);
     private final Label caption, status, progress, trayEmpty;
     private final Label[] slotNumbers = new Label[TapeSplice.PIECES];
     private final Map<Piece, String> pieceText = new EnumMap<>(Piece.class);
-    private final KeyRow browseKeys, spliceKeys, pauseKeys;
-    private final Color tint = new Color();
+    private final MiniGameBench.KeyRow browseKeys, spliceKeys, pauseKeys;
     private float time, doneTime = -1, feedbackTime = -1;
     private int seenFeedback;
     private boolean finishRequested, errorRecent;
@@ -64,11 +56,6 @@ final class TapeSpliceView implements Disposable {
         this.splice = splice;
         this.content = content;
         for (Piece piece : Piece.values()) pieceText.put(piece, content.text("SPLICE-UI-PIECE-" + piece.name()));
-        Pixmap white = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-        white.setColor(Color.WHITE);
-        white.fill();
-        pixel = new Texture(white);
-        white.dispose();
         seenFeedback = splice.feedbackSerial();
         Actor board = new Actor() {
             @Override public void draw(Batch batch, float parentAlpha) { drawBoard(batch); }
@@ -92,76 +79,35 @@ final class TapeSpliceView implements Disposable {
         status.setWrap(true);
 
         float pauseRight = 588;
-        pauseKeys = new KeyRow(font, "Esc Tạm dừng", 0, 22, 140, .66f);
-        pauseKeys.moveRight(pauseRight);
+        pauseKeys = bench.keyRow(font, "Esc Tạm dừng", 0, 22, 140, .66f).alignRight(pauseRight);
         float hintWidth = pauseKeys.left() - LEFT - 16;
-        browseKeys = new KeyRow(font, content.text("SPLICE-UI-HINT"), LEFT, 22, hintWidth, .66f);
-        spliceKeys = new KeyRow(font, content.text("SPLICE-UI-SPLICE"), LEFT, 22, hintWidth, .66f);
+        browseKeys = bench.keyRow(font, content.text("SPLICE-UI-HINT"), LEFT, 22, hintWidth, .66f);
+        spliceKeys = bench.keyRow(font, content.text("SPLICE-UI-SPLICE"), LEFT, 22, hintWidth, .66f);
     }
 
     private Label label(BitmapFont font, String text, float x, float y, float width, float height, float scale, Color color, int align) {
-        Label label = new Label(text, new Label.LabelStyle(font, color));
-        UiFont.scale(label, scale);
-        label.setAlignment(align);
-        label.setBounds(x, y, width, height);
-        label.setTouchable(Touchable.disabled);
-        stage.addActor(label);
-        return label;
+        return bench.label(font, text, x, y, width, height, scale, color, align);
     }
 
     // ---------------------------------------------------------------- board
 
     private void drawBoard(Batch batch) {
-        float sx = -stage.getRoot().getX(), sy = -stage.getRoot().getY(), sw = stage.getWidth(), sh = stage.getHeight();
-        fill(batch, sx, sy, sw, sh, VOID);
-        drawPanel(batch);
+        bench.backdrop(batch);
+        bench.panel(batch, errorRecent ? 1 - (time - feedbackTime) / FEEDBACK_SECONDS : 0);
         drawHeader(batch);
         drawTray(batch);
         drawDeck(batch);
         drawTrack(batch);
-        drawStatus(batch);
+        bench.statusStrip(batch, status);
         browseKeys.drawCaps(batch);
         spliceKeys.drawCaps(batch);
         pauseKeys.drawCaps(batch);
-        drawAtmosphere(batch, sx, sy, sw, sh);
-        batch.setColor(Color.WHITE);
-    }
-
-    /** Bevelled bench panel with brass rivets; flashes red briefly after a failed splice. */
-    private void drawPanel(Batch batch) {
-        fill(batch, 36, 4, 576, 464, INSET); // drop shadow
-        fill(batch, 32, 8, 576, 464, PANEL);
-        fill(batch, 33, 9, 574, 3, INSET);
-        fill(batch, 33, 468, 574, 2, PANEL_HI);
-        outline(batch, 32, 8, 576, 464, BRASS_DIM);
-        outline(batch, 36, 12, 568, 456, PANEL_EDGE);
-        rivet(batch, 40, 16);
-        rivet(batch, 596, 16);
-        rivet(batch, 40, 456);
-        rivet(batch, 596, 456);
-        if (errorRecent) {
-            float fade = 1 - (time - feedbackTime) / FEEDBACK_SECONDS;
-            fade(batch, 32, 8, 576, 2, LED_RED, fade);
-            fade(batch, 32, 470, 576, 2, LED_RED, fade);
-            fade(batch, 32, 8, 2, 464, LED_RED, fade);
-            fade(batch, 606, 8, 2, 464, LED_RED, fade);
-        }
-        fill(batch, LEFT, 397, 536, 1, BRASS_DIM);
-        fill(batch, LEFT, 396, 160, 1, BRASS);
-        fill(batch, LEFT, 48, 536, 1, PANEL_EDGE);
-    }
-
-    private void rivet(Batch batch, float x, float y) {
-        fill(batch, x, y, 4, 4, BRASS_DIM);
-        fill(batch, x, y + 3, 3, 1, BRASS);
+        bench.atmosphere(batch, time);
     }
 
     private void drawHeader(Batch batch) {
         // Recording light: steady red while the head plays, slow pulse otherwise.
-        float pulse = splice.listening() != null ? 1 : .35f + .3f * (MathUtils.sin(time * 2.4f) + 1) / 2;
-        fill(batch, LEFT, 446, 10, 10, INSET);
-        fade(batch, LEFT + 2, 448, 6, 6, splice.complete() ? SUCCESS : LED_RED, pulse);
-        fade(batch, LEFT - 1, 445, 12, 12, splice.complete() ? SUCCESS : LED_RED, pulse * .18f);
+        bench.led(batch, time, splice.complete() ? SUCCESS : LED_RED, splice.listening() != null);
         // One small reel pip per piece placed.
         for (int i = 0; i < TapeSplice.PIECES; i++) {
             float x = 588 - (TapeSplice.PIECES - i) * 22 + 4;
@@ -420,28 +366,6 @@ final class TapeSpliceView implements Disposable {
         }
     }
 
-    private void drawStatus(Batch batch) {
-        if (status.getText().isEmpty()) return;
-        Color color = status.getColor();
-        fill(batch, LEFT, 52, 536, 36, INSET);
-        fill(batch, LEFT, 52, 3, 36, color);
-        fade(batch, LEFT + 3, 52, 533, 36, color, .07f);
-    }
-
-    /** Vignette, scanlines and a rare dim flicker keep the bench feeling like a dark room at night. */
-    private void drawAtmosphere(Batch batch, float sx, float sy, float sw, float sh) {
-        for (float y = sy; y < sy + sh; y += 3) fade(batch, sx, y, sw, 1, Color.BLACK, .1f);
-        for (int i = 0; i < 6; i++) {
-            float inset = i * 10, a = .11f;
-            fade(batch, sx, sy + inset, sw, 10, Color.BLACK, a * (6 - i) / 6f);
-            fade(batch, sx, sy + sh - inset - 10, sw, 10, Color.BLACK, a * (6 - i) / 6f);
-            fade(batch, sx + inset, sy, 10, sh, Color.BLACK, a * (6 - i) / 6f);
-            fade(batch, sx + sw - inset - 10, sy, 10, sh, Color.BLACK, a * (6 - i) / 6f);
-        }
-        float flicker = MathUtils.sin(time * 1.3f) * MathUtils.sin(time * 7.9f) * MathUtils.sin(time * 0.37f);
-        if (flicker > .82f) fade(batch, sx, sy, sw, sh, Color.BLACK, (flicker - .82f) * 1.6f);
-    }
-
     private static float cellX(int index) { return LEFT + index * (CELL_WIDTH + CELL_GAP); }
 
     // ---------------------------------------------------------------- state → labels
@@ -484,93 +408,15 @@ final class TapeSpliceView implements Disposable {
     }
 
     private void fill(Batch batch, float x, float y, float width, float height, Color color) {
-        batch.setColor(color);
-        batch.draw(pixel, x, y, width, height);
+        bench.fill(batch, x, y, width, height, color);
     }
 
     private void fade(Batch batch, float x, float y, float width, float height, Color color, float alpha) {
-        tint.set(color.r, color.g, color.b, MathUtils.clamp(alpha, 0, 1));
-        fill(batch, x, y, width, height, tint);
+        bench.fade(batch, x, y, width, height, color, alpha);
     }
 
     private void outline(Batch batch, float x, float y, float width, float height, Color color) {
-        fill(batch, x, y, width, 1, color);
-        fill(batch, x, y + height - 1, width, 1, color);
-        fill(batch, x, y, 1, height, color);
-        fill(batch, x + width - 1, y, 1, height, color);
-    }
-
-    /**
-     * A line of key caps built from hint text such as "A/D chọn · Space nghe": each " · " part starts with its key.
-     * Labels are created once; the row shrinks its text to fit the width it is given.
-     */
-    private final class KeyRow {
-        private final List<Label> labels = new ArrayList<>();
-        private final List<float[]> caps = new ArrayList<>();
-        private boolean visible = true;
-
-        KeyRow(BitmapFont font, String hint, float x, float y, float maxWidth, float scale) {
-            String[] parts = hint.split(" · ");
-            float fit = scale;
-            for (int attempt = 0; attempt < 6 && width(font, parts, fit) > maxWidth; attempt++) fit *= .94f;
-            float cursor = x;
-            GlyphLayout layout = new GlyphLayout();
-            for (String part : parts) {
-                int space = part.indexOf(' ');
-                String key = space < 0 ? part : part.substring(0, space);
-                String desc = space < 0 ? "" : part.substring(space + 1);
-                float keyW = measure(font, layout, key, fit) + 10;
-                caps.add(new float[] {cursor, y + 2, keyW, 17});
-                labels.add(label(font, key, cursor, y + 2, keyW, 17, fit, CREAM, Align.center));
-                cursor += keyW + 5;
-                if (!desc.isEmpty()) {
-                    float descW = measure(font, layout, desc, fit);
-                    labels.add(label(font, desc, cursor, y + 2, descW + 2, 17, fit, BRASS, Align.left));
-                    cursor += descW + 14;
-                }
-            }
-        }
-
-        private float width(BitmapFont font, String[] parts, float scale) {
-            GlyphLayout layout = new GlyphLayout();
-            float total = 0;
-            for (String part : parts) total += measure(font, layout, part, scale) + 10 + 14;
-            return total;
-        }
-
-        private float measure(BitmapFont font, GlyphLayout layout, String text, float scale) {
-            float sx = font.getScaleX(), sy = font.getScaleY();
-            font.getData().setScale(sx * scale, sy * scale);
-            layout.setText(font, text);
-            font.getData().setScale(sx, sy);
-            return layout.width;
-        }
-
-        float left() { return caps.isEmpty() ? 0 : caps.getFirst()[0]; }
-
-        void moveRight(float right) {
-            float[] last = caps.getLast();
-            Label tail = labels.getLast();
-            float end = Math.max(last[0] + last[2], tail.getX() + tail.getWidth());
-            float shift = right - end;
-            for (float[] cap : caps) cap[0] += shift;
-            for (Label label : labels) label.moveBy(shift, 0);
-        }
-
-        void setVisible(boolean value) {
-            visible = value;
-            for (Label label : labels) label.setVisible(value);
-        }
-
-        void drawCaps(Batch batch) {
-            if (!visible) return;
-            for (float[] cap : caps) {
-                fill(batch, cap[0], cap[1] - 2, cap[2], cap[3] + 2, INSET);
-                fill(batch, cap[0], cap[1], cap[2], cap[3], KEYCAP);
-                outline(batch, cap[0], cap[1], cap[2], cap[3], BRASS_DIM);
-                fill(batch, cap[0] + 1, cap[1] + cap[3] - 2, cap[2] - 2, 1, PANEL_EDGE);
-            }
-        }
+        bench.outline(batch, x, y, width, height, color);
     }
 
     Stage stage() { return stage; }
@@ -601,6 +447,6 @@ final class TapeSpliceView implements Disposable {
 
     @Override public void dispose() {
         stage.dispose();
-        pixel.dispose();
+        bench.dispose();
     }
 }
