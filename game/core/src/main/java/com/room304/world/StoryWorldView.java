@@ -158,10 +158,14 @@ public final class StoryWorldView implements Disposable {
         Vector2 dir=new Vector2();StagePath.at(path,walkProgress(id,a)*StagePath.length(path),dir);return facing(dir);
     }
     /** An attached actor faces where the one it clings to walks, and stands behind that actor's back. */
-    private String attachedState(StoryVisuals.Actor a){String s=pose(a.attach());return s.startsWith("walk.")?s:a.pose();}
+    private String attachedState(StoryVisuals.Actor a){String s=pose(a.attach());return s.startsWith("walk.")?s:s.equals(SceneCatalog.SEATED)?"idle.right":a.pose();}
+    /** Where the ghost stands relative to a seated carrier: one desk-width to his left, a little higher on screen. */
+    public static final Vector2 SEATED_GHOST_OFFSET=new Vector2(-54,6);
     /** dy is the distance behind when the carrier faces down; sideways the ghost sits just behind his shoulder. */
     private Vector2 attachOffset(StoryVisuals.Actor a){
         String s=pose(a.attach());String f=s.startsWith("walk.")?s.substring(5):"down";
+        // Once he is seated at the desk she stands beside it on his left, facing him (SEATED_GHOST_OFFSET).
+        if(s.equals(SceneCatalog.SEATED))return new Vector2(SEATED_GHOST_OFFSET);
         return switch(f){case "left"->new Vector2(a.dx()+a.dy()*.6f,8);case "right"->new Vector2(a.dx()-a.dy()*.6f,8);case "up"->new Vector2(a.dx(),-a.dy()*.5f);default->new Vector2(a.dx(),a.dy());};
     }
     private float walkProgress(String id,StoryVisuals.Actor a){
@@ -686,7 +690,8 @@ public final class StoryWorldView implements Disposable {
         if(!id.equals("nga")||session.state().requestedEnding()!=GameState.Ending.C)return null;
         String line=session.dialogue().isActive()?session.dialogue().getLine().getId():null;
         if(!session.schoolBurning()&&beatNumber(line,"C-02-MAIN-")<beatNumber(NGA_ENRAGED_LINE,"C-02-MAIN-"))return null;
-        String pose=switch(state){case "walk.up"->"pose.demon_up";case "walk.left"->"pose.demon_left";case "walk.right"->"pose.demon_right";default->"pose.demon";};
+        // The ghost glides, so standing turned sideways uses the same art as moving that way.
+        String pose=switch(state){case "walk.up","idle.up"->"pose.demon_up";case "walk.left","idle.left"->"pose.demon_left";case "walk.right","idle.right"->"pose.demon_right";default->"pose.demon";};
         return animations.get("nga/"+pose);
     }
     public boolean ngaDemon(StorySession session){return demonPose("nga","idle.down",session)!=null;}

@@ -258,8 +258,10 @@ public final class StoryDesktopChecks {
                      "Nga clings behind Hùng and faces his way halfway to the last desk: "+screen.world().pose("nga")+" / "+screen.world().pose("hung"));}
                 snapshot("ending-c-nga-drives-hung");
                 checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
-                checkNgaBehindHung("once he is seated at the last desk");
                 check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
+                {var n=screen.world().actorPosition("nga",session,screen.player());var u=screen.world().actorPosition("hung",session,screen.player());var o=StoryWorldView.SEATED_GHOST_OFFSET;
+                 check(Math.abs(n.x-u.x-o.x)<1.5f&&Math.abs(n.y-u.y-o.y)<1.5f&&screen.world().pose("nga").equals("idle.right"),
+                     "Nga stands at the left of the seated Hùng and faces him: nga "+n.x+","+n.y+" "+screen.world().pose("nga")+" hung "+u.x+","+u.y);}
                 visualChecks.add("seated");
                 continue;
             }
