@@ -1171,17 +1171,17 @@ Chỉ mở trong lượt chơi đã hoàn thành A và B, khi Linh đã ghép v�
 
 **Nga:** Hôm ấy thầy bảo em ở lại cất tư liệu, nên em ở lại.
 
-**Nga:** Lúc lửa bùng lên, thầy chạy lên và nghe thấy em gọi. Thầy bảo em cứ ở yên, thầy xuống gọi người lên cứu em. Em tin thầy, nên em ngồi yên một chỗ, không dám đi đâu.
+**Nga:** Lúc lửa bùng lên, thầy chạy lên tới nơi và nghe thấy em gọi. Thầy bảo em cứ ngồi yên để thầy xuống gọi người lên cứu, nên em tin thầy và ngồi yên ở đó.
 
-**Nga:** Nhưng thầy có gọi ai đâu! Thầy báo với cả trường là lớp đủ, rồi còn viết rằng em tự chạy vào! Thầy có biết suốt mười năm nay mẹ em đã khóc bao nhiêu lần, chỉ vì tin là con mình dại dột không?!
+**Nga:** Nhưng thầy đã không gọi ai cả! Thầy báo với trường là lớp đủ, rồi còn ghi vào hồ sơ là em đã về, để suốt mười năm mẹ em phải khóc vì tin rằng con mình dại dột tự chạy vào chỗ cháy.
 
-**Nga:** Thầy thấy cái ổ cắm kéo dài của thầy đang cháy, đúng không?! Thầy sợ người ta hỏi vì sao em còn ở lại, vì sao lửa lại bắt từ cửa lớp mình. Thế nên thầy chọn bỏ em lại trên đó, chỉ để giữ cho cái tên của thầy được sạch sẽ!
+**Nga:** Thầy thấy cái ổ cắm kéo dài của thầy bốc cháy ngay cửa lớp, nên thầy sợ người ta lên tới đây sẽ hỏi vì sao em còn ở lại. Vì thế thầy đã bỏ em lại, chỉ để giữ cho cái tên của thầy được sạch sẽ!
 
-**Nga:** Đến hôm nay thầy đã nhận hết rồi, vậy mà thầy vẫn không chịu ghi vào giấy! Mười năm rồi, thầy vẫn chỉ lo giữ thân mình thôi sao?!
+**Nga:** Đến hôm nay thầy đã nhận hết rồi, vậy mà vẫn không chịu ghi vào giấy. Mười năm rồi mà thầy vẫn chỉ lo giữ cho thân mình thôi sao?
 
 **Thầy Hùng:** Nga, thầy… thầy đã định gọi người. Thầy chỉ sợ…
 
-**Nga:** Thầy im đi! Năm đó thầy đã trả lời thay em, thì bây giờ chỗ này phải là của thầy!
+**Nga:** Thầy im đi! Năm đó thầy đã trả lời thay em, nên bây giờ chỗ ngồi này phải là của thầy!
 
 ### C-03 — Lửa thật
 
@@ -1219,11 +1219,11 @@ Chỉ mở trong lượt chơi đã hoàn thành A và B, khi Linh đã ghép v�
 
 Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà Năm đi theo vệt chân Linh suốt đoạn (`world/FollowerTrail`); thầy Hùng ở lại bàn cuối. Một thanh oxi 60 giây cho cả đoạn: giảm khi đi, chậm hơn khi đọc thoại, giảm nhanh hơn khi dập lửa ở cầu thang. Hết oxi hiện màn “Ngạt khói”; Thử lại bắt đầu lại C-04 từ 304 (bình trở về tủ, lửa cầu thang cháy lại). Trong lúc đi, phụ đề giọng điểm danh thỉnh thoảng hiện ở góc trên: “Giọng điểm danh: Giáo viên phụ trách lớp 12A3.”
 
-- Ra hành lang: **Trang:** Mọi người cúi thấp xuống, khói bắt đầu tràn xuống tới đầu rồi đấy!
-- Cầu thang khi chưa cầm bình: **Linh:** Lửa chặn mất cầu thang rồi! Tủ bình cứu hỏa ở ngay đầu hành lang kia, để tớ chạy lấy!
+- Ra hành lang: **Trang:** Mọi người cúi thấp xuống, vì khói đã tràn xuống tới đầu rồi!
+- Cầu thang khi chưa cầm bình: **Linh:** Lửa chặn mất cầu thang rồi, để tớ chạy lấy bình cứu hỏa ở đầu hành lang!
 - Lấy bình ở tủ hành lang, rồi dập lửa ở cầu thang bằng minigame dập lửa (ít đám lửa hơn `C2-02`).
-- Xuống sảnh: **Đức:** Phòng bảo vệ cũng cháy rồi, không ghé vào được đâu, cứ chạy thẳng ra cổng đi!
-- Tới cổng: **Bà Năm:** Đúng chìa cổng rồi, mà nó kẹt cứng! Linh, con thử xoay xem.
+- Xuống sảnh: **Đức:** Phòng bảo vệ cũng cháy rồi, nên mình chạy thẳng ra cổng thôi!
+- Tới cổng: **Bà Năm:** Đúng chìa rồi mà cổng kẹt cứng, Linh thử xoay giúp bà xem!
 
 **Minigame “Ổ khoá cổng trường”.** Linh dùng A/D chỉnh chìa trên và W/S chỉnh chìa dưới. Đưa cả hai cán đến vạch cùng màu rồi thả phím. Mỗi nấc phát một tiếng cạch và bật một đèn. Đủ ba đèn thì cổng mở. Oxi vẫn giảm trong lúc thử.
 
@@ -1237,9 +1237,9 @@ Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà N�
 
 **Đức:** Tớ chỉ mong thầy tự đến nói với mẹ tớ một lần thôi. Vậy mà giờ thì… chẳng còn ai để nói nữa rồi.
 
-**Trang:** Sổ gốc với bản xác nhận vẫn còn để ở trên đấy, chắc giờ cũng cháy hết rồi.
+**Trang:** Sổ gốc, bản xác nhận và cả cuộn băng đều để lại trên đấy, nên chắc giờ đã cháy hết rồi.
 
-**Linh:** Ảnh chụp với đoạn ghi âm cả hai mặt thì vẫn còn trong điện thoại tớ. Có điều, phần thầy cố giấu đi, giờ chỉ còn cuộn băng kể lại thay thầy thôi.
+**Linh:** Nhưng ảnh chụp và bản ghi âm cả hai mặt băng vẫn còn trong điện thoại tớ. Phần thầy không chịu ký, giờ chỉ còn giọng thầy trên băng kể lại thay thầy.
 
 *[Bóng Nga đứng ở cửa sổ tầng ba giữa ánh lửa, nhìn xuống một nhịp rồi quay đi.]*
 
@@ -1251,7 +1251,7 @@ Người chơi điều khiển Linh từ 304 ra cổng. Trang, Đức và bà N�
 
 > ĐIỂM DANH NGƯỢC
 
-> Nga đã tự đáp tên mình. Người vắng mặt bây giờ là thầy.
+> Lần này Nga tự cầm sổ điểm danh, và người vắng mặt bây giờ là thầy.
 
 **Kết quả:** kết thúc C chỉ được ghi vào lịch sử sau thẻ chữ cuối. Ngạt khói hay thoát game giữa C-04 không ghi C. Thành tựu C vẫn cần đã hoàn thành A và B.
 
