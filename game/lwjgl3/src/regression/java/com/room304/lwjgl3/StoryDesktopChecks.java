@@ -228,6 +228,7 @@ public final class StoryDesktopChecks {
             if ("C-03-MAIN-E10".equals(lineId) && visualChecks.add("c-hung-shot")) {
                 checkEndingCShot(lineId, List.of("linh", "hung"), "ending-c-hung-seated");
                 check(screen.world().pose("hung").equals("pose.seated"), "Hùng sits down at the last desk");
+                check("possessed".equals(screen.world().look("hung")), "Hùng is drawn possessed while Nga walks him to the last desk");
                 visualChecks.add("seated");
                 continue;
             }

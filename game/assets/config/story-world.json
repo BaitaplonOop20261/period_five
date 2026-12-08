@@ -80,7 +80,12 @@
         "walk.down": "char.hung.walk.down",
         "walk.up": "char.hung.walk.up",
         "walk.left": "char.hung.walk.left",
-        "walk.right": "char.hung.walk.right"
+        "walk.right": "char.hung.walk.right",
+        "possessed.idle.down": "char.hung.possessed.idle.down",
+        "possessed.walk.down": "char.hung.possessed.walk.down",
+        "possessed.walk.up": "char.hung.possessed.walk.up",
+        "possessed.walk.left": "char.hung.possessed.walk.left",
+        "possessed.walk.right": "char.hung.possessed.walk.right"
       },
       "canvasWidth": 32,
       "canvasHeight": 32,

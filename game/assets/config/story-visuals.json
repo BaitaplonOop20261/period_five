@@ -430,7 +430,7 @@
       "cue": "C-03-MAIN-E10",
       "room": "ROOM_304",
       "actors": [
-        { "id": "hung", "pose": "walk.auto", "to": "lastdesk", "toDx": 21, "toDy": 55, "speed": 70, "endPose": "pose.seated", "waitArrival": true }
+        { "id": "hung", "pose": "walk.auto", "to": "lastdesk", "toDx": 21, "toDy": 55, "speed": 70, "endPose": "pose.seated", "waitArrival": true, "look": "possessed" }
       ]
     },
     {

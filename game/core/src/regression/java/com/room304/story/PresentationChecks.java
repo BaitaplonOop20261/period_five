@@ -56,7 +56,7 @@ final class PresentationChecks {
         checkCassetteAudio(assetRoot, assets, content, world, false);
         checkCassetteAudio(assetRoot, assets, content, world, true);
         Path visualFile=assetRoot.resolve(assets.path("story.visuals"));StoryVisuals v=StoryVisuals.load(new FileHandle(visualFile.toFile()),assets,content,world);
-        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");var seated=v.cue("C-03-MAIN-E10").actors().get(0);assert seated.id().equals("hung")&&seated.endPose().equals("pose.seated")&&seated.waitArrival():"C-03 pulls thầy Hùng down at the last desk";assert v.document("UNKNOWN")==null;
+        assert v.document("DOC-SIGNED-07").equals("inspection.evidence_signed");assert v.document("C3-05-MAIN-T05__7").equals("inspection.papers");var seated=v.cue("C-03-MAIN-E10").actors().get(0);assert seated.id().equals("hung")&&seated.endPose().equals("pose.seated")&&seated.waitArrival():"C-03 pulls thầy Hùng down at the last desk";assert "possessed".equals(seated.look()):"Nga walks the possessed thầy Hùng to the last desk";assert v.document("UNKNOWN")==null;
         assert v.cue("C4-05-SIDEB-D01").actors().stream().anyMatch(a->a.id().equals("trang")&&a.walks()):"Trang walks into 304 for side B";
         assert v.cue("C-05-MAIN-E08").actors().stream().filter(StoryVisuals.Actor::hidden).map(StoryVisuals.Actor::id).collect(java.util.stream.Collectors.toSet()).equals(Set.of("linh","nga")):"The cut to 304 shows thầy Hùng alone";
         assert v.cue("C-02-MAIN-E06")==null&&v.cue("C-02-MAIN-E16")==null:"The old ending C staging is gone";

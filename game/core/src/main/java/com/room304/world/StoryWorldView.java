@@ -148,6 +148,8 @@ public final class StoryWorldView implements Disposable {
     /** Current cue effect (camera, memory, handoff, ...) or null; presentation state for checks. */
     public String effect(){return effect;}
     public String pose(String id){StoryVisuals.Actor a=poses.get(id);return a==null?"idle.down":currentPose(id,a);}
+    /** Animation set the cue draws the actor with ({@code null} = normal look). */
+    public String look(String id){StoryVisuals.Actor a=poses.get(id);return a==null?null:a.look();}
     private String currentPose(String id,StoryVisuals.Actor a){
         if(a.endPose()!=null&&walkProgress(id,a)>=1)return a.endPose();
         if(!a.pose().equals("walk.auto"))return a.pose();
@@ -649,9 +651,12 @@ public final class StoryWorldView implements Disposable {
         String state=a==null?(id.equals("linh")?bookPose?"pose.book":(player.isMoving()?"walk.":"idle.")+player.facing():seated!=null?seated:followerWalking(id,session)?"walk."+trail.facing(id):"idle."+npcFacing(id,session,player)):currentPose(id,a);
         float width,height,fw,ax,ay;String name;if(id.equals("linh")){var n=catalog.player();width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name="Linh";}else{var n=catalog.npc(id);width=n.canvasWidth*n.scale;height=n.canvasHeight*n.scale;fw=n.footWidth;ax=n.anchorX;ay=n.anchorY;name=n.name;}
         width*=actorScale(); height*=actorScale();
-        float alpha=a==null?(id.equals("nga")?.6f:1):a.alpha();Animation<TextureRegion> anim=animations.get(id+"/"+state);
+        float alpha=a==null?(id.equals("nga")?.6f:1):a.alpha();
         String facing=state.substring(state.lastIndexOf('.')+1);if(!Set.of("up","down","left","right").contains(facing))facing="down";
-        if(anim==null)anim=animations.get(id+"/idle."+facing);if(anim==null)anim=animations.get(id+"/idle.down");
+        // A cue look (validated to have <look>.idle.down) replaces the whole animation set while the cue holds.
+        String set=id+"/"+(a==null||a.look()==null?"":a.look()+".");
+        Animation<TextureRegion> anim=animations.get(set+state);
+        if(anim==null)anim=animations.get(set+"idle."+facing);if(anim==null)anim=animations.get(set+"idle.down");
         if(anim!=null){batch.setColor(1,1,1,alpha);batch.draw(anim.getKeyFrame(a==null?time:time-poseTimes.get(id),!state.startsWith("pose.")),p.x+fw/2-width*ax,p.y-height*ay,width,height);batch.setColor(Color.WHITE);drawActorName(name,p.x+fw/2+width*(.5f-ax),p.y+height*(1-ay));}
         else{Color color=id.equals("linh")?new Color(.38f,.72f,.83f,alpha):id.equals("nga")?new Color(.6f,.7f,.8f,alpha):new Color(.74f,.60f,.38f,alpha);if(state.equals("pose.seated"))height*=.65f;drawBody(p.x+fw/2-width*ax,p.y-height*ay,width,height,name,color,facing);}
     }

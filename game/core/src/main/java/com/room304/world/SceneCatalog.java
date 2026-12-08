@@ -122,7 +122,7 @@ public final class SceneCatalog {
     }
     private static void validateAnimations(Map<String,String> animations, AssetCatalog assets) {
         for (var a : animations.entrySet()) {
-            if (!a.getKey().matches("(idle|walk)\\.(down|up|left|right)|pose\\.[a-z0-9_-]+")) throw new IllegalArgumentException("Unknown animation state " + a.getKey());
+            if (!a.getKey().matches("([a-z0-9_-]+\\.)?((idle|walk)\\.(down|up|left|right)|pose\\.[a-z0-9_-]+)")) throw new IllegalArgumentException("Unknown animation state " + a.getKey());
             if (!assets.entry(a.getValue()).type().equals("texture") || assets.entry(a.getValue()).frameWidth() <= 0) throw new IllegalArgumentException("Missing animation metadata " + a.getValue());
         }
     }
