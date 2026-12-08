@@ -24,7 +24,7 @@ public final class GameScreen extends ScreenAdapter {
     private final SaveStore saves;
     private final AudioSettings audio;
     private final Runnable menu;
-    private final Consumer<Ending> finish;
+    private final Consumer<EndingScreen.Summary> finish;
     private UiPanel panel;
     private DialogueUI dialogueUI;
     private RegisterTiltView registerView;
@@ -52,7 +52,7 @@ public final class GameScreen extends ScreenAdapter {
     private Mode mode;
     private SceneCatalog.ObjectDef inspectedObject;
     private String inspectedBlock, inspectedRoom;
-    public GameScreen(GameAssets assets,StoryContent content,SceneCatalog catalog,SaveStore saves,AudioSettings audio,boolean skipOpening,SaveStore.Loaded saved,Runnable menu,Consumer<Ending> finish) {
+    public GameScreen(GameAssets assets,StoryContent content,SceneCatalog catalog,SaveStore saves,AudioSettings audio,boolean skipOpening,SaveStore.Loaded saved,Runnable menu,Consumer<EndingScreen.Summary> finish) {
         this.assets=assets;this.content=content;this.catalog=catalog;this.saves=saves;this.audio=audio;this.menu=menu;this.finish=finish;
         try {panel=new UiPanel(assets,true);dialogueUI=new DialogueUI(assets,DialogueLayout.load(assets.catalog().path("story.ui.layout")));
         registerView=new RegisterTiltView(assets,panel.font());
@@ -281,7 +281,8 @@ public final class GameScreen extends ScreenAdapter {
         }
         if (session.ended() && !finished) {
             finished = true;
-            finish.accept(session.state().ending());
+            GameState finishedState = session.state();
+            finish.accept(new EndingScreen.Summary(finishedState.ending(), finishedState.clues().size(), GameState.Clue.values().length));
         }
     }
     private void update(float delta, float frameDelta) {

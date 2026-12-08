@@ -32,7 +32,7 @@ public final class EndingCEpilogueView {
     private static final float WINDOW_CENTER_X = 1453, WINDOW_CENTER_Y = 330;
     private static final float SILHOUETTE_IN = .8f, SILHOUETTE_HOLD = 1.4f, SILHOUETTE_OUT = .9f;
     /** Burning windows in the painting: centre x, centre y, radius of their light (source pixels). 304 first. */
-    private static final float[] FIRES = {
+    static final float[] FIRES = {
         1453, 330, 70,  1251, 359, 58,  1645, 295, 44,  1067, 385, 36,  867, 415, 38,  711, 430, 30,
         1470, 514, 56,  1252, 530, 52,  1042, 541, 50,  867, 553, 38,  1470, 686, 52,  1252, 681, 48,
         1042, 686, 46,  867, 691, 36,

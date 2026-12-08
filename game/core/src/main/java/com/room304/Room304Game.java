@@ -29,10 +29,11 @@ public class Room304Game extends Game {
     private MenuScreen createMenu(Ending ending){return new MenuScreen(assets,content,audio,saves,skip->requestNewGame(skip),this::requestLoaded,()->requestMenu(),ending);}
     public void requestNewGame(boolean skipOpening){requestedScreen=()->{try{replace(new GameScreen(assets,content,world,saves,audio,skipOpening,null,this::requestMenu,this::requestEnding));}catch(RuntimeException e){reportError(e);}};}
     public void requestMenu(){requestedScreen=()->replace(createMenu(Ending.NONE));}
-    private void requestEnding(Ending ending){requestedScreen=()->replace(createMenu(ending));}
+    /** The title card after an ending; its replay choice starts a new run with or without the opening. */
+    private void requestEnding(EndingScreen.Summary summary){requestedScreen=()->{try{replace(new EndingScreen(assets,content,saves,summary,skip->requestNewGame(skip),this::requestMenu));}catch(RuntimeException e){MenuScreen m=createMenu(Ending.NONE);replace(m);m.error("Không thể mở màn kết thúc: "+e.getMessage());}};}
     public void requestLoad(){if(!(getScreen() instanceof MenuScreen))return;try{requestLoaded(saves.load());}catch(RuntimeException e){reportError(e);}}
     private void requestLoaded(SaveStore.Loaded saved){if(!(getScreen() instanceof MenuScreen))return;requestedScreen=()->{if(!(getScreen() instanceof MenuScreen))return;try{replace(new GameScreen(assets,content,world,saves,audio,false,saved,this::requestMenu,this::requestEnding));}catch(RuntimeException e){reportError(e);}};}
-    private void reportError(RuntimeException e){if(getScreen() instanceof MenuScreen m)m.error(e.getMessage());else if(getScreen() instanceof GameScreen g)g.error(e.getMessage());}
+    private void reportError(RuntimeException e){if(getScreen() instanceof MenuScreen m)m.error(e.getMessage());else if(getScreen() instanceof EndingScreen end)end.error(e.getMessage());else if(getScreen() instanceof GameScreen g)g.error(e.getMessage());}
     private void replace(Screen next){Screen previous=getScreen();setScreen(next);if(previous!=null)previous.dispose();}
     @Override public void render(){super.render();Runnable command=requestedScreen;requestedScreen=null;if(command!=null)command.run();}
     @Override public void dispose(){if(getScreen()!=null)getScreen().dispose();if(assets!=null)assets.dispose();}
