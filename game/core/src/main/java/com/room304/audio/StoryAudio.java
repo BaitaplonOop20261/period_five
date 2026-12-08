@@ -26,10 +26,11 @@ public final class StoryAudio implements Disposable {
     private final List<Playing> held=new ArrayList<>();
     private final String cassetteAsset;
     /** Optional loops tied to story state rather than one line: the hallucinated fire, extinguisher, and low breath. */
-    private final String fireAsset, sprayAsset, breathAsset, suffocateAsset;
+    private final String fireAsset, realFireAsset, sprayAsset, breathAsset, suffocateAsset, sirenAsset, sideBFireAsset, tapeHeadAsset;
     private final String lockMoveAsset, lockSetAsset, lockSnapAsset;
     private final String tapeCutAsset, tapeRemoveAsset, tapeSpliceAsset;
-    private Sound fireSound, spraySound, breathSound; private long fireId = -1, sprayId = -1, breathId = -1;
+    private Sound fireSound, realFireSound, spraySound, breathSound, sirenSound, sideBFireSound, tapeHeadSound;
+    private long fireId = -1, realFireId = -1, sprayId = -1, breathId = -1, sirenId = -1, sideBFireId = -1, tapeHeadId = -1;
     private LockPick lastLock;
     private int lastPin = -1, lastLockSerial;
     private boolean wasLifting, wasSuffocated;
@@ -53,10 +54,18 @@ public final class StoryAudio implements Disposable {
             if (cassetteAsset != null) type(assets, cassetteAsset, "music");
             fireAsset = data.getString("fireLoop", null);
             if (fireAsset != null) type(assets, fireAsset, "sound");
+            realFireAsset = data.getString("realFireLoop", null);
+            if (realFireAsset != null) type(assets, realFireAsset, "sound");
             sprayAsset = data.getString("sprayLoop", null);
             if (sprayAsset != null) type(assets, sprayAsset, "sound");
             breathAsset = data.getString("breathLoop", null);
             if (breathAsset != null) type(assets, breathAsset, "sound");
+            sirenAsset = data.getString("sirenLoop", null);
+            if (sirenAsset != null) type(assets, sirenAsset, "sound");
+            sideBFireAsset = data.getString("sideBFireLoop", null);
+            if (sideBFireAsset != null) type(assets, sideBFireAsset, "sound");
+            tapeHeadAsset = data.getString("tapeHeadLoop", null);
+            if (tapeHeadAsset != null) type(assets, tapeHeadAsset, "sound");
             suffocateAsset = data.getString("suffocateEffect", null);
             if (suffocateAsset != null) type(assets, suffocateAsset, "sound");
             lockMoveAsset = data.getString("lockpickMove", null);
@@ -148,10 +157,37 @@ public final class StoryAudio implements Disposable {
         boolean burning = session.fireVisible() && (session.schoolBurning() || session.state().room() == GameState.RoomId.HALLWAY);
         FireExtinguish drill = session.fireExtinguish();
         boolean sprayingNow = drill != null && drill.spraying();
-        if (fireAsset != null) { if (fireSound == null && burning) fireSound = sounds.apply(fireAsset); fireId = loopWhile(burning || drill != null, fireSound, fireId, paused); }
+        boolean useRealFire = realFireAsset != null && session.schoolBurning() && drill == null;
+        if (fireAsset != null) { boolean wantFire = !useRealFire && (burning || drill != null); if (fireSound == null && wantFire) fireSound = sounds.apply(fireAsset); fireId = loopWhile(wantFire, fireSound, fireId, paused); }
+        if (realFireAsset != null) {
+            boolean outside = session.state().reached(GameState.Event.OUTSIDE_ALL) && session.state().room() != GameState.RoomId.ROOM_304;
+            if (realFireSound == null && useRealFire) realFireSound = sounds.apply(realFireAsset);
+            realFireId = loopWhile(useRealFire, realFireSound, realFireId, paused, outside ? .35f : .65f);
+        }
         if (sprayAsset != null) { if (spraySound == null && sprayingNow) spraySound = sounds.apply(sprayAsset); sprayId = loopWhile(sprayingNow, spraySound, sprayId, paused); }
         boolean lowOxygen = !session.suffocated() && session.oxygenShown() && session.oxygen() / session.oxygenCapacity() < 0.30f;
         if (breathAsset != null) { if (breathSound == null && lowOxygen) breathSound = sounds.apply(breathAsset); breathId = loopWhile(lowOxygen, breathSound, breathId, paused); }
+        boolean sideBSiren = StorySession.SIDE_B_RECORDING.equals(session.block()) && line != null && !"C4-05-SIDEB-TAPE-E10".equals(line);
+        boolean endingCSiren = "C-05-MAIN".equals(session.block()) && line != null;
+        if (sirenAsset != null) {
+            boolean sirenWanted = sideBSiren || endingCSiren;
+            if (sirenSound == null && sirenWanted) sirenSound = sounds.apply(sirenAsset);
+            float sirenScale = sideBSiren && (line.endsWith("-E06") || line.endsWith("-D07") || line.endsWith("-E08") || line.endsWith("-D09")) ? .28f : .65f;
+            sirenId = loopWhile(sirenWanted, sirenSound, sirenId, paused, sirenScale);
+        }
+        if (sideBFireAsset != null) {
+            boolean sideBHeadFire = StorySession.SIDE_B_RECORDING.equals(session.block()) && line != null
+                && (line.endsWith("-E01") || line.endsWith("-D02") || line.endsWith("-D03") || line.endsWith("-D04") || line.endsWith("-E05"));
+            if (sideBFireSound == null && sideBHeadFire) sideBFireSound = sounds.apply(sideBFireAsset);
+            sideBFireId = loopWhile(sideBHeadFire, sideBFireSound, sideBFireId, paused, .65f);
+        }
+        if (tapeHeadAsset != null) {
+            TapeSplice splice = session.tapeSplice();
+            boolean wantHead = splice != null && !splice.complete();
+            if (tapeHeadSound == null && wantHead) tapeHeadSound = sounds.apply(tapeHeadAsset);
+            float headScale = wantHead && splice.listening() != null ? .68f : .35f;
+            tapeHeadId = loopWhile(wantHead, tapeHeadSound, tapeHeadId, paused, headScale);
+        }
         boolean suffocatedNow = session.suffocated();
         if (suffocateAsset != null && !paused && suffocatedNow && !wasSuffocated) playEffect(suffocateAsset);
         wasSuffocated = suffocatedNow;
@@ -205,11 +241,14 @@ public final class StoryAudio implements Disposable {
     }
     /** Starts, keeps or stops one looping handle; returns the handle (or -1). */
     private long loopWhile(boolean wanted, Sound sound, long id, boolean paused) {
+        return loopWhile(wanted, sound, id, paused, .7f);
+    }
+    private long loopWhile(boolean wanted, Sound sound, long id, boolean paused, float scale) {
         if (sound == null) return -1;
         if (!wanted) { if (id >= 0) sound.stop(id); return -1; }
-        if (id < 0 && !paused) id = sound.loop(settings.level("fx") * .7f);
+        if (id < 0 && !paused) id = sound.loop(settings.level("fx") * scale);
         if (id >= 0) {
-            sound.setVolume(id, settings.level("fx") * .7f);
+            sound.setVolume(id, settings.level("fx") * scale);
             if (paused && !wasPaused) sound.pause(id);
             else if (!paused && wasPaused) sound.resume(id);
         }
@@ -217,5 +256,5 @@ public final class StoryAudio implements Disposable {
     }
     private void stopClips(){for(Playing p:clips)p.sound().stop(p.id());clips.clear();}
     private void stopHeld(){for(Playing p:held)p.sound().stop(p.id());held.clear();}
-    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(breathSound!=null&&breathId>=0)breathSound.stop(breathId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
+    @Override public void dispose(){if(fireSound!=null&&fireId>=0)fireSound.stop(fireId);if(realFireSound!=null&&realFireId>=0)realFireSound.stop(realFireId);if(spraySound!=null&&sprayId>=0)spraySound.stop(sprayId);if(breathSound!=null&&breathId>=0)breathSound.stop(breathId);if(sirenSound!=null&&sirenId>=0)sirenSound.stop(sirenId);if(sideBFireSound!=null&&sideBFireId>=0)sideBFireSound.stop(sideBFireId);if(tapeHeadSound!=null&&tapeHeadId>=0)tapeHeadSound.stop(tapeHeadId);if(music!=null)music.stop();stopCassette();stopClips();stopHeld();if(step!=null&&stepId>=0)step.stop(stepId);}
 }
