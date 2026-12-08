@@ -32,10 +32,10 @@ public final class EndingBEpilogueView {
     private static final Set<String> FACADE_LINES = Set.of("B-02-MAIN-E03", "B-02-MAIN-D04", LIGHT_OUT_LINE,
         NOTE_LINE, "B-02-MAIN-TXT07", "B-02-MAIN-TXT08");
     // Source pixels of ui/menu.png (top-left origin). The painted game title sits left of PAINTING_LEFT.
-    private static final float PAINTING_LEFT = 560;
+    static final float PAINTING_LEFT = 560;
     // The window is painted in perspective: glass corners top-left, top-right, bottom-right, bottom-left (x, y pairs).
-    private static final float[] WINDOW = {1417, 298, 1489, 289, 1489, 362, 1419, 369};
-    private static final float WINDOW_CENTER_X = 1453, WINDOW_CENTER_Y = 330;
+    static final float[] WINDOW = {1417, 298, 1489, 289, 1489, 362, 1419, 369};
+    static final float WINDOW_CENTER_X = 1453, WINDOW_CENTER_Y = 330;
     private static final float LIGHT_OUT_SECONDS = 1.5f;
     // A ruled school notebook page: punched holes, red margin, blue-black pen and a red closing line.
     private static final float PAPER_WIDTH = 430, MARGIN = 58, RIGHT_PADDING = 22, HEADER = 50, FOOTER = 16, BODY_SCALE = .76f;

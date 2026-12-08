@@ -84,6 +84,10 @@ public final class UiPanel implements Disposable {
         root.setFillParent(true);root.setBackground(defaultBackground);stage.addActor(root);
     }
     public void background(String id){Texture art=assets.optionalTexture(id);hasBackgroundArt=art!=null;root.setBackground(art==null?defaultBackground:new TextureRegionDrawable(art));}
+    /** Lets a screen draw its own art behind the panel's controls. */
+    public void transparentBackground(){hasBackgroundArt=false;root.setBackground((Drawable)null);}
+    /** The table holding the current controls, for screens that fade or lock them as one. */
+    public Actor content() { return root; }
     public BitmapFont font() { return font; }
     public Stage stage() { return stage; }
     /** A panel that only its own options close: no Esc hint in the footer. */

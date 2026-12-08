@@ -988,7 +988,7 @@ public final class StoryDesktopChecks {
         Files.writeString(tmx,xml.toString().replace("name=\"spawns\"","name=\"missing\""));var invalid=new com.badlogic.gdx.maps.tiled.TmxMapLoader().load(tmx.toAbsolutePath().toString());try{try{method.invoke(screen.world(),original,invalid);throw new AssertionError("Missing TMX spawn layer accepted");}catch(java.lang.reflect.InvocationTargetException e){check(e.getCause() instanceof IllegalArgumentException,"TMX clear error");}}finally{invalid.dispose();Files.deleteIfExists(tmx);}
         System.out.println("TMX adapter checks passed: real loader/renderer, pixel scale, Y conversion, ID preservation, missing-layer rejection.");
     }
-    private static void menuPress(MenuScreen menu,int key){keys=Set.of(key);menu.render(1f/60);keys=Set.of();menu.render(1f/60);}
+    private static void menuPress(com.badlogic.gdx.Screen menu,int key){keys=Set.of(key);menu.render(1f/60);keys=Set.of();menu.render(1f/60);}
     private static byte[] cabinetPixels() throws ReflectiveOperationException {
         var view = screen.world();
         var cabinet = view.scene().object("cabinet");
@@ -2062,7 +2062,7 @@ public final class StoryDesktopChecks {
             check(visualChecks.contains("b-facade")&&visualChecks.contains("b-notebook"),"B epilogue facade and notebook shown");System.out.println("Desktop B complete");
             world = SceneCatalog.load(Gdx.files.internal(manifest.path("story.world")), manifest);
             begin(true,null);ready();checkEndingC();System.out.println("Desktop C complete");
-            Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();MenuScreen end=new MenuScreen(assets,content,new AudioSettings(),save,replaySkip::set,()->{},()->{},Ending.C);try{end.show();end.resize(800,600);end.render(0);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}
+            Gdx.graphics.setWindowedMode(800,600);System.out.println("Input proxy after window resize: "+(Gdx.input==scripted));Gdx.input=scripted;screen.resize(800,600);for(int i=0;i<3;i++)frame();java.util.concurrent.atomic.AtomicBoolean replaySkip=new java.util.concurrent.atomic.AtomicBoolean();EndingScreen end=new EndingScreen(assets,content,save,new EndingScreen.Summary(Ending.C,5,5),replaySkip::set,()->{});try{end.show();end.resize(800,600);keys=Set.of(Input.Keys.ENTER);end.render(1f/60);keys=Set.of();end.render(1f/60);check(!replaySkip.get(),"Enter held into the ending card does nothing");end.render(2f);snapshot("ending-4x3");menuPress(end,Input.Keys.ENTER);menuPress(end,Input.Keys.DOWN);menuPress(end,Input.Keys.ENTER);check(replaySkip.get(),"Replay skip button callback");}finally{end.dispose();}
             checkLobbyUi();
             checkSaveRouting();
             check(new SaveStore(save.path()).hasCompletedRequiredEndings() && save.hasCompletedEnding(Ending.C),
