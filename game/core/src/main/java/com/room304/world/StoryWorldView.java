@@ -676,8 +676,9 @@ public final class StoryWorldView implements Disposable {
     private Animation<TextureRegion> possessedPose(String id,String state,StorySession session){
         if(!id.equals("hung")||!scene.id.equals("ROOM_304")||!session.schoolBurning())return null;
         // Every pose turns possessed: walking (Nga drives him to the last desk) by direction, otherwise the idle art.
-        String pose=switch(state){case "walk.down"->"pose.possessed_down";case "walk.up"->"pose.possessed_up";case "walk.left"->"pose.possessed_left";case "walk.right"->"pose.possessed_right";default->"pose.possessed";};
-        return animations.get("hung/"+pose);
+        // Seated at the last desk he is seen from behind, hips hidden by the pulled-out chair (C-03-MAIN-E07).
+        String pose=switch(state){case "walk.down"->"pose.possessed_down";case "walk.up"->"pose.possessed_up";case "walk.left"->"pose.possessed_left";case "walk.right"->"pose.possessed_right";case SceneCatalog.SEATED->"pose.possessed_seated";default->"pose.possessed";};
+        return animations.getOrDefault("hung/"+pose,animations.get("hung/pose.possessed"));
     }
     private static final String NGA_ENRAGED_LINE="C-02-MAIN-D07";
     /** Ending C: from "Thầy im đi!" (C-02-MAIN-D07) on, Nga is drawn as the demon (no walk-down art: it keeps the idle). */
