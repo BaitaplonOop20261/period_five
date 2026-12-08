@@ -26,6 +26,7 @@ final class DialogueAssets implements Disposable {
     private final Texture avatarFrameTexture;
     private Texture phoneMsgTexture;
     private Texture roundedTexture;
+    final ChainArt chain;
 
     com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable rounded(Color color) {
         if (roundedTexture == null) {
@@ -129,6 +130,7 @@ final class DialogueAssets implements Disposable {
         avatarFrameTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         avPix.dispose();
         avatarFrameDrawable = new TextureRegionDrawable(avatarFrameTexture);
+        chain = new ChainArt();
     }
 
     com.badlogic.gdx.scenes.scene2d.ui.Skin skin() {return scenes.optionalSkin(font);}
@@ -216,5 +218,6 @@ final class DialogueAssets implements Disposable {
         if (avatarFrameTexture != null) avatarFrameTexture.dispose();
         if (phoneMsgTexture != null) phoneMsgTexture.dispose();
         if (roundedTexture != null) roundedTexture.dispose();
+        chain.dispose();
     }
 }

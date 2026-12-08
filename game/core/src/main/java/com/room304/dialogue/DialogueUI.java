@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -433,7 +434,6 @@ public final class DialogueUI implements Disposable {
     private void buildChoices() {
         choices.clearChildren();
         choiceButtons.clear();
-        selectedChoice = 0;
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
         style.font = assets.font;
         style.fontColor = new Color(.92f, .88f, .80f, 1);
@@ -443,20 +443,34 @@ public final class DialogueUI implements Disposable {
         style.down = assets.buttonPressed;
         style.checked = style.over;
         if(skin!=null && skin.has("choice",TextButton.TextButtonStyle.class))style=skin.get("choice",TextButton.TextButtonStyle.class);
+        TextButton.TextButtonStyle lockedStyle = new TextButton.TextButtonStyle(style);
+        lockedStyle.up = lockedStyle.over = lockedStyle.down = lockedStyle.checked = lockedStyle.disabled = assets.buttonDisabled;
+        lockedStyle.fontColor = lockedStyle.disabledFontColor = new Color(.64f, .60f, .53f, 1);
+        selectedChoice = firstOpenChoice(line.getChoices());
         for (DialogueChoice choice : line.getChoices()) {
-            TextButton button = new TextButton(escape(choice.getText()), style);
+            boolean locked = choice.isLocked();
+            TextButton button = new TextButton(escape(choice.getText()), locked ? lockedStyle : style);
             button.setName(choice.getId());
             button.setProgrammaticChangeEvents(false);
-            button.setChecked(choiceButtons.isEmpty());
+            button.setChecked(choiceButtons.size() == selectedChoice);
             choiceButtons.add(button);
             UiFont.scale(button.getLabel(), layout.choiceFontScale);
             button.getLabel().setWrap(true);
-            button.addListener(new ChangeListener() {
+            Actor row = button;
+            if (locked) {
+                // Locked options take no clicks; keyboard selection skips them in moveChoice.
+                button.setDisabled(true);
+                button.setTouchable(Touchable.disabled);
+                // Chains and padlock sit over the text: the option is still recognisable but plainly shut.
+                ChainLockOverlay chains = new ChainLockOverlay(assets.chain, true);
+                chains.setName("choice-chains-" + choice.getId());
+                row = new Stack(button, chains);
+            } else button.addListener(new ChangeListener() {
                 @Override public void changed(ChangeEvent event, Actor actor) {
                     if (choicePane.isVisible() && choiceRequest == null) choiceRequest = choice.getId();
                 }
             });
-            choices.add(button).width(layout.choiceWidth).minHeight(layout.choiceHeight).padBottom(layout.choiceGap).row();
+            choices.add(row).width(layout.choiceWidth).minHeight(layout.choiceHeight).padBottom(layout.choiceGap).row();
         }
         choices.pack();
         choicePane.setName("dialogue-choices");
@@ -468,10 +482,20 @@ public final class DialogueUI implements Disposable {
         choices.setVisible(false);
     }
 
-    public boolean isChoosing() { return choicePane.isVisible() && !choiceButtons.isEmpty(); }
+    private static int firstOpenChoice(List<DialogueChoice> options) {
+        for (int i = 0; i < options.size(); i++) if (!options.get(i).isLocked()) return i;
+        return -1;
+    }
+    public boolean isChoosing() { return choicePane.isVisible() && selectedChoice >= 0 && !choiceButtons.isEmpty(); }
     public void moveChoice(int direction) {
         if (!isChoosing() || direction == 0) return;
-        selectedChoice = Math.floorMod(selectedChoice + direction, choiceButtons.size());
+        List<DialogueChoice> options = line.getChoices();
+        int next = selectedChoice;
+        for (int step = 0; step < options.size(); step++) {
+            next = Math.floorMod(next + Integer.signum(direction), options.size());
+            if (!options.get(next).isLocked()) break;
+        }
+        selectedChoice = next;
         for (int i = 0; i < choiceButtons.size(); i++) choiceButtons.get(i).setChecked(i == selectedChoice);
         TextButton selected = choiceButtons.get(selectedChoice);
         choicePane.scrollTo(selected.getX(), selected.getY(), selected.getWidth(), selected.getHeight());

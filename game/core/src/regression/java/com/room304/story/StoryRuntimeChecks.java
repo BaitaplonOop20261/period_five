@@ -25,7 +25,7 @@ public final class StoryRuntimeChecks {
         checkRetreatDuringInvestigation();
         StorySession a=ready(false);assert !a.state().reached(Event.SIDE_B_HEARD)&&!a.state().reached(Event.HUNG_DENIED_SIDE_B):"No side B before A and B";
         assert visited.contains("C5-06-HUNG")&&!a.state().events().contains(Event.HUNG_DENIED_SIDE_B);
-        a.interact("desk");drain(a);assertChoices(a,"C6-01-CHOICE03","C6-01-CHOICE04");finishA(a);
+        a.interact("desk");drain(a);assertChoices(a,"C6-01-CHOICE03","C6-01-CHOICE04");assertLocked(a);finishA(a);
         StorySession b=ready(true);b.interact("desk");drain(b);choice(b,"C6-01-CHOICE04");drain(b);walkOutB(b,true);assert b.ended() && b.state().ending()==Ending.B && b.state().clues().size()==5;
         StorySession c=investigate(false,false);c.interact("crate");drain(c);go(c,RoomId.CLASSROOM);c.interact("hung");drain(c);assert c.dialogue().getLine().getChoices().stream().noneMatch(o->o.getId().equals("C5-01-CHOICE03"));
         choice(c,"C5-01-CHOICE06");assert !c.state().knows(Clue.CASSETTE_CONTENT);
@@ -118,6 +118,10 @@ public final class StoryRuntimeChecks {
         s.interact("desk");
         drain(s);
         assertChoices(s, "C6-01-CHOICE03", "C6-01-CHOICE04", "C6-01-CHOICE06");
+        assertLocked(s, "C6-01-CHOICE03", "C6-01-CHOICE04");
+        rejectMenuChoice(s, "C6-01-CHOICE03");
+        rejectMenuChoice(s, "C6-01-CHOICE04");
+        assert "FINAL".equals(s.block()) && s.state().requestedEnding() == Ending.NONE : "Chained A/B choices must not start an ending";
         s.choose("C6-01-CHOICE06");
         assert "CONFIRM-C".equals(s.block()) && s.dialogue().getLine().getText().equals(content.text("C6-01-GIVE-TXT01"));
         assertChoices(s, "C6-01-GIVE-CHOICE01", "C6-01-GIVE-CHOICE02");
@@ -487,6 +491,11 @@ public final class StoryRuntimeChecks {
         assert session.dialogue().isActive() : "Expected active choice menu";
         var actual = session.dialogue().getLine().getChoices().stream().map(c -> c.getId()).toList();
         assert actual.equals(List.of(ids)) : actual;
+    }
+    /** On the C route the A and B options stay listed but locked; every other option stays open. */
+    private static void assertLocked(StorySession session, String... ids) {
+        var locked = session.dialogue().getLine().getChoices().stream().filter(c -> c.isLocked()).map(c -> c.getId()).toList();
+        assert locked.equals(List.of(ids)) : locked;
     }
     private static void rejectMenuChoice(StorySession session, String id) {
         long revision = session.dialogue().getRevision();

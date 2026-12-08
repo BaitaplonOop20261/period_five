@@ -2018,10 +2018,25 @@ public final class StoryDesktopChecks {
      * with one breath bar: suffocating restarts the escape in 304, the stairs need the drill, the gate needs the
      * right key. C is recorded only after the last C-05 card.
      */
+    /** On the C route A and B are chained shut: no clicks, the keyboard only lands on "Đưa sổ cho Nga". */
+    private static void checkChainedFinalChoices() {
+        var root=screen.dialogueUI().getStage().getRoot();
+        for(String id:List.of("C6-01-CHOICE03","C6-01-CHOICE04")){
+            var button=(com.badlogic.gdx.scenes.scene2d.ui.TextButton)root.findActor(id);
+            check(button!=null&&button.isDisabled()&&button.getTouchable()==com.badlogic.gdx.scenes.scene2d.Touchable.disabled,"Chained choice takes no input: "+id);
+            check(root.findActor("choice-chains-"+id)!=null,"Chains drawn over "+id);
+        }
+        check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Selection starts on the only open choice");
+        press(Input.Keys.UP);check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Up skips the chained choices");
+        press(Input.Keys.DOWN);check(StorySession.GIVE_REGISTER.equals(screen.dialogueUI().selectedChoiceId()),"Down skips the chained choices");
+        snapshot("final-choices-c-chained");
+    }
+
     private static void checkEndingC() {
         var session=screen.session();var state=session.state();
         check(state.reached(Event.SIDE_B_HEARD) && state.reached(Event.HUNG_DENIED_SIDE_B),"After A and B, side B is heard and Hùng denies it");
         check(visualChecks.containsAll(Set.of("tape-splice","c5-deny")),"Side B splice and the C5-05 denial were shown: "+visualChecks);
+        checkChainedFinalChoices();
         choice(StorySession.GIVE_REGISTER);
         check("CONFIRM-C".equals(session.block()) && content.text("C6-01-GIVE-TXT01").equals(session.dialogue().getLine().getText()),"Giving the register asks first");
         snapshot("ending-c-confirm");
