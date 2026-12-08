@@ -786,6 +786,50 @@
       "frameDuration": 0.15
     },
     {
+      "id": "char.hung.possessed.idle.down",
+      "path": "sprites/hung/possessed_idle_down.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.walk.up",
+      "path": "sprites/hung/possessed_walk_up.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.walk.left",
+      "path": "sprites/hung/possessed_walk_left.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.walk.right",
+      "path": "sprites/hung/possessed_walk_right.png",
+      "type": "texture",
+      "required": false,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
       "id": "char.linh.walk.side",
       "path": "sprites/linh/walk_side.png",
       "type": "texture",
