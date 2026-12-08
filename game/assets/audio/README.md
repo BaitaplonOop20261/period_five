@@ -30,6 +30,11 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/voice/nga_present.wav` | `audio.voice.nga_present` | Nga ở Ending A: “Có.” (`A-01`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 | `audio/voice/linh_present.wav` | (đã bỏ khỏi manifest) | Không còn dùng: ending C cũ “Người trả lời thay” đã bỏ (08/12/2026) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 | `audio/voice/enough.wav` | (đã bỏ khỏi manifest) | Không còn dùng: ending C cũ đã bỏ (08/12/2026) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d02_hung_call.wav` | `audio.tape.sideb_d02` | Mặt B: Thầy Hùng gọi Nga (`C4-05-SIDEB-TAPE-D02`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d03_nga_reply.wav` | `audio.tape.sideb_d03` | Mặt B: Nga trả lời ngoài cửa cháy (`C4-05-SIDEB-TAPE-D03`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d04_hung_promise.wav` | `audio.tape.sideb_d04` | Mặt B: Thầy Hùng dặn ở yên (`C4-05-SIDEB-TAPE-D04`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d07_nga_wait.wav` | `audio.tape.sideb_d07` | Mặt B: Nga hỏi “Thầy ơi?… Thầy lên chưa ạ?” (`C4-05-SIDEB-TAPE-D07`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
+| `audio/tape/sideb_d09_nga_last.wav` | `audio.tape.sideb_d09` | Mặt B: Nga câu cuối trước khi tắt băng (`C4-05-SIDEB-TAPE-D09`) | Người dùng cung cấp | Bản thu nhóm | Chưa xác nhận |
 
 ### Hiệu ứng
 
@@ -71,9 +76,15 @@ Cột "Dùng ở" ghi "Chưa dùng" khi không có cue, mục cấu hình hay co
 | `audio/sfx/sfx_knock_three.mp3` | `sfx.knock.three` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_lock_double.mp3` | `sfx.lock.double` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_khoa_cua` | Chưa xác nhận |
 | `audio/sfx/sfx_running.mp3` | `sfx.running` | Chưa dùng | thangpd2k7 `a5a7c24` | TiengDong.com, file gốc `tieng_chay_cham` | Chưa xác nhận |
-| `audio/sfx/sfx_siren.mp3` | `sfx.siren` | Còi báo cháy trên mặt B (C4-05-SIDEB-TAPE-E01) và ngoài cổng (C-05-MAIN-E01) | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_siren.mp3` | `sfx.siren` | Nguồn còi báo cháy gốc (đã cắt `sfx_siren_loop.wav` để lặp liên tục) | thangpd2k7 `eaccb5e` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_siren_loop.wav` | `sfx.siren.loop` | Còi báo cháy lặp liên tục trên mặt B (C4-05-SIDEB-TAPE-E01..D09) và ngoài cổng (C-05-MAIN) | Cắt loop từ `sfx_siren.mp3` | `sfx_siren.mp3` | Chưa xác nhận |
 | `audio/sfx/sfx_tape_noise.mp3` | `sfx.tape.noise` | Chưa dùng | thangpd2k7 `694b851` | Chưa ghi | Chưa xác nhận |
 | `audio/sfx/sfx_tape_stop.wav` | `sfx.tape.stop` | Băng tắt hẳn ở cuối mặt B (C4-05-SIDEB-TAPE-E10) | thangpd2k7 `2a8aea5` | Chưa ghi | Chưa xác nhận |
+| `audio/sfx/sfx_sideb_tape_loop.wav` | `sfx.sideb.tape_loop` | Nền băng lúc đồng hồ đếm nhảy phút mặt B (`C4-05-SIDEB-TAPE-E06`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_sideb_fire_cough.wav` | `sfx.sideb.fire_cough` | Nền lửa âm ỉ + rè băng kết hợp tiếng Nga ho ở 1,2–3,0 s (`C4-05-SIDEB-TAPE-E08`) | Người dùng cung cấp | Mix từ 2 lớp của nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_fire_real.wav` | `sfx.fire.real` | Nền đám cháy lớn thật cho Ending C (`C-03` đến `C-05`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_sideb_fire_door.wav` | `sfx.sideb.fire_door` | Nền lửa ngoài cửa + rè băng cho đầu Mặt B (`C4-05-SIDEB-TAPE-E01`..`E05`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
+| `audio/sfx/sfx_tape_head_loop.wav` | `sfx.tape.head_loop` | Nền đầu từ quay trong minigame ghép băng (`TAPE-SPLICE`, lặp) | Người dùng cung cấp | Bản thu / SFX nhóm | Chưa xác nhận |
 
 Các file "Chưa dùng" ở cảnh cassette (`sfx.tape.noise`, `sfx.running`, `sfx.door.close`) từng gắn vào các dòng C4-05 cũ; từ PR #13, cảnh nghe băng phát bản ghi thật nên các binding này đã được bỏ. `sfx.siren` và `sfx.tape.stop` được gắn lại cho mặt B và ending C (08/12/2026).
 
@@ -81,7 +92,7 @@ Các file "Chưa dùng" ở cảnh cassette (`sfx.tape.noise`, `sfx.running`, `s
 
 Các câu dưới đây có chỉ dẫn giọng ở cột âm thanh của `AGENTS/kich-ban-va-flow-can-phong-304.md`. Chưa có file nên game chỉ hiện phụ đề. Khi có file, thêm một mục `sound` vào manifest rồi một binding kênh `voice` với `cue` là mã dòng:
 
-- Mặt B: `C4-05-SIDEB-TAPE-D02`, `D03`, `D04`, `D07`, `D09`.
+- Mặt B: đã đủ cả 5 câu (`D02`, `D03`, `D04`, `D07`, `D09`) ngày 08/12/2026.
 - C-01: `C-01-MAIN-D03`, `D04`, `D05`, `D07`, `D09`, `D11`.
 - C-02: `C-02-MAIN-D01` đến `D07`.
 - C-03: `C-03-MAIN-D02`, `D03`, `D08`, `D09`.

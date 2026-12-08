@@ -344,10 +344,13 @@ public final class StorySession {
      */
     public boolean canLeaveConversation() {
         if (!dialogue.isActive() || director.activeStep() != null || tapeRepair != null || fireExtinguish != null
-            || lockPick != null || tapeSplice != null || gateLock != null || suffocated || ended || registerTiltActive()
-            || cassetteRecordingActive()) return false;
+            || lockPick != null || tapeSplice != null || gateLock != null || suffocated || ended || registerTiltActive()) return false;
+        // The first listen records CASSETTE_CONTENT at its end and must play out; a replay changes nothing.
+        if (cassetteRecordingActive()) return cassetteReplayActive();
         return leavable || interactionStart != null && interactionStart.equals(progressMark());
     }
+    /** Replaying the tape from the player's menu after the recording has already been heard once. */
+    public boolean cassetteReplayActive() { return cassetteRecordingActive() && state().knows(Clue.CASSETTE_CONTENT); }
     /** Everything a scene can change before it ends, including presentation flags set by cues. */
     private String progressMark() {
         GameState s = state();
