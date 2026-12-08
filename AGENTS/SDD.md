@@ -11,7 +11,7 @@ SDD thống nhất cách tổ chức chương trình, dữ liệu và việc gh�
 | [README — môi trường chung](../../README.md#moi-truong-phat-trien-chung) | Phiên bản phần mềm và cách build/run. |
 | [Kế hoạch kỹ thuật Java](ke-hoach-ky-thuat-java.md) | Nguồn lực, phạm vi và lộ trình tám tuần. |
 | [Cốt truyện v0.2](demo-cot-truyen-can-phong-304.md) | Sự thật của vụ cháy, nhân vật và kết thúc. |
-| [Kịch bản hội thoại v0.2](kich-ban-hoi-thoai-phong-304.md) | Mở màn, mã cảnh, câu thoại và điều kiện tương tác. |
+| [Kịch bản và flow](kich-ban-va-flow-can-phong-304.md) | Mở màn, mã cảnh, câu thoại và điều kiện tương tác. |
 | [Quy trình làm việc nhóm](../../CONTRIBUTING.md) | Nhánh công việc, review và tích hợp. |
 
 Mã nguồn hiện tại có `Room304Game` kế thừa `ApplicationAdapter`, hiển thị logo libGDX; launcher mở cửa sổ 640 × 480. Các hệ thống di chuyển, bản đồ, hội thoại, trạng thái truyện và ending sẽ được xây theo SDD này. Những dòng trạng thái trước khởi tạo trong kế hoạch kỹ thuật cũ không đại diện cho mã hiện tại.
