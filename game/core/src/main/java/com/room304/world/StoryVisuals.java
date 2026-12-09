@@ -12,8 +12,9 @@ public final class StoryVisuals {
     /** A staged actor. With {@code to} and no {@code anchor} the walk starts where the actor currently stands;
      *  {@code toDx/toDy} offset the destination and {@code endPose} replaces {@code pose} on arrival.
      *  {@code waitArrival} holds the line's text until the walk ends. {@code speed} (world units/s) derives the
-     *  duration from the actual distance instead of {@code seconds}; pose {@code walk.auto} faces the walk direction. */
-    public record Actor(String id,String pose,String anchor,float dx,float dy,float alpha,String to,float toDx,float toDy,String endPose,boolean waitArrival,float speed,float seconds,boolean hidden) {
+     *  duration from the actual distance instead of {@code seconds}; pose {@code walk.auto} faces the walk direction.
+     *  {@code attach} names another actor this one clings to: it always stands at that actor's position plus dx/dy. */
+    public record Actor(String id,String pose,String anchor,float dx,float dy,float alpha,String to,float toDx,float toDy,String endPose,boolean waitArrival,float speed,float seconds,boolean hidden,String attach) {
         public boolean walks() { return to != null; }
     }
     private static final String POSE_PATTERN="(idle|walk)\\.(down|up|left|right)|pose\\.[a-z0-9_-]+";
@@ -50,8 +51,11 @@ public final class StoryVisuals {
                     if((to==null&&(toDx!=0||toDy!=0||endPose!=null||waitArrival||speed!=0))||!Float.isFinite(toDx)||!Float.isFinite(toDy)
                         ||!Float.isFinite(speed)||speed<0||(endPose!=null&&!endPose.matches(POSE_PATTERN)))throw new IllegalArgumentException("Invalid visual walk "+cue+"/"+id);
                     if(!Float.isFinite(dx)||!Float.isFinite(dy)||!Float.isFinite(alpha)||alpha<0||alpha>1||!Float.isFinite(seconds)||seconds<0||(to!=null&&seconds<=0&&speed<=0))throw new IllegalArgumentException("Invalid visual geometry "+cue+"/"+id);
-                    actors.add(new Actor(id,pose,anchor,dx,dy,alpha,to,toDx,toDy,endPose,waitArrival,speed,seconds,a.getBoolean("hidden",false)));
+                    String attach=a.getString("attach",null);
+                    if(attach!=null&&(attach.equals(id)||to!=null||anchor!=null||(!attach.equals("linh")&&!world.npcIds().contains(attach))))throw new IllegalArgumentException("Invalid visual attach "+cue+"/"+id);
+                    actors.add(new Actor(id,pose,anchor,dx,dy,alpha,to,toDx,toDy,endPose,waitArrival,speed,seconds,a.getBoolean("hidden",false),attach));
                 }
+                for(Actor a:actors)if(a.attach()!=null&&actors.stream().anyMatch(b->b.id().equals(a.attach())&&b.attach()!=null))throw new IllegalArgumentException("Chained visual attach "+cue+"/"+a.id());
                 if(result.cues.putIfAbsent(cue,new Cue(List.copyOf(actors),effect,asset,v.getBoolean("clear",false)))!=null)throw new IllegalArgumentException("Duplicate visual cue "+cue);
             }
             return result;

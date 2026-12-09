@@ -83,6 +83,7 @@ CONFIRMED = có căn cứ đang tồn tại; PROPOSED = quy cách sản xuất c
 | char.nam.pose.key | sprites/nam/pose_key.png | P1 | 32×48/frame; 4 frame; 8 FPS; 128×48; một lần, giữ frame cuối — PROPOSED | Trao/nhận chìa ngăn dưới. | [ ] MISSING | §7.1 CHAR-NAM; CHAR |
 | char.nam.pose.gate | sprites/nam/pose_gate.png | P1 | 32×48/frame; 4 frame; 8 FPS; 128×48; một lần, giữ frame cuối — PROPOSED | Đưa tay mở cổng, giữ silhouette rõ. | [ ] MISSING | §7.1 CHAR-NAM; CHAR |
 | char.hung.pose.write | sprites/hung/pose_write.png | P0 | 32×48/frame; 6 frame; 8 FPS; 192×48; một lần, giữ frame cuối — PROPOSED | Cúi viết/ký trên tờ mới, không sửa sổ. | [ ] MISSING | §7.1 CHAR-HUNG; CHAR |
+| char.hung.possessed | sprites/hung/possessed_down.png | P1 | 32×32/frame; 6 frame; 0,15 s/frame; 192×32; lặp | Thầy Hùng bị Nga nhập, mắt đỏ, nhìn xuống; hiện trong 304 từ lúc lửa bùng (C-03-MAIN-E01) tới hết C-04, trừ lúc đi. Ảnh người dùng gửi 08/12/2026; nguồn/giấy phép chưa xác nhận. | [x] CÓ | ending C C-03/C-04; CHAR |
 | char.nga.idle.down | sprites/nga/idle_down.png | P0 | 32×48/frame; 1 frame; 1 FPS; 32×48; lặp — PROPOSED | Đứng nhìn xuống; không thương tích, không hình quái vật. | [ ] MISSING | §7.1 CHAR-NGA; CHAR |
 | char.nga.idle.up | sprites/nga/idle_up.png | P0 | 32×48/frame; 1 frame; 1 FPS; 32×48; lặp — PROPOSED | Bóng nhìn lên, dùng sau kính cửa. | [ ] MISSING | §7.1 CHAR-NGA; CHAR |
 | char.nga.walk.down | sprites/nga/walk_down.png | P0 | 32×48/frame; 6 frame; 8 FPS; 192×48; lặp — PROPOSED | A: đi ra cửa. | [ ] MISSING | §7.1 CHAR-NGA; CHAR |

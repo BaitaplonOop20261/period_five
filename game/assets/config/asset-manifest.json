@@ -719,6 +719,13 @@
       "filter": "Nearest"
     },
     {
+      "id": "background.school.burning",
+      "path": "ui/school-burning.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest"
+    },
+    {
       "id": "background.ending.a",
       "path": "endings/a.png",
       "type": "texture",
@@ -744,6 +751,83 @@
       "filter": "Nearest",
       "frameWidth": 32,
       "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed",
+      "path": "sprites/hung/possessed_idle_down.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.down",
+      "path": "sprites/hung/possessed_down.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.up",
+      "path": "sprites/hung/possessed_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.left",
+      "path": "sprites/hung/possessed_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.right",
+      "path": "sprites/hung/possessed_right.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.seated",
+      "path": "sprites/hung/possessed_seated.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.hung.possessed.seated_desk",
+      "path": "sprites/hung/possessed_seated_desk.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 57,
+      "frameHeight": 57,
       "frameCount": 6,
       "frameDuration": 0.15
     },
@@ -913,6 +997,50 @@
       "frameDuration": 0.15
     },
     {
+      "id": "char.nga.demon",
+      "path": "sprites/nga/demon_idle.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nga.demon.up",
+      "path": "sprites/nga/demon_walk_up.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nga.demon.right",
+      "path": "sprites/nga/demon_walk_right.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
+      "id": "char.nga.demon.left",
+      "path": "sprites/nga/demon_walk_left.png",
+      "type": "texture",
+      "required": true,
+      "filter": "Nearest",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 6,
+      "frameDuration": 0.15
+    },
+    {
       "id": "char.nga.idle.down",
       "path": "sprites/nga/idle_down.png",
       "type": "texture",
@@ -920,7 +1048,7 @@
       "filter": "Nearest",
       "frameWidth": 32,
       "frameHeight": 32,
-      "frameCount": 1,
+      "frameCount": 6,
       "frameDuration": 0.15
     },
     {
