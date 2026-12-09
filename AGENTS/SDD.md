@@ -31,12 +31,13 @@ Ngoài phạm vi khi chưa có yêu cầu mới: chiến đấu, AI tìm đườ
 
 ## 3. Kiến trúc và trách nhiệm
 
-`Room304Game` kế thừa `Game` và chỉ dùng hai màn hình: `MenuScreen` và `GameScreen`. Mở màn, thoại, ghi chú, tạm dừng, minigame và phần kết của từng ending là các view/chế độ bên trong `GameScreen`. `OpeningScreen` còn trong source nhưng runtime không dùng. `DemoGameScreen` nằm trong source regression của `lwjgl3`, không phải màn chơi.
+`Room304Game` kế thừa `Game` và dùng ba màn hình: `MenuScreen`, `GameScreen` và `EndingScreen`. Mở màn, thoại, ghi chú, tạm dừng, minigame và ảnh kết (epilogue) của từng ending là các view/chế độ bên trong `GameScreen`. Khi ảnh kết xong, `GameScreen` gửi `EndingScreen.Summary` (ending, số manh mối) cho `Room304Game` để mở `EndingScreen`. `OpeningScreen` còn trong source nhưng runtime không dùng. `DemoGameScreen` nằm trong source regression của `lwjgl3`, không phải màn chơi.
 
 ```mermaid
 flowchart TD
     Launcher[Lwjgl3Launcher] --> App[Room304Game]
     App --> Menu[MenuScreen]
+    App --> End[EndingScreen]
     App --> Play[GameScreen]
     Play --> Session[StorySession]
     Session --> Director[StoryDirector]
@@ -54,7 +55,8 @@ flowchart TD
 |---|---|
 | `Room304Game` | Khởi động, sở hữu `GameAssets`, `StoryContent`, `SceneCatalog`, `SaveStore`, âm thanh; đổi screen sau khi frame/callback kết thúc và dispose screen cũ. |
 | `screen/MenuScreen` | Lobby, Chơi tiếp/Chơi mới, cài đặt, bản lưu, thành tựu. |
-| `screen/GameScreen` | Điều phối input → cập nhật → vẽ; chứa pause, ghi chú, minigame view, HUD oxi và phần kết A/B/C. |
+| `screen/GameScreen` | Điều phối input → cập nhật → vẽ; chứa pause, ghi chú, minigame view, HUD oxi và ảnh kết A/B/C (`EndingAEpilogueView`, `EndingBEpilogueView`, `EndingCEpilogueView`). |
+| `screen/EndingScreen` | Màn kết thúc riêng cho A, B, C: mặt tiền trường theo từng ending (A cửa 304 còn sáng, B tối, C trường cháy), tên và tóm tắt ending, số manh mối, các ending đã mở; nút Chơi lại, Về menu, Thoát. Khóa phím 1,6 giây khi mới hiện để Enter giữ từ câu thoại cuối không bấm nhầm. Mượn ảnh nền và icon thành tựu; tự giải phóng batch, shape và panel của mình. |
 | `story/StorySession` | Một lượt chơi: nối `StoryDirector`, `DialogueController`, ghi chú, oxi, minigame và routing theo khối nội dung. |
 | `story/StoryDirector` | Giữ bước đang chạy (`Step`), kiểm tra điều kiện của từng `Action`, áp dụng kết quả vào `GameState` đúng một lần. |
 | `story/StoryConditions` | Các hàm điều kiện dùng chung cho ending và lựa chọn (mục 7). |
@@ -119,7 +121,7 @@ Cửa chuyển phòng khi nhấn E và đặt Linh tại spawn hợp lệ. Thi�
 | `items` | `CABINET_KEY`, `CASSETTE`, `BATTERY_PACK`, `SCREWDRIVER`, `HAIRPIN` (hai dụng cụ chỉ mượn để phá khóa C4-04). |
 | `clues` | `CLASS_PHOTO`, `ALTERED_REGISTER`, `EVACUATION_AND_REPORT`, `CASSETTE_CONTENT`, `SIGNED_ADDENDUM`. |
 | `events` | Mốc truyện, ví dụ `OPENING_DONE`, `FIRE_WOKE`, `FIRE_OUT`, `DUC_MET`, `NAM_MET`, `RETREAT_TRIAL_DONE`, `HUNG_INTRO_DONE`, `INVESTIGATION_STARTED`, `HUNG_CONFESSION_DONE`, `FINAL_WARNING_DONE`, `FINAL_PREPARED`, `RESOLVED`, `OUTSIDE_ALL`, `FIRE_DISPROVED`, `BATTERY_CABINET_KNOWN`, `SIDE_B_HEARD`, `HUNG_DENIED_SIDE_B`, `ESCAPE_STAIRS_CLEAR`. Danh sách đầy đủ ở `GameState.Event`. |
-| `requestedEnding`, `ending` | `NONE`, `A`, `B`, `C`. Yêu cầu ending trước, chốt `ending` khi phần kết hoàn tất. |
+| `requestedEnding`, `ending` | `NONE`, `A`, `B`, `C`. Yêu cầu ending trước, chốt `ending` khi phần kết hoàn tất; sau đó mở `EndingScreen`. |
 | `npcStage` | `INTRO` … `ESCAPE`: quyết định NPC đứng đâu. |
 | Vị trí vật | `tape`, `battery`, `records`, `supplement`, `cabinetLocked`, `bookCoverClosed`. |
 
@@ -223,6 +225,7 @@ Các tình huống cần giữ khi sửa code:
 | T07 | Đi qua cửa, quay lại, đi chéo sát tường | Giữ tiến độ, không xuyên tường, không chuyển phòng liên tục. |
 | T08 | Pause giữa cảnh, minigame; âm lượng 0 | Dừng/tiếp tục đúng chỗ; vẫn hiểu qua phụ đề. |
 | T09 | Chơi lại, lưu/tải ở nhiều mốc, tải save cũ | Lượt mới sạch; tải lại đúng tiến độ; save cũ chuyển được. |
+| T09b | Giữ Enter từ câu thoại cuối sang `EndingScreen`; chọn Chơi lại | Không kích hoạt nút nào trong 1,6 giây đầu; Chơi lại vẫn hỏi xem hay bỏ qua mở màn. |
 | T10 | C khi chưa đạt A và B; hết oxi ở C-04 | Không hiện lựa chọn C; làm lại C-04 từ 304. |
 | T11 | JSON thiếu/trùng ID, sai spawn; resize | Lỗi báo rõ file/ID; chữ không mất dấu. |
 
