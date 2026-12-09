@@ -20,7 +20,7 @@ File này giúp trợ lý lập trình và thành viên nhóm hiểu dự án tr
 | [README.md](../../README.md) | Hiện trạng, môi trường đã chốt, cách mở và chạy project. |
 | [SDD.md](SDD.md) | Kiến trúc, dữ liệu, điều kiện truyện và các mốc triển khai. |
 | [Cốt truyện hiện tại](demo-cot-truyen-can-phong-304.md) | Bối cảnh, sự thật của vụ việc, nhân vật và ý nghĩa kết thúc. |
-| [Kịch bản hội thoại](kich-ban-hoi-thoai-phong-304.md) | Mã cảnh, câu thoại, mở màn, âm thanh và lựa chọn. |
+| [Kịch bản và flow](kich-ban-va-flow-can-phong-304.md) | Mã cảnh, câu thoại, mở màn, âm thanh và lựa chọn. |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | Quy tắc nhánh, review và người ghép code. |
 | [HUONG-DAN-GIT.md](../../HUONG-DAN-GIT.md) | Ví dụ Git dành cho thành viên mới. |
 
